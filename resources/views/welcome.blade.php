@@ -26,7 +26,7 @@
 
         @include('FrontEnd.Home.header')
 
-        <main class="">
+        <main>
             <section class="hero-section">
                 <div class="hero-blur-left"></div>
                 <div class="hero-blur-right">
@@ -35,16 +35,13 @@
                     <div>
                         <span
                             class="inline-flex items-center rounded-full bg-cyan-100 px-4 py-2 text-sm font-semibold text-cyan-700">
-                            Smart Company Management System
+                            {{ __('home.smart_company') }}
                         </span>
                         <h1 class="mt-6 text-4xl font-extrabold leading-tight text-slate-900 lg:text-4xl">
-                            Manage Your Business Smarter with BIMS
+                            {{ __('home.manage_business') }}
                         </h1>
                         <p class="mt-6 max-w-xl text-lg leading-8 text-slate-600">
-                            BIMS (Business Integration Management System) brings Purchase, Inventory, Sales, Accounting,
-                            and Reporting together in one
-                            platform—so you can streamline operations, stay in control, and turn everyday business data
-                            into smarter decisions.
+                            {{ __('home.bims_description_top') }}
                         </p>
                         @if (Auth::user())
                             <div class="mt-10">
@@ -71,111 +68,74 @@
                         @endif
                         <div class="mt-14 flex flex-wrap gap-10">
                             <div>
-                                <h3 class="text-3xl font-bold text-cyan-600">500+</h3>
+                                <h3 class="text-3xl font-bold text-cyan-600">{{ __('home.500') }}</h3>
                                 <p class="text-slate-500">{{ __('common.companies') }}</p>
                             </div>
                             <div>
-                                <h3 class="text-3xl font-bold text-cyan-600">10K+</h3>
+                                <h3 class="text-3xl font-bold text-cyan-600">{{ __('home.10k') }}</h3>
                                 <p class="text-slate-500">{{ __('common.users') }}</p>
                             </div>
                             <div>
-                                <h3 class="text-3xl font-bold text-cyan-600">99.9%</h3>
+                                <h3 class="text-3xl font-bold text-cyan-600">{{ __('home.99.9%') }}</h3>
                                 <p class="text-slate-500">{{ __('common.uptime') }}</p>
                             </div>
                         </div>
                     </div>
-                    {{-- <div>
-                        <img src="{{ asset('assets/img/bg-image.jpeg') }}" alt="bg omage">
-                    </div> --}}
 
                     <div class="relative group">
-
-                        {{-- Background Glow --}}
                         <div
                             class="absolute -inset-5 rounded-[2rem] bg-gradient-to-br from-cyan-200 via-blue-100 to-emerald-100 blur-2xl opacity-70">
                         </div>
-
-                        {{-- Main Image Container --}}
                         <div
                             class="relative rounded-3xl border border-white/80 bg-white/70 p-2 sm:p-3 shadow-2xl shadow-slate-300/50 backdrop-blur-sm">
-
-                            {{-- Image --}}
                             <div class="relative overflow-hidden rounded-2xl bg-slate-100">
-
                                 <img src="{{ asset('assets/img/bg-image.jpeg') }}"
                                     alt="BIMS Business Management Dashboard"
                                     class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-[1.03]">
-
-                                {{-- Image Overlay --}}
                                 <div
                                     class="absolute inset-0 bg-gradient-to-tr from-slate-950/10 via-transparent to-white/10 pointer-events-none">
                                 </div>
-
                             </div>
-
                         </div>
-
-                        {{-- Floating Card: Inventory --}}
                         <div
                             class="absolute -left-3 sm:-left-8 top-10 sm:top-16 z-10 animate-[float_4s_ease-in-out_infinite]">
-
                             <div
                                 class="flex items-center gap-3 rounded-xl border border-white bg-white/95 p-3 sm:p-4 shadow-xl shadow-slate-300/30 backdrop-blur-md">
-
                                 <div
                                     class="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-100 text-cyan-700">
                                     <i class="fa-solid fa-boxes-stacked text-lg"></i>
                                 </div>
-
                                 <div>
-                                    <p class="text-xs text-slate-500">Inventory</p>
-                                    <p class="text-sm font-bold text-slate-900">Stock Management</p>
+                                    <p class="text-xs text-slate-500">{{ __('home.inventory') }}</p>
+                                    <p class="text-sm font-bold text-slate-900">{{ __('home.stock_management') }}</p>
                                 </div>
-
                             </div>
-
                         </div>
-
-
-                        {{-- Floating Card: Reports --}}
                         <div
                             class="absolute -right-2 sm:-right-7 bottom-12 sm:bottom-20 z-10 animate-[float_5s_ease-in-out_infinite]">
-
                             <div
                                 class="flex items-center gap-3 rounded-xl border border-white bg-white/95 p-3 sm:p-4 shadow-xl shadow-slate-300/30 backdrop-blur-md">
-
                                 <div
                                     class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
                                     <i class="fa-solid fa-chart-line text-lg"></i>
                                 </div>
-
                                 <div>
-                                    <p class="text-xs text-slate-500">Business Reports</p>
-                                    <p class="text-sm font-bold text-slate-900">Smart Analytics</p>
+                                    <p class="text-xs text-slate-500">{{ __('home.business_reports') }}</p>
+                                    <p class="text-sm font-bold text-slate-900">{{ __('home.smart_analytics') }}</p>
                                 </div>
-
                             </div>
-
                         </div>
-
                         {{-- Bottom Badge --}}
                         <div class="absolute -bottom-5 left-1/2 -translate-x-1/2 z-10 w-max">
-
                             <div
                                 class="flex items-center gap-2 rounded-full border border-white bg-slate-900 px-5 py-3 text-white shadow-xl">
-
                                 <span class="flex h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-
                                 <span class="text-xs sm:text-sm font-semibold tracking-wide">
-                                    Powered by BIMS Technology
+                                    {{ __('home.powered_by') }}
                                 </span>
-
                             </div>
-
                         </div>
-
                     </div>
-
                 </div>
             </section>
 
@@ -187,12 +147,10 @@
                             {{ __('common.features') }}
                         </span>
                         <h2 class="mt-5 text-3xl font-extrabold text-slate-900">
-                            Everything Your Business Needs
+                            {{ __('home.everything_business') }}
                         </h2>
                         <p class="mt-6 text-lg text-slate-600 leading-8">
-                            BIMS brings all your essential business operations into
-                            one secure and easy-to-use platform, helping your team
-                            save time, improve productivity, and make better decisions.
+                            {{ __('home.bims_description_middle') }}
                         </p>
                     </div>
                     <div class="mt-16 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-5">
@@ -213,11 +171,10 @@
                                     <i class="fa-solid fa-cart-plus text-2xl text-green-600"></i>
                                 </div>
                                 <h3 class="mt-6 text-xl font-bold text-slate-900 transition group-hover:text-cyan-600">
-                                    Product Purchase
+                                    {{ __('home.product_purchase') }}
                                 </h3>
                                 <p class="mt-4 leading-7 text-slate-600 transition group-hover:text-slate-700 text-sm">
-                                    Manage suppliers, purchase orders, receiving, payments, and purchase history from
-                                    one centralized platform.
+                                    {{ __('home.product_purchase_desc') }}
                                 </p>
                             </div>
                         </div>
@@ -236,11 +193,10 @@
                                     <i class="fa-solid fa-warehouse text-2xl text-green-600"></i>
                                 </div>
                                 <h3 class="mt-6 text-xl font-bold text-slate-900 transition group-hover:text-cyan-600">
-                                    Inventory
+                                    {{ __('home.inventory') }}
                                 </h3>
                                 <p class="mt-4 leading-7 text-slate-600 transition group-hover:text-slate-700 text-sm">
-                                    Track stock, products, warehouses, branches, transfers, and inventory movements with
-                                    real-time visibility.
+                                    {{ __('home.inventory_desc') }}
                                 </p>
                             </div>
                         </div>
@@ -259,11 +215,10 @@
                                     <i class="fa-solid fa-chart-line text-2xl text-blue-600"></i>
                                 </div>
                                 <h3 class="mt-6 text-xl font-bold text-slate-900 transition group-hover:text-cyan-600">
-                                    Sales
+                                    {{ __('home.sales') }}
                                 </h3>
                                 <p class="mt-4 leading-7 text-slate-600 transition group-hover:text-slate-700 text-sm">
-                                    Manage sales orders, invoices, customers, payments, returns, and your complete sales
-                                    operations.
+                                    {{ __('home.sales_desc') }}
                                 </p>
                             </div>
                         </div>
@@ -282,11 +237,10 @@
                                     <i class="fa-solid fa-calculator text-2xl text-purple-600"></i>
                                 </div>
                                 <h3 class="mt-6 text-xl font-bold text-slate-900 transition group-hover:text-cyan-600">
-                                    Accounting
+                                    {{ __('home.accounting') }}
                                 </h3>
                                 <p class="mt-4 leading-7 text-slate-600 transition group-hover:text-slate-700 text-sm">
-                                    Monitor income, expenses, accounts, payments, balances, and financial transactions
-                                    with ease.
+                                    {{ __('home.accounting_desc') }}
                                 </p>
                             </div>
                         </div>
@@ -305,11 +259,10 @@
                                     <i class="fa-solid fa-file-invoice text-2xl text-lime-600"></i>
                                 </div>
                                 <h3 class="mt-6 text-xl font-bold text-slate-900 transition group-hover:text-cyan-600">
-                                    Business Reports
+                                    {{ __('home.business_reports') }}
                                 </h3>
                                 <p class="mt-4 leading-7 text-slate-600 transition group-hover:text-slate-700 text-sm">
-                                    Get clear insights into sales, purchases, inventory, expenses, profit, and overall
-                                    business performance.
+                                    {{ __('home.business_reports_desc') }}
                                 </p>
                             </div>
                         </div>
@@ -688,22 +641,23 @@
                     </div>
                 </div>
             </section>
+        </main>
 
-            @include('FrontEnd.Home.footer')
+        @include('FrontEnd.Home.footer')
 
-            @include('FrontEnd.Home.Footer.implementation')
-            @include('FrontEnd.Home.Footer.data_migration')
-            @include('FrontEnd.Home.Footer.user_training')
-            @include('FrontEnd.Home.Footer.tecnical_support')
-            @include('FrontEnd.Home.Footer.customization')
-            @include('FrontEnd.Home.Footer.maintenance')
-            @include('FrontEnd.Home.Footer.about_us')
-            @include('FrontEnd.Home.Footer.privacy')
-            @include('FrontEnd.Home.Footer.terms')
+        @include('FrontEnd.Home.Footer.implementation')
+        @include('FrontEnd.Home.Footer.data_migration')
+        @include('FrontEnd.Home.Footer.user_training')
+        @include('FrontEnd.Home.Footer.tecnical_support')
+        @include('FrontEnd.Home.Footer.customization')
+        @include('FrontEnd.Home.Footer.maintenance')
+        @include('FrontEnd.Home.Footer.about_us')
+        @include('FrontEnd.Home.Footer.privacy')
+        @include('FrontEnd.Home.Footer.terms')
 
-            <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 
-            @include('FrontEnd.Home.script')
+        @include('FrontEnd.Home.script')
     </body>
 
 </html>
