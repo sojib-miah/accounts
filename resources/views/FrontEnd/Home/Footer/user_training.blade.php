@@ -58,18 +58,18 @@
                              border border-white/30 bg-white/15
                              px-3 py-1 text-xs font-semibold
                              uppercase tracking-wider">
-                    Our Services
+                    {{ __('home.our_services') }}
                 </span>
 
                 <h2
                     class="mt-4 text-2xl font-extrabold
                            leading-tight sm:text-3xl md:text-4xl">
-                    User Training
+                    {{ __('home.user_training') }}
                 </h2>
 
                 <p class="mt-3 max-w-xl text-sm leading-6
                           text-cyan-50 sm:text-base">
-                    Empower Your Team to Work Smarter
+                    {{ __('home.empower_your_team') }}
                 </p>
 
             </div>
@@ -87,21 +87,16 @@
                     <span
                         class="text-xs font-bold uppercase
                                  tracking-widest text-cyan-600">
-                        About User Training
+                        {{ __('home.about_user_training') }}
                     </span>
                 </div>
 
                 <p class="text-sm leading-7 text-slate-600 sm:text-base">
-                    A business management system becomes more valuable
-                    when your team knows how to use it properly.
-                    Our User Training service helps employees understand
-                    BIMS and use its features effectively.
+                    {{ __('home.user_training_desc_one') }}
                 </p>
 
                 <p class="mt-3 text-sm leading-7 text-slate-600 sm:text-base">
-                    We provide practical guidance based on your business
-                    operations, helping users become familiar with the
-                    system and perform their daily tasks with confidence.
+                    {{ __('home.user_training_desc_one') }}
                 </p>
 
             </div>
@@ -121,7 +116,7 @@
                         <i class="fa-solid fa-list-check"></i>
                     </span>
 
-                    What We Provide
+                    {{ __('home.what_we_provide') }}
                 </h3>
 
                 <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -136,7 +131,7 @@
                         </span>
 
                         <p class="text-sm leading-6 text-slate-600">
-                            Introduction to BIMS and its features
+                            {{ __('home.introduction_to') }}
                         </p>
                     </div>
 
@@ -150,7 +145,7 @@
                         </span>
 
                         <p class="text-sm leading-6 text-slate-600">
-                            Product and inventory management training
+                            {{ __('home.product_management') }}
                         </p>
                     </div>
 
@@ -164,7 +159,7 @@
                         </span>
 
                         <p class="text-sm leading-6 text-slate-600">
-                            Purchase and sales operation guidance
+                            {{ __('home.purchase_sales') }}
                         </p>
                     </div>
 
@@ -178,7 +173,7 @@
                         </span>
 
                         <p class="text-sm leading-6 text-slate-600">
-                            Customer and supplier management guidance
+                            {{ __('home.customer_management') }}
                         </p>
                     </div>
 
@@ -192,7 +187,7 @@
                         </span>
 
                         <p class="text-sm leading-6 text-slate-600">
-                            Accounting and reporting guidance
+                            {{ __('home.accounting_reporting') }}
                         </p>
                     </div>
 
@@ -206,7 +201,7 @@
                         </span>
 
                         <p class="text-sm leading-6 text-slate-600">
-                            User access and system operation guidance
+                            {{ __('home.user_access') }}
                         </p>
                     </div>
 
@@ -220,7 +215,7 @@
                         </span>
 
                         <p class="text-sm leading-6 text-slate-600">
-                            Practical demonstrations and usage support
+                            {{ __('home.practical_support') }}
                         </p>
                     </div>
 
@@ -245,13 +240,11 @@
 
                     <div>
                         <h3 class="mb-2 font-bold text-slate-800">
-                            Our Goal
+                            {{ __('home.our_goal') }}
                         </h3>
 
                         <p class="text-sm leading-7 text-slate-600">
-                            Build a confident team that can use BIMS
-                            efficiently and make the most of its business
-                            management capabilities.
+                            {{ __('home.build_confident') }}
                         </p>
                     </div>
 
@@ -268,7 +261,7 @@
                            px-5 py-3 text-sm font-semibold
                            text-slate-600 transition
                            hover:bg-slate-50">
-                    <i class="fa fa-times"></i> Close
+                    <i class="fa fa-times"></i> {{ __('common.close') }}
                 </button>
 
                 <a href="{{ route('admin.register') }}"
@@ -278,7 +271,7 @@
                            text-sm font-bold text-white shadow-lg
                            shadow-cyan-500/20 transition-all
                            hover:-translate-y-0.5 hover:shadow-xl">
-                    Get Started Now
+                    {{ __('home.get_start_now') }}
                     <i class="fa-solid fa-arrow-right text-xs"></i>
                 </a>
 

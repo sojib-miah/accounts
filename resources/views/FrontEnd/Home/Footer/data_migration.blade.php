@@ -58,18 +58,18 @@
                              border border-white/30 bg-white/15
                              px-3 py-1 text-xs font-semibold
                              uppercase tracking-wider">
-                    Our Services
+                    {{ __('home.our_services') }}
                 </span>
 
                 <h2
                     class="mt-4 text-2xl font-extrabold
                            leading-tight sm:text-3xl md:text-4xl">
-                    Data Migration
+                    {{ __('home.data_migration') }}
                 </h2>
 
                 <p class="mt-3 max-w-xl text-sm leading-6
                           text-cyan-50 sm:text-base">
-                    Move Your Business Data with Confidence
+                    {{ __('home.move_your_business') }}
                 </p>
 
             </div>
@@ -87,21 +87,16 @@
                     <span
                         class="text-xs font-bold uppercase
                                  tracking-widest text-cyan-600">
-                        About Data Migration
+                        {{ __('home.about_data_migration') }}
                     </span>
                 </div>
 
                 <p class="text-sm leading-7 text-slate-600 sm:text-base">
-                    Switching to a new business management system should
-                    not mean starting from scratch. Our Data Migration
-                    service helps you transfer your existing business
-                    information into BIMS with care and accuracy.
+                    {{ __('home.data_migration_desc_one') }}
                 </p>
 
                 <p class="mt-3 text-sm leading-7 text-slate-600 sm:text-base">
-                    Whether your data is maintained in Excel spreadsheets
-                    or another business management system, we help
-                    organize and prepare it for migration.
+                    {{ __('home.data_migration_desc_two') }}
                 </p>
 
             </div>
@@ -121,7 +116,7 @@
                         <i class="fa-solid fa-list-check"></i>
                     </span>
 
-                    What We Provide
+                    {{ __('home.what_we_provide') }}
                 </h3>
 
                 <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -136,7 +131,7 @@
                         </span>
 
                         <p class="text-sm leading-6 text-slate-600">
-                            Review of existing business data
+                            {{ __('home.review_of') }}
                         </p>
                     </div>
 
@@ -150,10 +145,9 @@
                         </span>
 
                         <p class="text-sm leading-6 text-slate-600">
-                            Product and inventory data migration
+                            {{ __('home.product_and_inventory') }}
                         </p>
                     </div>
-
                     <!-- Item 3 -->
                     <div class="flex items-start gap-3">
                         <span
@@ -162,12 +156,10 @@
                                      bg-emerald-100 text-emerald-600">
                             <i class="fa-solid fa-check text-xs"></i>
                         </span>
-
                         <p class="text-sm leading-6 text-slate-600">
-                            Supplier and customer information transfer
+                            {{ __('home.supplier_and_customer') }}
                         </p>
                     </div>
-
                     <!-- Item 4 -->
                     <div class="flex items-start gap-3">
                         <span
@@ -176,12 +168,10 @@
                                      bg-emerald-100 text-emerald-600">
                             <i class="fa-solid fa-check text-xs"></i>
                         </span>
-
                         <p class="text-sm leading-6 text-slate-600">
-                            Opening stock and balance preparation
+                            {{ __('home.opening_stock') }}
                         </p>
                     </div>
-
                     <!-- Item 5 -->
                     <div class="flex items-start gap-3">
                         <span
@@ -190,12 +180,10 @@
                                      bg-emerald-100 text-emerald-600">
                             <i class="fa-solid fa-check text-xs"></i>
                         </span>
-
                         <p class="text-sm leading-6 text-slate-600">
-                            Data formatting and organization
+                            {{ __('home.data_formatting') }}
                         </p>
                     </div>
-
                     <!-- Item 6 -->
                     <div class="flex items-start gap-3">
                         <span
@@ -204,12 +192,10 @@
                                      bg-emerald-100 text-emerald-600">
                             <i class="fa-solid fa-check text-xs"></i>
                         </span>
-
                         <p class="text-sm leading-6 text-slate-600">
-                            Data validation and accuracy checking
+                            {{ __('home.data_validation') }}
                         </p>
                     </div>
-
                     <!-- Item 7 -->
                     <div class="flex items-start gap-3 sm:col-span-2">
                         <span
@@ -218,22 +204,17 @@
                                      bg-emerald-100 text-emerald-600">
                             <i class="fa-solid fa-check text-xs"></i>
                         </span>
-
                         <p class="text-sm leading-6 text-slate-600">
-                            Migration support and post-migration verification
+                            {{ __('home.migration_support') }}
                         </p>
                     </div>
-
                 </div>
             </div>
-
             <!-- Our Goal -->
             <div
                 class="relative mt-6 overflow-hidden rounded-2xl
                         border border-cyan-100 bg-cyan-50 p-5 sm:p-6">
-
                 <div class="flex items-start gap-4">
-
                     <div
                         class="flex h-11 w-11 shrink-0 items-center
                                 justify-center rounded-xl
@@ -242,35 +223,27 @@
 
                         <i class="fa-solid fa-bullseye text-xl"></i>
                     </div>
-
                     <div>
                         <h3 class="mb-2 font-bold text-slate-800">
-                            Our Goal
+                            {{ __('home.our_goal') }}
                         </h3>
-
                         <p class="text-sm leading-7 text-slate-600">
-                            Help you move your important business
-                            information into BIMS while minimizing
-                            manual work and disruption.
+                            {{ __('home.help_you_move') }}
                         </p>
                     </div>
-
                 </div>
             </div>
-
             <!-- Footer -->
             <div
                 class="mt-7 flex flex-col-reverse gap-3
                         sm:flex-row sm:items-center sm:justify-between">
-
                 <button id="closeDataMigrationBottom" type="button"
                     class="rounded-xl border border-slate-200
                            px-5 py-3 text-sm font-semibold
                            text-slate-600 transition
                            hover:bg-slate-50">
-                    <i class="fa fa-times"></i> Close
+                    <i class="fa fa-times"></i> {{ __('common.close') }}
                 </button>
-
                 <a href="{{ route('admin.register') }}"
                     class="inline-flex items-center justify-center
                            gap-2 rounded-xl bg-gradient-to-r
@@ -278,14 +251,10 @@
                            text-sm font-bold text-white shadow-lg
                            shadow-cyan-500/20 transition-all
                            hover:-translate-y-0.5 hover:shadow-xl">
-
-                    Get Started Now
-
+                    {{ __('home.get_start_now') }}
                     <i class="fa-solid fa-arrow-right text-xs"></i>
                 </a>
-
             </div>
-
         </div>
     </div>
 </div>

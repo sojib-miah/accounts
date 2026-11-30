@@ -24,13 +24,13 @@
                 </div>
                 <span
                     class="inline-block rounded-full border border-white/30 bg-white/15 px-3 py-1 text-xs font-semibold uppercase tracking-wider">
-                    Our Services
+                    {{ __('home.our_services') }}
                 </span>
                 <h2 class="mt-4 text-2xl font-extrabold leading-tight sm:text-3xl md:text-4xl">
-                    Software Implementation
+                    {{ __('home.software_implementation') }}
                 </h2>
                 <p class="mt-3 max-w-xl text-sm leading-6 text-cyan-50 sm:text-base">
-                    Get Started with BIMS the Right Way
+                    {{ __('home.get_started_with') }}
                 </p>
             </div>
         </div>
@@ -42,19 +42,14 @@
                 <div class="mb-3 flex items-center gap-2">
                     <span class="h-1 w-8 rounded-full bg-cyan-500"></span>
                     <span class="text-xs font-bold uppercase tracking-widest text-cyan-600">
-                        About Implementation
+                        {{ __('home.about_implementation') }}
                     </span>
                 </div>
                 <p class="text-sm leading-7 text-slate-600 sm:text-base">
-                    Every business has its own operational structure and
-                    requirements. Our Software Implementation service
-                    helps you configure and deploy BIMS according to
-                    your business needs.
+                    {{ __('home.implementation_desc_one') }}
                 </p>
                 <p class="mt-3 text-sm leading-7 text-slate-600 sm:text-base">
-                    We work with you to understand your business processes
-                    and prepare the system so your team can start managing
-                    daily operations efficiently.
+                    {{ __('home.implementation_desc_two') }}
                 </p>
             </div>
             <!-- What We Provide -->
@@ -63,7 +58,7 @@
                     <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-100 text-cyan-600">
                         <i class="fa-solid fa-list-check"></i>
                     </span>
-                    What We Provide
+                    {{ __('home.what_we_provide') }}
                 </h3>
                 <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <!-- Item 1 -->
@@ -73,8 +68,7 @@
                             <i class="fa-solid fa-check text-xs"></i>
                         </span>
                         <p class="text-sm leading-6 text-slate-600">
-                            Business requirements understanding and
-                            system planning
+                            {{ __('home.business_requirements') }}
                         </p>
                     </div>
                     <!-- Item 2 -->
@@ -84,7 +78,7 @@
                             <i class="fa-solid fa-check text-xs"></i>
                         </span>
                         <p class="text-sm leading-6 text-slate-600">
-                            Initial company and branch setup
+                            {{ __('home.initial_company') }}
                         </p>
                     </div>
                     <!-- Item 3 -->
@@ -94,7 +88,7 @@
                             <i class="fa-solid fa-check text-xs"></i>
                         </span>
                         <p class="text-sm leading-6 text-slate-600">
-                            Product, supplier, and customer configuration
+                            {{ __('home.product_supplier') }}
                         </p>
                     </div>
                     <!-- Item 4 -->
@@ -104,7 +98,7 @@
                             <i class="fa-solid fa-check text-xs"></i>
                         </span>
                         <p class="text-sm leading-6 text-slate-600">
-                            User account and access setup
+                            {{ __('home.user_account') }}
                         </p>
                     </div>
                     <!-- Item 5 -->
@@ -114,8 +108,7 @@
                             <i class="fa-solid fa-check text-xs"></i>
                         </span>
                         <p class="text-sm leading-6 text-slate-600">
-                            Purchase, inventory, sales, and accounting
-                            configuration
+                            {{ __('home.purchase_inventory') }}
                         </p>
                     </div>
 
@@ -126,7 +119,7 @@
                             <i class="fa-solid fa-check text-xs"></i>
                         </span>
                         <p class="text-sm leading-6 text-slate-600">
-                            System testing and initial operational guidance
+                            {{ __('home.system_testing') }}
                         </p>
                     </div>
 
@@ -137,7 +130,7 @@
                             <i class="fa-solid fa-check text-xs"></i>
                         </span>
                         <p class="text-sm leading-6 text-slate-600">
-                            Assistance with launching BIMS in your business
+                            {{ __('home.assistance_with') }}
                         </p>
                     </div>
                 </div>
@@ -151,11 +144,10 @@
                     </div>
                     <div>
                         <h3 class="mb-2 font-bold text-slate-800">
-                            Our Goal
+                            {{ __('home.our_goal') }}
                         </h3>
                         <p class="text-sm leading-7 text-slate-600">
-                            Make your transition to BIMS simple and help
-                            you start managing your business with confidence.
+                            {{ __('home.make_your_transition') }}
                         </p>
                     </div>
                 </div>
@@ -165,11 +157,11 @@
             <div class="mt-7 flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <button id="closeImplementationBottom" type="button"
                     class="rounded-xl border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50">
-                    <i class="fa fa-times"></i> Close
+                    <i class="fa fa-times"></i> {{ __('common.close') }}
                 </button>
                 <a href="{{ route('admin.register') }}"
                     class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-cyan-500/20 transition-all hover:-translate-y-0.5 hover:shadow-xl">
-                    Get Started Now
+                    {{ __('home.get_start_now') }}
                     <i class="fa-solid fa-arrow-right text-xs"></i>
                 </a>
             </div>

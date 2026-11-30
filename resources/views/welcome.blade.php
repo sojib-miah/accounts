@@ -277,11 +277,10 @@
                             {{ __('common.partners') }}
                         </span>
                         <h2 class="mt-5 text-3xl font-bold text-slate-900">
-                            Our Partners
+                            {{ __('home.our_partners') }}
                         </h2>
                         <p class="mt-4 text-slate-600 text-lg max-w-2xl mx-auto">
-                            Trusted by leading companies across different industries who rely on BIMS
-                            to manage their business efficiently.
+                            {{ __('home.our_partners_desc') }}
                         </p>
                     </div>
                     <div class="swiper partnerSlider logo-slider">
@@ -353,12 +352,11 @@
                         </span>
 
                         <h2 class="mt-4 text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-                            Packages & Pricing
+                            {{ __('home.packages_pricing') }}
                         </h2>
 
                         <p class="mt-4 text-slate-600 text-base sm:text-lg">
-                            Choose the perfect plan to manage and grow your business.
-                            Simple pricing, powerful features.
+                            {{ __('home.packages_pricing_desc') }}
                         </p>
                     </div>
 
@@ -382,7 +380,7 @@
                                         <span
                                             class="inline-flex items-center gap-1 px-5 py-2 rounded-full bg-cyan-600 text-white text-xs font-bold uppercase tracking-wider shadow-lg">
                                             <i class="fas fa-star"></i>
-                                            Most Popular
+                                            {{ __('home.most_popular') }}
                                         </span>
                                     </div>
                                 @endif
@@ -405,7 +403,7 @@
                                                 ৳{{ number_format($package->price, 0) }}
                                             </span>
                                             <span class="text-sm text-slate-500 mb-1">
-                                                / package
+                                                / {{ __('home.package') }}
                                             </span>
                                         </div>
                                     </div>
@@ -413,7 +411,7 @@
                                     {{-- Features --}}
                                     <div class="mt-7">
                                         <h4 class="text-sm font-bold text-slate-900 mb-5">
-                                            What's included:
+                                            {{ __('home.include') }}
                                         </h4>
                                         <ul class="space-y-4 text-sm text-slate-600">
                                             @php
@@ -462,7 +460,7 @@
                                             {{ $popular
                                                 ? 'bg-cyan-600 text-white hover:bg-cyan-700 shadow-lg shadow-cyan-200'
                                                 : 'bg-slate-900 text-white hover:bg-cyan-600' }}">
-                                            Get Started
+                                            {{ __('common.get_started') }}
                                             <i class="fas fa-arrow-right ms-2"></i>
                                         </button>
                                     </form>
@@ -471,7 +469,7 @@
                         @empty
                             <div class="col-span-full text-center py-12">
                                 <p class="text-slate-500 text-lg">
-                                    No packages available at the moment.
+                                    {{ __('home.no_package') }}
                                 </p>
                             </div>
                         @endforelse
@@ -480,9 +478,9 @@
                     {{-- Bottom Note --}}
                     <div class="text-center mt-14">
                         <p class="text-slate-500 text-sm">
-                            Need a customized solution for your business?
+                            {{ __('home.need_customize') }}
                             <a href="#contact" class="font-semibold text-cyan-600 hover:text-cyan-700">
-                                Contact our team
+                                {{ __('home.contact_our_team') }}
                             </a>
                         </p>
                     </div>
@@ -595,7 +593,7 @@
                             <form method="POST" action="{{ route('contact.store') }}" class="space-y-4">
                                 @csrf
                                 <input type="text" name="name" value="{{ old('name') }}"
-                                    placeholder="Your Name" required
+                                    placeholder="{{ __('home.your_name') }}" required
                                     class="w-full rounded-sm border border-slate-300 px-5 py-3.5 outline-none focus:border-cyan-600 focus:ring-2 focus:ring-cyan-100">
                                 @error('name')
                                     <p class="mt-1 text-sm text-red-600">
@@ -603,7 +601,7 @@
                                     </p>
                                 @enderror
                                 <input type="tel" name="phone" value="{{ old('phone') }}"
-                                    placeholder="Phone Number" required
+                                    placeholder="{{ __('home.phone_number') }}" required
                                     class="w-full rounded-sm border border-slate-300 px-5 py-3.5 outline-none focus:border-cyan-600 focus:ring-2 focus:ring-cyan-100">
                                 @error('phone')
                                     <p class="mt-1 text-sm text-red-600">
@@ -611,14 +609,14 @@
                                     </p>
                                 @enderror
                                 <input type="email" name="email" value="{{ old('email') }}"
-                                    placeholder="Email Address" required
+                                    placeholder="{{ __('home.email_address') }}" required
                                     class="w-full rounded-sm border border-slate-300 px-5 py-3.5 outline-none focus:border-cyan-600 focus:ring-2 focus:ring-cyan-100">
                                 @error('email')
                                     <p class="mt-1 text-sm text-red-600">
                                         {{ $message }}
                                     </p>
                                 @enderror
-                                <textarea rows="4" name="message" placeholder="Tell us about your business..."
+                                <textarea rows="4" name="message" placeholder="{{ __('home.tell_us') }}"
                                     class="w-full rounded-sm border border-slate-300 px-5 py-3 outline-none focus:border-cyan-600 focus:ring-2 focus:ring-cyan-100">{{ old('message') }}</textarea>
                                 @error('message')
                                     <p class="mt-1 text-sm text-red-600">
@@ -634,7 +632,7 @@
                             <p class="mt-5 flex items-center justify-center gap-2 text-center text-sm text-slate-500">
                                 <i class="fa-solid fa-lock text-slate-500"></i>
                                 <span>
-                                    Your information is secure. We'll never share your personal information.
+                                    {{ __('home.your_information') }}
                                 </span>
                             </p>
                         </div>

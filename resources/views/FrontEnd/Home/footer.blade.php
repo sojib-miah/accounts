@@ -11,9 +11,7 @@
                     <div class="h-1 w-12 bg-cyan-600 rounded-sm mt-1"></div>
                 </div>
                 <p class="text-slate-600 text-sm leading-relaxed text-justify">
-                    Innovative IT solutions, web & mobile apps, and digital growth — BIMS empowers
-                    your
-                    business for the future.
+                    {{ __('home.innovative_it') }}
                 </p>
                 <form onsubmit="event.preventDefault();" class="mt-4">
                     <div
@@ -43,7 +41,7 @@
                             class="group flex w-full items-center text-left text-slate-600 hover:text-cyan-600 transition-colors">
                             <i
                                 class="fa-solid fa-caret-right text-cyan-600 text-xs w-4 shrink-0 transition-transform group-hover:translate-x-1"></i>
-                            <span>Implementation</span>
+                            <span>{{ __('home.implementation') }}</span>
                         </button>
                     </li>
                     <li>
@@ -51,7 +49,7 @@
                             class="group flex w-full items-center text-left text-slate-600 hover:text-cyan-600 transition-colors">
                             <i
                                 class="fa-solid fa-caret-right text-cyan-600 text-xs w-4 shrink-0 transition-transform group-hover:translate-x-1"></i>
-                            <span>Data Migration</span>
+                            <span>{{ __('home.data_migration') }}</span>
                         </button>
                     </li>
 
@@ -60,7 +58,7 @@
                             class="group flex w-full items-center text-left text-slate-600 hover:text-cyan-600 transition-colors">
                             <i
                                 class="fa-solid fa-caret-right text-cyan-600 text-xs w-4 shrink-0 transition-transform group-hover:translate-x-1"></i>
-                            <span>User Training</span>
+                            <span>{{ __('home.user_training') }}</span>
                         </button>
                     </li>
 
@@ -69,7 +67,7 @@
                             class="group flex w-full items-center text-left text-slate-600 hover:text-cyan-600 transition-colors">
                             <i
                                 class="fa-solid fa-caret-right text-cyan-600 text-xs w-4 shrink-0 transition-transform group-hover:translate-x-1"></i>
-                            <span>Technical Support</span>
+                            <span>{{ __('home.technical_support') }}</span>
                         </button>
                     </li>
                     <li>
@@ -77,7 +75,7 @@
                             class="group flex w-full items-center text-left text-slate-600 hover:text-cyan-600 transition-colors">
                             <i
                                 class="fa-solid fa-caret-right text-cyan-600 text-xs w-4 shrink-0 transition-transform group-hover:translate-x-1"></i>
-                            <span>Customization</span>
+                            <span>{{ __('home.customization') }}</span>
                         </button>
                     </li>
                     <li>
@@ -85,7 +83,7 @@
                             class="group flex w-full items-center text-left text-slate-600 hover:text-cyan-600 transition-colors">
                             <i
                                 class="fa-solid fa-caret-right text-cyan-600 text-xs w-4 shrink-0 transition-transform group-hover:translate-x-1"></i>
-                            <span>Maintenance</span>
+                            <span>{{ __('home.maintenance') }}</span>
                         </button>
                     </li>
                 </ul>
@@ -104,7 +102,7 @@
                             class="group flex w-full items-center text-left text-slate-600 hover:text-cyan-600 transition-colors duration-300">
                             <i
                                 class="fa-solid fa-caret-right text-cyan-600 text-xs w-4 shrink-0 transition-transform group-hover:translate-x-1"></i>
-                            <span>About Us</span>
+                            <span>{{ __('home.about_us') }}</span>
                         </button>
                     </li>
                     <li>
@@ -113,7 +111,7 @@
                             class="group flex w-full items-center text-left text-slate-600 hover:text-cyan-600 transition-colors">
                             <i
                                 class="fa-solid fa-caret-right text-cyan-600 text-xs w-4 shrink-0 transition-transform group-hover:translate-x-1"></i>
-                            <span>Privacy Policy</span>
+                            <span>{{ __('home.privacy_policy') }}</span>
                         </button>
                     </li>
                     <li>
@@ -122,7 +120,7 @@
                             class="group flex w-full items-center text-left text-slate-600 hover:text-cyan-600 transition-colors">
                             <i
                                 class="fa-solid fa-caret-right text-cyan-600 text-xs w-4 shrink-0 transition-transform group-hover:translate-x-1"></i>
-                            <span>Terms & Conditions</span>
+                            <span>{{ __('home.terms_conditions') }}</span>
                         </button>
                     </li>
                 </ul>
@@ -158,12 +156,12 @@
                             <i class="fa-solid fa-phone text-sm"></i>
                         </div>
                         <div class="space-y-1 leading-snug">
-                            <p><span class="font-semibold text-slate-800">Sales:</span> &nbsp;&nbsp;
+                            <p><span class="font-semibold text-slate-800">{{ __('home.sales') }}:</span> &nbsp;&nbsp;
                                 &nbsp; <a href="tel:+8801711257224"
-                                    class="hover:text-cyan-600 transition">+8801711257224</a></p>
-                            <p><span class="font-semibold text-slate-800">Support: </span> <a href="tel:+8801331995522"
-                                    class="hover:text-cyan-600 transition">
-                                    +8801331995522</a></p>
+                                    class="hover:text-cyan-600 transition">{{ __('common.phone_one') }}</a></p>
+                            <p><span class="font-semibold text-slate-800">{{ __('home.support') }}: </span> <a
+                                    href="tel:+8801331995522" class="hover:text-cyan-600 transition">
+                                    {{ __('common.phone_two') }}</a></p>
                         </div>
                     </div>
 
@@ -189,10 +187,11 @@
     <div class="bg-slate-900 text-slate-300 py-4 border-t border-slate-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm">
             <p>
-                Copyright &copy; {{ date('Y') }} <a href="https://comitsbd.com" target="_blank"
-                    class="text-cyan-400 font-medium hover:underline">Comits Soft</a>. All
-                rights reserved. <small>({{ $totalVisitors }} unique visitors, {{ $todayVisitors }}
-                    today)</small>
+                {{ __('home.copyright') }} &copy; {{ date('Y') }} <a href="https://comitsbd.com" target="_blank"
+                    class="text-cyan-400 font-medium hover:underline">{{ __('home.comits_soft') }}</a>.
+                {{ __('home.reserved') }} <small>({{ $totalVisitors }} {{ __('home.unique_visitors') }}
+                    {{ $todayVisitors }}
+                    {{ __('home.today') }})</small>
             </p>
         </div>
     </div>
