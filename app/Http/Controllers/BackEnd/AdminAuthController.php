@@ -90,28 +90,13 @@ class AdminAuthController extends Controller
             'password' => 'required'
         ]);
 
-        $field = filter_var(
-            $request->login,
-            FILTER_VALIDATE_EMAIL
-        ) ? 'email' : 'name';
+        $field = filter_var($request->login, FILTER_VALIDATE_EMAIL) ? 'email' : 'name';
 
-        if (
-            Auth::attempt([
-                $field => $request->login,
-                'password' => $request->password
-            ])
-        ) {
-
+        if (Auth::attempt([$field => $request->login, 'password' => $request->password])) {
             $request->session()->regenerate();
-
-            return redirect()
-                ->route('dashboard.index');
+            return redirect()->route('dashboard.index');
         }
-
-        return back()->with(
-            'error',
-            'Invalid credentials'
-        );
+        return back()->with('error', __('common.invalid_credentials'));
     }
 
     /*
@@ -171,7 +156,7 @@ class AdminAuthController extends Controller
                 $message->to($user->email)->subject('Reset Password');
             }
         );
-        return back()->with('success', 'Reset link sent');
+        return back()->with('success', __('common.reset_link_sent'));
     }
 
     /*

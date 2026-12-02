@@ -139,4 +139,52 @@ return [
     'are_you_sure' => 'আপনি কি নিশ্চিত?',
     'success' => 'কার্যক্রম সফলভাবে সম্পন্ন হয়েছে।',
     'something_went_wrong' => 'কিছু একটা সমস্যা হয়েছে।',
+
+    'invalid_credentials' => 'আপনার ইমেইল অথবা পাসওয়ার্ড সঠিক নয়।',
+    'reset_link_sent' => 'রিসেট লিঙ্ক পাঠানো হয়েছে।',
+
+    // login 
+    'login_page' => 'লগইন পৃষ্ঠা',
+    'welocome_back' => 'আবার স্বাগতম',
+    'sign_in' => 'আপনার অ্যাকাউন্টে প্রবেশ করতে সাইন ইন করুন',
+    'email_username' => 'ইমেইল বা ব্যবহারকারীর নাম',
+    'enter_email_username' => 'ইমেইল বা ব্যবহারকারীর নাম লিখুন...',
+    'password' => 'পাসওয়ার্ড',
+    'enter_password' => 'পাসওয়ার্ড লিখুন...',
+    'remember_me' => 'আমাকে মনে রেখো',
+    'forgot_password' => 'পাসওয়ার্ড ভুলে গেছেন?',
+    'dont_account' => "অ্যাকাউন্ট নেই?",
+
+    // register 
+    "register_title" => "একটি অ্যাকাউন্ট তৈরি করুন",
+    "your_account" => "আপনার অ্যাকাউন্ট",
+    "join_our_secure" => "আমাদের সুরক্ষিত ডিজিটাল ব্যাংকিং প্ল্যাটফর্মে যোগ দিন এবং দ্রুত, নিরাপদ ও সুবিধাজনক আর্থিক পরিষেবা উপভোগ করুন।",
+    "secure_registration" => "নিরাপদ নিবন্ধন",
+    "your_information" => "আপনার তথ্য সুরক্ষিত।",
+    "fast_setup" => "দ্রুত সেটআপ",
+    "register_within" => "এক মিনিটের মধ্যে নিবন্ধন করুন।",
+    "safe_banking" => "নিরাপদ ব্যাংকিং",
+    "modern_security" => "আপনার অ্যাকাউন্টের জন্য আধুনিক নিরাপত্তা।",
+    "registration" => "নিবন্ধন",
+    "fill_in" => "একটি অ্যাকাউন্ট তৈরি করতে আপনার বিবরণ পূরণ করুন।",
+    "username" => "ব্যবহারকারীর নাম",
+    "enter_username" => "আপনার ব্যবহারকারীর নাম লিখুন...",
+    "enter_email" => "আপনার ইমেইল লিখুন...",
+    "confirm_password" => "পাসওয়ার্ড নিশ্চিত করুন",
+    "enter_comfirm_password" => "নিশ্চিতকরণ পাসওয়ার্ড লিখুন...",
+    "i_agree" => "আমি সম্মত হচ্ছি",
+    "terms_conditions" => "শর্তাবলি",
+    "create_account" => "অ্যাকাউন্ট তৈরি করুন",
+    "already_account" => "ইতিমধ্যে একটি অ্যাকাউন্ট আছে?",
+
+    // forgot password 
+    "forgot_password_title" => "পাসওয়ার্ড ভুলে যাওয়ার পৃষ্ঠাগুলো",
+    "welcome_to_comits" => "BIMS-এ স্বাগতম",
+    "forget_password" => "পাসওয়ার্ড ভুলে গেছেন",
+    "fill_the_form" => "আপনার পাসওয়ার্ড রিসেট করতে ফর্মটি পূরণ করুন",
+    "back_to_login" => "লগইনে ফিরে যান",
+
+    // reset password 
+    "reset_password_title" => "পাসওয়ার্ড রিসেট করার পৃষ্ঠাগুলো",
+    "reset_passwoed" => "পাসওয়ার্ড রিসেট করুন",
 ];

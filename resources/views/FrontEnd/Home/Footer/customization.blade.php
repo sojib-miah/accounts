@@ -58,18 +58,18 @@
                              border border-white/30 bg-white/15
                              px-3 py-1 text-xs font-semibold
                              uppercase tracking-wider">
-                    Our Services
+                    {{ __('home.our_services') }}
                 </span>
 
                 <h2
                     class="mt-4 text-2xl font-extrabold
                            leading-tight sm:text-3xl md:text-4xl">
-                    Customization Services
+                    {{ __('home.customization_services') }}
                 </h2>
 
                 <p class="mt-3 max-w-xl text-sm leading-6
                           text-cyan-50 sm:text-base">
-                    A Business Solution That Fits Your Requirements
+                    {{ __('home.a_business') }}
                 </p>
 
             </div>
@@ -87,22 +87,16 @@
                     <span
                         class="text-xs font-bold uppercase
                                  tracking-widest text-cyan-600">
-                        About Customization
+                        {{ __('home.about_customize') }}
                     </span>
                 </div>
 
                 <p class="text-sm leading-7 text-slate-600 sm:text-base">
-                    No two businesses operate in exactly the same way.
-                    Our Customization Services help adapt BIMS functionality
-                    to better match your specific business processes
-                    and operational requirements.
+                    {{ __('home.customize_desc_one') }}
                 </p>
 
                 <p class="mt-3 text-sm leading-7 text-slate-600 sm:text-base">
-                    If your business needs additional functionality or
-                    changes to an existing workflow, our development
-                    team can evaluate your requirements and propose
-                    a suitable solution.
+                    {{ __('home.customize_desc_two') }}
                 </p>
 
             </div>
@@ -122,7 +116,7 @@
                         <i class="fa-solid fa-list-check"></i>
                     </span>
 
-                    What We Provide
+                    {{ __('home.what_we_provide') }}
                 </h3>
 
                 <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -137,7 +131,7 @@
                         </span>
 
                         <p class="text-sm leading-6 text-slate-600">
-                            Business-specific functionality adjustments
+                            {{ __('home.business_specific_functionality') }}
                         </p>
                     </div>
 
@@ -151,7 +145,7 @@
                         </span>
 
                         <p class="text-sm leading-6 text-slate-600">
-                            Custom fields and data requirements
+                            {{ __('home.custom_fields') }}
                         </p>
                     </div>
 
@@ -165,7 +159,7 @@
                         </span>
 
                         <p class="text-sm leading-6 text-slate-600">
-                            Workflow and process customization
+                            {{ __('home.workflow') }}
                         </p>
                     </div>
 
@@ -179,7 +173,7 @@
                         </span>
 
                         <p class="text-sm leading-6 text-slate-600">
-                            Custom reports and reporting formats
+                            {{ __('home.custom_reports') }}
                         </p>
                     </div>
 
@@ -193,7 +187,7 @@
                         </span>
 
                         <p class="text-sm leading-6 text-slate-600">
-                            Business-specific operational features
+                            {{ __('home.business_specific_operational') }}
                         </p>
                     </div>
 
@@ -207,7 +201,7 @@
                         </span>
 
                         <p class="text-sm leading-6 text-slate-600">
-                            Integration requirement assessment
+                            {{ __('home.integration') }}
                         </p>
                     </div>
 
@@ -221,8 +215,7 @@
                         </span>
 
                         <p class="text-sm leading-6 text-slate-600">
-                            Custom software development based on
-                            approved requirements
+                            {{ __('home.custom_software') }}
                         </p>
                     </div>
 
@@ -246,12 +239,10 @@
                     </div>
                     <div>
                         <h3 class="mb-2 font-bold text-slate-800">
-                            Our Goal
+                            {{ __('home.our_goal') }}
                         </h3>
                         <p class="text-sm leading-7 text-slate-600">
-                            Make BIMS more suitable for your business
-                            by aligning its functionality with the
-                            way you work.
+                            {{ __('home.make_bims') }}
                         </p>
                     </div>
                 </div>
@@ -266,7 +257,7 @@
                            px-5 py-3 text-sm font-semibold
                            text-slate-600 transition
                            hover:bg-slate-50">
-                    <i class="fa fa-times"></i> Close
+                    <i class="fa fa-times"></i> {{ __('common.close') }}
                 </button>
                 <a href="{{ route('admin.register') }}"
                     class="inline-flex items-center justify-center
@@ -275,7 +266,7 @@
                            text-sm font-bold text-white shadow-lg
                            shadow-cyan-500/20 transition-all
                            hover:-translate-y-0.5 hover:shadow-xl">
-                    Get Started Now
+                    {{ __('home.get_start_now') }}
                     <i class="fa-solid fa-arrow-right text-xs"></i>
                 </a>
             </div>

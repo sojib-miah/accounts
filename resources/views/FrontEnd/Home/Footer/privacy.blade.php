@@ -40,11 +40,11 @@
 
                         <div>
                             <h3 class="text-2xl font-extrabold tracking-wider text-white">
-                                BIMS
+                                {{ __('home.bims') }}
                             </h3>
 
                             <p class="text-[10px] sm:text-xs font-medium tracking-[0.18em] text-cyan-300">
-                                BUSINESS INTEGRATION MANAGEMENT SYSTEM
+                                {{ __('home.bims_full_meaning') }}
                             </p>
                         </div>
 
@@ -54,33 +54,30 @@
                     <span
                         class="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-cyan-300">
                         <i class="fa-solid fa-lock"></i>
-                        Your Privacy Matters
+                        {{ __('home.your_privacy') }}
                     </span>
 
-                    <h2 id="privacyPolicyTitle"
-                        class="mt-5 text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight text-white">
-
-                        Privacy
+                    <h2 id="privacyPolicyTitle" class="mt-5 text-2xl font-extrabold leading-tight text-white">
+                        {{ __('home.privacy') }}
                         <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-blue-400">
-                            Policy
+                            {{ __('home.policy') }}
                         </span>
                     </h2>
 
                     <p class="mt-4 max-w-2xl text-sm sm:text-base leading-7 text-slate-300">
-                        Your trust is important to us. Learn how BIMS collects,
-                        uses, protects, and manages your information.
+                        {{ __('home.your_trust') }}
                     </p>
 
                     <div class="mt-6 flex flex-wrap items-center gap-3 text-xs text-slate-300">
 
                         <span class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-2">
                             <i class="fa-solid fa-shield-halved text-cyan-400"></i>
-                            Data Protection
+                            {{ __('home.data_protection') }}
                         </span>
 
                         <span class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-2">
                             <i class="fa-solid fa-user-shield text-cyan-400"></i>
-                            Privacy & Security
+                            {{ __('home.privacy_security') }}
                         </span>
 
                     </div>
@@ -108,22 +105,17 @@
                                 </div>
 
                                 <h3 class="text-xl font-extrabold text-slate-900">
-                                    Introduction
+                                    {{ __('home.introduction') }}
                                 </h3>
 
                             </div>
 
                             <p class="text-sm sm:text-base leading-8 text-slate-600">
-                                BIMS (Business Integration Management System),
-                                developed by COMITS, respects your privacy and
-                                is committed to protecting the personal and
-                                business information entrusted to us.
+                                {{ __('home.introduction_desc_one') }}
                             </p>
 
                             <p class="mt-3 text-sm sm:text-base leading-8 text-slate-600">
-                                This Privacy Policy explains how information
-                                may be collected, used, stored, and protected
-                                when you access or use our website and services.
+                                {{ __('home.introduction_desc_two') }}
                             </p>
 
                         </div>
@@ -147,12 +139,11 @@
                                 <div class="flex-1">
 
                                     <h3 class="text-lg font-bold text-slate-900">
-                                        01. Information We Collect
+                                        01. {{ __('home.information') }}
                                     </h3>
 
                                     <p class="mt-2 text-sm leading-7 text-slate-600">
-                                        Depending on how you use BIMS, we may
-                                        collect the following categories of information:
+                                        {{ __('home.depending_on') }}
                                     </p>
 
                                     <ul class="mt-4 space-y-3">
@@ -160,39 +151,36 @@
                                         <li class="flex gap-3 text-sm text-slate-600">
                                             <i class="fa-solid fa-check-circle mt-1 text-cyan-600"></i>
                                             <span>
-                                                <strong class="text-slate-800">Personal Information:</strong>
-                                                Name, email address, phone number,
-                                                and other details you provide.
+                                                <strong
+                                                    class="text-slate-800">{{ __('home.personal_information') }}</strong>
+                                                {{ __('home.name_email') }}
                                             </span>
                                         </li>
 
                                         <li class="flex gap-3 text-sm text-slate-600">
                                             <i class="fa-solid fa-check-circle mt-1 text-cyan-600"></i>
                                             <span>
-                                                <strong class="text-slate-800">Business Information:</strong>
-                                                Company details, branch information,
-                                                customer records, supplier information,
-                                                product details, and business transactions
-                                                entered into the platform.
+                                                <strong
+                                                    class="text-slate-800">{{ __('home.business_information') }}</strong>
+                                                {{ __('home.company_detailes') }}
                                             </span>
                                         </li>
 
                                         <li class="flex gap-3 text-sm text-slate-600">
                                             <i class="fa-solid fa-check-circle mt-1 text-cyan-600"></i>
                                             <span>
-                                                <strong class="text-slate-800">Technical Information:</strong>
-                                                IP address, browser type, device
-                                                information, and usage information,
-                                                where collected.
+                                                <strong
+                                                    class="text-slate-800">{{ __('home.tecnical_information') }}</strong>
+                                                {{ __('home.ip_address') }}
                                             </span>
                                         </li>
 
                                         <li class="flex gap-3 text-sm text-slate-600">
                                             <i class="fa-solid fa-check-circle mt-1 text-cyan-600"></i>
                                             <span>
-                                                <strong class="text-slate-800">Communication Information:</strong>
-                                                Messages, inquiries, and support
-                                                requests you send to us.
+                                                <strong
+                                                    class="text-slate-800">{{ __('home.communication_information') }}</strong>
+                                                {{ __('home.messages') }}
                                             </span>
                                         </li>
 
@@ -221,46 +209,43 @@
                                 <div class="flex-1">
 
                                     <h3 class="text-lg font-bold text-slate-900">
-                                        02. How We Use Your Information
+                                        02. {{ __('home.how_we_use') }}
                                     </h3>
 
                                     <p class="mt-2 text-sm leading-7 text-slate-600">
-                                        Information may be used for the following
-                                        legitimate business and service purposes:
+                                        {{ __('home.information_may') }}
                                     </p>
 
                                     <ul class="mt-4 space-y-3 text-sm text-slate-600">
 
                                         <li class="flex gap-3">
                                             <i class="fa-solid fa-check-circle mt-1 text-emerald-600"></i>
-                                            <span>To create and manage user accounts.</span>
+                                            <span>{{ __('home.to_create') }}</span>
                                         </li>
 
                                         <li class="flex gap-3">
                                             <i class="fa-solid fa-check-circle mt-1 text-emerald-600"></i>
-                                            <span>To provide and maintain BIMS services.</span>
+                                            <span>{{ __('home.to_provide') }}</span>
                                         </li>
 
                                         <li class="flex gap-3">
                                             <i class="fa-solid fa-check-circle mt-1 text-emerald-600"></i>
-                                            <span>To process subscriptions and payments through applicable payment
-                                                providers.</span>
+                                            <span>{{ __('home.to_process') }}</span>
                                         </li>
 
                                         <li class="flex gap-3">
                                             <i class="fa-solid fa-check-circle mt-1 text-emerald-600"></i>
-                                            <span>To provide customer support and respond to inquiries.</span>
+                                            <span>{{ __('home.to_provide_customer') }}</span>
                                         </li>
 
                                         <li class="flex gap-3">
                                             <i class="fa-solid fa-check-circle mt-1 text-emerald-600"></i>
-                                            <span>To improve functionality, performance, and user experience.</span>
+                                            <span>{{ __('home.to_improve_functionality') }}</span>
                                         </li>
 
                                         <li class="flex gap-3">
                                             <i class="fa-solid fa-check-circle mt-1 text-emerald-600"></i>
-                                            <span>To protect the platform and prevent unauthorized access or
-                                                misuse.</span>
+                                            <span>{{ __('home.to_protect') }}</span>
                                         </li>
 
                                     </ul>
@@ -288,14 +273,11 @@
                                 <div class="flex-1">
 
                                     <h3 class="text-lg font-bold text-slate-900">
-                                        03. Data Protection & Security
+                                        03. {{ __('home.data_protection') }}
                                     </h3>
 
                                     <p class="mt-2 text-sm leading-7 text-slate-600">
-                                        We take reasonable technical and organizational
-                                        measures to protect information against
-                                        unauthorized access, alteration, disclosure,
-                                        or destruction.
+                                        {{ __('home.we_take') }}
                                     </p>
 
                                     <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -303,31 +285,27 @@
                                         <div class="rounded-xl bg-white border border-slate-200 p-4">
                                             <i class="fa-solid fa-user-lock text-xl text-purple-600"></i>
                                             <h4 class="mt-2 text-sm font-bold text-slate-800">
-                                                Access Control
+                                                {{ __('home.access_control') }}
                                             </h4>
                                             <p class="mt-1 text-xs leading-6 text-slate-500">
-                                                Access permissions based on user
-                                                roles and responsibilities.
+                                                {{ __('home.access_permissions') }}
                                             </p>
                                         </div>
 
                                         <div class="rounded-xl bg-white border border-slate-200 p-4">
                                             <i class="fa-solid fa-server text-xl text-purple-600"></i>
                                             <h4 class="mt-2 text-sm font-bold text-slate-800">
-                                                System Protection
+                                                {{ __('home.system_protection') }}
                                             </h4>
                                             <p class="mt-1 text-xs leading-6 text-slate-500">
-                                                Appropriate safeguards for
-                                                platform infrastructure.
+                                                {{ __('home.appropriate') }}
                                             </p>
                                         </div>
 
                                     </div>
 
                                     <p class="mt-4 text-xs leading-6 text-slate-500">
-                                        No method of electronic storage or internet
-                                        transmission is completely secure. Therefore,
-                                        absolute security cannot be guaranteed.
+                                        {{ __('home.no_method') }}
                                     </p>
 
                                 </div>
@@ -353,20 +331,15 @@
                                 <div class="flex-1">
 
                                     <h3 class="text-lg font-bold text-slate-900">
-                                        04. Cookies & Similar Technologies
+                                        04. {{ __('home.cookies') }}
                                     </h3>
 
                                     <p class="mt-2 text-sm leading-7 text-slate-600">
-                                        BIMS may use cookies or similar technologies
-                                        to support essential website functionality,
-                                        maintain sessions, remember preferences,
-                                        and understand website usage where applicable.
+                                        {{ __('home.bims_may') }}
                                     </p>
 
                                     <p class="mt-3 text-sm leading-7 text-slate-600">
-                                        You can manage cookies through your browser
-                                        settings. Disabling certain cookies may affect
-                                        some website functionality.
+                                        {{ __('home.you_can') }}
                                     </p>
 
                                 </div>
@@ -392,14 +365,11 @@
                                 <div class="flex-1">
 
                                     <h3 class="text-lg font-bold text-slate-900">
-                                        05. Information Sharing
+                                        05. {{ __('home.information') }}
                                     </h3>
 
                                     <p class="mt-2 text-sm leading-7 text-slate-600">
-                                        We do not sell personal information as
-                                        part of our ordinary business operations.
-                                        Information may be shared only when necessary,
-                                        such as:
+                                        {{ __('home.we_do') }}
                                     </p>
 
                                     <ul class="mt-4 space-y-3 text-sm text-slate-600">
@@ -407,26 +377,21 @@
                                         <li class="flex gap-3">
                                             <i class="fa-solid fa-check-circle mt-1 text-cyan-600"></i>
                                             <span>
-                                                With service providers who support
-                                                hosting, payment processing, or
-                                                technical operations.
+                                                {{ __('home.with_service') }}
                                             </span>
                                         </li>
 
                                         <li class="flex gap-3">
                                             <i class="fa-solid fa-check-circle mt-1 text-cyan-600"></i>
                                             <span>
-                                                When required by applicable law,
-                                                regulation, or lawful government request.
+                                                {{ __('home.when_required') }}
                                             </span>
                                         </li>
 
                                         <li class="flex gap-3">
                                             <i class="fa-solid fa-check-circle mt-1 text-cyan-600"></i>
                                             <span>
-                                                To protect the rights, safety, security,
-                                                and integrity of BIMS, its users,
-                                                or other parties.
+                                                {{ __('home.to_protect') }}
                                             </span>
                                         </li>
 
@@ -455,22 +420,15 @@
                                 <div class="flex-1">
 
                                     <h3 class="text-lg font-bold text-slate-900">
-                                        06. Data Retention
+                                        06. {{ __('home.data_retention') }}
                                     </h3>
 
                                     <p class="mt-2 text-sm leading-7 text-slate-600">
-                                        We retain information for as long as necessary
-                                        to provide our services, maintain business
-                                        records, fulfill contractual obligations,
-                                        resolve disputes, and comply with applicable
-                                        legal requirements.
+                                        {{ __('home.we_return') }}
                                     </p>
 
                                     <p class="mt-3 text-sm leading-7 text-slate-600">
-                                        When information is no longer required,
-                                        we may securely delete or anonymize it,
-                                        subject to applicable retention obligations
-                                        and backup processes.
+                                        {{ __('home.when_information') }}
                                     </p>
 
                                 </div>
@@ -496,42 +454,39 @@
                                 <div class="flex-1">
 
                                     <h3 class="text-lg font-bold text-slate-900">
-                                        07. Your Privacy Rights
+                                        07. {{ __('home.your_privacy_rights') }}
                                     </h3>
 
                                     <p class="mt-2 text-sm leading-7 text-slate-600">
-                                        Subject to applicable laws, you may have
-                                        the right to:
+                                        {{ __('home.subject_to') }}
                                     </p>
 
                                     <ul class="mt-4 space-y-3 text-sm text-slate-600">
 
                                         <li class="flex gap-3">
                                             <i class="fa-solid fa-check-circle mt-1 text-pink-600"></i>
-                                            <span>Request access to your personal information.</span>
+                                            <span>{{ __('home.request_access') }}</span>
                                         </li>
 
                                         <li class="flex gap-3">
                                             <i class="fa-solid fa-check-circle mt-1 text-pink-600"></i>
-                                            <span>Request correction of inaccurate information.</span>
+                                            <span>{{ __('home.request_correction') }}</span>
                                         </li>
 
                                         <li class="flex gap-3">
                                             <i class="fa-solid fa-check-circle mt-1 text-pink-600"></i>
-                                            <span>Request deletion of eligible personal information.</span>
+                                            <span>{{ __('home.request_deletion') }}</span>
                                         </li>
 
                                         <li class="flex gap-3">
                                             <i class="fa-solid fa-check-circle mt-1 text-pink-600"></i>
-                                            <span>Withdraw consent where processing is based on consent.</span>
+                                            <span>{{ __('home.withdrow') }}</span>
                                         </li>
 
                                     </ul>
 
                                     <p class="mt-3 text-xs leading-6 text-slate-500">
-                                        Certain records may need to be retained
-                                        where required by law or legitimate
-                                        business obligations.
+                                        {{ __('home.certain') }}
                                     </p>
 
                                 </div>
@@ -557,20 +512,15 @@
                                 <div class="flex-1">
 
                                     <h3 class="text-lg font-bold text-slate-900">
-                                        08. Third-Party Services
+                                        08. {{ __('home.third_party') }}
                                     </h3>
 
                                     <p class="mt-2 text-sm leading-7 text-slate-600">
-                                        BIMS may integrate with third-party services
-                                        such as payment gateways, hosting providers,
-                                        email services, and other external platforms.
+                                        {{ __('home.bims_may') }}
                                     </p>
 
                                     <p class="mt-3 text-sm leading-7 text-slate-600">
-                                        These services may have their own privacy
-                                        policies and data handling practices.
-                                        We encourage users to review the applicable
-                                        policies of those providers.
+                                        {{ __('home.these_services') }}
                                     </p>
 
                                 </div>
@@ -596,15 +546,11 @@
                                 <div class="flex-1">
 
                                     <h3 class="text-lg font-bold text-slate-900">
-                                        09. Children's Privacy
+                                        09. {{ __('home.childran') }}
                                     </h3>
 
                                     <p class="mt-2 text-sm leading-7 text-slate-600">
-                                        BIMS is a business management platform
-                                        and is not intended to be directed toward
-                                        children. We do not knowingly seek to
-                                        collect children's personal information
-                                        through our services.
+                                        {{ __('home.bims_is_a') }}
                                     </p>
 
                                 </div>
@@ -630,20 +576,15 @@
                                 <div class="flex-1">
 
                                     <h3 class="text-lg font-bold text-slate-900">
-                                        10. Changes to This Privacy Policy
+                                        10. {{ __('home.changes_to') }}
                                     </h3>
 
                                     <p class="mt-2 text-sm leading-7 text-slate-600">
-                                        We may update this Privacy Policy from
-                                        time to time to reflect changes in our
-                                        services, business practices, or applicable
-                                        legal requirements.
+                                        {{ __('home.we_may') }}
                                     </p>
 
                                     <p class="mt-3 text-sm leading-7 text-slate-600">
-                                        Any updated version will be published
-                                        on our website with the revised
-                                        effective date.
+                                        {{ __('home.any_update') }}
                                     </p>
 
                                 </div>
@@ -672,13 +613,11 @@
                                 </div>
 
                                 <h3 class="mt-5 text-2xl font-extrabold text-white">
-                                    Contact Us
+                                    {{ __('home.contact_us') }}
                                 </h3>
 
                                 <p class="mt-3 text-sm leading-7 text-slate-300">
-                                    If you have questions, concerns, or requests
-                                    regarding this Privacy Policy or your personal
-                                    information, please contact our team.
+                                    {{ __('home.questions') }}
                                 </p>
 
                                 <div class="mt-6 space-y-3">
@@ -701,9 +640,9 @@
                                 </div>
 
                                 <p class="mt-6 border-t border-white/10 pt-5 text-xs text-slate-400">
-                                    BIMS — Business Integration Management System
+                                    {{ __('home.bims_business') }}
                                     <br>
-                                    Developed by COMITS
+                                    {{ __('home.developed_by_comits') }}
                                 </p>
 
                             </div>
@@ -723,15 +662,15 @@
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
 
                     <p class="text-xs text-slate-500 text-center sm:text-left">
-                        © {{ date('Y') }} BIMS. Developed by
-                        <span class="font-bold text-slate-800">COMITS</span>.
+                        © {{ date('Y') }} {{ __('home.bims') }}. {{ __('home.developed_by') }}
+                        <span class="font-bold text-slate-800">{{ __('home.comits') }}</span>.
                     </p>
 
                     <button type="button" id="closePrivacyPolicyBottom"
                         class="inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 px-6 py-3 text-sm font-bold text-white transition-all duration-300 hover:bg-cyan-600">
 
                         <i class="fa-solid fa-check"></i>
-                        Got It
+                        {{ __('home.got_it') }}
                     </button>
 
                 </div>

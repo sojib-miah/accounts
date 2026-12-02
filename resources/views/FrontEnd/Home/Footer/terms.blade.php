@@ -40,11 +40,11 @@
 
                         <div>
                             <h3 class="text-2xl font-extrabold tracking-wider text-white">
-                                BIMS
+                                {{ __('home.bims') }}
                             </h3>
 
                             <p class="text-[10px] sm:text-xs font-medium tracking-[0.18em] text-cyan-300">
-                                BUSINESS INTEGRATION MANAGEMENT SYSTEM
+                                {{ __('home.bims_full_meaning') }}
                             </p>
                         </div>
 
@@ -55,35 +55,33 @@
                         class="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-cyan-300">
 
                         <i class="fa-solid fa-scale-balanced"></i>
-                        Terms of Service
+                        {{ __('home.terms_service') }}
 
                     </span>
 
-                    <h2 id="termsConditionsTitle"
-                        class="mt-5 text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight text-white">
+                    <h2 id="termsConditionsTitle" class="mt-5 text-2xl font-extrabold leading-tight text-white">
 
-                        Terms &
+                        {{ __('home.terms') }}
                         <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-blue-400">
-                            Conditions
+                            {{ __('home.conditions') }}
                         </span>
 
                     </h2>
 
                     <p class="mt-4 max-w-2xl text-sm sm:text-base leading-7 text-slate-300">
-                        Please read these terms carefully before accessing
-                        or using BIMS services.
+                        {{ __('home.please_read') }}
                     </p>
 
                     <div class="mt-6 flex flex-wrap items-center gap-3 text-xs text-slate-300">
 
                         <span class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-2">
                             <i class="fa-solid fa-file-signature text-cyan-400"></i>
-                            Service Agreement
+                            {{ __('home.service_agreement') }}
                         </span>
 
                         <span class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-2">
                             <i class="fa-solid fa-handshake text-cyan-400"></i>
-                            User Responsibilities
+                            {{ __('home.user_responsibilities') }}
                         </span>
 
                     </div>
@@ -111,28 +109,23 @@
                                 </div>
 
                                 <h3 class="text-xl font-extrabold text-slate-900">
-                                    Introduction
+                                    {{ __('home.introduction') }}
                                 </h3>
 
                             </div>
 
                             <p class="text-sm sm:text-base leading-8 text-slate-600">
-                                Welcome to <strong class="text-slate-900">BIMS
-                                    (Business Integration Management System)</strong>,
-                                developed by COMITS.
+                                {{ __('home.welcome_to') }} <strong
+                                    class="text-slate-900">{{ __('home.bims_with_full_meaning') }}</strong>,
+                                {{ __('home.developed_by_comits') }}
                             </p>
 
                             <p class="mt-3 text-sm sm:text-base leading-8 text-slate-600">
-                                These Terms & Conditions govern your access to
-                                and use of the BIMS website, software platform,
-                                features, and related services.
+                                {{ __('home.these_terms') }}
                             </p>
 
                             <p class="mt-3 text-sm sm:text-base leading-8 text-slate-600">
-                                By registering for an account, purchasing a
-                                subscription, or using BIMS, you acknowledge
-                                that you have read and understood these terms
-                                and agree to be bound by them.
+                                {{ __('home.by_registering') }}
                             </p>
 
                         </div>
@@ -156,19 +149,15 @@
                                 <div class="flex-1">
 
                                     <h3 class="text-lg font-bold text-slate-900">
-                                        01. Acceptance of Terms
+                                        01. {{ __('home.acceptance') }}
                                     </h3>
 
                                     <p class="mt-2 text-sm leading-7 text-slate-600">
-                                        By accessing or using BIMS, you agree
-                                        to comply with these Terms & Conditions
-                                        and our Privacy Policy.
+                                        {{ __('home.by_accessing') }}
                                     </p>
 
                                     <p class="mt-3 text-sm leading-7 text-slate-600">
-                                        If you do not agree with any part of
-                                        these terms, you should not use the
-                                        platform or its services.
+                                        {{ __('home.if_you_do') }}
                                     </p>
 
                                 </div>
@@ -194,32 +183,33 @@
                                 <div class="flex-1">
 
                                     <h3 class="text-lg font-bold text-slate-900">
-                                        02. BIMS Services
+                                        02. {{ __('home.bims_services') }}
                                     </h3>
 
                                     <p class="mt-2 text-sm leading-7 text-slate-600">
-                                        BIMS is a business management software
-                                        platform designed to help businesses
-                                        organize and manage their operational
-                                        activities.
+                                        {{ __('home.bims_is_a_business') }}
                                     </p>
 
                                     <p class="mt-3 text-sm leading-7 text-slate-600">
-                                        Depending on the selected package and
-                                        available features, the platform may
-                                        provide:
+                                        {{ __('home.depending_on') }}
                                     </p>
 
                                     <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
 
                                         @php
                                             $services = [
-                                                ['icon' => 'fa-box-open', 'name' => 'Product Management'],
-                                                ['icon' => 'fa-warehouse', 'name' => 'Inventory Management'],
-                                                ['icon' => 'fa-cart-shopping', 'name' => 'Purchase Management'],
-                                                ['icon' => 'fa-file-invoice-dollar', 'name' => 'Sales & Billing'],
-                                                ['icon' => 'fa-chart-pie', 'name' => 'Business Reports'],
-                                                ['icon' => 'fa-building', 'name' => 'Company & Branch Management'],
+                                                ['icon' => 'fa-box-open', 'name' => __('home.product_management')],
+                                                ['icon' => 'fa-warehouse', 'name' => __('home.inventory_management')],
+                                                [
+                                                    'icon' => 'fa-cart-shopping',
+                                                    'name' => __('home.purchase_management'),
+                                                ],
+                                                [
+                                                    'icon' => 'fa-file-invoice-dollar',
+                                                    'name' => __('home.sales_billing'),
+                                                ],
+                                                ['icon' => 'fa-chart-pie', 'name' => __('home.business_reports')],
+                                                ['icon' => 'fa-building', 'name' => __('home.company_branch')],
                                             ];
                                         @endphp
 
@@ -236,10 +226,7 @@
                                     </div>
 
                                     <p class="mt-4 text-sm leading-7 text-slate-600">
-                                        We reserve the right to improve, modify,
-                                        add, or discontinue features as part
-                                        of ongoing product development, subject
-                                        to applicable contractual obligations.
+                                        {{ __('home.we_reserve') }}
                                     </p>
 
                                 </div>
@@ -265,45 +252,42 @@
                                 <div class="flex-1">
 
                                     <h3 class="text-lg font-bold text-slate-900">
-                                        03. User Account & Registration
+                                        03. {{ __('home.user_account_register') }}
                                     </h3>
 
                                     <p class="mt-2 text-sm leading-7 text-slate-600">
-                                        To access certain BIMS features, you
-                                        may need to register and maintain
-                                        an account.
+                                        {{ __('home.to_access') }}
                                     </p>
 
                                     <p class="mt-3 text-sm font-semibold text-slate-800">
-                                        You agree to:
+                                        {{ __('home.you_agree') }}
                                     </p>
 
                                     <ul class="mt-3 space-y-3 text-sm text-slate-600">
 
                                         <li class="flex gap-3">
                                             <i class="fa-solid fa-check-circle mt-1 text-emerald-600"></i>
-                                            <span>Provide accurate and complete registration information.</span>
+                                            <span>{{ __('home.provide_accurate') }}</span>
                                         </li>
 
                                         <li class="flex gap-3">
                                             <i class="fa-solid fa-check-circle mt-1 text-emerald-600"></i>
-                                            <span>Keep your login credentials confidential.</span>
+                                            <span>{{ __('home.keep_your') }}</span>
                                         </li>
 
                                         <li class="flex gap-3">
                                             <i class="fa-solid fa-check-circle mt-1 text-emerald-600"></i>
-                                            <span>Maintain the accuracy of your account information.</span>
+                                            <span>{{ __('home.maintain') }}</span>
                                         </li>
 
                                         <li class="flex gap-3">
                                             <i class="fa-solid fa-check-circle mt-1 text-emerald-600"></i>
-                                            <span>Notify us promptly about suspected unauthorized account access.</span>
+                                            <span>{{ __('home.notify') }}</span>
                                         </li>
 
                                         <li class="flex gap-3">
                                             <i class="fa-solid fa-check-circle mt-1 text-emerald-600"></i>
-                                            <span>Ensure that users accessing your company account have appropriate
-                                                authorization.</span>
+                                            <span>{{ __('home.ensure') }}</span>
                                         </li>
 
                                     </ul>
@@ -331,45 +315,39 @@
                                 <div class="flex-1">
 
                                     <h3 class="text-lg font-bold text-slate-900">
-                                        04. Subscription & Packages
+                                        04. {{ __('home.subscription') }}
                                     </h3>
 
                                     <p class="mt-2 text-sm leading-7 text-slate-600">
-                                        BIMS may offer different subscription
-                                        packages with different features,
-                                        usage limits, and service periods.
+                                        {{ __('home.bims_may_offer') }}
                                     </p>
 
                                     <div class="mt-4 rounded-xl border border-slate-200 bg-white p-5">
 
                                         <h4 class="font-bold text-slate-800">
-                                            Subscription Conditions
+                                            {{ __('home.subscription_conditions') }}
                                         </h4>
 
                                         <ul class="mt-3 space-y-3 text-sm text-slate-600">
 
                                             <li class="flex gap-3">
                                                 <i class="fa-solid fa-check-circle mt-1 text-purple-600"></i>
-                                                <span>Each package provides the features and limits described at the
-                                                    time of purchase.</span>
+                                                <span>{{ __('home.each_package') }}</span>
                                             </li>
 
                                             <li class="flex gap-3">
                                                 <i class="fa-solid fa-check-circle mt-1 text-purple-600"></i>
-                                                <span>Package limits may apply to companies, branches, users, customers,
-                                                    suppliers, products, sales orders, and storage.</span>
+                                                <span>{{ __('home.package_limits') }}</span>
                                             </li>
 
                                             <li class="flex gap-3">
                                                 <i class="fa-solid fa-check-circle mt-1 text-purple-600"></i>
-                                                <span>Access to subscription features may depend on the active
-                                                    subscription period.</span>
+                                                <span>{{ __('home.access_to') }}</span>
                                             </li>
 
                                             <li class="flex gap-3">
                                                 <i class="fa-solid fa-check-circle mt-1 text-purple-600"></i>
-                                                <span>Upgrades, renewals, and package changes are subject to the
-                                                    available subscription options.</span>
+                                                <span>{{ __('home.upgrades') }}</span>
                                             </li>
 
                                         </ul>
@@ -377,9 +355,7 @@
                                     </div>
 
                                     <p class="mt-3 text-sm leading-7 text-slate-600">
-                                        We will communicate applicable package
-                                        changes and pricing updates through
-                                        appropriate channels.
+                                        {{ __('home.we_will') }}
                                     </p>
 
                                 </div>
@@ -405,47 +381,39 @@
                                 <div class="flex-1">
 
                                     <h3 class="text-lg font-bold text-slate-900">
-                                        05. Payment & Billing
+                                        05. {{ __('home.payment') }}
                                     </h3>
 
                                     <p class="mt-2 text-sm leading-7 text-slate-600">
-                                        Paid BIMS subscriptions must be
-                                        purchased using the payment methods
-                                        made available on the platform.
+                                        {{ __('home.paid_bims') }}
                                     </p>
 
                                     <ul class="mt-4 space-y-3 text-sm text-slate-600">
 
                                         <li class="flex gap-3">
                                             <i class="fa-solid fa-check-circle mt-1 text-orange-600"></i>
-                                            <span>Subscription prices and applicable charges will be displayed before
-                                                purchase.</span>
+                                            <span>{{ __('home.subscription_prices') }}</span>
                                         </li>
 
                                         <li class="flex gap-3">
                                             <i class="fa-solid fa-check-circle mt-1 text-orange-600"></i>
-                                            <span>Payments are subject to confirmation from the relevant payment
-                                                provider.</span>
+                                            <span>{{ __('home.payments_are') }}</span>
                                         </li>
 
                                         <li class="flex gap-3">
                                             <i class="fa-solid fa-check-circle mt-1 text-orange-600"></i>
-                                            <span>Users are responsible for providing correct billing and payment
-                                                information.</span>
+                                            <span>{{ __('home.users_are') }}</span>
                                         </li>
 
                                         <li class="flex gap-3">
                                             <i class="fa-solid fa-check-circle mt-1 text-orange-600"></i>
-                                            <span>Applicable taxes, fees, and charges will be handled according to the
-                                                displayed pricing and applicable requirements.</span>
+                                            <span>{{ __('home.applicable') }}</span>
                                         </li>
 
                                     </ul>
 
                                     <p class="mt-4 text-sm leading-7 text-slate-600">
-                                        Any refund or cancellation request
-                                        will be handled according to our
-                                        applicable Refund & Cancellation Policy.
+                                        {{ __('home.any_refound') }}
                                     </p>
 
                                 </div>
@@ -471,37 +439,33 @@
                                 <div class="flex-1">
 
                                     <h3 class="text-lg font-bold text-slate-900">
-                                        06. User Responsibilities
+                                        06. {{ __('home.user_responsibility') }}
                                     </h3>
 
                                     <p class="mt-2 text-sm leading-7 text-slate-600">
-                                        Users are responsible for their use
-                                        of BIMS and the information entered
-                                        into their accounts.
+                                        {{ __('home.users_are_responsible') }}
                                     </p>
 
                                     <ul class="mt-4 space-y-3 text-sm text-slate-600">
 
                                         <li class="flex gap-3">
                                             <i class="fa-solid fa-check-circle mt-1 text-teal-600"></i>
-                                            <span>Maintain accurate business and transaction records.</span>
+                                            <span>{{ __('home.maintain_accurate') }}</span>
                                         </li>
 
                                         <li class="flex gap-3">
                                             <i class="fa-solid fa-check-circle mt-1 text-teal-600"></i>
-                                            <span>Ensure appropriate access permissions for employees and authorized
-                                                users.</span>
+                                            <span>{{ __('home.ensure_appropriate') }}</span>
                                         </li>
 
                                         <li class="flex gap-3">
                                             <i class="fa-solid fa-check-circle mt-1 text-teal-600"></i>
-                                            <span>Maintain independent backups of important business records where
-                                                appropriate.</span>
+                                            <span>{{ __('home.maintain_independent') }}</span>
                                         </li>
 
                                         <li class="flex gap-3">
                                             <i class="fa-solid fa-check-circle mt-1 text-teal-600"></i>
-                                            <span>Use BIMS in compliance with applicable laws and regulations.</span>
+                                            <span>{{ __('home.use_bims') }}</span>
                                         </li>
 
                                     </ul>
@@ -529,48 +493,42 @@
                                 <div class="flex-1">
 
                                     <h3 class="text-lg font-bold text-slate-900">
-                                        07. Acceptable Use Policy
+                                        07. {{ __('home.acceptable') }}
                                     </h3>
 
                                     <p class="mt-2 text-sm leading-7 text-slate-600">
-                                        You must not use BIMS for unlawful,
-                                        harmful, fraudulent, or unauthorized
-                                        activities.
+                                        {{ __('home.you_must') }}
                                     </p>
 
                                     <p class="mt-3 text-sm font-semibold text-slate-800">
-                                        Prohibited activities include:
+                                        {{ __('home.prohibited') }}
                                     </p>
 
                                     <ul class="mt-3 space-y-3 text-sm text-slate-600">
 
                                         <li class="flex gap-3">
                                             <i class="fa-solid fa-xmark mt-1 text-rose-600"></i>
-                                            <span>Attempting unauthorized access to accounts, systems, or
-                                                infrastructure.</span>
+                                            <span>{{ __('home.attempting') }}</span>
                                         </li>
 
                                         <li class="flex gap-3">
                                             <i class="fa-solid fa-xmark mt-1 text-rose-600"></i>
-                                            <span>Uploading malicious code, malware, or harmful content.</span>
+                                            <span>{{ __('home.uploading') }}</span>
                                         </li>
 
                                         <li class="flex gap-3">
                                             <i class="fa-solid fa-xmark mt-1 text-rose-600"></i>
-                                            <span>Interfering with platform security, availability, or
-                                                performance.</span>
+                                            <span>{{ __('home.interfering') }}</span>
                                         </li>
 
                                         <li class="flex gap-3">
                                             <i class="fa-solid fa-xmark mt-1 text-rose-600"></i>
-                                            <span>Using the platform to violate the rights of other individuals or
-                                                organizations.</span>
+                                            <span>{{ __('home.using_the') }}</span>
                                         </li>
 
                                         <li class="flex gap-3">
                                             <i class="fa-solid fa-xmark mt-1 text-rose-600"></i>
-                                            <span>Copying, reverse engineering, or exploiting the platform except where
-                                                permitted by applicable law.</span>
+                                            <span>{{ __('home.copying') }}</span>
                                         </li>
 
                                     </ul>
@@ -598,35 +556,25 @@
                                 <div class="flex-1">
 
                                     <h3 class="text-lg font-bold text-slate-900">
-                                        08. Data Ownership & Privacy
+                                        08. {{ __('home.data_ownership') }}
                                     </h3>
 
                                     <p class="mt-2 text-sm leading-7 text-slate-600">
-                                        Subject to applicable rights and
-                                        obligations, users retain their
-                                        rights to the business information
-                                        and data they submit to BIMS.
+                                        {{ __('home.subject_to_applicable') }}
                                     </p>
 
                                     <p class="mt-3 text-sm leading-7 text-slate-600">
-                                        COMITS does not claim ownership of
-                                        customer business records simply
-                                        because they are stored or processed
-                                        through the platform.
+                                        {{ __('home.comits_does') }}
                                     </p>
 
                                     <p class="mt-3 text-sm leading-7 text-slate-600">
-                                        We process information as necessary
-                                        to provide, secure, and improve the
-                                        services, in accordance with our
-                                        Privacy Policy and applicable
-                                        requirements.
+                                        {{ __('home.we_process') }}
                                     </p>
 
                                     <a href="#"
                                         class="inline-flex items-center gap-2 mt-4 text-sm font-semibold text-cyan-700 hover:text-cyan-900">
 
-                                        Read our Privacy Policy
+                                        {{ __('home.read_our') }}
                                         <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
 
                                     </a>
@@ -654,31 +602,19 @@
                                 <div class="flex-1">
 
                                     <h3 class="text-lg font-bold text-slate-900">
-                                        09. Intellectual Property
+                                        09. {{ __('home.intellectual') }}
                                     </h3>
 
                                     <p class="mt-2 text-sm leading-7 text-slate-600">
-                                        The BIMS platform, including its
-                                        software, source code, design,
-                                        interface, branding, logos,
-                                        documentation, and related materials,
-                                        is owned by or licensed to COMITS
-                                        and is protected by applicable
-                                        intellectual property laws.
+                                        {{ __('home.the_bims') }}
                                     </p>
 
                                     <p class="mt-3 text-sm leading-7 text-slate-600">
-                                        Users are granted a limited,
-                                        non-exclusive, non-transferable
-                                        right to access and use BIMS
-                                        according to their subscription
-                                        and these terms.
+                                        {{ __('home.users_are_granted') }}
                                     </p>
 
                                     <p class="mt-3 text-sm leading-7 text-slate-600">
-                                        No ownership rights in the software
-                                        are transferred to users through
-                                        subscription or access.
+                                        {{ __('home.no_ownership') }}
                                     </p>
 
                                 </div>
@@ -704,22 +640,15 @@
                                 <div class="flex-1">
 
                                     <h3 class="text-lg font-bold text-slate-900">
-                                        10. Service Availability & Maintenance
+                                        10. {{ __('home.service') }}
                                     </h3>
 
                                     <p class="mt-2 text-sm leading-7 text-slate-600">
-                                        We aim to maintain reliable access
-                                        to BIMS. However, uninterrupted
-                                        availability cannot be guaranteed.
+                                        {{ __('home.we_aim') }}
                                     </p>
 
                                     <p class="mt-3 text-sm leading-7 text-slate-600">
-                                        Access may occasionally be affected
-                                        by scheduled maintenance, software
-                                        updates, infrastructure issues,
-                                        security incidents, third-party
-                                        service disruptions, or circumstances
-                                        beyond our reasonable control.
+                                        {{ __('home.access_may') }}
                                     </p>
 
                                 </div>
@@ -745,30 +674,19 @@
                                 <div class="flex-1">
 
                                     <h3 class="text-lg font-bold text-slate-900">
-                                        11. Limitation of Liability
+                                        11. {{ __('home.limitation') }}
                                     </h3>
 
                                     <p class="mt-2 text-sm leading-7 text-slate-600">
-                                        BIMS is provided as a business
-                                        management tool. Users remain
-                                        responsible for verifying their
-                                        business records, calculations,
-                                        reports, and decisions made using
-                                        information generated by the platform.
+                                        {{ __('home.bims_is_provided') }}
                                     </p>
 
                                     <p class="mt-3 text-sm leading-7 text-slate-600">
-                                        To the extent permitted by applicable
-                                        law, COMITS will not be liable for
-                                        indirect, incidental, or consequential
-                                        losses arising from the use of the
-                                        platform.
+                                        {{ __('home.to_the_content') }}
                                     </p>
 
                                     <p class="mt-3 text-sm leading-7 text-slate-600">
-                                        Nothing in these terms excludes
-                                        liability that cannot legally be
-                                        excluded under applicable law.
+                                        {{ __('home.nothing') }}
                                     </p>
 
                                 </div>
@@ -794,45 +712,39 @@
                                 <div class="flex-1">
 
                                     <h3 class="text-lg font-bold text-slate-900">
-                                        12. Suspension & Termination
+                                        12. {{ __('home.suspension') }}
                                     </h3>
 
                                     <p class="mt-2 text-sm leading-7 text-slate-600">
-                                        We may restrict, suspend, or terminate
-                                        access to BIMS where reasonably
-                                        necessary, including when:
+                                        {{ __('home.we_may_restrict') }}
                                     </p>
 
                                     <ul class="mt-4 space-y-3 text-sm text-slate-600">
 
                                         <li class="flex gap-3">
                                             <i class="fa-solid fa-check-circle mt-1 text-rose-600"></i>
-                                            <span>These terms are materially violated.</span>
+                                            <span>{{ __('home.these_terms_are') }}</span>
                                         </li>
 
                                         <li class="flex gap-3">
                                             <i class="fa-solid fa-check-circle mt-1 text-rose-600"></i>
-                                            <span>There is suspected fraud, abuse, or unauthorized access.</span>
+                                            <span>{{ __('home.there_is') }}</span>
                                         </li>
 
                                         <li class="flex gap-3">
                                             <i class="fa-solid fa-check-circle mt-1 text-rose-600"></i>
-                                            <span>A subscription expires or payment obligations remain
-                                                unresolved.</span>
+                                            <span>{{ __('home.a_subscription') }}</span>
                                         </li>
 
                                         <li class="flex gap-3">
                                             <i class="fa-solid fa-check-circle mt-1 text-rose-600"></i>
-                                            <span>Required by law or necessary to protect the platform and its
-                                                users.</span>
+                                            <span>{{ __('home.required') }}</span>
                                         </li>
 
                                     </ul>
 
                                     <p class="mt-4 text-sm leading-7 text-slate-600">
-                                        Where reasonably possible and legally
-                                        permitted, we will provide notice
-                                        before taking such action.
+                                        {{ __('home.where') }}
                                     </p>
 
                                 </div>
@@ -858,23 +770,15 @@
                                 <div class="flex-1">
 
                                     <h3 class="text-lg font-bold text-slate-900">
-                                        13. Changes to These Terms
+                                        13. {{ __('home.changes') }}
                                     </h3>
 
                                     <p class="mt-2 text-sm leading-7 text-slate-600">
-                                        We may update these Terms &
-                                        Conditions from time to time
-                                        to reflect changes in our services,
-                                        operations, or applicable legal
-                                        requirements.
+                                        {{ __('home.we_may_update') }}
                                     </p>
 
                                     <p class="mt-3 text-sm leading-7 text-slate-600">
-                                        Updated terms will be published
-                                        on our website. Where appropriate,
-                                        we may notify users of material
-                                        changes through the platform
-                                        or other communication channels.
+                                        {{ __('home.updated') }}
                                     </p>
 
                                 </div>
@@ -900,23 +804,15 @@
                                 <div class="flex-1">
 
                                     <h3 class="text-lg font-bold text-slate-900">
-                                        14. Governing Law & Jurisdiction
+                                        14. {{ __('home.governing') }}
                                     </h3>
 
                                     <p class="mt-2 text-sm leading-7 text-slate-600">
-                                        These terms are intended to be
-                                        interpreted in accordance with
-                                        the laws of Bangladesh, subject
-                                        to applicable mandatory legal
-                                        requirements.
+                                        {{ __('home.these_terms_are_intended') }}
                                     </p>
 
                                     <p class="mt-3 text-sm leading-7 text-slate-600">
-                                        Any dispute arising in connection
-                                        with these terms will be handled
-                                        by the competent courts or
-                                        authorities having jurisdiction
-                                        under applicable law.
+                                        {{ __('home.any_dispute') }}
                                     </p>
 
                                 </div>
@@ -945,14 +841,11 @@
                                 </div>
 
                                 <h3 class="mt-5 text-2xl font-extrabold text-white">
-                                    Contact Us
+                                    {{ __('common.contact_us') }}
                                 </h3>
 
                                 <p class="mt-3 text-sm leading-7 text-slate-300">
-                                    If you have any questions regarding
-                                    these Terms & Conditions or need
-                                    assistance with BIMS, please contact
-                                    our team.
+                                    {{ __('home.if_you_have') }}
                                 </p>
 
                                 {{-- Update with your official contact details --}}
@@ -970,9 +863,9 @@
                                     </a>
                                 </div>
                                 <p class="mt-6 border-t border-white/10 pt-5 text-xs text-slate-400">
-                                    BIMS — Business Integration Management System
+                                    {{ __('home.bims_with_full_meaning') }}
                                     <br>
-                                    Developed by COMITS
+                                    {{ __('home.developed_by_comits') }}
                                 </p>
                             </div>
                         </div>
@@ -983,13 +876,13 @@
             <div class="shrink-0 border-t border-slate-200 bg-white px-5 py-4 sm:px-8">
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                     <p class="text-xs text-slate-500 text-center sm:text-left">
-                        © {{ date('Y') }} BIMS. Developed by
-                        <span class="font-bold text-slate-800">COMITS</span>.
+                        © {{ date('Y') }} {{ __('home.bims') }}. {{ __('home.developed_by') }}
+                        <span class="font-bold text-slate-800">{{ __('home.comits') }}</span>.
                     </p>
                     <button type="button" id="closeTermsConditionsBottom"
                         class="inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 px-6 py-3 text-sm font-bold text-white transition-all duration-300 hover:bg-cyan-600">
                         <i class="fa-solid fa-check"></i>
-                        Got It
+                        {{ __('home.got_it') }}
                     </button>
                 </div>
             </div>

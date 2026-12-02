@@ -84,8 +84,8 @@ class DashboardController extends Controller
 
         $todayProfit = round(
             (float) $todaySalesRevenue
-                + (float) $todayDirectIncome
-                - (float) $todayCOGS,
+            + (float) $todayDirectIncome
+            - (float) $todayCOGS,
             2
         );
 
@@ -320,10 +320,18 @@ class DashboardController extends Controller
             $package = $user->package()->with('package')->latest()->first();
         }
 
+        $packageExpiryDays = null;
+
+        if ($package && $package->expire_date && $package->status === 'Active') {
+            $packageExpiryDays = now()->startOfDay()
+                ->diffInDays($package->expire_date->startOfDay(), false);
+        }
+
         return view(
             'BackEnd.Dashboard.dashboard',
             compact(
                 'package',
+                'packageExpiryDays',
                 'totalStockValue',
                 'todaySale',
                 'todayDirectIncomes',

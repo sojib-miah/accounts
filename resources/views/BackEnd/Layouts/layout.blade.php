@@ -15,7 +15,7 @@
 
         <!-- Favicon -->
         <link rel="icon" type="image/x-icon"
-            href="{{ optional(setting())->favaicon ? asset('uploads/settings/' . setting()->favaicon) : asset('default-favicon.ico') }}" />
+            href="{{ optional(setting())->favaicon ? asset('uploads/settings/' . setting()->favaicon) : asset('default-favicon.png') }}" />
 
 
         <!-- Fonts -->

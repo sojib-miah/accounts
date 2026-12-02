@@ -4,10 +4,10 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Login Page</title>
+        <title>{{ __('common.login_page') }}</title>
 
         <link rel="icon" type="image/x-icon"
-            href="{{ optional(setting())->favaicon ? asset('uploads/settings/' . setting()->favaicon) : asset('default-favicon.ico') }}" />
+            href="{{ optional(setting())->favaicon ? asset('uploads/settings/' . setting()->favaicon) : asset('default-favicon.png') }}" />
         <!-- Tailwind CSS -->
         <script src="https://cdn.tailwindcss.com"></script>
         <!-- Font Awesome -->
@@ -44,10 +44,10 @@
                     </div>
                     <div class="text-center">
                         <h2 class="text-3xl font-bold text-white">
-                            Welcome Back
+                            {{ __('common.welocome_back') }}
                         </h2>
                         <p class="mt-2 text-white/70">
-                            Sign in to access your account
+                            {{ __('common.sign_in') }}
                         </p>
                     </div>
                     <form id="formAuthentication" class="mb-6" method="POST"
@@ -68,7 +68,7 @@
                         @csrf
                         <div class="mt-8">
                             <label class="text-sm text-white">
-                                Email or Username
+                                {{ __('common.email_username') }}
                             </label>
                             <div
                                 class="mt-2 flex items-center rounded-xl border border-white/20 bg-white/10 backdrop-blur-md">
@@ -76,7 +76,7 @@
                                     <i class="fa-solid fa-user"></i>
                                 </div>
                                 <input id="mobile" type="text" name="login" value="{{ old('login') }}"
-                                    placeholder="Enter your email or username"
+                                    placeholder="{{ __('common.enter_email_username') }}"
                                     class="flex-1 bg-transparent text-white placeholder:text-gray-300 outline-none">
                             </div>
                             @error('login')
@@ -85,14 +85,15 @@
                         </div>
                         <div class="mt-5">
                             <label class="text-sm text-white">
-                                Password
+                                {{ __('common.password') }}
                             </label>
                             <div
                                 class="mt-2 flex items-center rounded-xl border border-white/20 bg-white/10 backdrop-blur-md">
                                 <div class="flex h-12 w-12 items-center justify-center text-white">
                                     <i class="fa-solid fa-lock"></i>
                                 </div>
-                                <input id="password" type="password" placeholder="Password" name="password"
+                                <input id="password" type="password" placeholder="{{ __('common.enter_password') }}"
+                                    name="password"
                                     class="flex-1 bg-transparent text-white placeholder:text-gray-300 outline-none">
                                 <button type="button" id="togglePassword"
                                     class="flex h-12 w-12 items-center justify-center text-white">
@@ -106,49 +107,50 @@
                         <div class="mt-6 flex items-center justify-between">
                             <label class="flex items-center gap-2 text-sm text-white">
                                 <input type="checkbox" name="remember">
-                                Remember me
+                                {{ __('common.remember_me') }}
                             </label>
                             <a href="{{ route('admin.password.request') }}"
                                 class="text-cyan-300 transition hover:text-cyan-200">
-                                Forgot Password?
+                                {{ __('common.forgot_password') }}
                             </a>
                         </div>
                         <!-- Button -->
                         <button type="submit" id="loginBtn"
                             class="mt-8 w-full rounded-xl bg-cyan-500 py-3 text-lg font-semibold text-white transition duration-300 hover:scale-[1.02]">
-                            Login
+                            {{ __('common.login') }}
                         </button>
                     </form>
                     <p class="mt-6 text-center text-white/80">
-                        Don't have an account?
+                        {{ __('common.dont_account') }}
                         <a href="{{ route('admin.register') }}"
                             class="font-semibold text-cyan-300 hover:text-cyan-200">
-                            Register
+                            {{ __('common.register') }}
                         </a>
                     </p>
                 </div>
             </div>
         </main>
+
+        <script>
+            const togglePassword = document.querySelector('#togglePassword');
+            const password = document.querySelector('#password');
+            const icon = togglePassword.querySelector('i');
+
+            togglePassword.addEventListener('click', function() {
+                // toggle type attribute
+                const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+                password.setAttribute('type', type);
+
+                // toggle icon
+                if (type === 'text') {
+                    icon.classList.remove('fa-eye');
+                    icon.classList.add('fa-eye-slash');
+                } else {
+                    icon.classList.remove('fa-eye-slash');
+                    icon.classList.add('fa-eye');
+                }
+            });
+        </script>
     </body>
-    <script>
-        const togglePassword = document.querySelector('#togglePassword');
-        const password = document.querySelector('#password');
-        const icon = togglePassword.querySelector('i');
-
-        togglePassword.addEventListener('click', function() {
-            // toggle type attribute
-            const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
-            password.setAttribute('type', type);
-
-            // toggle icon
-            if (type === 'text') {
-                icon.classList.remove('fa-eye');
-                icon.classList.add('fa-eye-slash');
-            } else {
-                icon.classList.remove('fa-eye-slash');
-                icon.classList.add('fa-eye');
-            }
-        });
-    </script>
 
 </html>

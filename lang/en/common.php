@@ -139,4 +139,53 @@ return [
     'are_you_sure' => 'Are you sure?',
     'success' => 'Operation completed successfully.',
     'something_went_wrong' => 'Something went wrong.',
+
+    'invalid_credentials' => 'Invalid credentials.',
+    'reset_link_sent' => 'Reset link sent.',
+
+    // login 
+    'login_page' => 'Login Page',
+    'welocome_back' => 'Welcome Back',
+    'sign_in' => 'Sign in to access your account',
+    'email_username' => 'Email or Username',
+    'enter_email_username' => 'Enter your email or username...',
+    'password' => 'Password',
+    'enter_password' => 'Enter Password...',
+    'remember_me' => 'Remember me',
+    'forgot_password' => 'Forgot Password?',
+    'dont_account' => "Don't have an account?",
+
+    // register 
+    "register_title" => "Create An Account",
+    "your_account" => "Your Account",
+    "join_our_secure" => "Join our secure digital banking platform and enjoy fast,
+                            safe and convenient financial services.",
+    "secure_registration" => "Secure Registration",
+    "your_information" => "Your information is protected.",
+    "fast_setup" => "Fast Setup",
+    "register_within" => "Register within one minute.",
+    "safe_banking" => "Safe Banking",
+    "modern_security" => "Modern security for your account.",
+    "registration" => "Registration",
+    "fill_in" => "Fill in your details to create an account.",
+    "username" => "Username",
+    "enter_username" => "Enter your username...",
+    "enter_email" => "Enter your email...",
+    "confirm_password" => "Confirm Password",
+    "enter_comfirm_password" => "Enter Confirm Password...",
+    "i_agree" => "I agree to the",
+    "terms_conditions" => "Terms & Conditions",
+    "create_account" => "Create Account",
+    "already_account" => "Already have an account?",
+
+    // forgot password 
+    "forgot_password_title" => "Forgot Password Pages",
+    "welcome_to_comits" => "Welcome to BIMS",
+    "forget_password" => "Forget Password",
+    "fill_the_form" => "Fill the form to reset your password",
+    "back_to_login" => "Back To Login",
+
+    // reset password 
+    "reset_password_title" => "Reset Password Pages",
+    "reset_passwoed" => "Reset Password",
 ];

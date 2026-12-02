@@ -58,18 +58,18 @@
                              border border-white/30 bg-white/15
                              px-3 py-1 text-xs font-semibold
                              uppercase tracking-wider">
-                    Our Services
+                    {{ __('home.our_services') }}
                 </span>
 
                 <h2
                     class="mt-4 text-2xl font-extrabold
                            leading-tight sm:text-3xl md:text-4xl">
-                    Software Updates & Maintenance
+                    {{ __('home.software_updates') }}
                 </h2>
 
                 <p class="mt-3 max-w-xl text-sm leading-6
                           text-cyan-50 sm:text-base">
-                    Keep Your Business System Updated and Reliable
+                    {{ __('home.keep_your_business') }}
                 </p>
 
             </div>
@@ -87,21 +87,16 @@
                     <span
                         class="text-xs font-bold uppercase
                                  tracking-widest text-cyan-600">
-                        About Software Maintenance
+                        {{ __('home.about_software') }}
                     </span>
                 </div>
 
                 <p class="text-sm leading-7 text-slate-600 sm:text-base">
-                    Business needs and technology continue to evolve.
-                    Our Software Updates & Maintenance service helps
-                    keep BIMS maintained with ongoing improvements
-                    and technical attention.
+                    {{ __('home.maintenance_desc_one') }}
                 </p>
 
                 <p class="mt-3 text-sm leading-7 text-slate-600 sm:text-base">
-                    We focus on maintaining system stability,
-                    improving usability, and addressing software
-                    issues to support your business operations.
+                    {{ __('home.maintenance_desc_two') }}
                 </p>
 
             </div>
@@ -121,7 +116,7 @@
                         <i class="fa-solid fa-list-check"></i>
                     </span>
 
-                    What We Provide
+                    {{ __('home.what_we_provide') }}
                 </h3>
 
                 <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -136,7 +131,7 @@
                         </span>
 
                         <p class="text-sm leading-6 text-slate-600">
-                            Software updates and feature improvements
+                            {{ __('home.software_improvements') }}
                         </p>
                     </div>
 
@@ -150,7 +145,7 @@
                         </span>
 
                         <p class="text-sm leading-6 text-slate-600">
-                            Bug fixes and issue resolution
+                            {{ __('home.bug_fixes') }}
                         </p>
                     </div>
 
@@ -164,7 +159,7 @@
                         </span>
 
                         <p class="text-sm leading-6 text-slate-600">
-                            Performance improvement
+                            {{ __('home.performance_improvement') }}
                         </p>
                     </div>
 
@@ -178,7 +173,7 @@
                         </span>
 
                         <p class="text-sm leading-6 text-slate-600">
-                            Security-related updates
+                            {{ __('home.security') }}
                         </p>
                     </div>
 
@@ -192,7 +187,7 @@
                         </span>
 
                         <p class="text-sm leading-6 text-slate-600">
-                            System maintenance and technical checks
+                            {{ __('home.system_maintenance') }}
                         </p>
                     </div>
 
@@ -206,7 +201,7 @@
                         </span>
 
                         <p class="text-sm leading-6 text-slate-600">
-                            Compatibility improvements
+                            {{ __('home.compatibility') }}
                         </p>
                     </div>
 
@@ -220,7 +215,7 @@
                         </span>
 
                         <p class="text-sm leading-6 text-slate-600">
-                            Ongoing maintenance support
+                            {{ __('home.ongoing') }}
                         </p>
                     </div>
 
@@ -245,13 +240,11 @@
 
                     <div>
                         <h3 class="mb-2 font-bold text-slate-800">
-                            Our Goal
+                            {{ __('home.our_goal') }}
                         </h3>
 
                         <p class="text-sm leading-7 text-slate-600">
-                            Help maintain a reliable and up-to-date
-                            business management system that supports
-                            your changing business needs.
+                            {{ __('home.help_maintain') }}
                         </p>
                     </div>
 
@@ -268,7 +261,7 @@
                            px-5 py-3 text-sm font-semibold
                            text-slate-600 transition
                            hover:bg-slate-50">
-                    <i class="fa fa-times"></i> Close
+                    <i class="fa fa-times"></i> {{ __('common.close') }}
                 </button>
                 <a href="{{ route('admin.register') }}"
                     class="inline-flex items-center justify-center
@@ -277,7 +270,7 @@
                            text-sm font-bold text-white shadow-lg
                            shadow-cyan-500/20 transition-all
                            hover:-translate-y-0.5 hover:shadow-xl">
-                    Get Started Now
+                    {{ __('home.get_start_now') }}
                     <i class="fa-solid fa-arrow-right text-xs"></i>
                 </a>
             </div>
