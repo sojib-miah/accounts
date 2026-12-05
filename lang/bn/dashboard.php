@@ -55,5 +55,5 @@ return [
     "new_expense" => "নতুন খরচ",
     "sales_list" => "বিক্রয় তালিকা",
     "expense_list" => "ব্যয়ের তালিকা",
-    "export_pdf" => "পিডিএফ (PDF) হিসেবে রপ্তানি করুন",
+    "export_pdf" => "পিডিএফ (PDF)",
 ];

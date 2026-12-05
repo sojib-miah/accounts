@@ -120,6 +120,7 @@ return [
     'close' => 'Close',
     'submit' => 'Submit',
 
+    "sn" => "SN",
     'name' => 'Name',
     'email' => 'Email',
     'phone' => 'Phone',

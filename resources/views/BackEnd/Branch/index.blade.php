@@ -1,18 +1,18 @@
 @extends('BackEnd.Layouts.layout')
 
-@section('title', 'Branch Management')
+@section('title', __('company.branch_management'))
 
 @section('content')
     <div class="p-5">
         <div class="container-p-y">
             <div class="d-flex justify-content-between align-items-center mb-4">
-                <h4 class="mb-0"><i class="fa-solid fa-list-ul me-2"></i> Branch List</h4>
+                <h4 class="mb-0"><i class="fa-solid fa-list-ul me-2"></i> {{ __('company.branch_list') }}</h4>
                 <div class="d-flex justify-content-center align-items-center gap-2">
                     <form action="{{ route('branch.index') }}" method="GET"
                         class="d-flex justify-content-center align-items-center gap-2">
                         <div style="width: 200px;">
                             <select name="company_id" class="form-select select2 w-100">
-                                <option value="">Select Company</option>
+                                <option value="">{{ __('company.select_company') }}</option>
                                 @foreach ($companies as $company)
                                     <option value="{{ $company->id }}"
                                         {{ request('company_id') == $company->id ? 'selected' : '' }}>
@@ -23,22 +23,22 @@
                         </div>
                         <div>
                             <input type="search" name="search" value="{{ request('search') }}" class="form-control"
-                                placeholder="Search Branch...">
+                                placeholder="{{ __('company.search_branch') }}">
                         </div>
                         <button type="submit" class="btn btn-primary">
                             <i class="fa fa-search me-1"></i>
-                            Search
+                            {{ __('common.search') }}
                         </button>
                         @if (request('search') || request('company_id'))
                             <a href="{{ route('branch.index') }}" class="btn btn-secondary">
                                 <i class="fa-solid fa-rotate-left me-1"></i>
-                                Reset
+                                {{ __('common.reset') }}
                             </a>
                         @endif
                     </form>
                     @can('branch-create')
                         <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addBranchModal">
-                            <i class="fa fa-plus me-2"></i> Add Branch
+                            <i class="fa fa-plus me-2"></i> {{ __('company.add_branch') }}
                         </button>
                     @endcan
                 </div>
@@ -49,15 +49,15 @@
                     <table class="table table-bordered table-hover">
                         <thead>
                             <tr>
-                                <th>SN</th>
-                                <th>Company Name</th>
-                                <th>Branch ID</th>
-                                <th>Branch Name</th>
-                                <th>Phone One</th>
-                                <th>Phone Two</th>
-                                <th>E-mail</th>
-                                <th>Address</th>
-                                <th width="170">Action</th>
+                                <th>{{ __('common.sn') }}</th>
+                                <th>{{ __('company.company_name') }}</th>
+                                <th>{{ __('company.branch_id') }}</th>
+                                <th>{{ __('company.branch_name') }}</th>
+                                <th>{{ __('company.phone_one') }}</th>
+                                <th>{{ __('company.phone_two') }}</th>
+                                <th>{{ __('company.email') }}</th>
+                                <th>{{ __('company.address') }}</th>
+                                <th width="170">{{ __('common.action') }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -81,7 +81,7 @@
                                                     @can('branch-edit')
                                                         <button type="button" class="dropdown-item" data-bs-toggle="modal"
                                                             data-bs-target="#editBranchModal{{ $branch->id }}">
-                                                            <i class="fa fa-edit"></i> Edit
+                                                            <i class="fa fa-edit"></i> {{ __('common.edit') }}
                                                         </button>
                                                     @endcan
                                                 </li>
@@ -93,7 +93,7 @@
                                                             @method('DELETE')
                                                             <button onclick="return confirm('Delete Branch?')"
                                                                 class="dropdown-item text-danger" type="submit">
-                                                                <i class="fa fa-trash"></i> Delete
+                                                                <i class="fa fa-trash"></i> {{ __('common.delete') }}
                                                             </button>
                                                         </form>
                                                     @endcan
@@ -104,7 +104,7 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="9" class="text-center">No data Found</td>
+                                    <td colspan="9" class="text-center">{{ __('company.no_data') }}</td>
                                 </tr>
                             @endforelse
                         </tbody>
@@ -124,17 +124,17 @@
                 <form action="{{ route('branch.store') }}" method="POST">
                     @csrf
                     <div class="modal-header">
-                        <h5><i class="fa fa-plus me-2"></i> Add Branch</h5>
+                        <h5><i class="fa fa-plus me-2"></i> {{ __('company.add_branch') }}</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
                     <div class="modal-body">
                         <div class="row">
                             <div class="col-md-6 mb-3">
-                                <label>Company <span class="text-danger">*</span></label>
+                                <label>{{ __('company.company') }} <span class="text-danger">*</span></label>
                                 <select name="company_id"
                                     class="form-select select2 @error('company_id', 'add') is-invalid @enderror"
                                     data-allow-clear="true" required>
-                                    <option value="">Select Company</option>
+                                    <option value="">{{ __('company.select_company') }}</option>
                                     @foreach ($companies as $company)
                                         <option {{ old('company_id') == $company->id ? 'selected' : '' }}
                                             value="{{ $company->id }}">
@@ -147,45 +147,45 @@
                                 @enderror
                             </div>
                             <div class="col-md-6 mb-3">
-                                <label>Branch Name <span class="text-danger">*</span></label>
+                                <label>{{ __('company.branch_name') }} <span class="text-danger">*</span></label>
                                 <input type="text" name="name" value="{{ old('name') }}"
-                                    placeholder="Branch Name..."
+                                    placeholder="{{ __('company.enter_branch_name') }}..."
                                     class="form-control @error('name', 'add') is-invalid @enderror" required>
                                 @error('name', 'add')
                                     <small class="invalid-feedback">{{ $message }}</small>
                                 @enderror
                             </div>
                             <div class="col-md-6 mb-3">
-                                <label>Phone One <span class="text-danger">*</span></label>
+                                <label>{{ __('company.phone_one') }} <span class="text-danger">*</span></label>
                                 <input type="text" name="phone_one" value="{{ old('phone_one') }}"
-                                    placeholder="Phone One..."
+                                    placeholder="{{ __('company.enter_phone_one') }}..."
                                     class="form-control @error('phone_one', 'add') is-invalid @enderror" required>
                                 @error('phone_one', 'add')
                                     <small class="invalid-feedback">{{ $message }}</small>
                                 @enderror
                             </div>
                             <div class="col-md-6 mb-3">
-                                <label>Phone Two</label>
+                                <label>{{ __('company.phone_two') }}</label>
                                 <input type="text" name="phone_two" value="{{ old('phone_two') }}"
-                                    placeholder="Phone Two..."
+                                    placeholder="{{ __('company.enter_phone_two') }}..."
                                     class="form-control @error('phone_two', 'add') is-invalid @enderror">
                                 @error('phone_two', 'add')
                                     <small class="invalid-feedback">{{ $message }}</small>
                                 @enderror
                             </div>
                             <div class="col-md-6 mb-3">
-                                <label>Email</label>
+                                <label>{{ __('company.email') }}</label>
                                 <input type="email" name="email"
                                     class="form-control @error('email', 'add') is-invalid @enderror"
-                                    value="{{ old('email') }}" placeholder="Email...">
+                                    value="{{ old('email') }}" placeholder="{{ __('company.enter_email') }}...">
                                 @error('email', 'add')
                                     <small class="invalid-feedback">{{ $message }}</small>
                                 @enderror
                             </div>
                             <div class="col-md-12 mb-3">
-                                <label>Address</label>
-                                <textarea name="address" placeholder="Address..." class="form-control @error('address', 'add') is-invalid @enderror"
-                                    rows="3">{{ old('address') }}</textarea>
+                                <label>{{ __('company.address') }}</label>
+                                <textarea name="address" placeholder="{{ __('company.enter_address') }}..."
+                                    class="form-control @error('address', 'add') is-invalid @enderror" rows="3">{{ old('address') }}</textarea>
                                 @error('address', 'add')
                                     <small class="invalid-feedback">{{ $message }}</small>
                                 @enderror
@@ -194,10 +194,10 @@
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-                            <i class="fa-solid fa-xmark me-1"></i> Close
+                            <i class="fa-solid fa-xmark me-1"></i> {{ __('common.close') }}
                         </button>
                         <button type="submit" class="btn btn-primary">
-                            <i class="fa fa-save me-1"></i> Save
+                            <i class="fa fa-save me-1"></i> {{ __('common.save') }}
                         </button>
                     </div>
                 </form>
@@ -215,17 +215,18 @@
                         @csrf
                         @method('PUT')
                         <div class="modal-header">
-                            <h5 class="modal-title"><i class="fa fa-edit me-2"></i> Edit Branch</h5>
+                            <h5 class="modal-title"><i class="fa fa-edit me-2"></i> {{ __('company.edit_branch') }}</h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                         </div>
                         <div class="modal-body">
                             <div class="row">
                                 <div class="col-md-6 mb-3">
-                                    <label class="form-label">Company <span class="text-danger">*</span></label>
+                                    <label class="form-label">{{ __('company.company') }} <span
+                                            class="text-danger">*</span></label>
                                     <select name="company_id"
                                         class="form-select select2 @error('company_id', 'edit') is-invalid @enderror"
                                         required>
-                                        <option value="">Select Company</option>
+                                        <option value="">{{ __('company.select_company') }}</option>
                                         @foreach ($companies as $company)
                                             <option value="{{ $company->id }}"
                                                 {{ (string) old('company_id', $branch->company_id) === (string) $company->id ? 'selected' : '' }}>
@@ -238,8 +239,10 @@
                                     @enderror
                                 </div>
                                 <div class="col-md-6 mb-3">
-                                    <label class="form-label">Branch Name <span class="text-danger">*</span></label>
-                                    <input type="text" name="name" placeholder="Branch Name..."
+                                    <label class="form-label">{{ __('company.branch_name') }} <span
+                                            class="text-danger">*</span></label>
+                                    <input type="text" name="name"
+                                        placeholder="{{ __('company.enter_branch_name') }}..."
                                         value="{{ session('edit_branch_id') == $branch->id && $errors->getBag('edit')->any() ? old('name', $branch->name) : $branch->name }}"
                                         class="form-control @error('name', 'edit') is-invalid @enderror" required>
                                     @error('name', 'edit')
@@ -247,8 +250,10 @@
                                     @enderror
                                 </div>
                                 <div class="col-md-6 mb-3">
-                                    <label class="form-label">Phone One <span class="text-danger">*</span></label>
-                                    <input type="text" name="phone_one" placeholder="Phone One..."
+                                    <label class="form-label">{{ __('company.phone_one') }} <span
+                                            class="text-danger">*</span></label>
+                                    <input type="text" name="phone_one"
+                                        placeholder="{{ __('company.enter_phone_one') }}..."
                                         value="{{ session('edit_branch_id') == $branch->id && $errors->getBag('edit')->any() ? old('phone_one', $branch->phone_one) : $branch->phone_one }}"
                                         class="form-control @error('phone_one', 'edit') is-invalid @enderror" required>
                                     @error('phone_one', 'edit')
@@ -256,8 +261,9 @@
                                     @enderror
                                 </div>
                                 <div class="col-md-6 mb-3">
-                                    <label class="form-label">Phone Two</label>
-                                    <input type="text" name="phone_two" placeholder="Phone Two..."
+                                    <label class="form-label">{{ __('company.phone_two') }}</label>
+                                    <input type="text" name="phone_two"
+                                        placeholder="{{ __('company.enter_phone_two') }}..."
                                         value="{{ session('edit_branch_id') == $branch->id && $errors->getBag('edit')->any() ? old('phone_two', $branch->phone_two) : $branch->phone_two }}"
                                         class="form-control @error('phone_two', 'edit') is-invalid @enderror">
                                     @error('phone_two', 'edit')
@@ -265,8 +271,9 @@
                                     @enderror
                                 </div>
                                 <div class="col-md-6 mb-3">
-                                    <label class="form-label">Email</label>
-                                    <input type="email" name="email" placeholder="Email..."
+                                    <label class="form-label">{{ __('company.email') }}</label>
+                                    <input type="email" name="email"
+                                        placeholder="{{ __('company.enter_email') }}..."
                                         class="form-control @error('email', 'edit') is-invalid @enderror"
                                         value="{{ session('edit_branch_id') == $branch->id && $errors->getBag('edit')->any() ? old('email', $branch->email) : $branch->email }}">
                                     @error('email', 'edit')
@@ -274,8 +281,8 @@
                                     @enderror
                                 </div>
                                 <div class="col-md-12 mb-3">
-                                    <label class="form-label">Address</label>
-                                    <textarea name="address" placeholder="Address..."
+                                    <label class="form-label">{{ __('company.address') }}</label>
+                                    <textarea name="address" placeholder="{{ __('company.enter_address') }}..."
                                         class="form-control @error('address', 'edit') is-invalid @enderror" rows="3">{{ session('edit_branch_id') == $branch->id && $errors->getBag('edit')->any() ? old('address', $branch->address) : $branch->address }}</textarea>
                                     @error('address', 'edit')
                                         <small class="invalid-feedback">{{ $message }}</small>
@@ -285,10 +292,10 @@
                         </div>
                         <div class="modal-footer">
                             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-                                <i class="fa-solid fa-xmark me-1"></i> Close
+                                <i class="fa-solid fa-xmark me-1"></i> {{ __('common.close') }}
                             </button>
                             <button type="submit" class="btn btn-success">
-                                <i class="fa fa-save me-1"></i> Update Branch
+                                <i class="fa fa-save me-1"></i> {{ __('company.update_branch') }}
                             </button>
                         </div>
                     </form>

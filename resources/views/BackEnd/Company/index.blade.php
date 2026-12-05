@@ -1,31 +1,31 @@
 @extends('BackEnd.Layouts.layout')
 
-@section('title', 'Company Management')
+@section('title', __('company.company_title'))
 
 @section('content')
     <div class="p-5">
         <div class="container-p-y">
             <div class="d-flex justify-content-between align-items-center mb-4">
-                <h4 class="mb-0"><i class="fa-solid fa-list-ul me-2"></i> Company List</h4>
+                <h4 class="mb-0"><i class="fa-solid fa-list-ul me-2"></i> {{ __('company.company_list') }}</h4>
                 <div class="d-flex justify-content-center align-items-center gap-2">
                     <form action="{{ route('company.index') }}" method="GET"
                         class="d-flex justify-content-center align-items-center gap-2">
                         <input type="search" name="search" value="{{ request('search') }}" class="form-control"
-                            placeholder="Search Company">
+                            placeholder="{{ __('company.search_company') }}">
                         <button type="submit" class="btn btn-primary">
                             <i class="fa fa-search me-1"></i>
-                            Search
+                            {{ __('common.search') }}
                         </button>
                         @if (request('search'))
                             <a href="{{ route('company.index') }}" class="btn btn-secondary">
                                 <i class="fa-solid fa-rotate-left me-1"></i>
-                                Reset
+                                {{ __('common.reset') }}
                             </a>
                         @endif
                     </form>
                     @can('company-create')
                         <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addCompanyModal">
-                            <i class="fa fa-plus me-2"></i> Add Company
+                            <i class="fa fa-plus me-2"></i> {{ __('company.add_company') }}
                         </button>
                     @endcan
                 </div>
@@ -36,13 +36,13 @@
                     <table class="table table-bordered table-hover align-middle">
                         <thead>
                             <tr>
-                                <th>SN</th>
-                                <th>Name</th>
-                                <th>Logo</th>
-                                <th>Hologram</th>
-                                <th>Seal</th>
-                                <th>Signature</th>
-                                <th>Action</th>
+                                <th>{{ __('common.sn') }}</th>
+                                <th>{{ __('common.name') }}</th>
+                                <th>{{ __('company.logo') }}</th>
+                                <th>{{ __('company.hologram') }}</th>
+                                <th>{{ __('company.seal') }}</th>
+                                <th>{{ __('company.signature') }}</th>
+                                <th>{{ __('common.action') }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -61,8 +61,8 @@
 
                                     <td>
                                         @if ($company->hologram)
-                                            <img src="{{ asset($company->hologram) }}" class="border rounded" width="60"
-                                                height="60">
+                                            <img src="{{ asset($company->hologram) }}" class="border rounded"
+                                                width="60" height="60">
                                         @else
                                             -
                                         @endif
@@ -95,7 +95,7 @@
                                                     @can('company-edit')
                                                         <button type="button" class="dropdown-item" data-bs-toggle="modal"
                                                             data-bs-target="#editCompanyModal{{ $company->id }}">
-                                                            <i class="fa fa-edit"></i> Edit
+                                                            <i class="fa fa-edit"></i> {{ __('common.edit') }}
                                                         </button>
                                                     @endcan
                                                 </li>
@@ -107,7 +107,7 @@
                                                             @method('DELETE')
                                                             <button class="dropdown-item text-danger" type="submit"
                                                                 onclick="return confirm('Delete Company?')">
-                                                                <i class="fa fa-trash"></i> Delete
+                                                                <i class="fa fa-trash"></i> {{ __('common.delete') }}
                                                             </button>
                                                         </form>
                                                     @endcan
@@ -118,7 +118,7 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="7" class="text-center">No data Found</td>
+                                    <td colspan="7" class="text-center">{{ __('company.no_data') }}</td>
                                 </tr>
                             @endforelse
                         </tbody>
@@ -138,13 +138,13 @@
                 <form action="{{ route('company.store') }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     <div class="modal-header">
-                        <h5><i class="fa fa-plus me-2"></i> Add Company</h5>
+                        <h5><i class="fa fa-plus me-2"></i> {{ __('company.add_company') }}</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
                     <div class="modal-body">
                         <div class="mb-3">
-                            <label>Company Name <span class="text-danger">*</span></label>
-                            <input type="text" name="name" placeholder="Company Name..."
+                            <label>{{ __('company.company_name') }} <span class="text-danger">*</span></label>
+                            <input type="text" name="name" placeholder="{{ __('company.enter_name') }}"
                                 class="form-control @error('name', 'add') is-invalid @enderror" value="{{ old('name') }}"
                                 required>
                             @error('name', 'add')
@@ -152,7 +152,7 @@
                             @enderror
                         </div>
                         <div class="mb-3">
-                            <label>Logo</label>
+                            <label>{{ __('company.logo') }}</label>
                             <input type="file" name="logo"
                                 class="form-control @error('logo', 'add') is-invalid @enderror">
                             @error('logo', 'add')
@@ -160,7 +160,7 @@
                             @enderror
                         </div>
                         <div class="mb-3">
-                            <label>Hologram</label>
+                            <label>{{ __('company.hologram') }}</label>
                             <input type="file" name="hologram"
                                 class="form-control @error('hologram', 'add') is-invalid @enderror">
                             @error('hologram', 'add')
@@ -168,7 +168,7 @@
                             @enderror
                         </div>
                         <div class="mb-3">
-                            <label>Seal</label>
+                            <label>{{ __('company.seal') }}</label>
                             <input type="file" name="seal"
                                 class="form-control @error('seal', 'add') is-invalid @enderror">
                             @error('seal', 'add')
@@ -176,7 +176,7 @@
                             @enderror
                         </div>
                         <div class="mb-3">
-                            <label>Signature</label>
+                            <label>{{ __('company.seal') }}</label>
                             <input type="file" name="signature"
                                 class="form-control @error('signature', 'add') is-invalid @enderror">
                             @error('signature', 'add')
@@ -186,10 +186,10 @@
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-                            <i class="fa-solid fa-xmark me-1"></i> Close
+                            <i class="fa-solid fa-xmark me-1"></i> {{ __('common.close') }}
                         </button>
                         <button type="submit" class="btn btn-primary">
-                            <i class="fa fa-save me-1"></i> Save
+                            <i class="fa fa-save me-1"></i> {{ __('common.save') }}
                         </button>
                     </div>
                 </form>
@@ -209,18 +209,19 @@
                         @method('PUT')
                         <div class="modal-header">
                             <h5 class="modal-title">
-                                <i class="fa fa-edit me-2"></i> Edit Company
+                                <i class="fa fa-edit me-2"></i> {{ __('company.edit_company') }}
                             </h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                         </div>
                         <div class="modal-body">
                             <div class="row">
                                 <div class="col-md-12 mb-3">
-                                    <label class="form-label">Company Name <span class="text-danger">*</span></label>
+                                    <label class="form-label">{{ __('company.edit_company') }} <span
+                                            class="text-danger">*</span></label>
                                     <input type="text" name="name"
                                         value="{{ session('edit_company_id') == $company->id && $errors->getBag('edit')->any() ? old('name', $company->name) : $company->name }}"
                                         class="form-control @error('name', 'edit') is-invalid @enderror"
-                                        placeholder="Company Name..." required>
+                                        placeholder="{{ __('company.enter_name') }}" required>
                                     @error('name', 'edit')
                                         <div class="invalid-feedback">{{ $message }}</div>
                                     @enderror
@@ -243,10 +244,10 @@
                         </div>
                         <div class="modal-footer">
                             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-                                <i class="fa fa-close me-1"></i> Close
+                                <i class="fa fa-close me-1"></i> {{ __('common.close') }}
                             </button>
                             <button type="submit" class="btn btn-success">
-                                <i class="fa fa-save me-1"></i> Update Company
+                                <i class="fa fa-save me-1"></i> {{ __('company.update_company') }}
                             </button>
                         </div>
                     </form>

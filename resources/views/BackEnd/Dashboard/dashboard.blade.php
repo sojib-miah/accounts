@@ -1,6 +1,6 @@
 @extends('BackEnd.Layouts.layout')
 
-@section('title', 'Dashboard')
+@section('title', __('dashboard.title'))
 
 @section('content')
 
@@ -34,49 +34,43 @@
                         {{-- TITLE --}}
                         <h4 class="fw-bold mb-3" id="packageRestrictionModalLabel">
                             @if ($packageStatus === 'Expired')
-                                Your Package Has Expired
+                                {{ __('dashboard.Your_package_expire') }}
                             @elseif($packageStatus === 'Cancelled')
-                                Your Package Has Been Cancelled
+                                {{ __('dashboard.your_package_cancelled') }}
                             @else
-                                No Active Package
+                                {{ __('dashboard.no_active_package') }}
                             @endif
                         </h4>
                         {{-- MESSAGE --}}
                         <p class="text-muted mb-4">
                             @if ($packageStatus === 'Expired')
-                                Your package has expired.
-                                Please purchase or upgrade your package
-                                to continue using the system.
+                                {{ __('dashboard.your_package_has_expire') }}
                             @elseif($packageStatus === 'Cancelled')
-                                Your package has been cancelled.
-                                Please purchase a new package to continue
-                                using the system.
+                                {{ __('dashboard.your_package_has_cancelled') }}
                             @else
-                                You currently do not have an active package.
-                                Please purchase a package to continue
-                                using the system.
+                                {{ __('dashboard.your_package_no_active') }}
                             @endif
                         </p>
                         {{-- STATUS --}}
                         <div class="mb-4">
                             @if ($packageStatus === 'Expired')
                                 <span class="badge bg-danger px-3 py-2">
-                                    Package Expired
+                                    {{ __('dashboard.package_expired') }}
                                 </span>
                             @elseif($packageStatus === 'Cancelled')
                                 <span class="badge bg-secondary px-3 py-2">
-                                    Package Cancelled
+                                    {{ __('dashboard.package_cancelled') }}
                                 </span>
                             @else
                                 <span class="badge bg-warning text-dark px-3 py-2">
-                                    No Active Package
+                                    {{ __('dashboard.no_active_package') }}
                                 </span>
                             @endif
                         </div>
                         {{-- BUTTON --}}
                         <a href="{{ route('upgrade.index') }}" class="btn btn-primary px-4 py-2">
                             <i class="fa fa-arrow-up-circle me-1"></i>
-                            Buy / Upgrade Package
+                            {{ __('dashboard.upgrade_package') }}
                         </a>
                     </div>
                 </div>
@@ -155,10 +149,10 @@
                             </div>
                             <div>
                                 <h3 class="fw-bold mb-1">
-                                    Financial Dashboard
+                                    {{ __('dashboard.financial_dashboard') }}
                                 </h3>
                                 <p class="text-muted mb-0">
-                                    Sales, Purchase, Cash Flow & Account Overview
+                                    {{ __('dashboard.sales_purchase') }}
                                 </p>
                             </div>
                         </div>
@@ -169,7 +163,7 @@
                                 <div class="package-box">
                                     <div>
                                         <small class="text-muted d-block">
-                                            Package
+                                            {{ __('dashboard.package') }}
                                         </small>
                                         <strong>
                                             {{ $package?->package?->name ?? 'No Package' }}
@@ -185,22 +179,22 @@
                                     </div>
                                     @if ($package?->status === 'Active')
                                         <span class="badge bg-success">
-                                            Active
+                                            {{ __('dashboard.active') }}
                                         </span>
                                     @elseif($package?->status === 'Expired')
                                         <span class="badge bg-danger">
-                                            Expired
+                                            {{ __('dashboard.expired') }}
                                         </span>
                                     @else
                                         <span class="badge bg-secondary">
-                                            {{ $package?->status ?? 'Inactive' }}
+                                            {{ $package?->status ?? __('dashboard.inactive') }}
                                         </span>
                                     @endif
                                 </div>
                             @endif
                             <a href="{{ route('dashboard.pdf') }}" target="_blank" class="btn btn-danger btn-sm">
                                 <i class="fa fa-file-pdf me-1"></i>
-                                PDF
+                                {{ __('dashboard.pdf') }}
                             </a>
                             <a href="{{ url()->current() }}" class="btn btn-primary">
                                 <i class="fa fa-refresh"></i>
@@ -214,7 +208,7 @@
             <div class="section-title mb-3">
                 <div>
                     <h5 class="fw-bold mb-0">
-                        Today's Overview
+                        {{ __('dashboard.todays_overview') }}
                     </h5>
                     <small class="text-muted">
                         {{ now()->format('d F Y') }}
@@ -230,7 +224,7 @@
                         <div class="stat-content">
                             <div>
                                 <span class="stat-title">
-                                    Today's Sales
+                                    {{ __('dashboard.todays_sales') }}
                                 </span>
                                 <h3>
                                     ৳ {{ number_format($todaySales, 2) }}
@@ -249,7 +243,7 @@
                         <div class="stat-content">
                             <div>
                                 <span class="stat-title">
-                                    Today's Purchase
+                                    {{ __('dashboard.todays_purchase') }}
                                 </span>
                                 <h3>
                                     ৳ {{ number_format($todayPurchases, 2) }}
@@ -268,7 +262,7 @@
                         <div class="stat-content">
                             <div>
                                 <span class="stat-title">
-                                    Today's Received
+                                    {{ __('dashboard.todays_received') }}
                                 </span>
                                 <h3>
                                     ৳ {{ number_format($todayReceived, 2) }}
@@ -287,7 +281,7 @@
                         <div class="stat-content">
                             <div>
                                 <span class="stat-title">
-                                    Today's Paid
+                                    {{ __('dashboard.todays_paid') }}
                                 </span>
                                 <h3>
                                     ৳ {{ number_format($todayPaid, 2) }}
@@ -306,7 +300,7 @@
                         <div class="stat-content">
                             <div>
                                 <span class="stat-title">
-                                    Today's Expense
+                                    {{ __('dashboard.todays_expense') }}
                                 </span>
                                 <h3>
                                     ৳ {{ number_format($todayExpenses, 2) }}
@@ -325,7 +319,7 @@
                         <div class="stat-content">
                             <div>
                                 <span class="stat-title">
-                                    Today's Profit
+                                    {{ __('dashboard.todays_profit') }}
                                 </span>
                                 <h3>
                                     ৳ {{ number_format($todayProfit, 2) }}
@@ -344,7 +338,7 @@
                         <div class="stat-content">
                             <div>
                                 <span class="stat-title">
-                                    Receivable
+                                    {{ __('dashboard.receivable') }}
                                 </span>
                                 <h3>
                                     ৳ {{ number_format($receivable, 2) }}
@@ -363,7 +357,7 @@
                         <div class="stat-content">
                             <div>
                                 <span class="stat-title">
-                                    Payable
+                                    {{ __('dashboard.payable') }}
                                 </span>
                                 <h3>
                                     ৳ {{ number_format($payable, 2) }}
@@ -381,10 +375,10 @@
             <div class="section-title mt-5 mb-3">
                 <div>
                     <h5 class="fw-bold mb-0">
-                        Business Overview
+                        {{ __('dashboard.business_overview') }}
                     </h5>
                     <small class="text-muted">
-                        Current system statistics
+                        {{ __('dashboard.current_view') }}
                     </small>
                 </div>
             </div>
@@ -394,7 +388,7 @@
                     <div class="small-stat customer-stat shadow-lg">
                         <div class="d-flex justify-content-between align-items-center">
                             <div>
-                                <span>Customers</span>
+                                <span>{{ __('common.customers') }}</span>
                                 <h4>{{ number_format($customers) }}</h4>
                             </div>
                             <div class="small-stat-icon">
@@ -409,7 +403,7 @@
                     <div class="small-stat supplier-stat shadow-lg">
                         <div class="d-flex justify-content-between align-items-center">
                             <div>
-                                <span>Suppliers</span>
+                                <span>{{ __('common.suppliers') }}</span>
                                 <h4>{{ number_format($suppliers) }}</h4>
                             </div>
                             <div class="small-stat-icon">
@@ -424,7 +418,7 @@
                     <div class="small-stat branch-stat shadow-lg">
                         <div class="d-flex justify-content-between align-items-center">
                             <div>
-                                <span>Branches</span>
+                                <span>{{ __('common.branches') }}</span>
                                 <h4>{{ number_format($branches) }}</h4>
                             </div>
                             <div class="small-stat-icon">
@@ -439,7 +433,7 @@
                     <div class="small-stat account-stat shadow-lg">
                         <div class="d-flex justify-content-between align-items-center">
                             <div>
-                                <span>Accounts</span>
+                                <span>{{ __('dashboard.accounts') }}</span>
                                 <h4>{{ number_format($accounts->count()) }}</h4>
                             </div>
                             <div class="small-stat-icon">
@@ -454,10 +448,10 @@
             <div class="section-title mt-5 mb-3">
                 <div>
                     <h5 class="fw-bold mb-0">
-                        Account Summary
+                        {{ __('dashboard.account_summary') }}
                     </h5>
                     <small class="text-muted">
-                        All active account balances
+                        {{ __('dashboard.all_active') }}
                     </small>
                 </div>
             </div>
@@ -468,7 +462,7 @@
                         <div class="d-flex justify-content-between align-items-center">
                             <div>
                                 <span>
-                                    Total Account Balance
+                                    {{ __('dashboard.total_account') }}
                                 </span>
                                 <h4>
                                     ৳ {{ number_format($totalAccountBalance, 2) }}
@@ -486,7 +480,7 @@
                         <div class="d-flex justify-content-between align-items-center">
                             <div>
                                 <span>
-                                    Today's Credit
+                                    {{ __('dashboard.todays_credit') }}
                                 </span>
                                 <h4>
                                     ৳ {{ number_format($todayAccountCredit, 2) }}
@@ -504,7 +498,7 @@
                         <div class="d-flex justify-content-between align-items-center">
                             <div>
                                 <span>
-                                    Today's Debit
+                                    {{ __('dashboard.todays_debit') }}
                                 </span>
                                 <h4>
                                     ৳ {{ number_format($todayAccountDebit, 2) }}
@@ -522,7 +516,7 @@
                         <div class="d-flex justify-content-between align-items-center">
                             <div>
                                 <span>
-                                    Total Stock Value
+                                    {{ __('dashboard.total_stock') }}
                                 </span>
 
                                 <h4>
@@ -542,7 +536,7 @@
             <div class="section-title mt-5 mb-3">
                 <div>
                     <h5 class="fw-bold mb-0">
-                        Sales, Purchase, Expense & Direct Income
+                        {{ __('dashboard.sales_purchase_two') }}
                     </h5>
                 </div>
             </div>
@@ -554,14 +548,14 @@
                         <div>
                             <h5 class="fw-bold mb-0">
                                 <i class="fa fa-chart-line text-primary me-2"></i>
-                                Sales, Purchase, Expense & Direct Income
+                                {{ __('dashboard.sales_purchase_two') }}
                             </h5>
                             <small class="text-muted">
-                                Monthly comparison for the last 12 months
+                                {{ __('dashboard.monthly_comparison') }}
                             </small>
                         </div>
                         <span class="badge bg-light text-primary border">
-                            12 Months
+                            {{ __('dashboard.12_month') }}
                         </span>
                     </div>
                 </div>
@@ -581,10 +575,10 @@
                             <div class="d-flex justify-content-between">
                                 <h5 class="fw-bold mb-0">
                                     <i class="fa fa-users text-success me-2"></i>
-                                    Top Customers
+                                    {{ __('dashboard.top_customers') }}
                                 </h5>
                                 <span class="badge bg-success">
-                                    Top 10
+                                    {{ __('dashboard.top_10') }}
                                 </span>
                             </div>
                         </div>
@@ -609,7 +603,7 @@
                                 </div>
                             @empty
                                 <div class="text-center text-muted py-4">
-                                    No Customer Found
+                                    {{ __('dashboard.no_customer') }}
                                 </div>
                             @endforelse
                         </div>
@@ -622,10 +616,10 @@
                             <div class="d-flex justify-content-between">
                                 <h5 class="fw-bold mb-0">
                                     <i class="fa fa-truck text-danger me-2"></i>
-                                    Top Suppliers
+                                    {{ __('dashboard.top_suppliers') }}
                                 </h5>
                                 <span class="badge bg-danger">
-                                    Top 10
+                                    {{ __('dashboard.top_10') }}
                                 </span>
                             </div>
                         </div>
@@ -650,7 +644,7 @@
                                 </div>
                             @empty
                                 <div class="text-center text-muted py-4">
-                                    No Supplier Found
+                                    {{ __('dashboard.no_supplier') }}
                                 </div>
                             @endforelse
                         </div>
@@ -662,29 +656,29 @@
             <div class="card dashboard-panel mt-4">
                 <div class="card-header">
                     <h5 class="fw-bold mb-0">
-                        Quick Actions
+                        {{ __('dashboard.quick_actions') }}
                     </h5>
                 </div>
                 <div class="card-body text-center py-4">
                     <a href="{{ route('sales.order.create') }}" class="btn btn-success m-1">
                         <i class="fa fa-plus-circle me-1"></i>
-                        New Sales
+                        {{ __('dashboard.new_sales') }}
                     </a>
                     <a href="{{ route('receipt.expense.create') }}" class="btn btn-danger m-1">
                         <i class="fa fa-minus-circle me-1"></i>
-                        New Expense
+                        {{ __('dashboard.new_expense') }}
                     </a>
                     <a href="{{ route('sales.order.index') }}" class="btn btn-primary m-1">
                         <i class="fa fa-list me-1"></i>
-                        Sales List
+                        {{ __('dashboard.sales_list') }}
                     </a>
                     <a href="{{ route('receipt.expense.index') }}" class="btn btn-warning m-1">
                         <i class="fa fa-list me-1"></i>
-                        Expense List
+                        {{ __('dashboard.expense_list') }}
                     </a>
                     <a href="{{ route('dashboard.pdf') }}" target="_blank" class="btn btn-dark m-1">
                         <i class="fa fa-file-pdf me-1"></i>
-                        Export PDF
+                        {{ __('dashboard.export_pdf') }}
                     </a>
                 </div>
             </div>

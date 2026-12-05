@@ -1,18 +1,18 @@
 @extends('BackEnd.Layouts.layout')
 
-@section('title', 'Manage Supplier List')
+@section('title', __('party.manage_supplier_list'))
 
 @section('content')
     <div class="p-5">
         <div class="card mt-3">
             <div class="card-header d-flex justify-content-between">
-                <h4><i class="fa-solid fa-list-ul me-2"></i> Supplier List</h4>
+                <h4><i class="fa-solid fa-list-ul me-2"></i> {{ __('party.supplier_list') }}</h4>
                 <div class="d-flex align-items-center gap-2">
                     <form action="{{ route('supplier.index') }}" method="GET"
                         class="d-flex justify-content-center align-items-center gap-2">
                         <div style="width: 200px;">
                             <select name="company_id" class="form-select select2 w-100">
-                                <option value="">Select Company</option>
+                                <option value="">{{ __('party.select_company') }}</option>
                                 @foreach ($companies as $company)
                                     <option value="{{ $company->id }}"
                                         {{ request('company_id') == $company->id ? 'selected' : '' }}>
@@ -23,16 +23,16 @@
                         </div>
                         <div>
                             <input type="search" name="search" value="{{ request('search') }}" class="form-control"
-                                placeholder="Search Customer...">
+                                placeholder="{{ __('party.search_supplier') }}">
                         </div>
                         <button type="submit" class="btn btn-primary">
                             <i class="fa fa-search me-1"></i>
-                            Search
+                            {{ __('common.search') }}
                         </button>
                         @if (request('search') || request('company_id'))
                             <a href="{{ route('supplier.index') }}" class="btn btn-secondary">
                                 <i class="fa-solid fa-rotate-left me-1"></i>
-                                Reset
+                                {{ __('common.reset') }}
                             </a>
                         @endif
                     </form>
@@ -40,7 +40,7 @@
                         <button type="button" class="btn btn-primary" data-bs-toggle="modal"
                             data-bs-target="#createSupplierModal">
                             <i class="fa fa-plus me-2"></i>
-                            Add Supplier
+                            {{ __('party.add_supplier') }}
                         </button>
                     @endcan
                 </div>
@@ -49,19 +49,19 @@
                 <table class="table table-bordered table-hover">
                     <thead>
                         <tr>
-                            <th>SN</th>
-                            <th>Supplier ID</th>
-                            <th>Company</th>
-                            <th>Supplier Company</th>
-                            <th>Name</th>
-                            <th>Designation</th>
-                            <th>Phone</th>
-                            <th>E-mail</th>
-                            <th>Address</th>
-                            <th>Created By</th>
-                            <th>Create Date</th>
-                            <th>Status</th>
-                            <th width="150">Action</th>
+                            <th>{{ __('common.sn') }}</th>
+                            <th>{{ __('party.supplier_id') }}</th>
+                            <th>{{ __('party.company') }}</th>
+                            <th>{{ __('party.supplier_company') }}</th>
+                            <th>{{ __('common.name') }}</th>
+                            <th>{{ __('party.designation') }}</th>
+                            <th>{{ __('common.phone') }}</th>
+                            <th>{{ __('common.email') }}</th>
+                            <th>{{ __('common.address') }}</th>
+                            <th>{{ __('party.created_by') }}</th>
+                            <th>{{ __('party.create_date') }}</th>
+                            <th>{{ __('common.status') }}</th>
+                            <th width="150">{{ __('common.action') }}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -89,7 +89,7 @@
                                                 @can('supplier-edit')
                                                     <button type="button" class="dropdown-item" data-bs-toggle="modal"
                                                         data-bs-target="#editSupplierModal{{ $supplier->id }}">
-                                                        <i class="fa fa-edit"></i> Edit
+                                                        <i class="fa fa-edit"></i> {{ __('common.edit') }}
                                                     </button>
                                                 @endcan
                                             </li>
@@ -102,7 +102,7 @@
                                                         @method('DELETE')
 
                                                         <button type="submit" class="dropdown-item text-danger">
-                                                            <i class="fa fa-trash me-1"></i> Delete
+                                                            <i class="fa fa-trash me-1"></i> {{ __('common.delete') }}
                                                         </button>
                                                     </form>
                                                 @endcan
@@ -113,7 +113,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="13" class="text-center">No Supplier Found</td>
+                                <td colspan="13" class="text-center">{{ __('party.no_supplier_found') }}</td>
                             </tr>
                         @endforelse
                     </tbody>

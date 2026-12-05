@@ -1,20 +1,20 @@
 @extends('BackEnd.Layouts.layout')
 
-@section('title', 'Manage customer companies')
+@section('title', __('party.customer_company_list'))
 
 @section('content')
     <div class="p-5 mt-5">
         {{-- HEADER --}}
         <div class="d-flex justify-content-between align-items-center mb-3">
             <div>
-                <h4 class="mb-0"><i class="fa-solid fa-list-ul me-2"></i> Customer Company List</h4>
-                <small class="text-muted">Manage customer companies</small>
+                <h4 class="mb-0"><i class="fa-solid fa-list-ul me-2"></i> {{ __('party.customer_company_list') }}</h4>
+                <small class="text-muted">{{ __('party.manage_customer_companies') }}</small>
             </div>
             <div class="d-flex gap-3 align-items-center">
                 <form action="{{ route('customer-company.index') }}" method="GET" class="d-flex gap-2">
                     <div style="width: 200px;">
                         <select name="company_id" class="form-select select2 w-100">
-                            <option value="">Select Company</option>
+                            <option value="">{{ __('party.select_company') }}</option>
                             @foreach ($companies as $company)
                                 <option value="{{ $company->id }}"
                                     {{ request('company_id') == $company->id ? 'selected' : '' }}>
@@ -25,22 +25,22 @@
                     </div>
                     <div>
                         <input type="search" name="search" value="{{ request('search') }}" class="form-control"
-                            placeholder="Search Customer...">
+                            placeholder="{{ __('party.search_customer') }}">
                     </div>
                     <button type="submit" class="btn btn-primary">
                         <i class="fa fa-search me-1"></i>
-                        Search
+                        {{ __('common.search') }}
                     </button>
                     @if (request('search') || request('company_id'))
                         <a href="{{ route('customer-company.index') }}" class="btn btn-secondary">
                             <i class="fa fa-refresh me-1"></i>
-                            Reset
+                            {{ __('common.reset') }}
                         </a>
                     @endif
                 </form>
                 <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addCustomerModal">
                     <i class="fa fa-plus me-1"></i>
-                    Add Customer Company
+                    {{ __('party.add_customer_company') }}
                 </button>
             </div>
         </div>
@@ -51,14 +51,14 @@
                     <table class="table table-bordered table-hover align-middle" id="customerCompanyTable">
                         <thead>
                             <tr>
-                                <th width="60">SN</th>
-                                <th>Company</th>
-                                <th>Customer Company</th>
-                                <th>Email</th>
-                                <th>Phone</th>
-                                <th>Address</th>
-                                <th width="100">Status</th>
-                                <th width="130">Action</th>
+                                <th width="60">{{ __('common.sn') }}</th>
+                                <th>{{ __('party.company') }}</th>
+                                <th>{{ __('party.customer_company') }}</th>
+                                <th>{{ __('common.email') }}</th>
+                                <th>{{ __('common.phone') }}</th>
+                                <th>{{ __('common.address') }}</th>
+                                <th width="100">{{ __('common.status') }}</th>
+                                <th width="130">{{ __('common.action') }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -73,11 +73,11 @@
                                     <td>
                                         @if ($company->status === 'Customer')
                                             <span class="badge bg-success">
-                                                Customer
+                                                {{ __('party.customer') }}
                                             </span>
                                         @else
                                             <span class="badge bg-warning text-dark">
-                                                Supplier
+                                                {{ __('party.supplier') }}
                                             </span>
                                         @endif
                                     </td>
@@ -90,7 +90,7 @@
                                                 <li class="mb-2">
                                                     <button type="button" class="dropdown-item" data-bs-toggle="modal"
                                                         data-bs-target="#editCustomerModal{{ $company->id }}">
-                                                        <i class="fa fa-edit"></i> Edit
+                                                        <i class="fa fa-edit"></i> {{ __('common.edit') }}
                                                     </button>
                                                 </li>
                                                 <li>
@@ -100,7 +100,7 @@
                                                         @method('DELETE')
                                                         <button type="submit" class="dropdown-item text-danger"
                                                             onclick="return confirm('Are you sure you want to delete this company?')">
-                                                            <i class="fa fa-trash"></i> Delete
+                                                            <i class="fa fa-trash"></i> {{ __('common.delete') }}
                                                         </button>
                                                     </form>
                                                 </li>
@@ -111,7 +111,7 @@
                             @empty
                                 <tr>
                                     <td colspan="8" class="text-center text-muted py-4">
-                                        No Customer Company Found
+                                        {{ __('party.no_customer_company_found') }}
                                     </td>
                                 </tr>
                             @endforelse
@@ -133,40 +133,43 @@
                     @csrf
                     <div class="modal-header">
                         <h5 class="modal-title" id="addCustomerModalLabel">
-                            <i class="fa fa-plus me-2"></i> Add Customer Company
+                            <i class="fa fa-plus me-2"></i> {{ __('party.add_customer_company') }}
                         </h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
                     <div class="modal-body">
                         <div class="mb-3">
-                            <label class="form-label">Company Name <span class="text-danger">*</span></label>
+                            <label class="form-label">{{ __('party.company_name') }} <span
+                                    class="text-danger">*</span></label>
                             <input type="text" name="name" value="{{ old('name') }}"
                                 class="form-control @error('name', 'add') is-invalid @enderror"
-                                placeholder="Company Name..." required>
+                                placeholder="{{ __('party.enter_company_name') }}" required>
                             @error('name', 'add')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>
                         <div class="mb-3">
-                            <label class="form-label">Email</label>
+                            <label class="form-label">{{ __('common.email') }}</label>
                             <input type="email" name="email" value="{{ old('email') }}"
-                                class="form-control @error('email', 'add') is-invalid @enderror" placeholder="Email...">
+                                class="form-control @error('email', 'add') is-invalid @enderror"
+                                placeholder="{{ __('party.enter_email') }}">
                             @error('email', 'add')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>
                         <div class="mb-3">
-                            <label class="form-label">Phone</label>
+                            <label class="form-label">{{ __('common.phone') }}</label>
                             <input type="text" name="phone" value="{{ old('phone') }}"
-                                class="form-control @error('phone', 'add') is-invalid @enderror" placeholder="Phone...">
+                                class="form-control @error('phone', 'add') is-invalid @enderror"
+                                placeholder="{{ __('party.enter_phone_number') }}">
                             @error('phone', 'add')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>
                         <div class="mb-3">
-                            <label class="form-label">Address</label>
+                            <label class="form-label">{{ __('common.address') }}</label>
                             <textarea name="address" rows="3" class="form-control @error('address', 'add') is-invalid @enderror"
-                                placeholder="Address...">{{ old('address') }}</textarea>
+                                placeholder="{{ __('party.enter_address') }}">{{ old('address') }}</textarea>
                             @error('address', 'add')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
@@ -174,8 +177,9 @@
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><i
-                                class="fa-solid fa-xmark me-1"></i> Close</button>
-                        <button type="submit" class="btn btn-primary"><i class="fa fa-save me-1"></i> Save</button>
+                                class="fa-solid fa-xmark me-1"></i> {{ __('common.close') }}</button>
+                        <button type="submit" class="btn btn-primary"><i class="fa fa-save me-1"></i>
+                            {{ __('common.save') }}</button>
                     </div>
                 </form>
             </div>
@@ -192,44 +196,46 @@
                         @csrf
                         @method('PUT')
                         <div class="modal-header">
-                            <h5 class="modal-title"><i class="fa fa-edit me-2"></i> Edit Customer Company</h5>
+                            <h5 class="modal-title"><i class="fa fa-edit me-2"></i>
+                                {{ __('party.edit_customer_company') }}</h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                         </div>
                         <div class="modal-body">
                             <div class="mb-3">
-                                <label class="form-label">Company Name <span class="text-danger">*</span></label>
+                                <label class="form-label">{{ __('party.company_name') }} <span
+                                        class="text-danger">*</span></label>
                                 <input type="text" name="name"
                                     value="{{ session('edit_customer_id') == $company->id && $errors->getBag('edit')->any() ? old('name', $company->name) : $company->name }}"
                                     class="form-control @error('name', 'edit') is-invalid @enderror"
-                                    placeholder="Company Name..." required>
+                                    placeholder="{{ __('party.enter_company_name') }}" required>
                                 @error('name', 'edit')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
                             </div>
                             <div class="mb-3">
-                                <label class="form-label">Email</label>
+                                <label class="form-label">{{ __('common.email') }}</label>
                                 <input type="email" name="email"
                                     value="{{ session('edit_customer_id') == $company->id && $errors->getBag('edit')->any() ? old('email', $company->email) : $company->email }}"
                                     class="form-control @error('email', 'edit') is-invalid @enderror"
-                                    placeholder="Email...">
+                                    placeholder="{{ __('party.enter_email') }}">
                                 @error('email', 'edit')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
                             </div>
                             <div class="mb-3">
-                                <label class="form-label">Phone</label>
+                                <label class="form-label">{{ __('common.phone') }}</label>
                                 <input type="text" name="phone"
                                     value="{{ session('edit_customer_id') == $company->id && $errors->getBag('edit')->any() ? old('phone', $company->phone) : $company->phone }}"
                                     class="form-control @error('phone', 'edit') is-invalid @enderror"
-                                    placeholder="Phone...">
+                                    placeholder="{{ __('party.enter_phone_number') }}">
                                 @error('phone', 'edit')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
                             </div>
                             <div class="mb-3">
-                                <label class="form-label">Address</label>
+                                <label class="form-label">{{ __('common.address') }}</label>
                                 <textarea name="address" rows="3" class="form-control @error('address', 'edit') is-invalid @enderror"
-                                    placeholder="Address...">{{ session('edit_customer_id') == $company->id && $errors->getBag('edit')->any() ? old('address', $company->address) : $company->address }}</textarea>
+                                    placeholder="{{ __('party.enter_address') }}">{{ session('edit_customer_id') == $company->id && $errors->getBag('edit')->any() ? old('address', $company->address) : $company->address }}</textarea>
                                 @error('address', 'edit')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
@@ -237,9 +243,9 @@
                         </div>
                         <div class="modal-footer">
                             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><i
-                                    class="fa-solid fa-xmark me-1"></i> Close</button>
+                                    class="fa-solid fa-xmark me-1"></i> {{ __('common.close') }}</button>
                             <button type="submit" class="btn btn-primary"><i class="fa fa-save me-1"></i>
-                                Update</button>
+                                {{ __('common.update') }}</button>
                         </div>
                     </form>
                 </div>
