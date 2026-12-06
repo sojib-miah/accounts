@@ -68,6 +68,7 @@ Route::prefix('admin')->middleware('auth')->group(function () {
     Route::get('/activity-logs', [ActivityLogController::class, 'index'])->name('admin.activity-log.index');
 });
 
+
 // language route 
 Route::post('/language/{locale}', function ($locale) {
     if (!in_array($locale, ['en', 'bn'], true)) {
