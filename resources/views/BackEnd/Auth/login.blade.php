@@ -1,156 +1,86 @@
-<!DOCTYPE html>
-<html lang="en">
+@extends('BackEnd.Auth.layout')
 
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>{{ __('common.login_page') }}</title>
+@section('title', __('common.login_page'))
 
-        <link rel="icon" type="image/x-icon"
-            href="{{ optional(setting())->favaicon ? asset('uploads/settings/' . setting()->favaicon) : asset('default-favicon.png') }}" />
-        <!-- Tailwind CSS -->
-        <script src="https://cdn.tailwindcss.com"></script>
-        <!-- Font Awesome -->
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+@section('content')
+    <div class="text-center mb-4">
+        <div class="mb-4">
+            <img src="{{ optional(setting())->logo ? asset('uploads/settings/' . setting()->logo) : asset('uploads/logo.png') }}"
+                alt="{{ config('app.name') }}" class="auth-logo mx-auto">
+        </div>
+        <h1 class="h3 fw-bold mb-2">{{ __('common.welocome_back') }}</h1>
+        <p class="text-body-secondary mb-0">{{ __('common.sign_in') }}</p>
+    </div>
 
-        <style>
-            input:-webkit-autofill,
-            input:-webkit-autofill:hover,
-            input:-webkit-autofill:focus,
-            input:-webkit-autofill:active {
-                -webkit-box-shadow: 0 0 0 1000px transparent inset !important;
-                -webkit-text-fill-color: white !important;
-                transition: background-color 9999s ease-in-out 0s;
-            }
-        </style>
-    </head>
+    @if (session('error'))
+        <div class="alert alert-danger" role="alert">{{ session('error') }}</div>
+    @endif
 
-    <body>
-        <main class="relative flex min-h-screen items-center justify-center bg-cover bg-center"
-            style="background-image: url('{{ asset('assets/img/bg.jpg') }}');">
-            <div class="absolute inset-0 bg-black/50 backdrop-blur-sm"></div>
-            <div class="relative z-10 w-full max-w-md px-5">
-                <div class="rounded-3xl border border-white/30 bg-white/5 p-8 shadow-2xl backdrop-blur-xl">
-                    <div class="mb-8 flex justify-center">
-                        <div class="rounded-2xl bg-white px-3 py-2 shadow-lg">
-                            @if (optional(setting())->logo)
-                                <img src="{{ optional(setting())->logo ? asset('uploads/settings/' . setting()->logo) : '' }}"
-                                    alt="COMITS" class="h-auto w-44 object-contain">
-                            @else
-                                <img src="{{ asset('uploads/logo.png') }}" class="h-auto w-44 object-contain"
-                                    alt="COMITS">
-                            @endif
-                        </div>
-                    </div>
-                    <div class="text-center">
-                        <h2 class="text-3xl font-bold text-white">
-                            {{ __('common.welocome_back') }}
-                        </h2>
-                        <p class="mt-2 text-white/70">
-                            {{ __('common.sign_in') }}
-                        </p>
-                    </div>
-                    <form id="formAuthentication" class="mb-6" method="POST"
-                        action="{{ route('admin.login.submit') }}">
+    @if (session('success'))
+        <div class="alert alert-success" role="alert">{{ session('success') }}</div>
+    @endif
 
-                        @if (session('error'))
-                            <div class="my-2 rounded-lg bg-red-100 border border-red-400 text-red-700 px-4 py-3">
-                                {{ session('error') }}
-                            </div>
-                        @endif
-
-                        @if (session('success'))
-                            <div class="my-2 rounded-lg bg-green-100 border border-green-400 text-green-700 px-4 py-3">
-                                {{ session('success') }}
-                            </div>
-                        @endif
-
-                        @csrf
-                        <div class="mt-8">
-                            <label class="text-sm text-white">
-                                {{ __('common.email_username') }}
-                            </label>
-                            <div
-                                class="mt-2 flex items-center rounded-xl border border-white/20 bg-white/10 backdrop-blur-md">
-                                <div class="flex h-12 w-12 items-center justify-center text-white">
-                                    <i class="fa-solid fa-user"></i>
-                                </div>
-                                <input id="mobile" type="text" name="login" value="{{ old('login') }}"
-                                    placeholder="{{ __('common.enter_email_username') }}"
-                                    class="flex-1 bg-transparent text-white placeholder:text-gray-300 outline-none">
-                            </div>
-                            @error('login')
-                                <div class="text-red-500 text-sm mt-2">{{ $message }}</div>
-                            @enderror
-                        </div>
-                        <div class="mt-5">
-                            <label class="text-sm text-white">
-                                {{ __('common.password') }}
-                            </label>
-                            <div
-                                class="mt-2 flex items-center rounded-xl border border-white/20 bg-white/10 backdrop-blur-md">
-                                <div class="flex h-12 w-12 items-center justify-center text-white">
-                                    <i class="fa-solid fa-lock"></i>
-                                </div>
-                                <input id="password" type="password" placeholder="{{ __('common.enter_password') }}"
-                                    name="password"
-                                    class="flex-1 bg-transparent text-white placeholder:text-gray-300 outline-none">
-                                <button type="button" id="togglePassword"
-                                    class="flex h-12 w-12 items-center justify-center text-white">
-                                    <i class="fa-solid fa-eye"></i>
-                                </button>
-                            </div>
-                            @error('password')
-                                <div class="text-red-500 text-sm mt-2">{{ $message }}</div>
-                            @enderror
-                        </div>
-                        <div class="mt-6 flex items-center justify-between">
-                            <label class="flex items-center gap-2 text-sm text-white">
-                                <input type="checkbox" name="remember">
-                                {{ __('common.remember_me') }}
-                            </label>
-                            <a href="{{ route('admin.password.request') }}"
-                                class="text-cyan-300 transition hover:text-cyan-200">
-                                {{ __('common.forgot_password') }}
-                            </a>
-                        </div>
-                        <!-- Button -->
-                        <button type="submit" id="loginBtn"
-                            class="mt-8 w-full rounded-xl bg-cyan-500 py-3 text-lg font-semibold text-white transition duration-300 hover:scale-[1.02]">
-                            {{ __('common.login') }}
-                        </button>
-                    </form>
-                    <p class="mt-6 text-center text-white/80">
-                        {{ __('common.dont_account') }}
-                        <a href="{{ route('admin.register') }}"
-                            class="font-semibold text-cyan-300 hover:text-cyan-200">
-                            {{ __('common.register') }}
-                        </a>
-                    </p>
-                </div>
+    <form id="formAuthentication" method="POST" action="{{ route('admin.login.submit') }}">
+        @csrf
+        <div class="mb-3">
+            <label for="mobile" class="form-label">{{ __('common.email_username') }}</label>
+            <div class="input-group auth-input-group has-validation">
+                <span class="input-group-text"><i class="fa-solid fa-user"></i></span>
+                <input id="mobile" type="text" name="login" value="{{ old('login') }}"
+                    placeholder="{{ __('common.enter_email_username') }}"
+                    class="form-control @error('login') is-invalid @enderror" autocomplete="username" required>
+                @error('login')
+                    <div class="invalid-feedback">{{ $message }}</div>
+                @enderror
             </div>
-        </main>
+        </div>
 
-        <script>
-            const togglePassword = document.querySelector('#togglePassword');
-            const password = document.querySelector('#password');
-            const icon = togglePassword.querySelector('i');
+        <div class="mb-3">
+            <label for="password" class="form-label">{{ __('common.password') }}</label>
+            <div class="input-group auth-input-group has-validation">
+                <span class="input-group-text"><i class="fa-solid fa-lock"></i></span>
+                <input id="password" type="password" name="password"
+                    placeholder="{{ __('common.enter_password') }}"
+                    class="form-control @error('password') is-invalid @enderror" autocomplete="current-password" required>
+                <button type="button" id="togglePassword" class="btn btn-outline-secondary" aria-label="Toggle password visibility">
+                    <i class="fa-solid fa-eye"></i>
+                </button>
+                @error('password')
+                    <div class="invalid-feedback">{{ $message }}</div>
+                @enderror
+            </div>
+        </div>
 
-            togglePassword.addEventListener('click', function() {
-                // toggle type attribute
-                const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
-                password.setAttribute('type', type);
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+            <div class="form-check">
+                <input type="checkbox" name="remember" id="remember" class="form-check-input">
+                <label for="remember" class="form-check-label">{{ __('common.remember_me') }}</label>
+            </div>
+            <a href="{{ route('admin.password.request') }}" class="link-info">{{ __('common.forgot_password') }}</a>
+        </div>
 
-                // toggle icon
-                if (type === 'text') {
-                    icon.classList.remove('fa-eye');
-                    icon.classList.add('fa-eye-slash');
-                } else {
-                    icon.classList.remove('fa-eye-slash');
-                    icon.classList.add('fa-eye');
-                }
-            });
-        </script>
-    </body>
+        <button type="submit" id="loginBtn" class="btn btn-primary auth-submit w-100 py-2 fw-semibold">
+            {{ __('common.login') }}
+        </button>
+    </form>
 
-</html>
+    <p class="text-center text-body-secondary mt-4 mb-0">
+        {{ __('common.dont_account') }}
+        <a href="{{ route('admin.register') }}" class="fw-semibold">{{ __('common.register') }}</a>
+    </p>
+@endsection
+
+@push('scripts')
+    <script>
+        const togglePassword = document.querySelector('#togglePassword');
+        const password = document.querySelector('#password');
+        const passwordIcon = togglePassword?.querySelector('i');
+
+        togglePassword?.addEventListener('click', function() {
+            const isPassword = password.getAttribute('type') === 'password';
+            password.setAttribute('type', isPassword ? 'text' : 'password');
+            passwordIcon.classList.toggle('fa-eye', !isPassword);
+            passwordIcon.classList.toggle('fa-eye-slash', isPassword);
+        });
+    </script>
+@endpush

@@ -1,6 +1,6 @@
 @extends('BackEnd.Layouts.layout')
 
-@section('title', 'User Management')
+@section('title', __('common.user_management'))
 
 @section('content')
     <div class="p-5">
@@ -11,11 +11,11 @@
                         <div class="card-body">
                             <div class="d-flex align-items-start justify-content-between">
                                 <div class="content-left">
-                                    <span class="text-heading">Session</span>
+                                    <span class="text-heading">{{ __('common.session') }}</span>
                                     <div class="d-flex align-items-center my-1">
                                         <h4 class="mb-0 me-2">{{ $users->count() }}</h4>
                                     </div>
-                                    <small class="mb-0">Total Users</small>
+                                    <small class="mb-0">{{ __('common.total_users') }}</small>
                                 </div>
                                 <div class="avatar">
                                     <span class="avatar-initial rounded bg-label-primary">
@@ -31,11 +31,11 @@
                         <div class="card-body">
                             <div class="d-flex align-items-start justify-content-between">
                                 <div class="content-left">
-                                    <span class="text-heading">Active Users</span>
+                                    <span class="text-heading">{{ __('common.active_users') }}</span>
                                     <div class="d-flex align-items-center my-1">
                                         <h4 class="mb-0 me-2">{{ $users->where('status', 1)->count() }}</h4>
                                     </div>
-                                    <small class="mb-0">Last week analytics</small>
+                                    <small class="mb-0">{{ __('common.last_week_analytics') }}</small>
                                 </div>
                                 <div class="avatar">
                                     <span class="avatar-initial rounded bg-label-success">
@@ -51,13 +51,13 @@
             <div class="card">
                 <div class="card-header border-bottom">
                     <div class="d-flex justify-content-between align-items-center">
-                        <h4 class="mb-0"><i class="fa-solid fa-list-ul me-2"></i> All Users List</h4>
+                        <h4 class="mb-0"><i class="fa-solid fa-list-ul me-2"></i> {{ __('common.all_users_list') }}</h4>
                         <div class="d-flex align-items-center gap-2">
                             <form action="{{ route('users.index') }}" method="GET"
                                 class="d-flex justify-content-center align-items-center gap-2">
                                 <div style="width: 200px;">
                                     <select name="company_id" class="form-select select2 w-100">
-                                        <option value="">Select Company</option>
+                                        <option value="">{{ __('common.select_company') }}</option>
                                         @foreach ($companies as $company)
                                             <option value="{{ $company->id }}"
                                                 {{ request('company_id') == $company->id ? 'selected' : '' }}>
@@ -68,21 +68,21 @@
                                 </div>
                                 <div>
                                     <input type="search" name="search" value="{{ request('search') }}"
-                                        class="form-control" placeholder="Search Users">
+                                        class="form-control" placeholder="{{ __('common.search_users') }}">
                                 </div>
                                 <button type="submit" class="btn btn-primary">
                                     <i class="fa fa-search me-1"></i>
-                                    Search
+                                    {{ __('common.search') }}
                                 </button>
                                 @if (request('search') || request('company_id'))
                                     <a href="{{ route('users.index') }}" class="btn btn-secondary">
-                                        <i class="fa-solid fa-rotate-left me-1"></i> Reset
+                                        <i class="fa-solid fa-rotate-left me-1"></i> {{ __('common.reset') }}
                                     </a>
                                 @endif
                             </form>
                             @can('user-create')
                                 <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addUserModal">
-                                    <i class="fa fa-plus me-2"></i> Add User
+                                    <i class="fa fa-plus me-2"></i> {{ __('common.add_user') }}
                                 </button>
                             @endcan
                         </div>
@@ -97,16 +97,16 @@
                     <table class="table table-bordered">
                         <thead>
                             <tr>
-                                <th>SN</th>
-                                <th>ID</th>
-                                <th>Company Name</th>
-                                <th>User Name</th>
-                                <th>Phone No</th>
-                                <th>Email</th>
-                                <th>Role</th>
-                                <th>Package</th>
-                                <th>Created</th>
-                                <th width="180">Action</th>
+                                <th>{{ __('common.sn') }}</th>
+                                <th>{{ __('common.id') }}</th>
+                                <th>{{ __('common.company_name') }}</th>
+                                <th>{{ __('common.user_name') }}</th>
+                                <th>{{ __('company.phone_no') }}</th>
+                                <th>{{ __('common.email') }}</th>
+                                <th>{{ __('common.role') }}</th>
+                                <th>{{ __('common.package') }}</th>
+                                <th>{{ __('common.created') }}</th>
+                                <th width="180">{{ __('common.action') }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -142,7 +142,7 @@
                                             </span>
                                         @else
                                             <span class="badge bg-danger">
-                                                No Package
+                                                {{ __('common.no_package') }}
                                             </span>
                                         @endif
                                     </td>
@@ -158,7 +158,7 @@
                                                         @can('user-edit')
                                                             <button class="dropdown-item" data-bs-toggle="modal"
                                                                 data-bs-target="#editUser{{ $user->id }}">
-                                                                <i class="fa fa-edit"></i> Edit
+                                                                <i class="fa fa-edit"></i> {{ __('common.edit') }}
                                                             </button>
                                                         @endcan
                                                     </li>
@@ -169,8 +169,8 @@
                                                                 @csrf
                                                                 @method('DELETE')
                                                                 <button type="submit" class="dropdown-item text-danger"
-                                                                    onclick="return confirm('Are you sure you want to delete this user?')">
-                                                                    <i class="fa fa-trash"></i> Delete
+                                                                    onclick="return confirm(@json(__('messages.are_you_sure_delete_user')))">
+                                                                    <i class="fa fa-trash"></i> {{ __('common.delete') }}
                                                                 </button>
                                                             </form>
                                                         @endcan
@@ -199,13 +199,13 @@
                     <button type="button" class="btn-close btn-pinned" data-bs-dismiss="modal">
                     </button>
                     <div class="text-center mb-4">
-                        <h3>Add New User</h3>
+                        <h3>{{ __('common.add_new_user') }}</h3>
                     </div>
                     <form action="{{ route('users.store') }}" method="POST">
                         @csrf
                         <div class="row mb-4">
                             <div class="col-md-6 mb-4">
-                                <label class="form-label">User Name</label>
+                                <label class="form-label">{{ __('common.user_name') }}</label>
                                 <input type="text" name="name" class="form-control" value="{{ old('name') }}"
                                     required>
                                 @error('name', 'add')
@@ -213,7 +213,7 @@
                                 @enderror
                             </div>
                             <div class="col-md-6 mb-4">
-                                <label class="form-label">Company Name</label>
+                                <label class="form-label">{{ __('common.company_name') }}</label>
                                 <input type="text" name="company_name" class="form-control"
                                     value="{{ old('company_name') }}" required>
                                 @error('company_name', 'add')
@@ -221,7 +221,7 @@
                                 @enderror
                             </div>
                             <div class="col-md-6 mb-4">
-                                <label class="form-label">Branch Name</label>
+                                <label class="form-label">{{ __('common.branch_name') }}</label>
                                 <input type="text" name="branch_name" class="form-control"
                                     value="{{ old('branch_name') }}" required>
                                 @error('branch_name', 'add')
@@ -229,7 +229,7 @@
                                 @enderror
                             </div>
                             <div class="col-md-6 mb-4">
-                                <label class="form-label">User Email</label>
+                                <label class="form-label">{{ __('common.user_email') }}</label>
                                 <input type="email" name="email" class="form-control" required
                                     value="{{ old('email') }}">
                                 @error('email', 'add')
@@ -237,17 +237,17 @@
                                 @enderror
                             </div>
                             <div class="col-md-6 mb-4">
-                                <label class="form-label">Password</label>
+                                <label class="form-label">{{ __('common.password') }}</label>
                                 <input type="password" name="password" class="form-control" required>
                                 @error('password', 'add')
                                     <small class="text-danger">{{ $message }}</small>
                                 @enderror
                             </div>
                             <div class="col-md-6 mb-4">
-                                <label class="form-label">Role</label>
+                                <label class="form-label">{{ __('common.role') }}</label>
                                 <select name="role" class="form-select select2" required>
                                     <option value="">
-                                        Select Role
+                                        {{ __('common.select_role') }}
                                     </option>
                                     @foreach ($roles as $role)
                                         <option value="{{ $role->name }}">
@@ -260,9 +260,9 @@
                                 @enderror
                             </div>
                             <div class="col-md-6 mb-4">
-                                <label class="form-label">Package</label>
+                                <label class="form-label">{{ __('common.package') }}</label>
                                 <select name="package_id" class="form-select select2" required>
-                                    <option value="">Select Package</option>
+                                    <option value="">{{ __('common.select_package') }}</option>
                                     @foreach ($packages as $package)
                                         <option value="{{ $package->id }}">
                                             {{ $package->name }}
@@ -278,10 +278,10 @@
                         <hr>
                         <div class="text-end">
                             <button type="submit" class="btn btn-primary me-2">
-                                Create User
+                                {{ __('common.create_user') }}
                             </button>
                             <button type="button" class="btn btn-label-secondary" data-bs-dismiss="modal">
-                                Cancel
+                                {{ __('common.cancel') }}
                             </button>
                         </div>
                     </form>
@@ -300,14 +300,14 @@
                         @csrf
                         @method('PUT')
                         <div class="modal-header">
-                            <h5>Edit User</h5>
+                            <h5>{{ __('common.edit_user') }}</h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal">
                             </button>
                         </div>
                         <div class="modal-body">
                             <div class="row">
                                 <div class="mb-3 col-md-6">
-                                    <label>User Name</label>
+                                    <label>{{ __('common.user_name') }}</label>
                                     <input type="text" name="name" value="{{ $user->name }}"
                                         class="form-control">
                                     @error('name', 'edit')
@@ -315,7 +315,7 @@
                                     @enderror
                                 </div>
                                 <div class="col-md-6 mb-4">
-                                    <label class="form-label">Company Name</label>
+                                    <label class="form-label">{{ __('common.company_name') }}</label>
                                     <input type="text" name="company_name" class="form-control"
                                         value="{{ $user->company->name ?? '' }}" required>
                                     @error('company_name', 'add')
@@ -323,7 +323,7 @@
                                     @enderror
                                 </div>
                                 <div class="col-md-6 mb-4">
-                                    <label class="form-label">Branch Name</label>
+                                    <label class="form-label">{{ __('common.branch_name') }}</label>
                                     <input type="text" name="branch_name" class="form-control"
                                         value="{{ $user->branch->name ?? '' }}" required>
                                     @error('branch_name', 'add')
@@ -331,7 +331,7 @@
                                     @enderror
                                 </div>
                                 <div class="mb-3 col-md-6">
-                                    <label class="form-label">User Email</label>
+                                    <label class="form-label">{{ __('common.user_email') }}</label>
                                     <input type="email" name="email" value="{{ $user->email }}"
                                         class="form-control">
                                     @error('email', 'edit')
@@ -339,10 +339,10 @@
                                     @enderror
                                 </div>
                                 <div class="mb-3 col-md-6">
-                                    <label class="form-label">Role</label>
+                                    <label class="form-label">{{ __('common.role') }}</label>
                                     <select name="role" class="form-select select2">
                                         <option value="">
-                                            Select Role
+                                            {{ __('common.select_role') }}
                                         </option>
                                         @foreach ($roles as $role)
                                             <option value="{{ $role->name }}"
@@ -357,9 +357,9 @@
                                 </div>
 
                                 <div class="col-md-6 mb-4">
-                                    <label class="form-label">Package</label>
+                                    <label class="form-label">{{ __('common.package') }}</label>
                                     <select name="package_id" class="form-select select2" required>
-                                        <option value="">Select Package</option>
+                                        <option value="">{{ __('common.select_package') }}</option>
                                         @foreach ($packages as $package)
                                             <option value="{{ $package->id }}"
                                                 {{ optional($user->companyPackage)->package_id == $package->id ? 'selected' : '' }}>
@@ -377,7 +377,7 @@
                         <hr>
                         <div class="modal-footer">
                             <button type="submit" class="btn btn-primary">
-                                Update User
+                                {{ __('company.update_user') }}
                             </button>
                         </div>
                     </form>

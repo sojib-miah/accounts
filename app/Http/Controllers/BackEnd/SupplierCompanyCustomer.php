@@ -18,7 +18,7 @@ class SupplierCompanyCustomer extends Controller
         $customerCompanies = CustomerCompany::query()
             ->where('status', 'Supplier')
             ->when(
-                !$user->hasRole('Super-Admin'),
+                ! $user->hasRole('Super-Admin'),
                 function ($query) use ($user) {
                     $query->where('created_by', $user->id);
                 }
@@ -37,7 +37,7 @@ class SupplierCompanyCustomer extends Controller
             })->latest()->paginate(10)->withQueryString();
 
         $companies = Company::orderBy('name')
-            ->when(!$user->hasRole('Super-Admin'), function ($query) use ($user) {
+            ->when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
                 $query->where(function ($q) use ($user) {
                     $q->where('id', $user->company_id)->orWhere('created_by', $user->id);
                 });
@@ -58,7 +58,7 @@ class SupplierCompanyCustomer extends Controller
         ]);
 
         // package limit check
-        if (!Auth::user()->hasRole('Super-Admin')) {
+        if (! Auth::user()->hasRole('Super-Admin')) {
             $totalCompany = Company::where(function ($q) {
                 $q->where('created_by', Auth::id())
                     ->orWhere('id', Auth::user()->company_id);
@@ -79,7 +79,7 @@ class SupplierCompanyCustomer extends Controller
             'created_by' => Auth::id(),
         ]);
 
-        return redirect()->route('supplier-company.index')->with('success', 'Supplier Company created successfully.');
+        return redirect()->route('supplier-company.index')->with('success', __('messages.supplier_company_created_successfully'));
     }
 
     public function update(Request $request, CustomerCompany $customerCompany)
@@ -99,7 +99,7 @@ class SupplierCompanyCustomer extends Controller
             'updated_by' => Auth::id(),
         ]);
 
-        return redirect()->route('supplier-company.index')->with('success', 'Supplier Company updated successfully.');
+        return redirect()->route('supplier-company.index')->with('success', __('messages.supplier_company_updated_successfully'));
     }
 
     public function destroy(CustomerCompany $customerCompany)

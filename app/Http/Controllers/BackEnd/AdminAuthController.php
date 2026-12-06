@@ -6,13 +6,13 @@ use App\Http\Controllers\Controller;
 use App\Models\CompanyPackage;
 use App\Models\Package;
 use App\Models\User;
+use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
-use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Support\Str;
 
 class AdminAuthController extends Controller
@@ -22,6 +22,7 @@ class AdminAuthController extends Controller
         if (auth()->check()) {
             return redirect()->route('dashboard.index');
         }
+
         return view('BackEnd.Auth.register');
     }
 
@@ -61,11 +62,13 @@ class AdminAuthController extends Controller
             DB::commit();
             // Fire Laravel Registration Event
             event(new Registered($user));
-            return redirect()->route('admin.login')->with('success', 'Registration successful. Please login.');
+
+            return redirect()->route('admin.login')->with('success', __('messages.registration_successful_please_login'));
         } catch (\Throwable $e) {
             DB::rollBack();
             report($e);
-            return back()->withInput()->with('error', 'Registration failed. Please try again.');
+
+            return back()->withInput()->with('error', __('messages.registration_failed_please_try_again'));
         }
     }
 
@@ -80,6 +83,7 @@ class AdminAuthController extends Controller
         if (auth()->check()) {
             return redirect()->route('dashboard.index');
         }
+
         return view('BackEnd.Auth.login');
     }
 
@@ -87,15 +91,17 @@ class AdminAuthController extends Controller
     {
         $request->validate([
             'login' => 'required',
-            'password' => 'required'
+            'password' => 'required',
         ]);
 
         $field = filter_var($request->login, FILTER_VALIDATE_EMAIL) ? 'email' : 'name';
 
         if (Auth::attempt([$field => $request->login, 'password' => $request->password])) {
             $request->session()->regenerate();
+
             return redirect()->route('dashboard.index');
         }
+
         return back()->with('error', __('common.invalid_credentials'));
     }
 
@@ -110,6 +116,7 @@ class AdminAuthController extends Controller
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
+
         return redirect()->route('admin.login');
     }
 
@@ -124,19 +131,20 @@ class AdminAuthController extends Controller
         if (auth()->check()) {
             return redirect()->route('dashboard.index');
         }
+
         return view('BackEnd.Auth.forgot-password');
     }
 
     public function sendResetLink(Request $request)
     {
         $request->validate([
-            'email' => 'required|email'
+            'email' => 'required|email',
         ]);
 
         $user = User::where('email', $request->email)->first();
 
-        if (!$user) {
-            return back()->with('error', 'Email not found');
+        if (! $user) {
+            return back()->with('error', __('messages.email_not_found'));
         }
         $token = Str::random(64);
         DB::table('password_reset_tokens')
@@ -144,11 +152,11 @@ class AdminAuthController extends Controller
                 ['email' => $user->email],
                 [
                     'token' => Hash::make($token),
-                    'created_at' => now()
+                    'created_at' => now(),
                 ]
             );
 
-        $link = route('admin.password.reset', $token) . '?email=' . urlencode($user->email);
+        $link = route('admin.password.reset', $token).'?email='.urlencode($user->email);
 
         Mail::raw(
             "Reset Password: $link",
@@ -156,6 +164,7 @@ class AdminAuthController extends Controller
                 $message->to($user->email)->subject('Reset Password');
             }
         );
+
         return back()->with('success', __('common.reset_link_sent'));
     }
 
@@ -170,11 +179,12 @@ class AdminAuthController extends Controller
         if (auth()->check()) {
             return redirect()->route('dashboard.index');
         }
+
         return view(
             'BackEnd.Auth.reset-password',
             [
                 'token' => $token,
-                'email' => $request->email
+                'email' => $request->email,
             ]
         );
     }
@@ -183,19 +193,20 @@ class AdminAuthController extends Controller
     {
         $request->validate([
             'email' => 'required',
-            'password' => 'required|confirmed|min:6'
+            'password' => 'required|confirmed|min:6',
         ]);
 
         $user = User::where('email', $request->email)->first();
-        if (!$user) {
-            return back()->with('error', 'User not found');
+        if (! $user) {
+            return back()->with('error', __('messages.user_not_found'));
         }
         $user->update([
             'password' => Hash::make(
                 $request->password
-            )
+            ),
         ]);
         event(new PasswordReset($user));
-        return redirect()->route('admin.login')->with('success', 'Password reset successfully');
+
+        return redirect()->route('admin.login')->with('success', __('messages.password_reset_successfully'));
     }
 }

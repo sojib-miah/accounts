@@ -72,7 +72,7 @@
 
             <!-- Mobile Hamburger Button -->
             <button id="menuBtn" class="lg:hidden text-2xl sm:text-3xl text-slate-800 p-1 focus:outline-none"
-                aria-label="Toggle menu" aria-expanded="false">
+                aria-label="{{ __('common.toggle_menu') }}" aria-expanded="false">
                 <i class="fa-solid fa-bars"></i>
             </button>
         </div>

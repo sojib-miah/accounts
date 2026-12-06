@@ -1,6 +1,6 @@
 @extends('BackEnd.Layouts.layout')
 
-@section('title', 'Low Stock Products')
+@section('title', __('common.low_stock_products'))
 
 @section('content')
     <div class="p-5">
@@ -10,14 +10,14 @@
                     <div class="col-md-6">
                         <h4 class="mb-0">
                             <i class="fa fa-triangle-exclamation text-danger me-2"></i>
-                            Low Stock Products
+                            {{ __('common.low_stock_products') }}
                         </h4>
-                        <small class="text-muted">Products that reached minimum stock level</small>
+                        <small class="text-muted">{{ __('common.low_stock_products_description') }}</small>
                     </div>
                     <div class="col-md-6 text-md-end mt-2 mt-md-0">
                         <a href="{{ route('inventory.index') }}" class="btn btn-primary">
                             <i class="fa fa-boxes me-2"></i>
-                            Inventory
+                            {{ __('common.inventory') }}
                         </a>
                     </div>
                 </div>
@@ -30,7 +30,7 @@
                             <div class="card-body">
                                 <div class="d-flex justify-content-between align-items-center">
                                     <div>
-                                        <div class="text-muted small">Low Stock Products</div>
+                                        <div class="text-muted small">{{ __('common.low_stock_products') }}</div>
                                         <h3 class="mb-0 text-warning">{{ number_format($lowStockCount) }}</h3>
                                     </div>
                                     <div>
@@ -46,7 +46,7 @@
                             <div class="card-body">
                                 <div class="d-flex justify-content-between align-items-center">
                                     <div>
-                                        <div class="text-muted small">Out of Stock</div>
+                                        <div class="text-muted small">{{ __('common.out_of_stock') }}</div>
                                         <h3 class="mb-0 text-danger">{{ number_format($outOfStockCount) }}</h3>
                                     </div>
                                     <div><i class="fa fa-circle-xmark fa-2x text-danger"></i></div>
@@ -60,7 +60,7 @@
                             <div class="card-body">
                                 <div class="d-flex justify-content-between align-items-center">
                                     <div>
-                                        <div class="text-muted small">Current Low Stock Qty</div>
+                                        <div class="text-muted small">{{ __('common.current_low_stock_qty') }}</div>
                                         <h3 class="mb-0 text-primary">{{ number_format($lowStockQty) }}</h3>
                                     </div>
                                     <div><i class="fa fa-box-open fa-2x text-primary"></i></div>
@@ -74,7 +74,7 @@
                             <div class="card-body">
                                 <div class="d-flex justify-content-between align-items-center">
                                     <div>
-                                        <div class="text-muted small">Low Stock Value</div>
+                                        <div class="text-muted small">{{ __('common.low_stock_value') }}</div>
                                         <h3 class="mb-0 text-success">{{ number_format($lowStockValue, 2) }}</h3>
                                     </div>
                                     <div><i class="fa fa-money-bill-wave fa-2x text-success"></i></div>
@@ -87,7 +87,7 @@
                     <div class="row g-2">
                         <div class="col-md-3">
                             <select name="company_id" class="form-select select2 form-control">
-                                <option value="">Select Company</option>
+                                <option value="">{{ __('common.select_company') }}</option>
                                 @foreach ($companies as $company)
                                     <option value="{{ $company->id }}"
                                         {{ request('company_id') == $company->id ? 'selected' : '' }}>
@@ -99,11 +99,11 @@
                         <div class="col-md-5">
                             <div class="input-group">
                                 <input type="text" name="search" class="form-control"
-                                    placeholder="Search product, code, category or brand..."
+                                    placeholder="{{ __('common.search_product_details') }}"
                                     value="{{ request('search') }}">
                                 <button type="submit" class="btn btn-danger">
                                     <i class="fa fa-search me-2"></i>
-                                    Search
+                                    {{ __('common.search') }}
                                 </button>
                             </div>
                         </div>
@@ -111,7 +111,7 @@
                             <div class="col-md-2">
                                 <a href="{{ route('inventory.lowStock') }}" class="btn btn-secondary">
                                     <i class="fa fa-refresh me-2"></i>
-                                    Clear
+                                    {{ __('common.clear') }}
                                 </a>
                             </div>
                         @endif
@@ -121,20 +121,20 @@
                     <table class="table table-bordered table-hover align-middle">
                         <thead>
                             <tr>
-                                <th width="60">SN</th>
-                                <th>Company Name</th>
-                                <th>Product Code</th>
-                                <th>Part No</th>
-                                <th>Category</th>
-                                <th>Brand</th>
-                                <th>Product Name</th>
-                                <th>Unit</th>
-                                <th class="text-end">Current Stock</th>
-                                <th class="text-end">Minimum Stock</th>
-                                <th class="text-end">Purchase Price</th>
-                                <th class="text-end">Sale Price</th>
-                                <th class="text-end">Stock Value</th>
-                                <th width="130">Status</th>
+                                <th width="60">{{ __('common.sn') }}</th>
+                                <th>{{ __('common.company_name') }}</th>
+                                <th>{{ __('common.product_code') }}</th>
+                                <th>{{ __('common.part_no') }}</th>
+                                <th>{{ __('common.category') }}</th>
+                                <th>{{ __('common.brand') }}</th>
+                                <th>{{ __('common.product_name') }}</th>
+                                <th>{{ __('common.unit') }}</th>
+                                <th class="text-end">{{ __('common.current_stock') }}</th>
+                                <th class="text-end">{{ __('common.minimum_stock') }}</th>
+                                <th class="text-end">{{ __('common.purchase_price') }}</th>
+                                <th class="text-end">{{ __('common.sale_price') }}</th>
+                                <th class="text-end">{{ __('common.stock_value') }}</th>
+                                <th width="130">{{ __('common.status_label') }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -178,12 +178,12 @@
                                         @if ($product->current_stock <= 0)
                                             <span class="badge bg-danger">
                                                 <i class="fa fa-circle-xmark me-1"></i>
-                                                Out of Stock
+                                                {{ __('common.out_of_stock') }}
                                             </span>
                                         @else
                                             <span class="badge bg-warning text-dark">
                                                 <i class="fa fa-triangle-exclamation me-1"></i>
-                                                Low Stock
+                                                {{ __('common.low_stock') }}
                                             </span>
                                         @endif
                                     </td>
@@ -193,10 +193,9 @@
                                     <td colspan="14" class="text-center py-5">
                                         <i class="fa fa-circle-check fa-2x text-success mb-2"></i>
                                         <br>
-                                        <strong>No Low Stock Products Found</strong>
+                                        <strong>{{ __('common.no_low_stock_products_found') }}</strong>
                                         <br>
-                                        <small class="text-muted">All received products are above their minimum stock
-                                            level.</small>
+                                        <small class="text-muted">{{ __('common.received_products_above_minimum') }}</small>
                                     </td>
                                 </tr>
                             @endforelse
@@ -204,7 +203,7 @@
                         @if ($products->count())
                             <tfoot>
                                 <tr>
-                                    <th colspan="8" class="text-end">Page Total:</th>
+                                    <th colspan="8" class="text-end">{{ __('common.page_total_colon') }}</th>
                                     <th class="text-end">{{ number_format($products->sum('current_stock')) }}</th>
                                     <th></th>
                                     <th></th>

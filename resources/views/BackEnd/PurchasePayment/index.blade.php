@@ -1,17 +1,17 @@
 @extends('BackEnd.Layouts.layout')
 
-@section('title', 'Make Payment List')
+@section('title', __('common.make_payment_list'))
 
 @section('content')
     <div class="p-5">
         <div class="mt-3">
             {{-- Header --}}
             <div class="d-flex justify-content-between align-items-center mb-4">
-                <h4 class="mb-0"><i class="fa-solid fa-list-ul me-2"></i> Make Payment List</h4>
+                <h4 class="mb-0"><i class="fa-solid fa-list-ul me-2"></i> {{ __('common.make_payment_list') }}</h4>
                 <form action="{{ route('purchase.payment.index') }}" method="GET" class="d-flex gap-2">
                     <div style="width: 200px;">
                         <select name="company_id" class="form-select select2 w-100">
-                            <option value="">Select Company</option>
+                            <option value="">{{ __('common.select_company') }}</option>
                             @foreach ($companies as $company)
                                 <option value="{{ $company->id }}"
                                     {{ request('company_id') == $company->id ? 'selected' : '' }}>
@@ -22,15 +22,15 @@
                     </div>
                     <div>
                         <input type="search" name="search" value="{{ request('search') }}" class="form-control"
-                            placeholder="Search PO / Supplier...">
+                            placeholder="{{ __('common.search_po_supplier') }}">
                     </div>
                     <button class="btn btn-primary">
                         <i class="fa fa-search me-1"></i>
-                        Search
+                        {{ __('common.search') }}
                     </button>
                     @if (request('search') || request('company_id'))
                         <a href="{{ route('purchase.payment.index') }}" class="btn btn-secondary">
-                            <i class="fa-solid fa-rotate-left me-1"></i> Reset
+                            <i class="fa-solid fa-rotate-left me-1"></i> {{ __('common.reset') }}
                         </a>
                     @endif
                 </form>
@@ -41,17 +41,17 @@
                         <table class="table table-bordered table-hover align-middle">
                             <thead>
                                 <tr>
-                                    <th>SN</th>
-                                    <th>Company Name</th>
-                                    <th>PO No</th>
-                                    <th>Date</th>
-                                    <th>Supplier Company</th>
-                                    <th>Supplier</th>
-                                    <th>Total</th>
-                                    <th>Paid</th>
-                                    <th>Due</th>
-                                    <th>Status</th>
-                                    <th width="120">Action</th>
+                                    <th>{{ __('common.sn') }}</th>
+                                    <th>{{ __('common.company_name') }}</th>
+                                    <th>{{ __('common.po_no') }}</th>
+                                    <th>{{ __('common.date') }}</th>
+                                    <th>{{ __('common.supplier_company') }}</th>
+                                    <th>{{ __('common.supplier') }}</th>
+                                    <th>{{ __('common.total') }}</th>
+                                    <th>{{ __('common.paid') }}</th>
+                                    <th>{{ __('common.due') }}</th>
+                                    <th>{{ __('common.status_label') }}</th>
+                                    <th width="120">{{ __('common.action') }}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -76,11 +76,11 @@
                                         <td class="text-danger fw-bold">{{ number_format($purchase->due_amount, 2) }}</td>
                                         <td>
                                             @if ($purchase->payment_status === 'Pending')
-                                                <span class="badge bg-danger">Pending</span>
+                                                <span class="badge bg-danger">{{ __('common.pending') }}</span>
                                             @elseif($purchase->payment_status === 'Partial')
-                                                <span class="badge bg-warning">Partial</span>
+                                                <span class="badge bg-warning">{{ __('common.partial') }}</span>
                                             @else
-                                                <span class="badge bg-success">Paid</span>
+                                                <span class="badge bg-success">{{ __('common.paid') }}</span>
                                             @endif
                                         </td>
                                         <td class="text-center">
@@ -94,13 +94,13 @@
                                                             <a href="{{ route('purchase.payment.show', $purchase->id) }}"
                                                                 class="dropdown-item">
                                                                 <i class="fa fa-money-bill-wave me-2"></i>
-                                                                Payment
+                                                                {{ __('common.payment') }}
                                                             </a>
                                                         @else
                                                             <a href="{{ route('purchase.payment.show', $purchase->id) }}"
                                                                 class="dropdown-item">
                                                                 <i class="fa-regular fa-eye me-2"></i>
-                                                                View
+                                                                {{ __('common.view') }}
                                                             </a>
                                                         @endif
                                                     </li>
@@ -112,7 +112,7 @@
                                     <tr>
                                         <td colspan="11" class="text-center py-4">
                                             <i class="fa fa-info-circle me-1"></i>
-                                            No pending purchase payment found.
+                                            {{ __('common.no_pending_purchase_payment') }}
                                         </td>
                                     </tr>
                                 @endforelse

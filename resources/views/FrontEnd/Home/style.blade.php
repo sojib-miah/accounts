@@ -348,4 +348,23 @@
         border-top: 1px solid #e5e7eb;
         padding: 80px 0 0;
     }
+
+    @media (max-width: 991.98px) {
+        #form {
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        #form > * {
+            flex: 1 1 100%;
+            max-width: 100%;
+            min-width: 0;
+            width: 100% !important;
+        }
+
+        #form button {
+            max-width: 100%;
+            width: 100% !important;
+        }
+    }
 </style>

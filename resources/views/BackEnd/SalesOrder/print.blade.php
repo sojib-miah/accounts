@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ app()->getLocale() }}">
 
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Sales Invoice - {{ $receipt->inv_no ?? $receipt->so_no }}</title>
+        <title>{{ __('common.sales_invoice_title', ['number' => $receipt->inv_no ?? $receipt->so_no]) }}</title>
 
         <style>
             :root {
@@ -743,18 +743,18 @@
 
         <div class="toolbar">
             <div class="toolbar-left">
-                <label for="invoiceTemplate">Invoice Design</label>
+                <label for="invoiceTemplate">{{ __('common.invoice_design') }}</label>
                 <select id="invoiceTemplate" onchange="changeTemplate(this.value)">
-                    <option value="modern">Modern Professional</option>
-                    <option value="classic">Classic Business</option>
-                    <option value="compact">Compact A4</option>
-                    <option value="thermal">Thermal Receipt (80mm)</option>
+                    <option value="modern">{{ __('common.modern_professional') }}</option>
+                    <option value="classic">{{ __('common.classic_business') }}</option>
+                    <option value="compact">{{ __('common.compact_a4') }}</option>
+                    <option value="thermal">{{ __('common.thermal_receipt_80mm') }}</option>
                 </select>
             </div>
 
             <div class="toolbar-right">
                 <button type="button" onclick="window.print()">
-                    Print Invoice
+                    {{ __('common.print_invoice') }}
                 </button>
             </div>
         </div>
@@ -783,62 +783,62 @@
                 </div>
 
                 <div class="invoice-title">
-                    <h1>INVOICE</h1>
+                    <h1>{{ __('common.invoice_label') }}</h1>
                     <div class="order-number">{{ $orderNumber }}</div>
 
                     <span class="status {{ strtolower($status) }}">
-                        {{ $status }}
+                        {{ __('common.' . strtolower($status)) }}
                     </span>
                 </div>
             </header>
 
             <section class="section parties">
                 <div class="party-card">
-                    <h3 class="section-label">Bill To</h3>
+                    <h3 class="section-label">{{ __('common.bill_to') }}</h3>
 
                     <div class="party-name">{{ $customerName }}</div>
 
                     @if ($customerAddress)
-                        <div class="muted">Address: {{ $customerAddress }}</div>
+                        <div class="muted">{{ __('common.address_colon') }} {{ $customerAddress }}</div>
                     @endif
 
                     @if ($customerPhone)
-                        <div class="muted">Phone: {{ $customerPhone }}</div>
+                        <div class="muted">{{ __('common.phone_colon') }} {{ $customerPhone }}</div>
                     @endif
 
                     @if (!empty($party->email))
-                        <div class="muted">Email: {{ $party->email }}</div>
+                        <div class="muted">{{ __('common.email_colon') }} {{ $party->email }}</div>
                     @endif
                 </div>
 
                 <div class="party-card">
-                    <h3 class="section-label">Invoice Information</h3>
+                    <h3 class="section-label">{{ __('common.invoice_information') }}</h3>
 
                     <div>
-                        <span class="muted">Invoice No:</span>
+                        <span class="muted">{{ __('common.invoice_no_colon') }}</span>
                         <strong>{{ $orderNumber }}</strong>
                     </div>
 
                     <div>
-                        <span class="muted">Sales Order:</span>
+                        <span class="muted">{{ __('common.sales_order_label') }}</span>
                         <strong>{{ $receipt->so_no ?? $orderNumber }}</strong>
                     </div>
 
                     <div>
-                        <span class="muted">Invoice Date:</span>
+                        <span class="muted">{{ __('common.invoice_date_colon') }}</span>
                         <strong>{{ $receiptDate }}</strong>
                     </div>
 
                     @if (!empty($receipt->created_by))
                         <div>
-                            <span class="muted">Created By:</span>
+                            <span class="muted">{{ __('common.created_by_colon') }}</span>
                             <strong>{{ $receipt->creator->name ?? '—' }}</strong>
                         </div>
                     @endif
 
                     @if (!empty($receipt->customer_company_id))
                         <div>
-                            <span class="muted">Customer Company ID:</span>
+                            <span class="muted">{{ __('common.customer_company_id_colon') }}</span>
                             <strong>{{ $receipt->customer_company_id }}</strong>
                         </div>
                     @endif
@@ -848,27 +848,27 @@
             <table class="meta-table">
                 <tr>
                     <td>
-                        <span class="muted">Branch</span><br>
+                        <span class="muted">{{ __('common.branch') }}</span><br>
                         <strong>{{ $branch->name ?? '—' }}</strong>
                     </td>
                     <td>
-                        <span class="muted">Payment Status</span><br>
-                        <strong>{{ $receipt->payment_status ?? ($dueAmount <= 0 ? 'Paid' : 'Due') }}</strong>
+                        <span class="muted">{{ __('common.payment_status') }}</span><br>
+                        <strong>{{ __('common.' . strtolower($receipt->payment_status ?? ($dueAmount <= 0 ? 'Paid' : 'Due'))) }}</strong>
                     </td>
                 </tr>
             </table>
 
             <section class="section">
-                <h3 class="section-label">Order Details</h3>
+                <h3 class="section-label">{{ __('common.order_details') }}</h3>
 
                 <table class="items-table">
                     <thead>
                         <tr>
                             <th style="width: 36px;">#</th>
-                            <th>Product / Description</th>
-                            <th class="num">Qty</th>
-                            <th class="num">Unit Price</th>
-                            <th class="num">Amount</th>
+                            <th>{{ __('common.product_or_description') }}</th>
+                            <th class="num">{{ __('common.qty') }}</th>
+                            <th class="num">{{ __('common.unit_price') }}</th>
+                            <th class="num">{{ __('common.amount') }}</th>
                         </tr>
                     </thead>
 
@@ -904,7 +904,7 @@
                         @empty
                             <tr>
                                 <td colspan="5" style="text-align:center;">
-                                    No items found for this invoice.
+                                    {{ __('common.no_items_found_invoice') }}
                                 </td>
                             </tr>
                         @endforelse
@@ -915,13 +915,13 @@
             <section class="summary-row">
                 <div class="summary">
                     <div class="summary-line">
-                        <span>Subtotal</span>
+                        <span>{{ __('common.subtotal') }}</span>
                         <strong>{{ $money($subtotal) }}</strong>
                     </div>
 
                     @if ($discount > 0)
                         <div class="summary-line">
-                            <span>Discount</span>
+                            <span>{{ __('common.discount') }}</span>
                             <strong>- {{ $money($discount) }}</strong>
                         </div>
                     @endif
@@ -934,17 +934,17 @@
                     @endif
 
                     <div class="summary-line grand-total">
-                        <span>Grand Total</span>
+                        <span>{{ __('common.grand_total') }}</span>
                         <strong>{{ $money($grandTotal) }}</strong>
                     </div>
 
                     <div class="summary-line paid">
-                        <span>Paid Amount</span>
+                        <span>{{ __('common.paid_amount') }}</span>
                         <strong>{{ $money($paidAmount) }}</strong>
                     </div>
 
                     <div class="summary-line balance">
-                        <span>Due Amount</span>
+                        <span>{{ __('common.due_amount') }}</span>
                         <strong>{{ $money($dueAmount) }}</strong>
                     </div>
                 </div>
@@ -952,16 +952,16 @@
 
             @if (($receipt->payments ?? collect())->isNotEmpty())
                 <section class="section">
-                    <h3 class="section-label">Payment History</h3>
+                    <h3 class="section-label">{{ __('common.payment_history') }}</h3>
 
                     <table class="payment-table">
                         <thead>
                             <tr>
-                                <th>Date</th>
-                                <th>Method</th>
-                                <th>Account</th>
-                                <th>Received By</th>
-                                <th style="text-align:right;">Amount</th>
+                                <th>{{ __('common.date') }}</th>
+                                <th>{{ __('common.method') }}</th>
+                                <th>{{ __('common.account') }}</th>
+                                <th>{{ __('common.received_by') }}</th>
+                                <th style="text-align:right;">{{ __('common.amount') }}</th>
                             </tr>
                         </thead>
 
@@ -998,28 +998,28 @@
 
             @if (!empty($receipt->remarks))
                 <div class="remarks">
-                    <strong>Remarks / Notes</strong>
+                    <strong>{{ __('common.remarks_notes') }}</strong>
                     {{ $receipt->remarks }}
                 </div>
             @endif
 
             <footer class="footer">
                 <div class="footer-note">
-                    <strong>Terms &amp; Conditions</strong>
+                    <strong>{{ __('common.terms_conditions') }}</strong>
                     <p>
-                        Please check the items and amounts listed above.
+                        {{ __('common.please_check_items_amounts') }}
                         Contact us if you have any questions regarding this invoice.
                     </p>
-                    <p>Thank you for your business.</p>
+                    <p>{{ __('common.thank_you_business') }}</p>
                 </div>
 
                 <div class="signature">
-                    Authorized Signature
+                    {{ __('common.authorized_signature') }}
                 </div>
             </footer>
 
             <div class="thank-you">
-                Thank you for choosing {{ $companyName }}!
+                {{ __('common.thank_you_for_choosing', ['company' => $companyName]) }}
             </div>
 
         </main>

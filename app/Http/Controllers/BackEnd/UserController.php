@@ -23,7 +23,7 @@ class UserController extends Controller
         $users = User::with([
             'roles',
             'company',
-            'companyPackage.package'
+            'companyPackage.package',
         ])->when($request->filled('company_id'), function ($query) use ($request) {
             $query->where('company_id', $request->company_id);
         })
@@ -43,7 +43,7 @@ class UserController extends Controller
         $packages = Package::where('is_active', true)->orderBy('name')->get();
 
         $companies = Company::orderBy('name')
-            ->when(!$user->hasRole('Super-Admin'), function ($query) use ($user) {
+            ->when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
                 $query->where(function ($q) use ($user) {
                     $q->where('id', $user->company_id)->orWhere('created_by', $user->id);
                 });
@@ -55,13 +55,13 @@ class UserController extends Controller
     public function store(Request $request)
     {
         $request->validateWithBag('add', [
-            'name'     => 'required',
-            'company_name'     => 'required',
-            'branch_name'     => 'required',
-            'email'    => 'required|email|unique:users,email',
+            'name' => 'required',
+            'company_name' => 'required',
+            'branch_name' => 'required',
+            'email' => 'required|email|unique:users,email',
             'password' => 'required|min:6',
-            'role'     => 'required',
-            'package_id' => 'required|exists:packages,id'
+            'role' => 'required',
+            'package_id' => 'required|exists:packages,id',
         ]);
 
         DB::beginTransaction();
@@ -69,7 +69,7 @@ class UserController extends Controller
         try {
 
             $company = Company::create([
-                'name'       => $request->company_name,
+                'name' => $request->company_name,
                 'created_by' => Auth::id(),
             ]);
 
@@ -78,17 +78,17 @@ class UserController extends Controller
 
             $branch = Branch::create([
                 'company_id' => $company->id,
-                'branch_id'  => $branchId,
-                'name'       => $request->branch_name,
+                'branch_id' => $branchId,
+                'name' => $request->branch_name,
                 'created_by' => Auth::id(),
             ]);
 
             $user = User::create([
-                'name'       => $request->name,
-                'email'      => $request->email,
-                'password'   => Hash::make($request->password),
+                'name' => $request->name,
+                'email' => $request->email,
+                'password' => Hash::make($request->password),
                 'company_id' => $company->id,
-                'branch_id'  => $branch->id,
+                'branch_id' => $branch->id,
                 'created_by' => Auth::id(),
             ]);
 
@@ -103,9 +103,11 @@ class UserController extends Controller
 
             $user->assignRole($request->role);
             DB::commit();
-            return back()->with('success', 'User Created Successfully');
+
+            return back()->with('success', __('messages.user_created_successfully'));
         } catch (\Exception $e) {
             DB::rollBack();
+
             return back()->with('error', $e->getMessage());
         }
     }
@@ -113,11 +115,11 @@ class UserController extends Controller
     public function update(Request $request, User $user)
     {
         $request->validateWithBag('edit', [
-            'name'       => 'required',
-            'company_name'     => 'required',
-            'branch_name'     => 'required',
-            'email'      => 'required|email|unique:users,email,' . $user->id,
-            'role'       => 'required',
+            'name' => 'required',
+            'company_name' => 'required',
+            'branch_name' => 'required',
+            'email' => 'required|email|unique:users,email,'.$user->id,
+            'role' => 'required',
             'package_id' => 'required|exists:packages,id',
         ]);
         DB::beginTransaction();
@@ -130,7 +132,7 @@ class UserController extends Controller
                 'name' => $request->branch_name,
             ]);
             $user->update([
-                'name'  => $request->name,
+                'name' => $request->name,
                 'email' => $request->email,
             ]);
             $user->syncRoles([$request->role]);
@@ -147,9 +149,11 @@ class UserController extends Controller
                 ]
             );
             DB::commit();
-            return back()->with('success', 'User Updated Successfully');
+
+            return back()->with('success', __('messages.user_updated_successfully'));
         } catch (\Exception $e) {
             DB::rollBack();
+
             return back()->with('error', $e->getMessage());
         }
     }
@@ -160,19 +164,22 @@ class UserController extends Controller
         try {
             // $user->syncRoles([]);
             $user->delete();
-            CompanyPackage::where('user_id', $user->id)->update(['status' => 'Cancelled',]);
+            CompanyPackage::where('user_id', $user->id)->update(['status' => 'Cancelled']);
             DB::commit();
-            return back()->with('success', 'User deleted successfully.');
+
+            return back()->with('success', __('messages.user_deleted_successfully'));
         } catch (\Exception $e) {
             DB::rollBack();
+
             return back()->with('error', $e->getMessage());
         }
     }
 
-    // update profile 
+    // update profile
     public function profile()
     {
         $user = Auth::user();
+
         return view(
             'BackEnd.Profile.profile',
             compact('user')
@@ -182,9 +189,9 @@ class UserController extends Controller
     public function updateProfile(Request $request)
     {
         $request->validate([
-            'name'  => 'required',
-            'email' => 'required|email|unique:users,email,' . Auth::id(),
-            'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048'
+            'name' => 'required',
+            'email' => 'required|email|unique:users,email,'.Auth::id(),
+            'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ]);
 
         $user = Auth::user();
@@ -195,16 +202,16 @@ class UserController extends Controller
 
             if (
                 $user->image &&
-                file_exists(public_path('uploads/users/' . $user->image))
+                file_exists(public_path('uploads/users/'.$user->image))
             ) {
-                unlink(public_path('uploads/users/' . $user->image));
+                unlink(public_path('uploads/users/'.$user->image));
             }
 
             $file = $request->file('image');
 
             $imageName =
-                time() . '_' .
-                uniqid() . '.' .
+                time().'_'.
+                uniqid().'.'.
                 $file->getClientOriginalExtension();
 
             $file->move(
@@ -214,7 +221,7 @@ class UserController extends Controller
         }
 
         $user->update([
-            'name'  => $request->name,
+            'name' => $request->name,
             'email' => $request->email,
             'image' => $imageName,
         ]);
@@ -229,10 +236,10 @@ class UserController extends Controller
     {
         $request->validate([
             'current_password' => 'required',
-            'password' => 'required|min:6|confirmed'
+            'password' => 'required|min:6|confirmed',
         ]);
         $user = Auth::user();
-        if (!Hash::check(
+        if (! Hash::check(
             $request->current_password,
             $user->password
         )) {
@@ -244,18 +251,20 @@ class UserController extends Controller
         $user->update([
             'password' => Hash::make(
                 $request->password
-            )
+            ),
         ]);
+
         return back()->with(
             'success',
             'Password Changed Successfully'
         );
     }
 
-    // soft delete method 
+    // soft delete method
     public function deleted()
     {
         $users = User::onlyTrashed()->with(['company', 'branch'])->latest('deleted_at')->paginate(20);
+
         return view('BackEnd.Users.deleted', compact('users'));
     }
 
@@ -263,7 +272,8 @@ class UserController extends Controller
     {
         $user = User::onlyTrashed()->findOrFail($id);
         $user->restore();
-        return back()->with('success', 'User restored successfully.');
+
+        return back()->with('success', __('messages.user_restored_successfully'));
     }
 
     public function forceDelete($id)
@@ -274,9 +284,11 @@ class UserController extends Controller
             CompanyPackage::where('user_id', $user->id)->delete();
             $user->forceDelete();
             DB::commit();
-            return back()->with('success', 'User permanently deleted.');
+
+            return back()->with('success', __('messages.user_permanently_deleted'));
         } catch (\Exception $e) {
             DB::rollBack();
+
             return back()->with('error', $e->getMessage());
         }
     }

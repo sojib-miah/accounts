@@ -1,14 +1,13 @@
 @extends('BackEnd.Layouts.layout')
 
-@section('title', 'Role Management')
+@section('title', __('common.role_management'))
 
 @section('content')
     <div class="p-5">
         <div class="container-p-y">
-            <h4 class="mb-1"><i class="fa-solid fa-list-ul me-2"></i> Roles List</h4>
+            <h4 class="mb-1"><i class="fa-solid fa-list-ul me-2"></i> {{ __('common.all_roles_list') }}</h4>
             <p class="mb-6">
-                A role provided access to predefined menus and features so that depending on
-                assigned role an administrator can have access to what user needs.
+                {{ __('common.role_access_description') }}
             </p>
             <div class="row g-6">
                 @foreach ($roles as $role)
@@ -17,7 +16,7 @@
                             <div class="card-body">
                                 <div class="d-flex justify-content-between align-items-center mb-4">
                                     <h6 class="fw-normal mb-0 text-body">
-                                        Total {{ $role->users->count() }} users
+{{ __('common.total') }} {{ $role->users->count() }} {{ __('common.users') }}
                                     </h6>
 
                                     <ul class="list-unstyled d-flex align-items-center avatar-group mb-0">
@@ -41,7 +40,7 @@
                                         @can('role-edit')
                                             <a href="javascript:;" data-bs-toggle="modal"
                                                 data-bs-target="#editRoleModal{{ $role->id }}">
-                                                <span>Edit Role</span>
+                                                <span>{{ __('common.edit_role') }}</span>
                                             </a>
                                         @endcan
                                     </div>
@@ -49,8 +48,8 @@
                                         <form action="{{ route('roles.destroy', $role->id) }}" method="POST">
                                             @csrf
                                             @method('DELETE')
-                                            <button class="btn btn-sm btn-danger" onclick="return confirm('Delete Role?')">
-                                                Delete
+                                            <button class="btn btn-sm btn-danger" onclick="return confirm(@json(__('messages.delete_role')))">
+                                                {{ __('common.delete') }}
                                             </button>
                                         </form>
                                     @endcan
@@ -76,11 +75,11 @@
                                     @can('role-create')
                                         <button data-bs-toggle="modal" data-bs-target="#addRoleModal"
                                             class="btn btn-sm btn-primary mb-4">
-                                            Add New Role
+                                            {{ __('common.add_new_role') }}
                                         </button>
                                     @endcan
                                     <p class="mb-0">
-                                        Add new role if it doesn't exist.
+                                        {{ __('common.add_role_if_not_exists') }}
                                     </p>
                                 </div>
                             </div>
@@ -92,22 +91,22 @@
                     <div class="card">
                         <div class="card-header d-flex justify-content-between align-items-center gap-2">
                             <div>
-                                <h4 class="mb-1"><i class="fa fa-users"></i> Total users with their roles</h4>
+                                <h4 class="mb-1"><i class="fa fa-users"></i> {{ __('common.total_users_with_roles') }}</h4>
                                 <p class="mb-0">
-                                    Find all of your company’s administrator accounts and their associate roles.
+                                    {{ __('common.company_admin_roles_description') }}
                                 </p>
                             </div>
                             <form action="{{ route('roles.index') }}" method="GET"
                                 class="d-flex justify-content-center align-items-center gap-2">
                                 <input type="search" name="search" value="{{ request('search') }}" class="form-control"
-                                    placeholder="Search User...">
+                                    placeholder="{{ __('common.search_user') }}">
                                 <button type="submit" class="btn btn-primary">
                                     <i class="fa fa-search me-1"></i>
-                                    Search
+                                    {{ __('common.search') }}
                                 </button>
                                 @if (request('search'))
                                     <a href="{{ route('roles.index') }}" class="btn btn-secondary">
-                                        <i class="fa-solid fa-rotate-left me-1"></i> Reset
+                                        <i class="fa-solid fa-rotate-left me-1"></i> {{ __('common.reset') }}
                                     </a>
                                 @endif
                             </form>
@@ -117,10 +116,10 @@
                                 <table class="table">
                                     <thead>
                                         <tr>
-                                            <th>SN</th>
-                                            <th>User</th>
-                                            <th>Email</th>
-                                            <th>Role</th>
+                                            <th>{{ __('common.sn') }}</th>
+                                            <th>{{ __('common.user') }}</th>
+                                            <th>{{ __('common.email') }}</th>
+                                            <th>{{ __('common.role') }}</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -159,26 +158,26 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal">
                     </button>
                     <div class="text-center mb-4">
-                        <h4><i class="fa fa-plus me-2"></i> Add New Role</h4>
-                        <p class="text-muted">Set role permissions</p>
+                        <h4><i class="fa fa-plus me-2"></i> {{ __('common.add_new_role') }}</h4>
+                        <p class="text-muted">{{ __('common.set_role_permissions') }}</p>
                     </div>
                     <form action="{{ route('roles.store') }}" method="POST">
                         @csrf
                         <div class="mb-4">
-                            <label class="form-label">Role Name</label>
+                            <label class="form-label">{{ __('common.role_name') }}</label>
                             <input type="text" name="name"
                                 class="form-control @error('name', 'add') is-invalid @enderror" required
-                                value="{{ old('name') }}" placeholder="Enter Role Name...">
+                                value="{{ old('name') }}" placeholder="{{ __('common.enter_role_name') }}">
                             @error('name', 'add')
                                 <small class="invalid-feedback">{{ $message }}</small>
                             @enderror
                         </div>
-                        <h5 class="mb-3">Role Permissions</h5>
+                        <h5 class="mb-3">{{ __('common.role_permissions') }}</h5>
                         <div class="mb-3">
                             <div class="form-check">
                                 <input class="form-check-input" type="checkbox" id="checkAllPermissions">
                                 <label class="form-check-label fw-bold" for="checkAllPermissions">
-                                    Select All Permissions
+                                    {{ __('common.select_all_permissions') }}
                                 </label>
                             </div>
                         </div>
@@ -218,10 +217,10 @@
                         <hr>
                         <div class="text-end mt-4">
                             <button type="button" class="btn btn-secondary me-2" data-bs-dismiss="modal">
-                                <i class="fa-solid fa-xmark me-1"></i> Cancel
+                                <i class="fa-solid fa-xmark me-1"></i> {{ __('common.cancel') }}
                             </button>
                             <button type="submit" class="btn btn-primary">
-                                <i class="fa fa-save me-1"></i> Save Role
+                                <i class="fa fa-save me-1"></i> {{ __('common.save_role') }}
                             </button>
                         </div>
                     </form>
@@ -240,27 +239,27 @@
                         @csrf
                         @method('PUT')
                         <div class="modal-header">
-                            <h4><i class="fa fa-edit me-2"></i> Edit Role</h4>
+                            <h4><i class="fa fa-edit me-2"></i> {{ __('common.edit_role') }}</h4>
                             <button type="button" class="btn-close" data-bs-dismiss="modal">
                             </button>
                         </div>
                         <div class="modal-body">
                             <div class="mb-4">
-                                <label>Role Name</label>
+                                <label>{{ __('common.role_name') }}</label>
                                 <input type="text" name="name" value="{{ $role->name }}"
                                     class="form-control @error('name', 'edit') is-invalid @enderror"
-                                    placeholder="Enter Role Name...">
+                                    placeholder="{{ __('common.enter_role_name') }}">
                                 @error('name', 'edit')
                                     <small class="invalid-feedback">{{ $message }}</small>
                                 @enderror
                             </div>
-                            <h5 class="mb-3">Role Permissions</h5>
+                            <h5 class="mb-3">{{ __('common.role_permissions') }}</h5>
                             <div class="mb-3">
                                 <div class="form-check">
                                     <input class="form-check-input edit-check-all" type="checkbox"
                                         id="edit_check_all_{{ $role->id }}">
                                     <label class="form-check-label fw-bold" for="edit_check_all_{{ $role->id }}">
-                                        Select All Permissions
+                                        {{ __('common.select_all_permissions') }}
                                     </label>
                                 </div>
                             </div>
@@ -306,10 +305,10 @@
                         <hr>
                         <div class="modal-footer">
                             <button type="button" class="btn btn-secondary me-2" data-bs-dismiss="modal">
-                                <i class="fa-solid fa-xmark me-1"></i> Cancel
+                                <i class="fa-solid fa-xmark me-1"></i> {{ __('common.cancel') }}
                             </button>
                             <button type="submit" class="btn btn-primary">
-                                <i class="fa fa-save me-1"></i> Update Role
+                                <i class="fa fa-save me-1"></i> {{ __('common.update_role') }}
                             </button>
                         </div>
                     </form>

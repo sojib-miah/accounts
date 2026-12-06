@@ -106,7 +106,7 @@
                                                             @csrf
                                                             @method('DELETE')
                                                             <button class="dropdown-item text-danger" type="submit"
-                                                                onclick="return confirm('Delete Company?')">
+                                                                onclick="return confirm(@json(__('messages.delete_company')))">
                                                                 <i class="fa fa-trash"></i> {{ __('common.delete') }}
                                                             </button>
                                                         </form>

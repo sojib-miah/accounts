@@ -20,9 +20,9 @@ class CompanyController extends Controller
         $user = Auth::user();
 
         $companies = Company::when($request->filled('search'), function ($query) use ($request) {
-            $query->where('name', 'like', '%' . $request->search . '%');
+            $query->where('name', 'like', '%'.$request->search.'%');
         })
-            ->when(!$user->hasRole('Super-Admin'), function ($query) use ($user) {
+            ->when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
                 $query->where(function ($q) use ($user) {
                     $q->where('id', $user->company_id)
                         ->orWhere('created_by', $user->id);
@@ -51,7 +51,7 @@ class CompanyController extends Controller
         ]);
 
         // package limit check
-        if (!Auth::user()->hasRole('Super-Admin')) {
+        if (! Auth::user()->hasRole('Super-Admin')) {
             $totalCompany = Company::where(function ($q) {
                 $q->where('created_by', Auth::id())
                     ->orWhere('id', Auth::user()->company_id);
@@ -63,43 +63,44 @@ class CompanyController extends Controller
         }
 
         $user = Auth::user();
-        $company = new Company();
+        $company = new Company;
         $company->name = $request->name;
         $company->created_by = $user->id;
 
         if ($request->hasFile('logo')) {
             $file = $request->file('logo');
-            $name = time() . '_logo.' . $file->getClientOriginalExtension();
+            $name = time().'_logo.'.$file->getClientOriginalExtension();
             $file->move(public_path('uploads/company'), $name);
-            $company->logo = 'uploads/company/' . $name;
+            $company->logo = 'uploads/company/'.$name;
         }
         if ($request->hasFile('hologram')) {
             $file = $request->file('hologram');
-            $name = time() . '_hologram.' . $file->getClientOriginalExtension();
+            $name = time().'_hologram.'.$file->getClientOriginalExtension();
             $file->move(public_path('uploads/company'), $name);
-            $company->hologram = 'uploads/company/' . $name;
+            $company->hologram = 'uploads/company/'.$name;
         }
         if ($request->hasFile('seal')) {
             $file = $request->file('seal');
-            $name = time() . '_seal.' . $file->getClientOriginalExtension();
+            $name = time().'_seal.'.$file->getClientOriginalExtension();
             $file->move(public_path('uploads/company'), $name);
-            $company->seal = 'uploads/company/' . $name;
+            $company->seal = 'uploads/company/'.$name;
         }
         if ($request->hasFile('signature')) {
             $file = $request->file('signature');
-            $name = time() . '_signature.' . $file->getClientOriginalExtension();
+            $name = time().'_signature.'.$file->getClientOriginalExtension();
             $file->move(public_path('uploads/company'), $name);
-            $company->signature = 'uploads/company/' . $name;
+            $company->signature = 'uploads/company/'.$name;
         }
 
         $company->save();
 
         if (is_null($user->company_id)) {
-            $user->update(['company_id' => $company->id,]);
-            CompanyPackage::where('user_id', $user->id)->whereNull('company_id')->update(['company_id' => $company->id,]);
-            Payment::where('user_id', $user->id)->whereNull('company_id')->update(['company_id' => $company->id,]);
+            $user->update(['company_id' => $company->id]);
+            CompanyPackage::where('user_id', $user->id)->whereNull('company_id')->update(['company_id' => $company->id]);
+            Payment::where('user_id', $user->id)->whereNull('company_id')->update(['company_id' => $company->id]);
         }
-        return redirect()->route('company.index')->with('success', 'Company Created Successfully');
+
+        return redirect()->route('company.index')->with('success', __('messages.company_created_successfully'));
     }
 
     public function update(Request $request, Company $company)
@@ -136,22 +137,23 @@ class CompanyController extends Controller
                 }
 
                 $file = $request->file($field);
-                $filename = time() . '_' . $field . '.' . $file->getClientOriginalExtension();
+                $filename = time().'_'.$field.'.'.$file->getClientOriginalExtension();
 
                 $file->move(public_path('uploads/company'), $filename);
 
-                $company->$field = 'uploads/company/' . $filename;
+                $company->$field = 'uploads/company/'.$filename;
             }
         }
 
         $company->save();
-        return redirect()->route('company.index')->with('success', 'Company Updated Successfully');
+
+        return redirect()->route('company.index')->with('success', __('messages.company_updated_successfully'));
     }
 
     public function destroy(Company $company)
     {
         if ($company->branches()->exists()) {
-            return back()->with('error', 'Company cannot be deleted because it has branches.');
+            return back()->with('error', __('messages.company_cannot_be_deleted_because_it_has_branches'));
         }
 
         foreach (['logo', 'hologram', 'seal', 'signature'] as $field) {
@@ -160,6 +162,7 @@ class CompanyController extends Controller
             }
         }
         $company->delete();
-        return redirect()->route('company.index')->with('success', 'Company Deleted Successfully');
+
+        return redirect()->route('company.index')->with('success', __('messages.company_deleted_successfully'));
     }
 }

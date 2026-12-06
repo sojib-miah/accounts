@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Models\Account;
 use App\Models\AccountTransaction;
 use App\Models\Branch;
-use App\Models\Category;
 use App\Models\Company;
 use App\Models\CustomerCompany;
 use App\Models\Party;
@@ -30,7 +29,7 @@ class SalesOrderController extends Controller
         $user = auth()->user();
         $query = Receipt::with(['party', 'branch', 'creator', 'items', 'items.product', 'customerCompany'])
             ->whereIn('type', ['Sales-Order', 'Income', 'Challan'])
-            ->when(!$user->hasRole('Super-Admin'), function ($query) use ($user) {
+            ->when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
                 $query->where('created_by', $user->id);
             });
 
@@ -57,27 +56,28 @@ class SalesOrderController extends Controller
         $perPage = $request->per_page ?? 24;
         $receipts = $query->latest()->paginate($perPage)->withQueryString();
         $companies = Company::orderBy('name')
-            ->when(!$user->hasRole('Super-Admin'), function ($query) use ($user) {
+            ->when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
                 $query->where(function ($q) use ($user) {
                     $q->where('id', $user->company_id)->orWhere('created_by', $user->id);
                 });
             })->get();
+
         return view('BackEnd.SalesOrder.index', compact('receipts', 'companies'));
     }
 
     public function createIncome()
     {
-        $companies = Company::when(!Auth::user()->hasRole('Super-Admin'), function ($q) {
+        $companies = Company::when(! Auth::user()->hasRole('Super-Admin'), function ($q) {
             $q->where('id', Auth::user()->company_id);
         })->get();
-        $branches = Branch::when(!Auth::user()->hasRole('Super-Admin'), function ($q) {
+        $branches = Branch::when(! Auth::user()->hasRole('Super-Admin'), function ($q) {
             $q->where('created_by', Auth::id())
                 ->orWhere('id', Auth::user()->branch_id);
         })->latest()->get();
-        $parties = Party::where('type', 'Customer')->where('status', 'Active')->when(!Auth::user()->hasRole('Super-Admin'), function ($query) {
+        $parties = Party::where('type', 'Customer')->where('status', 'Active')->when(! Auth::user()->hasRole('Super-Admin'), function ($query) {
             $query->where('created_by', Auth::id());
         })->get();
-        $customerCompanies = CustomerCompany::where('status', 'Customer')->when(!Auth::user()->hasRole('Super-Admin'), function ($query) {
+        $customerCompanies = CustomerCompany::where('status', 'Customer')->when(! Auth::user()->hasRole('Super-Admin'), function ($query) {
             $query->where('created_by', Auth::id());
         })->get();
 
@@ -87,19 +87,20 @@ class SalesOrderController extends Controller
                 $q->where('type', 'Purchase-Order')
                     ->where('is_receive', true);
             })
-            ->when(!Auth::user()->hasRole('Super-Admin'), function ($query) {
+            ->when(! Auth::user()->hasRole('Super-Admin'), function ($query) {
                 $query->where('company_id', Auth::user()->company_id)
                     ->where('created_by', Auth::id());
             })
             ->orderBy('name')
             ->get();
+
         return view('BackEnd.SalesOrder.income_create', compact('branches', 'parties', 'products', 'companies', 'customerCompanies'));
     }
 
     private function generateReceiptNo()
     {
         do {
-            $number = 'SR-' . date('Ymd') . rand(1000, 9999);
+            $number = 'SR-'.date('Ymd').rand(1000, 9999);
         } while (Receipt::where('receipt_no', $number)->exists());
 
         return $number;
@@ -108,36 +109,37 @@ class SalesOrderController extends Controller
     private function generateSONo()
     {
         do {
-            $number = 'SO-' . date('Ymd') . rand(1000, 9999);
+            $number = 'SO-'.date('Ymd').rand(1000, 9999);
         } while (Receipt::where('so_no', $number)->exists());
+
         return $number;
     }
 
     public function store(Request $request)
     {
         $request->validate([
-            'company_id'       => 'required|exists:companies,id',
-            'branch_id'        => 'required|exists:branches,id',
+            'company_id' => 'required|exists:companies,id',
+            'branch_id' => 'required|exists:branches,id',
             'customer_company_id' => 'required|exists:customer_companies,id',
-            'party_id'         => 'required|exists:parties,id',
-            'receipt_date'     => 'required|date',
-            'product_id'       => 'required|array|min:1',
-            'product_id.*'     => 'required|exists:products,id',
-            'qty'              => 'required|array',
-            'qty.*'            => 'required|numeric|min:1',
-            'rate'             => 'required|array',
-            'rate.*'           => 'required|numeric|min:0',
-            'serial_json'      => 'nullable|array',
-            'serial_json.*'    => 'nullable',
-            'details'          => 'nullable|array',
-            'details.*'        => 'nullable|string',
-            'discount'         => 'nullable|numeric|min:0',
-            'vat'              => 'nullable|numeric|min:0',
+            'party_id' => 'required|exists:parties,id',
+            'receipt_date' => 'required|date',
+            'product_id' => 'required|array|min:1',
+            'product_id.*' => 'required|exists:products,id',
+            'qty' => 'required|array',
+            'qty.*' => 'required|numeric|min:1',
+            'rate' => 'required|array',
+            'rate.*' => 'required|numeric|min:0',
+            'serial_json' => 'nullable|array',
+            'serial_json.*' => 'nullable',
+            'details' => 'nullable|array',
+            'details.*' => 'nullable|string',
+            'discount' => 'nullable|numeric|min:0',
+            'vat' => 'nullable|numeric|min:0',
             'status' => ['required', 'in:Draft,Completed'],
         ]);
 
         // package limit check
-        if (!Auth::user()->hasRole('Super-Admin')) {
+        if (! Auth::user()->hasRole('Super-Admin')) {
             $totalCompany = Company::where(function ($q) {
                 $q->where('created_by', Auth::id())
                     ->orWhere('id', Auth::user()->company_id);
@@ -153,7 +155,7 @@ class SalesOrderController extends Controller
             $user = Auth::user();
             $userId = $user->id;
             $companyId = (int) $request->company_id;
-            if (!$user->hasRole('Super-Admin')) {
+            if (! $user->hasRole('Super-Admin')) {
                 if ($companyId != $user->company_id) {
                     throw new \Exception('You are not allowed to create sales for this company.');
                 }
@@ -170,13 +172,13 @@ class SalesOrderController extends Controller
             $subTotal = 0;
             foreach ($productIds as $key => $productId) {
                 $product = Product::where('id', $productId)->lockForUpdate()->firstOrFail();
-                if (!$user->hasRole('Super-Admin') && $product->company_id != $companyId) {
+                if (! $user->hasRole('Super-Admin') && $product->company_id != $companyId) {
                     throw new \Exception("Product {$product->name} does not belong to your company.");
                 }
                 $qty = (float) $request->qty[$key];
                 $rate = (float) $request->rate[$key];
                 if ($qty > (float) $product->current_stock) {
-                    throw new \Exception($product->name . ' stock is only ' . $product->current_stock);
+                    throw new \Exception($product->name.' stock is only '.$product->current_stock);
                 }
                 $totalQty += $qty;
                 $subTotal += ($qty * $rate);
@@ -221,7 +223,7 @@ class SalesOrderController extends Controller
                 $amount = $qty * $rate;
                 $serialJson = $request->serial_json[$key] ?? '[]';
                 $serials = json_decode($serialJson, true);
-                if (!is_array($serials)) {
+                if (! is_array($serials)) {
                     $serials = [];
                 }
                 $serials = collect($serials)
@@ -234,7 +236,7 @@ class SalesOrderController extends Controller
                     ->values()
                     ->toArray();
                 if (count($serials) !== count(array_unique($serials))) {
-                    throw new \Exception('Duplicate serial number found for product: ' . $product->name);
+                    throw new \Exception('Duplicate serial number found for product: '.$product->name);
                 }
                 foreach ($serials as $serial) {
                     if (in_array($serial, $usedSerials, true)) {
@@ -255,13 +257,13 @@ class SalesOrderController extends Controller
                 $availableSerialCount = $availableSerialQuery->count();
                 if ($availableSerialCount > 0) {
                     if (count($serials) !== (int) $qty) {
-                        throw new \Exception("Please select exactly " . (int) $qty . " serial number(s) for " . $product->name . ". Selected: " . count($serials));
+                        throw new \Exception('Please select exactly '.(int) $qty.' serial number(s) for '.$product->name.'. Selected: '.count($serials));
                     }
                     if (count($serials) > $availableSerialCount) {
-                        throw new \Exception("Only " . $availableSerialCount . " serial number(s) are available for " . $product->name . ".");
+                        throw new \Exception('Only '.$availableSerialCount.' serial number(s) are available for '.$product->name.'.');
                     }
                 } else {
-                    throw new \Exception("No available serial number found for " . $product->name . " in the selected branch.");
+                    throw new \Exception('No available serial number found for '.$product->name.' in the selected branch.');
                 }
                 $receiptItem = ReceiptItem::create([
                     'receipt_id' => $receipt->id,
@@ -286,8 +288,8 @@ class SalesOrderController extends Controller
                         })
                         ->lockForUpdate()
                         ->first();
-                    if (!$serialRecord) {
-                        throw new \Exception("Serial Number {$serial} " . "is no longer available.");
+                    if (! $serialRecord) {
+                        throw new \Exception("Serial Number {$serial} ".'is no longer available.');
                     }
                     $serialRecord->update([
                         'company_id' => $companyId,
@@ -300,7 +302,7 @@ class SalesOrderController extends Controller
                     ]);
                 }
                 if ($qty > (float) $product->current_stock) {
-                    throw new \Exception($product->name . ' stock is only ' . $product->current_stock);
+                    throw new \Exception($product->name.' stock is only '.$product->current_stock);
                 }
                 $product->decrement('current_stock', $qty);
                 $product->refresh();
@@ -321,11 +323,13 @@ class SalesOrderController extends Controller
             DB::commit();
 
             if ($request->status === 'Draft') {
-                return redirect()->route('sales.order.index')->with('success', 'Sales Order saved as Draft successfully.');
+                return redirect()->route('sales.order.index')->with('success', __('messages.sales_order_saved_as_draft_successfully'));
             }
-            return redirect()->route('sales.order.show', $receipt)->with('success', 'Sales Order Created Successfully.');
+
+            return redirect()->route('sales.order.show', $receipt)->with('success', __('messages.sales_order_created_successfully'));
         } catch (\Exception $e) {
             DB::rollBack();
+
             return back()->withInput()->with('error', $e->getMessage());
         }
     }
@@ -347,7 +351,7 @@ class SalesOrderController extends Controller
         ]);
         $paymentTypes = PaymentType::where('status', 'Active')
             ->when(
-                !$user->hasRole('Super-Admin'),
+                ! $user->hasRole('Super-Admin'),
                 function ($query) use ($user) {
                     $query->where('created_by', $user->id);
                 }
@@ -355,7 +359,7 @@ class SalesOrderController extends Controller
             ->orderBy('name')
             ->get();
         $accounts = Account::where('status', 'Active')
-            ->when(!Auth::user()->hasRole('Super-Admin'), function ($query) {
+            ->when(! Auth::user()->hasRole('Super-Admin'), function ($query) {
                 $query->where('company_id', Auth::user()->company_id)
                     ->where('branch_id', Auth::user()->branch_id);
             })
@@ -375,19 +379,19 @@ class SalesOrderController extends Controller
             'items.accountHead',
             'items.serialNumbers',
         ]);
-        $companies = Company::when(!Auth::user()->hasRole('Super-Admin'), function ($q) {
+        $companies = Company::when(! Auth::user()->hasRole('Super-Admin'), function ($q) {
             $q->where('id', Auth::user()->company_id);
         })->get();
-        $branches = Branch::when(!Auth::user()->hasRole('Super-Admin'), function ($q) {
+        $branches = Branch::when(! Auth::user()->hasRole('Super-Admin'), function ($q) {
             $q->where('created_by', Auth::id())
                 ->orWhere('id', Auth::user()->branch_id);
         })->latest()->get();
-        $parties = Party::where('type', 'Customer')->where('status', 'Active')->when(!Auth::user()->hasRole('Super-Admin'), function ($query) {
+        $parties = Party::where('type', 'Customer')->where('status', 'Active')->when(! Auth::user()->hasRole('Super-Admin'), function ($query) {
             $query->where('created_by', Auth::id());
         })->get();
         $customerCompanies = CustomerCompany::where('status', 'Customer')
             ->when(
-                !Auth::user()->hasRole('Super-Admin'),
+                ! Auth::user()->hasRole('Super-Admin'),
                 function ($query) use ($receipt) {
 
                     $query->where(function ($q) use ($receipt) {
@@ -405,7 +409,7 @@ class SalesOrderController extends Controller
                 $q->where('type', 'Purchase-Order')
                     ->where('is_receive', true);
             })
-            ->when(!Auth::user()->hasRole('Super-Admin'), function ($query) {
+            ->when(! Auth::user()->hasRole('Super-Admin'), function ($query) {
                 $query->where('company_id', Auth::user()->company_id)
                     ->where('created_by', Auth::id());
             })
@@ -413,52 +417,53 @@ class SalesOrderController extends Controller
             ->get();
         $receiptItems = $receipt->items->map(function ($item) {
             return [
-                'category_id'       => $item->category_id,
-                'account_head_id'   => $item->account_head_id,
-                'qty'               => $item->qty,
-                'rate'              => $item->rate,
-                'amount'            => $item->amount,
-                'details'           => $item->details,
+                'category_id' => $item->category_id,
+                'account_head_id' => $item->account_head_id,
+                'qty' => $item->qty,
+                'rate' => $item->rate,
+                'amount' => $item->amount,
+                'details' => $item->details,
             ];
         });
 
         $oldItems = $receipt->items->map(function ($item) {
             return [
                 'product_id' => $item->product_id,
-                'stock'      => $item->product->current_stock + $item->qty,
-                'qty'        => $item->qty,
-                'rate'       => $item->rate,
-                'details'    => $item->details,
+                'stock' => $item->product->current_stock + $item->qty,
+                'qty' => $item->qty,
+                'rate' => $item->rate,
+                'details' => $item->details,
                 'serials' => $item->serialNumbers->pluck('serial_no')->values()->toArray(),
             ];
         })->values();
+
         return view('BackEnd.SalesOrder.edit', compact('receipt', 'branches', 'parties', 'products', 'receiptItems', 'companies', 'oldItems', 'customerCompanies'));
     }
 
     public function update(Request $request, Receipt $receipt)
     {
         $request->validate([
-            'company_id'       => 'nullable|exists:companies,id',
-            'branch_id'        => 'required|exists:branches,id',
+            'company_id' => 'nullable|exists:companies,id',
+            'branch_id' => 'required|exists:branches,id',
             'customer_company_id' => 'required|exists:customer_companies,id',
-            'party_id'         => 'required|exists:parties,id',
-            'receipt_date'     => 'required|date',
-            'product_id'       => 'required|array|min:1',
-            'product_id.*'     => 'required|exists:products,id',
-            'qty'              => 'required|array',
-            'qty.*'            => 'required|numeric|min:1',
-            'rate'             => 'required|array',
-            'rate.*'           => 'required|numeric|min:0',
-            'serial_json'      => 'nullable|array',
-            'serial_json.*'    => 'nullable',
-            'details'          => 'nullable|array',
-            'details.*'        => 'nullable|string',
-            'discount'         => 'nullable|numeric|min:0',
-            'vat'              => 'nullable|numeric|min:0',
+            'party_id' => 'required|exists:parties,id',
+            'receipt_date' => 'required|date',
+            'product_id' => 'required|array|min:1',
+            'product_id.*' => 'required|exists:products,id',
+            'qty' => 'required|array',
+            'qty.*' => 'required|numeric|min:1',
+            'rate' => 'required|array',
+            'rate.*' => 'required|numeric|min:0',
+            'serial_json' => 'nullable|array',
+            'serial_json.*' => 'nullable',
+            'details' => 'nullable|array',
+            'details.*' => 'nullable|string',
+            'discount' => 'nullable|numeric|min:0',
+            'vat' => 'nullable|numeric|min:0',
             'status' => ['required', 'in:Draft,Completed'],
         ]);
         if ($receipt->status === 'Cancelled') {
-            return back()->with('error', 'Cancelled Sales Order cannot be updated.');
+            return back()->with('error', __('messages.cancelled_sales_order_cannot_be_updated'));
         }
         DB::beginTransaction();
         try {
@@ -468,7 +473,7 @@ class SalesOrderController extends Controller
             if ($request->filled('company_id')) {
                 $companyId = (int) $request->company_id;
             }
-            if (!$user->hasRole('Super-Admin')) {
+            if (! $user->hasRole('Super-Admin')) {
                 if ($companyId != $user->company_id) {
                     throw new \Exception(
                         'You are not allowed to update this Sales Order.'
@@ -505,7 +510,7 @@ class SalesOrderController extends Controller
             $subTotal = 0;
             foreach ($productIds as $key => $productId) {
                 $product = Product::where('id', $productId)->lockForUpdate()->firstOrFail();
-                if (!$user->hasRole('Super-Admin') && $product->company_id != $companyId) {
+                if (! $user->hasRole('Super-Admin') && $product->company_id != $companyId) {
                     throw new \Exception(
                         "Product {$product->name} does not belong to your company."
                     );
@@ -514,7 +519,7 @@ class SalesOrderController extends Controller
                 $rate = (float) $request->rate[$key];
                 if ($qty > (float) $product->current_stock) {
                     throw new \Exception(
-                        $product->name . ' available stock is only ' . $product->current_stock
+                        $product->name.' available stock is only '.$product->current_stock
                     );
                 }
                 $totalQty += $qty;
@@ -570,7 +575,7 @@ class SalesOrderController extends Controller
                 $amount = $qty * $rate;
                 $serialJson = $request->serial_json[$key] ?? '[]';
                 $serials = json_decode($serialJson, true);
-                if (!is_array($serials)) {
+                if (! is_array($serials)) {
                     $serials = [];
                 }
                 $serials = collect($serials)
@@ -582,7 +587,7 @@ class SalesOrderController extends Controller
                     })->values()->toArray();
                 if (count($serials) !== count(array_unique($serials))) {
                     throw new \Exception(
-                        'Duplicate serial number found for product: ' . $product->name
+                        'Duplicate serial number found for product: '.$product->name
                     );
                 }
                 foreach ($serials as $serial) {
@@ -604,17 +609,17 @@ class SalesOrderController extends Controller
                 if ($availableSerialCount > 0) {
                     if (count($serials) != (int) $qty) {
                         throw new \Exception(
-                            "Please select exactly " . (int) $qty . " serial number(s) for " . $product->name . ". Selected: " . count($serials)
+                            'Please select exactly '.(int) $qty.' serial number(s) for '.$product->name.'. Selected: '.count($serials)
                         );
                     }
                     if (count($serials) > $availableSerialCount) {
                         throw new \Exception(
-                            "Only " . $availableSerialCount . " serial number(s) are available for " . $product->name . "."
+                            'Only '.$availableSerialCount.' serial number(s) are available for '.$product->name.'.'
                         );
                     }
                 } else {
                     throw new \Exception(
-                        "No available serial number found for " . $product->name . " in the selected branch."
+                        'No available serial number found for '.$product->name.' in the selected branch.'
                     );
                 }
                 $receiptItem = ReceiptItem::create([
@@ -634,7 +639,7 @@ class SalesOrderController extends Controller
                         ->where(function ($query) use ($request) {
                             $query->where('branch_id', $request->branch_id)->orWhereNull('branch_id');
                         })->lockForUpdate()->first();
-                    if (!$serialRecord) {
+                    if (! $serialRecord) {
                         throw new \Exception(
                             "Serial Number {$serial} is no longer available."
                         );
@@ -651,7 +656,7 @@ class SalesOrderController extends Controller
                 }
                 if ($qty > (float) $product->current_stock) {
                     throw new \Exception(
-                        $product->name . ' available stock is only ' . $product->current_stock
+                        $product->name.' available stock is only '.$product->current_stock
                     );
                 }
                 $product->decrement('current_stock', $qty);
@@ -673,11 +678,13 @@ class SalesOrderController extends Controller
             DB::commit();
 
             if ($request->status === 'Draft') {
-                return redirect()->route('sales.order.index')->with('success', 'Sales Order saved as Draft successfully.');
+                return redirect()->route('sales.order.index')->with('success', __('messages.sales_order_saved_as_draft_successfully'));
             }
-            return redirect()->route('sales.order.show', $receipt)->with('success', 'Sales Order Updated Successfully.');
+
+            return redirect()->route('sales.order.show', $receipt)->with('success', __('messages.sales_order_updated_successfully'));
         } catch (\Exception $e) {
             DB::rollBack();
+
             return back()->withInput()->with('error', $e->getMessage());
         }
     }
@@ -688,7 +695,7 @@ class SalesOrderController extends Controller
         $receiptQuery = Receipt::with([
             'creator',
             'branch',
-            'company'
+            'company',
         ])
             ->where('party_id', $party->id);
 
@@ -719,13 +726,12 @@ class SalesOrderController extends Controller
             'receipt',
             'paymentType',
             'account',
-            'user'
+            'user',
         ])
             ->whereHas('receipt', function ($q) use ($party) {
 
                 $q->where('party_id', $party->id);
             });
-
 
         if ($request->filled('payment_search')) {
 
@@ -743,25 +749,23 @@ class SalesOrderController extends Controller
             });
         }
 
-
         $payments = $paymentQuery
             ->latest()
             ->paginate(20, ['*'], 'payment_page')
             ->withQueryString();
         $invoice = Receipt::where('party_id', $party->id);
 
-
         $summary = [
             'receipt_count' => (clone $invoice)->count(),
-            'qty'           => (clone $invoice)->sum('total_qty'),
-            'net'            => (clone $invoice)->sum('total_amount'),
-            'paid'           => (clone $invoice)->sum('paid_amount'),
-            'due'            => (clone $invoice)->sum('due_amount'),
+            'qty' => (clone $invoice)->sum('total_qty'),
+            'net' => (clone $invoice)->sum('total_amount'),
+            'paid' => (clone $invoice)->sum('paid_amount'),
+            'due' => (clone $invoice)->sum('due_amount'),
         ];
 
         $paymentTypes = PaymentType::where('status', 'Active')
             ->when(
-                !$user->hasRole('Super-Admin'),
+                ! $user->hasRole('Super-Admin'),
                 function ($query) use ($user) {
                     $query->where('created_by', $user->id);
                 }
@@ -773,14 +777,13 @@ class SalesOrderController extends Controller
             ->where('current_balance', '>', 0)
             ->with('paymentType')
             ->when(
-                !Auth::user()->hasRole('Super-Admin'),
+                ! Auth::user()->hasRole('Super-Admin'),
                 function ($query) {
                     $query->where('created_by', Auth::id());
                 }
             )
             ->orderBy('account_name')
             ->get();
-
 
         return view(
             'BackEnd.SalesOrder.profile',
@@ -800,22 +803,22 @@ class SalesOrderController extends Controller
         $user = Auth::user();
         $userId = $user->id;
         $request->validate([
-            'payment_type_id' => ['required', 'exists:payment_types,id',],
-            'account_id' => ['required', 'exists:accounts,id',],
-            'payment_date' => ['required', 'date',],
-            'amount' => ['required', 'numeric', 'gt:0',],
-            'note' => ['nullable', 'string', 'max:1000',],
+            'payment_type_id' => ['required', 'exists:payment_types,id'],
+            'account_id' => ['required', 'exists:accounts,id'],
+            'payment_date' => ['required', 'date'],
+            'amount' => ['required', 'numeric', 'gt:0'],
+            'note' => ['nullable', 'string', 'max:1000'],
         ]);
         DB::beginTransaction();
         try {
             $paymentType = PaymentType::where('id', $request->payment_type_id)->where('status', 'Active')->first();
-            if (!$paymentType) {
+            if (! $paymentType) {
                 throw new \Exception(
                     'Selected payment type is not active.'
                 );
             }
             $account = Account::where('id', $request->account_id)->where('status', 'Active')->lockForUpdate()->first();
-            if (!$account) {
+            if (! $account) {
                 throw new \Exception(
                     'Selected account is not available.'
                 );
@@ -825,12 +828,12 @@ class SalesOrderController extends Controller
                     'Selected account does not belong to the selected payment type.'
                 );
             }
-            if (!$user->hasRole('Super-Admin') && (int) $account->company_id !== (int) $user->company_id) {
+            if (! $user->hasRole('Super-Admin') && (int) $account->company_id !== (int) $user->company_id) {
                 throw new \Exception(
                     'You are not allowed to use this account.'
                 );
             }
-            if (!$user->hasRole('Super-Admin') && (int) $account->branch_id !== (int) $user->branch_id) {
+            if (! $user->hasRole('Super-Admin') && (int) $account->branch_id !== (int) $user->branch_id) {
                 throw new \Exception(
                     'You are not allowed to use this account.'
                 );
@@ -857,7 +860,7 @@ class SalesOrderController extends Controller
             );
             if ($amount > $totalDue) {
                 throw new \Exception(
-                    'Payment amount cannot be greater than total due amount. ' . 'Total Due: ' . number_format($totalDue, 2) . ' TK'
+                    'Payment amount cannot be greater than total due amount. '.'Total Due: '.number_format($totalDue, 2).' TK'
                 );
             }
             $currentBalance = round(
@@ -875,13 +878,13 @@ class SalesOrderController extends Controller
                 );
                 $payAmount = min($remainingPayment, $due);
                 ReceiptPayment::create([
-                    'receipt_id'      => $receipt->id,
+                    'receipt_id' => $receipt->id,
                     'payment_type_id' => $paymentType->id,
-                    'account_id'      => $account->id,
-                    'payment_date'    => $request->payment_date,
-                    'amount'          => $payAmount,
-                    'note'            => $request->note,
-                    'created_by'      => $userId,
+                    'account_id' => $account->id,
+                    'payment_date' => $request->payment_date,
+                    'amount' => $payAmount,
+                    'note' => $request->note,
+                    'created_by' => $userId,
                 ]);
                 $receipt->paid_amount = round(
                     (float) $receipt->paid_amount +
@@ -911,13 +914,13 @@ class SalesOrderController extends Controller
                 $account->updated_by = $userId;
                 $account->save();
                 AccountTransaction::create([
-                    'company_id'       => $account->company_id,
-                    'account_id'       => $account->id,
-                    'receipt_id'       => $receipt->id,
+                    'company_id' => $account->company_id,
+                    'account_id' => $account->id,
+                    'receipt_id' => $receipt->id,
                     'transaction_date' => $request->payment_date,
                     'voucher_no' => $receipt->so_no ?? $receipt->receipt_no,
                     'transaction_type' => 'Sales-Order',
-                    'purpose' => 'Party Due Payment - ' . $receipt->receipt_no,
+                    'purpose' => 'Party Due Payment - '.$receipt->receipt_no,
                     'credit' => $payAmount,
                     'debit' => 0,
                     'balance' => $currentBalance,
@@ -929,9 +932,11 @@ class SalesOrderController extends Controller
                 );
             }
             DB::commit();
-            return back()->with('success', 'Due payment completed successfully.');
+
+            return back()->with('success', __('messages.due_payment_completed_successfully'));
         } catch (\Exception $e) {
             DB::rollBack();
+
             return back()->withInput()->with('error', $e->getMessage());
         }
     }
@@ -939,41 +944,45 @@ class SalesOrderController extends Controller
     private function generateDMNo()
     {
         do {
-            $number = 'DM-' . date('Ymd') . rand(1000, 9999);
+            $number = 'DM-'.date('Ymd').rand(1000, 9999);
         } while (Receipt::where('dm_no', $number)->exists());
+
         return $number;
     }
 
     private function generateInvoiceNo()
     {
         do {
-            $number = 'INV-' . date('Ymd') . rand(1000, 9999);
+            $number = 'INV-'.date('Ymd').rand(1000, 9999);
         } while (Receipt::where('inv_no', $number)->exists());
+
         return $number;
     }
 
     public function convertChallan(Receipt $receipt)
     {
         if ($receipt->is_challan) {
-            return back()->with('error', 'Already converted to Challan.');
+            return back()->with('error', __('messages.already_converted_to_challan'));
         }
         $receipt->update([
             'is_challan' => true,
             'dm_no' => $this->generateDMNo(),
         ]);
-        return back()->with('success', 'Converted to Challan Successfully.');
+
+        return back()->with('success', __('messages.converted_to_challan_successfully'));
     }
 
     public function convertIncome(Receipt $receipt)
     {
         if ($receipt->is_invoice) {
-            return back()->with('error', 'Already converted to Invoice.');
+            return back()->with('error', __('messages.already_converted_to_invoice'));
         }
         $receipt->update([
             'is_invoice' => true,
             'inv_no' => $this->generateInvoiceNo(),
         ]);
-        return back()->with('success', 'Converted to Invoice Successfully.');
+
+        return back()->with('success', __('messages.converted_to_invoice_successfully'));
     }
 
     public function print(Receipt $receipt)
@@ -1023,7 +1032,7 @@ class SalesOrderController extends Controller
         $pdf->setPaper('a4', 'portrait');
 
         return $pdf->stream(
-            ($receipt->receipt_no ?? 'invoice-' . $receipt->id) . '.pdf'
+            ($receipt->receipt_no ?? 'invoice-'.$receipt->id).'.pdf'
         );
     }
 
@@ -1035,11 +1044,11 @@ class SalesOrderController extends Controller
             return response()->json(['success' => false, 'message' => 'Please select a branch first.'], 422);
         }
         $branch = Branch::find($branchId);
-        if (!$branch) {
+        if (! $branch) {
             return response()->json(['success' => false, 'message' => 'Selected branch not found.'], 404);
         }
         $companyId = $branch->company_id;
-        if (!$user->hasRole('Super-Admin')) {
+        if (! $user->hasRole('Super-Admin')) {
             if ($companyId && (int) $companyId !== (int) $user->company_id) {
                 return response()->json(['success' => false, 'message' => 'You are not allowed to access this branch.'], 403);
             }
@@ -1068,6 +1077,7 @@ class SalesOrderController extends Controller
                 'receipt_id',
                 'receipt_item_id',
             ]);
+
         return response()->json([
             'success' => true,
             'product' => [
@@ -1085,24 +1095,24 @@ class SalesOrderController extends Controller
     {
         $user = auth()->user();
 
-        if (!$user->hasRole('Super-Admin')) {
+        if (! $user->hasRole('Super-Admin')) {
             if ($product->company_id != $user->company_id) {
                 return response()->json([
                     'success' => false,
-                    'message' => 'Unauthorized product.'
+                    'message' => 'Unauthorized product.',
                 ], 403);
             }
 
             if ($receipt->company_id != $user->company_id) {
                 return response()->json([
                     'success' => false,
-                    'message' => 'Unauthorized sales order.'
+                    'message' => 'Unauthorized sales order.',
                 ], 403);
             }
         }
 
         $companyId = $receipt->company_id;
-        $branchId  = $receipt->branch_id;
+        $branchId = $receipt->branch_id;
 
         $serials = SerialNumber::where('product_id', $product->id)
             ->where(function ($query) use ($companyId) {
@@ -1144,8 +1154,7 @@ class SalesOrderController extends Controller
                     'serial_no' => $serial->serial_no,
 
                     'status' => $serial->status,
-                    'selected' =>
-                    $serial->status === 'Sold'
+                    'selected' => $serial->status === 'Sold'
                         && (int) $serial->receipt_id === (int) $receipt->id,
                 ];
             })->values(),

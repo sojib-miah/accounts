@@ -1,6 +1,6 @@
 @extends('BackEnd.Layouts.layout')
 
-@section('title', 'Create Sales Order')
+@section('title', __('common.create_sales_order'))
 
 @section('content')
     <div class="p-5">
@@ -24,7 +24,7 @@
                                             <div class="row">
                                                 <div class="d-flex justify-content-center align-items-center gap-2">
                                                     <div class="col-4 text-end">
-                                                        <b>Date :</b>
+                                                        <b>{{ __('common.date_space_colon') }}</b>
                                                     </div>
                                                     <div class="col-8">
                                                         <input type="date" name="receipt_date" class="form-control"
@@ -33,7 +33,7 @@
                                                 </div>
                                                 <div class="d-flex justify-content-center align-items-center gap-2">
                                                     <div class="col-4 text-end mt-2">
-                                                        <b>By :</b>
+                                                        <b>{{ __('common.by_colon') }}</b>
                                                     </div>
                                                     <div class="col-8 mt-2">
                                                         <input type="text" class="form-control" readonly disabled
@@ -47,10 +47,10 @@
                                     <div class="row">
                                         {{-- company --}}
                                         <div class="col-md-3">
-                                            <label class="form-label">Company Name <span
+                                            <label class="form-label">{{ __('common.company_name') }} <span
                                                     class="text-danger">*</span></label>
                                             <select name="company_id" id="company_id" class="form-select select2" required>
-                                                <option value="">Select Company</option>
+                                                <option value="">{{ __('common.select_company') }}</option>
                                                 @foreach ($companies as $company)
                                                     <option value="{{ $company->id }}">
                                                         {{ $company->name }}
@@ -58,60 +58,60 @@
                                                 @endforeach
                                             </select>
                                             <div class="mt-3">
-                                                <p><b>Company Name :</b> <span id="name"></span></p>
+                                                <p><b>{{ __('common.company_name_space_colon') }}</b> <span id="name"></span></p>
                                             </div>
                                         </div>
                                         <!-- Branch -->
                                         <div class="col-md-3">
-                                            <label class="form-label">Branch Name <span class="text-danger">*</span></label>
+                                            <label class="form-label">{{ __('common.branch_name') }} <span class="text-danger">*</span></label>
                                             <select name="branch_id" id="branch_id" class="form-select select2" required>
-                                                <option value="">Select Branch</option>
+                                                <option value="">{{ __('common.select_branch') }}</option>
                                             </select>
                                             <div class="mt-3">
-                                                <p class="mb-1"><b>Company Name :</b> <span id="company_name"></span></p>
-                                                <p class="mb-1"><b>Branch Name :</b> <span id="branch_name"></span></p>
-                                                <p class="mb-1"><b>Mobile :</b> <span id="branch_phone"></span></p>
-                                                <p class="mb-1"><b>E-mail :</b> <span id="branch_email"></span></p>
-                                                <p class="mb-1"><b>Address :</b> <span id="branch_address"></span></p>
+                                                <p class="mb-1"><b>{{ __('common.company_name_space_colon') }}</b> <span id="company_name"></span></p>
+                                                <p class="mb-1"><b>{{ __('common.branch_name_space_colon') }}</b> <span id="branch_name"></span></p>
+                                                <p class="mb-1"><b>{{ __('common.mobile_space_colon') }}</b> <span id="branch_phone"></span></p>
+                                                <p class="mb-1"><b>{{ __('common.email_space_colon') }}</b> <span id="branch_email"></span></p>
+                                                <p class="mb-1"><b>{{ __('common.address_space_colon') }}</b> <span id="branch_address"></span></p>
                                             </div>
                                         </div>
                                         <!-- customer company-->
                                         <div class="col-md-3">
                                             <label class="form-label">
-                                                Customer Name <span class="text-danger">*</span>
+                                                {{ __('common.customer_name') }} <span class="text-danger">*</span>
                                             </label>
                                             <select name="customer_company_id" id="customer_company_id"
                                                 class="form-select select2" required>
-                                                <option value="">Select Customer</option>
+                                                <option value="">{{ __('common.select_customer') }}</option>
                                                 @foreach ($customerCompanies as $company)
                                                     <option value="{{ $company->id }}">{{ $company->name }}</option>
                                                 @endforeach
                                             </select>
                                             <div class="mt-3">
-                                                <p class="mb-1"><b>Name :</b> <span id="customer_company_name"></span></p>
-                                                <p class="mb-1"><b>Mobile :</b> <span id="customer_company_phone"></span>
+                                                <p class="mb-1"><b>{{ __('common.name_space_colon') }}</b> <span id="customer_company_name"></span></p>
+                                                <p class="mb-1"><b>{{ __('common.mobile_space_colon') }}</b> <span id="customer_company_phone"></span>
                                                 </p>
-                                                <p class="mb-1"><b>E-mail :</b> <span id="customer_company_email"></span>
+                                                <p class="mb-1"><b>{{ __('common.email_space_colon') }}</b> <span id="customer_company_email"></span>
                                                 </p>
-                                                <p class="mb-1"><b>Address :</b> <span
+                                                <p class="mb-1"><b>{{ __('common.address_space_colon') }}</b> <span
                                                         id="customer_company_address"></span></p>
                                             </div>
                                         </div>
                                         <!-- customer  -->
                                         <div class="col-md-3">
                                             <label class="form-label">
-                                                Contact Name <span class="text-danger">*</span>
+                                                {{ __('common.contact_name') }} <span class="text-danger">*</span>
                                             </label>
                                             <select name="party_id" id="party_id" class="form-select select2" required>
-                                                <option value="">Select Customer</option>
+                                                <option value="">{{ __('common.select_customer') }}</option>
                                             </select>
                                             <div class="mt-3">
-                                                <p class="mb-1"><b>Name :</b> <span id="party_name"></span></p>
-                                                <p class="mb-1"><b>Designation :</b> <span id="party_designation"></span>
+                                                <p class="mb-1"><b>{{ __('common.name_space_colon') }}</b> <span id="party_name"></span></p>
+                                                <p class="mb-1"><b>{{ __('common.designation_space_colon') }}</b> <span id="party_designation"></span>
                                                 </p>
-                                                <p class="mb-1"><b>Mobile :</b> <span id="party_phone"></span></p>
-                                                <p class="mb-1"><b>E-mail :</b> <span id="party_email"></span></p>
-                                                <p class="mb-1"><b>Address :</b> <span id="party_address"></span></p>
+                                                <p class="mb-1"><b>{{ __('common.mobile_space_colon') }}</b> <span id="party_phone"></span></p>
+                                                <p class="mb-1"><b>{{ __('common.email_space_colon') }}</b> <span id="party_email"></span></p>
+                                                <p class="mb-1"><b>{{ __('common.address_space_colon') }}</b> <span id="party_address"></span></p>
                                             </div>
                                         </div>
                                     </div>
@@ -120,11 +120,11 @@
                             {{-- Income Item List --}}
                             <div class="card shadow-sm mt-3">
                                 <div class="card-header d-flex justify-content-between">
-                                    <h4><i class="fa-brands fa-product-hunt me-2"></i> Products</h4>
+                                    <h4><i class="fa-brands fa-product-hunt me-2"></i> {{ __('common.products') }}</h4>
                                     <div>
                                         <button type="button" class="btn btn-primary" id="addRow">
                                             <i class="fa fa-plus me-2"></i>
-                                            Add Product
+                                            {{ __('product.add_product') }}
                                         </button>
                                     </div>
                                 </div>
@@ -133,16 +133,16 @@
                                         <table class="table table-bordered mb-0">
                                             <thead>
                                                 <tr>
-                                                    <th width="50">SN</th>
-                                                    <th width="300">sku-Product name</th>
-                                                    <th>Description</th>
-                                                    <th width="150">Serial No</th>
-                                                    <th width="120">Stock</th>
-                                                    <th width="120">Qty</th>
-                                                    <th width="150">Unit Price</th>
-                                                    <th width="150">Total Price</th>
-                                                    <th>Remarks</th>
-                                                    <th width="60">Action</th>
+                                                    <th width="50">{{ __('common.sn') }}</th>
+                                                    <th width="300">{{ __('common.product_code') }} - {{ __('common.product') }}</th>
+                                                    <th>{{ __('common.description') }}</th>
+                                                    <th width="150">{{ __('common.serial_no') }}</th>
+                                                    <th width="120">{{ __('common.stock') }}</th>
+                                                    <th width="120">{{ __('common.qty') }}</th>
+                                                    <th width="150">{{ __('common.unit_price') }}</th>
+                                                    <th width="150">{{ __('common.total_price') }}</th>
+                                                    <th>{{ __('common.remarks') }}</th>
+                                                    <th width="60">{{ __('common.action') }}</th>
                                                 </tr>
                                             </thead>
                                             <tbody id="salesBody"></tbody>
@@ -153,60 +153,62 @@
                             {{-- Total --}}
                             <div class="row mt-4">
                                 <div class="col-md-8">
-                                    <label>Remarks</label>
+                                    <label>{{ __('common.remarks') }}</label>
                                     <textarea name="remarks" rows="5" class="form-control">{{ old('remarks') }}</textarea>
                                 </div>
                                 <div class="col-md-4">
-                                    <table class="table table-bordered border">
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered border">
                                         <tr>
-                                            <th>Total Qty</th>
+                                            <th>{{ __('common.total_qty') }}</th>
                                             <td>
                                                 <input id="total_qty" readonly disabled class="form-control text-end">
                                             </td>
                                         </tr>
                                         <tr>
-                                            <th>Sub Total</th>
+                                            <th>{{ __('common.sub_total') }}</th>
                                             <td>
                                                 <input id="sub_total" readonly disabled class="form-control text-end">
                                             </td>
                                         </tr>
                                         <tr>
-                                            <th>Discount</th>
+                                            <th>{{ __('common.discount') }}</th>
                                             <td>
                                                 <input type="number" name="discount" id="discount" value="0"
                                                     class="form-control text-end">
                                             </td>
                                         </tr>
                                         <tr>
-                                            <th>VAT(%)</th>
+                                            <th>{{ __('common.vat') }} (%)</th>
                                             <td>
                                                 <input type="number" name="vat" id="vat" value="0"
                                                     class="form-control text-end">
                                             </td>
                                         </tr>
                                         <tr>
-                                            <th>Grand Total</th>
+                                            <th>{{ __('common.grand_total') }}</th>
                                             <td>
                                                 <input id="grand_total" readonly disabled
                                                     class="form-control text-end fw-bold">
                                             </td>
                                         </tr>
-                                    </table>
+                                        </table>
+                                    </div>
 
-                                    <div class="d-flex gap-3">
+                                    <div class="d-flex flex-wrap gap-2 sales-order-actions">
                                         <a href="{{ route('sales.order.index') }}" class="btn w-100 btn-secondary mt-3">
                                             <i class="fa-solid fa-arrow-left me-1"></i>
-                                            Back
+                                            {{ __('common.back') }}
                                         </a>
                                         <button type="submit" name="status" value="Draft"
                                             class="btn btn-primary mt-3 w-100">
                                             <i class="fa-regular fa-floppy-disk me-1"></i>
-                                            Save As Draft
+                                            {{ __('common.save_as_draft') }}
                                         </button>
                                         <button type="submit" name="status" value="Completed"
                                             class="btn btn-success mt-3 w-100">
                                             <i class="fa-regular fa-floppy-disk me-1"></i>
-                                            Confirm
+                                            {{ __('common.confirm') }}
                                         </button>
                                     </div>
                                 </div>
@@ -227,7 +229,7 @@
                 <div class="modal-header">
                     <h5 class="modal-title">
                         <i class="fa fa-barcode me-2"></i>
-                        Select Serial Numbers
+                        {{ __('common.select_serial_numbers') }}
                     </h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
@@ -236,41 +238,41 @@
                     {{-- Product information --}}
                     <div class="row mb-3">
                         <div class="col-md-6">
-                            <label class="fw-bold">Product</label>
+                            <label class="fw-bold">{{ __('common.product') }}</label>
                             <input type="text" id="serialProductName" class="form-control" readonly disabled>
                         </div>
                         <div class="col-md-3">
-                            <label class="fw-bold">Required Qty</label>
+                            <label class="fw-bold">{{ __('common.required_qty') }}</label>
                             <input type="text" id="serialRequiredQty" class="form-control text-end" readonly disabled>
                         </div>
                         <div class="col-md-3">
-                            <label class="fw-bold">Selected</label>
+                            <label class="fw-bold">{{ __('common.selected') }}</label>
                             <input type="text" id="serialSelectedQty" class="form-control text-end" readonly disabled>
                         </div>
                     </div>
                     {{-- Search --}}
                     <div class="mb-3">
                         <input type="text" id="serialSearch" class="form-control"
-                            placeholder="Search serial number...">
+                            placeholder="{{ __('common.search_serial_number') }}">
                     </div>
                     {{-- Select all --}}
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <div>
                             <label class="form-check-label">
                                 <input type="checkbox" id="selectAllSerial" class="form-check-input me-1">
-                                Select All
+                                {{ __('common.select_all') }}
                             </label>
                         </div>
                         <div>
                             <span id="serialAvailableText" class="badge bg-secondary">
-                                0 Available
+                                0 {{ __('common.available') }}
                             </span>
                         </div>
                     </div>
                     {{-- Serial list --}}
                     <div id="serialList" class="border rounded p-2" style="max-height: 350px; overflow-y: auto;">
                         <div class="text-center text-muted py-4">
-                            Select a product first.
+                            {{ __('common.select_product_first') }}
                         </div>
                     </div>
 
@@ -280,11 +282,11 @@
                 {{-- FOOTER --}}
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-                        <i class="fa-solid fa-xmark me-1"></i> Close
+                        <i class="fa-solid fa-xmark me-1"></i> {{ __('common.close') }}
                     </button>
                     <button type="button" class="btn btn-primary" id="saveSerialSelection">
                         <i class="fa fa-check me-1"></i>
-                        Add Selected
+                        {{ __('common.add_selected') }}
                     </button>
                 </div>
             </div>
@@ -296,7 +298,7 @@
             <td class="sl text-center">1</td>
             <td>
                 <select name="product_id[]" class="form-select product select2" required>
-                    <option value="">Select Product</option>
+                    <option value="">{{ __('common.select_product') }}</option>
                     @foreach($products as $product)
                         <option value="{{ $product->id }}" data-stock="{{ $product->current_stock }}" data-price="{{ $product->sale_price }}" data-code="{{ $product->product_code }}" data-unit="{{ $product->unit }}"  data-description="{{ $product->description }}">
                             {{ $product->sku }}-{{ $product->name }}(Stock:{{ number_format($product->current_stock) }})
@@ -304,7 +306,7 @@
                     @endforeach
                 </select>
             </td>
-            <td><input type="text" name="description[]" class="form-control description" readonly placeholder="Description"></td>
+            <td><input type="text" name="description[]" class="form-control description" readonly placeholder="{{ __('common.product_description') }}"></td>
             <td class="text-center">
                 <button type="button" class="btn btn-info btn-sm serialBtn" disabled>
                     <i class="fa fa-barcode me-1"></i>
@@ -313,7 +315,7 @@
                 <input type="hidden" name="serial_json[]" class="serial_json" value="[]">
                 <div class="serialCountText mt-1">
                     <small class="text-muted">
-                        No Serial
+                        {{ __('common.no_serial') }}
                     </small>
                 </div>
             </td>
@@ -330,7 +332,7 @@
                 <input type="text" class="form-control total text-end" readonly disabled>
             </td>
             <td>
-                <input type="text" name="details[]" class="form-control details" placeholder="Remarks">
+                <input type="text" name="details[]" class="form-control details" placeholder="{{ __('common.remarks') }}">
             </td>
             <td class="text-center">
                 <button type="button" class="btn btn-danger remove">

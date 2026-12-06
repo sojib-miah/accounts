@@ -1,12 +1,12 @@
 @extends('BackEnd.Layouts.layout')
-@section('title', 'Return list')
+@section('title', __('common.return_list'))
 @section('content')
     <div class="p-5 mt-5">
         {{-- Page Header --}}
         <div class="d-flex justify-content-between align-items-center mb-4">
             <div>
-                <h4 class="mb-1">Return List</h4>
-                <p class="text-muted mb-0">All Sales Returns and Purchase Returns</p>
+                <h4 class="mb-1">{{ __('common.return_list') }}</h4>
+                <p class="text-muted mb-0">{{ __('common.all_sales_purchase_returns') }}</p>
             </div>
         </div>
         {{-- Summary Cards --}}
@@ -14,40 +14,40 @@
             <div class="col-md-3">
                 <div class="card border-0 shadow-sm">
                     <div class="card-body">
-                        <p class="text-muted mb-1">Total Returns</p>
+                        <p class="text-muted mb-1">{{ __('common.total_return') }}</p>
                         <h4 class="mb-0">{{ number_format($totalReturns) }}</h4>
-                        <small class="text-muted">Return transactions</small>
+                        <small class="text-muted">{{ __('common.return_transactions') }}</small>
                     </div>
                 </div>
             </div>
             <div class="col-md-3">
                 <div class="card border-0 shadow-sm">
                     <div class="card-body">
-                        <p class="text-muted mb-1">Sales Return</p>
+                        <p class="text-muted mb-1">{{ __('common.sales_return') }}</p>
                         <h4 class="text-danger mb-0">
                             {{ number_format($salesReturnAmount, 2) }}
                         </h4>
-                        <small class="text-muted">Customer returns</small>
+                        <small class="text-muted">{{ __('common.customer_returns') }}</small>
                     </div>
                 </div>
             </div>
             <div class="col-md-3">
                 <div class="card border-0 shadow-sm">
                     <div class="card-body">
-                        <p class="text-muted mb-1">Purchase Return</p>
+                        <p class="text-muted mb-1">{{ __('common.purchase_return') }}</p>
                         <h4 class="text-warning mb-0">
                             {{ number_format($purchaseReturnAmount, 2) }}
                         </h4>
-                        <small class="text-muted">Supplier returns</small>
+                        <small class="text-muted">{{ __('common.supplier_returns') }}</small>
                     </div>
                 </div>
             </div>
             <div class="col-md-3">
                 <div class="card border-0 shadow-sm">
                     <div class="card-body">
-                        <p class="text-muted mb-1">Total Return Qty</p>
+                        <p class="text-muted mb-1">{{ __('common.total_return_qty') }}</p>
                         <h4 class="mb-0">{{ number_format($totalReturnQty, 2) }}</h4>
-                        <small class="text-muted">Returned quantities</small>
+                        <small class="text-muted">{{ __('common.returned_quantities') }}</small>
                     </div>
                 </div>
             </div>
@@ -59,26 +59,26 @@
                 <form action="{{ route('receipt.return.index') }}" method="GET">
                     <div class="row g-3">
                         <div class="col-md-3">
-                            <label class="form-label">Search</label>
+                            <label class="form-label">{{ __('common.search') }}</label>
                             <input type="text" name="search" class="form-control" value="{{ request('search') }}"
-                                placeholder="Return No, Invoice, Party, Product">
+                                placeholder="{{ __('common.return_invoice_party_product') }}">
                         </div>
                         <div class="col-md-2">
-                            <label class="form-label">Return Type</label>
+                            <label class="form-label">{{ __('common.return_type') }}</label>
                             <select name="type" class="form-select select2">
-                                <option value="">All Types</option>
+                                <option value="">{{ __('common.all_types') }}</option>
                                 <option value="Sales-Return" @selected(request('type') == 'Sales-Return')>
-                                    Sales Return
+                                    {{ __('common.sales_return') }}
                                 </option>
                                 <option value="Purchase-Return" @selected(request('type') == 'Purchase-Return')>
-                                    Purchase Return
+                                    {{ __('common.purchase_return') }}
                                 </option>
                             </select>
                         </div>
                         <div class="col-md-2">
-                            <label class="form-label">Company</label>
+                            <label class="form-label">{{ __('common.company') }}</label>
                             <select name="company_id" class="form-select select2">
-                                <option value="">All Companies</option>
+                                <option value="">{{ __('common.all_companies') }}</option>
                                 @foreach ($companies as $company)
                                     <option value="{{ $company->id }}" @selected(request('company_id') == $company->id)>
                                         {{ $company->name }}
@@ -87,9 +87,9 @@
                             </select>
                         </div>
                         <div class="col-md-2">
-                            <label class="form-label">Branch</label>
+                            <label class="form-label">{{ __('common.branch') }}</label>
                             <select name="branch_id" class="form-select select2">
-                                <option value="">All Branches</option>
+                                <option value="">{{ __('common.all_branches') }}</option>
                                 @foreach ($branches as $branch)
                                     <option value="{{ $branch->id }}" @selected(request('branch_id') == $branch->id)>
                                         {{ $branch->name }}
@@ -98,26 +98,26 @@
                             </select>
                         </div>
                         <div class="col-md-3">
-                            <label class="form-label">Status</label>
+                            <label class="form-label">{{ __('common.status_label') }}</label>
                             <select name="status" class="form-select select2">
-                                <option value="">All Status</option>
+                                <option value="">{{ __('common.all_status') }}</option>
                                 @foreach (['Completed', 'Draft', 'Cancelled'] as $status)
                                     <option value="{{ $status }}" @selected(request('status') == $status)>
-                                        {{ $status }}
+                                        {{ __('common.' . strtolower($status)) }}
                                     </option>
                                 @endforeach
                             </select>
                         </div>
                         <div class="col-md-2">
-                            <label class="form-label">From Date</label>
+                            <label class="form-label">{{ __('common.from_date') }}</label>
                             <input type="date" name="from_date" class="form-control" value="{{ request('from_date') }}">
                         </div>
                         <div class="col-md-2">
-                            <label class="form-label">To Date</label>
+                            <label class="form-label">{{ __('common.to_date') }}</label>
                             <input type="date" name="to_date" class="form-control" value="{{ request('to_date') }}">
                         </div>
                         <div class="col-md-2">
-                            <label class="form-label">Per Page</label>
+                            <label class="form-label">{{ __('common.per_page') }}</label>
                             <select name="per_page" class="form-select select2">
                                 @foreach ([15, 24, 50, 100] as $number)
                                     <option value="{{ $number }}" @selected(request('per_page', 24) == $number)>
@@ -128,10 +128,10 @@
                         </div>
                         <div class="col-md-6 d-flex align-items-end gap-2">
                             <button type="submit" class="btn btn-primary">
-                                <i class="fa fa-filter me-1"></i> Filter
+                                <i class="fa fa-filter me-1"></i> {{ __('common.filter') }}
                             </button>
                             <a href="{{ route('receipt.return.index') }}" class="btn btn-light border">
-                                <i class="fa fa-refresh me-1"></i> Reset
+                                <i class="fa fa-refresh me-1"></i> {{ __('common.reset') }}
                             </a>
                         </div>
                     </div>
@@ -142,9 +142,9 @@
         {{-- Return Table --}}
         <div class="card border-0 shadow-sm">
             <div class="card-header bg-white d-flex justify-content-between align-items-center">
-                <h5 class="mb-0">Return Transactions</h5>
+                <h5 class="mb-0">{{ __('common.return_transactions') }}</h5>
                 <span class="badge bg-secondary">
-                    {{ $returns->total() }} Records
+                    {{ __('common.records_count', ['count' => $returns->total()]) }}
                 </span>
             </div>
             <div class="card-body p-0">
@@ -153,17 +153,17 @@
                         <thead>
                             <tr>
                                 <th class="text-center">#</th>
-                                <th>Return No</th>
-                                <th>Original Invoice</th>
-                                <th>Return Type</th>
-                                <th>Company / Branch</th>
-                                <th>Customer / Supplier</th>
-                                <th>Products</th>
-                                <th class="text-center">Qty</th>
-                                <th class="text-end">Return Amount</th>
-                                <th class="text-center">Return Date</th>
-                                <th class="text-center">Created By</th>
-                                <th class="text-center">Status</th>
+                                <th>{{ __('common.return_no') }}</th>
+                                <th>{{ __('common.original_invoice') }}</th>
+                                <th>{{ __('common.return_type') }}</th>
+                                <th>{{ __('common.company_branch') }}</th>
+                                <th>{{ __('common.customer_supplier') }}</th>
+                                <th>{{ __('common.products') }}</th>
+                                <th class="text-center">{{ __('common.qty') }}</th>
+                                <th class="text-end">{{ __('common.return_amount') }}</th>
+                                <th class="text-center">{{ __('common.return_date') }}</th>
+                                <th class="text-center">{{ __('common.created_by') }}</th>
+                                <th class="text-center">{{ __('common.status_label') }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -186,11 +186,11 @@
                                     <td>
                                         @if ($return->type === 'Sales-Return')
                                             <span class="badge bg-danger-subtle text-danger">
-                                                Sales Return
+                                                {{ __('common.sales_return') }}
                                             </span>
                                         @else
                                             <span class="badge bg-warning-subtle text-warning">
-                                                Purchase Return
+                                                {{ __('common.purchase_return') }}
                                             </span>
                                         @endif
                                     </td>
@@ -211,7 +211,7 @@
                                     <td>
                                         @foreach ($return->items as $item)
                                             <div>
-                                                {{ $item->product?->name ?? 'Deleted Product' }}
+                                                {{ $item->product?->name ?? __('common.deleted_product') }}
                                                 <small class="text-muted">
                                                     ({{ number_format($item->qty, 2) }})
                                                 </small>
@@ -233,15 +233,15 @@
                                     <td class="text-center">
                                         @if ($return->status === 'Completed')
                                             <span class="badge bg-success-subtle text-success">
-                                                Completed
+                                                {{ __('common.completed') }}
                                             </span>
                                         @elseif($return->status === 'Draft')
                                             <span class="badge bg-warning-subtle text-warning">
-                                                Draft
+                                                {{ __('common.draft') }}
                                             </span>
                                         @else
                                             <span class="badge bg-danger-subtle text-danger">
-                                                Cancelled
+                                                {{ __('common.cancelled') }}
                                             </span>
                                         @endif
                                     </td>
@@ -251,7 +251,7 @@
                                     <td colspan="12" class="text-center py-5">
                                         <i class="fa fa-inbox fa-2x text-muted mb-2"></i>
                                         <p class="mb-0 text-muted">
-                                            No return records found.
+                                            {{ __('common.no_return_records') }}
                                         </p>
                                     </td>
                                 </tr>

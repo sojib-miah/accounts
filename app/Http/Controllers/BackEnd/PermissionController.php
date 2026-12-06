@@ -12,7 +12,7 @@ class PermissionController extends Controller
     {
         $permissions = Permission::with('roles')
             ->when($request->filled('search'), function ($query) use ($request) {
-                $query->where('name', 'like', '%' . $request->search . '%');
+                $query->where('name', 'like', '%'.$request->search.'%');
             })->latest()->paginate(20)->withQueryString();
 
         return view('BackEnd.Permission.permission', compact('permissions'));
@@ -26,32 +26,33 @@ class PermissionController extends Controller
         ]);
         $module = strtolower(trim($request->name));
         foreach ($request->actions as $action) {
-            $permission = $module . '-' . $action;
+            $permission = $module.'-'.$action;
             Permission::firstOrCreate([
                 'name' => $permission,
                 'guard_name' => 'web',
             ]);
         }
 
-        return back()->with('success', 'Permissions created successfully.');
+        return back()->with('success', __('messages.permissions_created_successfully'));
     }
 
     public function update(Request $request, Permission $permission)
     {
         $request->validateWithBag('edit', [
-            'name' => 'required|unique:permissions,name,' . $permission->id
+            'name' => 'required|unique:permissions,name,'.$permission->id,
         ]);
 
         $permission->update([
-            'name' => $request->name
+            'name' => $request->name,
         ]);
 
-        return back()->with('success', 'Permission Updated Successfully');
+        return back()->with('success', __('messages.permission_updated_successfully'));
     }
 
     public function destroy(Permission $permission)
     {
         $permission->delete();
-        return back()->with('success', 'Permission Deleted Successfully');
+
+        return back()->with('success', __('messages.permission_deleted_successfully'));
     }
 }

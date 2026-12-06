@@ -19,7 +19,7 @@ class ReceiverController extends Controller
         $parties = Party::with([
             'creator',
             'updater',
-            'customerCompany'
+            'customerCompany',
         ])->when($request->filled('company_id'), function ($query) use ($request) {
             $query->where('company_id', $request->company_id);
         })
@@ -40,19 +40,19 @@ class ReceiverController extends Controller
                 });
             })
             ->where('type', 'Customer')
-            ->when(!Auth::user()->hasRole('Super-Admin'), function ($query) {
+            ->when(! Auth::user()->hasRole('Super-Admin'), function ($query) {
                 $query->where('created_by', Auth::id());
             })->latest()->paginate(10)->withQueryString();
 
         $customerCompanies = CustomerCompany::when(
-            !Auth::user()->hasRole('Super-Admin'),
+            ! Auth::user()->hasRole('Super-Admin'),
             function ($query) {
                 $query->where('created_by', Auth::id());
             }
         )->where('status', 'Customer')->orderBy('name')->get();
 
         $companies = Company::orderBy('name')
-            ->when(!$user->hasRole('Super-Admin'), function ($query) use ($user) {
+            ->when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
                 $query->where(function ($q) use ($user) {
                     $q->where('id', $user->company_id)->orWhere('created_by', $user->id);
                 });
@@ -67,18 +67,18 @@ class ReceiverController extends Controller
 
         $request->validateWithBag('add', [
             'customer_company_id' => 'required|exists:customer_companies,id',
-            'name'               =>  ['required', 'string', 'max:100'],
-            'phone'              => 'nullable|max:30',
-            'email'              => 'nullable|email|max:255',
-            'address'            => 'nullable|string',
-            'designation'        => 'nullable|string',
-            'status'             => 'required|in:Active,Inactive',
+            'name' => ['required', 'string', 'max:100'],
+            'phone' => 'nullable|max:30',
+            'email' => 'nullable|email|max:255',
+            'address' => 'nullable|string',
+            'designation' => 'nullable|string',
+            'status' => 'required|in:Active,Inactive',
         ]);
 
-        if (!Auth::user()->hasRole('Super-Admin')) {
+        if (! Auth::user()->hasRole('Super-Admin')) {
             if ($request->filled('customer_company_id')) {
                 $customerCompany = CustomerCompany::where('id', $request->customer_company_id)->where('created_by', Auth::id())->first();
-                if (!$customerCompany) {
+                if (! $customerCompany) {
                     return back()->withInput()->withErrors(['customer_company_id' => 'Invalid customer company selected.'], 'add');
                 }
             }
@@ -91,41 +91,41 @@ class ReceiverController extends Controller
         }
 
         Party::create([
-            'company_id'          => $companyId,
+            'company_id' => $companyId,
             'customer_company_id' => $request->customer_company_id,
-            'party_id'            => random_int(100000, 999999),
-            'name'                => $request->name,
-            'designation'         => $request->designation,
-            'phone'               => $request->phone,
-            'email'               => $request->email,
-            'address'             => $request->address,
-            'type'                => 'Customer',
-            'status'              => $request->status,
-            'created_by'          => auth()->id(),
+            'party_id' => random_int(100000, 999999),
+            'name' => $request->name,
+            'designation' => $request->designation,
+            'phone' => $request->phone,
+            'email' => $request->email,
+            'address' => $request->address,
+            'type' => 'Customer',
+            'status' => $request->status,
+            'created_by' => auth()->id(),
         ]);
 
-        return redirect()->route('receiver.index')->with('success', 'Customer Created Successfully.');
+        return redirect()->route('receiver.index')->with('success', __('messages.customer_created_successfully'));
     }
 
     public function update(Request $request, Party $party)
     {
         $validator = Validator::make($request->all(), [
             'customer_company_id' => 'required|exists:customer_companies,id',
-            'name'               => ['required', 'string', 'max:100'],
-            'phone'              => 'nullable|max:30',
-            'email'              => 'nullable|email|max:255',
-            'address'            => 'nullable|string',
-            'designation'        => 'nullable|string',
-            'status'             => 'required|in:Active,Inactive',
+            'name' => ['required', 'string', 'max:100'],
+            'phone' => 'nullable|max:30',
+            'email' => 'nullable|email|max:255',
+            'address' => 'nullable|string',
+            'designation' => 'nullable|string',
+            'status' => 'required|in:Active,Inactive',
         ]);
 
-        if (!Auth::user()->hasRole('Super-Admin')) {
+        if (! Auth::user()->hasRole('Super-Admin')) {
             if ($party->created_by != Auth::id()) {
-                return back()->with('error', 'You are not allowed to update this customer.');
+                return back()->with('error', __('messages.you_are_not_allowed_to_update_this_customer'));
             }
             if ($request->filled('customer_company_id')) {
                 $customerCompany = CustomerCompany::where('id', $request->customer_company_id)->where('created_by', Auth::id())->first();
-                if (!$customerCompany) {
+                if (! $customerCompany) {
                     return back()->withInput()->withErrors(['customer_company_id' => 'Invalid customer company selected.'], 'edit');
                 }
             }
@@ -141,24 +141,25 @@ class ReceiverController extends Controller
 
         $party->update([
             'customer_company_id' => $request->customer_company_id,
-            'name'               => $request->name,
-            'designation'        => $request->designation,
-            'phone'              => $request->phone,
-            'email'              => $request->email,
-            'address'            => $request->address,
-            'status'             => $request->status,
-            'updated_by'         => auth()->id(),
+            'name' => $request->name,
+            'designation' => $request->designation,
+            'phone' => $request->phone,
+            'email' => $request->email,
+            'address' => $request->address,
+            'status' => $request->status,
+            'updated_by' => auth()->id(),
         ]);
 
-        return redirect()->route('receiver.index')->with('success', 'Customer Updated Successfully.');
+        return redirect()->route('receiver.index')->with('success', __('messages.customer_updated_successfully'));
     }
 
     public function destroy(Party $party)
     {
         if ($party->receipts()->exists()) {
-            return redirect()->back()->with('error', 'This Party has receipts. It cannot be deleted.');
+            return redirect()->back()->with('error', __('messages.this_party_has_receipts_it_cannot_be_deleted'));
         }
         $party->delete();
-        return redirect()->route('receiver.index')->with('success', 'Receiver Deleted Successfully.');
+
+        return redirect()->route('receiver.index')->with('success', __('messages.receiver_deleted_successfully'));
     }
 }

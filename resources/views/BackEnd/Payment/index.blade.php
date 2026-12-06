@@ -1,6 +1,6 @@
 @extends('BackEnd.Layouts.layout')
 
-@section('title', 'Payments List')
+@section('title', __('common.payment_list'))
 
 @section('content')
     <div class="mt-5">
@@ -8,8 +8,8 @@
             {{-- Header --}}
             <div class="d-flex justify-content-between align-items-center mb-3">
                 <div>
-                    <h4 class="mb-1"><i class="fa-solid fa-list-ul me-2"></i> Payments List</h4>
-                    <p class="text-muted mb-0">Manage package subscription payments</p>
+                    <h4 class="mb-1"><i class="fa-solid fa-list-ul me-2"></i> {{ __('common.payment_list') }}</h4>
+                    <p class="text-muted mb-0">{{ __('common.manage_package_payments') }}</p>
                 </div>
             </div>
             {{-- Filter --}}
@@ -19,22 +19,22 @@
                         <div class="row g-2">
                             <div class="col-md-3">
                                 <input type="search" name="search" value="{{ request('search') }}" class="form-control"
-                                    placeholder="Search transaction/user/package...">
+                                    placeholder="{{ __('common.search_transaction_user_package') }}">
                             </div>
                             <div class="col-md-2">
                                 <select name="status" class="form-select select2">
-                                    <option value="">All Status</option>
+                                    <option value="">{{ __('common.all_status') }}</option>
                                     <option value="Pending" {{ request('status') === 'Pending' ? 'selected' : '' }}>
-                                        Pending
+                                        {{ __('common.pending') }}
                                     </option>
                                     <option value="Paid" {{ request('status') === 'Paid' ? 'selected' : '' }}>
-                                        Paid
+                                        {{ __('common.paid') }}
                                     </option>
                                     <option value="Failed" {{ request('status') === 'Failed' ? 'selected' : '' }}>
-                                        Failed
+                                        {{ __('common.failed') }}
                                     </option>
                                     <option value="Cancelled" {{ request('status') === 'Cancelled' ? 'selected' : '' }}>
-                                        Cancelled
+                                        {{ __('common.cancelled') }}
                                     </option>
                                 </select>
                             </div>
@@ -48,21 +48,21 @@
                             <div class="col-md-1">
                                 <button type="submit" class="btn btn-primary w-100">
                                     <i class="fas fa-search me-1"></i>
-                                    Search
+                                    {{ __('common.search') }}
                                 </button>
                             </div>
                             <div class="col-md-1">
                                 @if (request()->hasAny(['search', 'status', 'date_from', 'date_to']))
                                     <a href="{{ route('admin.payment.index') }}" class="btn btn-secondary w-100">
                                         <i class="fas fa-refresh me-1"></i>
-                                        Reset
+                                        {{ __('common.reset') }}
                                     </a>
                                 @endif
                             </div>
                             <div class="col-md-1">
                                 <a href="{{ route('admin.payment.index') }}" class="btn btn-success w-100">
                                     <i class="fas fa-refresh me-1"></i>
-                                    Reload
+                                    {{ __('common.reload') }}
                                 </a>
                             </div>
                         </div>
@@ -76,16 +76,16 @@
                         <table class="table table-hover table-bordered align-middle mb-0">
                             <thead>
                                 <tr>
-                                    <th width="60">SN</th>
-                                    <th>User</th>
-                                    <th>Package</th>
-                                    <th>Company</th>
-                                    <th>Transaction ID</th>
-                                    <th>Amount</th>
-                                    <th>Payment Method</th>
-                                    <th>Status</th>
-                                    <th>Paid At</th>
-                                    <th width="120">Action</th>
+                                    <th width="60">{{ __('common.sn') }}</th>
+                                    <th>{{ __('common.user') }}</th>
+                                    <th>{{ __('common.package') }}</th>
+                                    <th>{{ __('common.company') }}</th>
+                                    <th>{{ __('common.transaction_id') }}</th>
+                                    <th>{{ __('common.amount') }}</th>
+                                    <th>{{ __('common.payment_method') }}</th>
+                                    <th>{{ __('common.status_label') }}</th>
+                                    <th>{{ __('common.paid_at') }}</th>
+                                    <th width="120">{{ __('common.action') }}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -107,7 +107,7 @@
                                                 {{ $payment->company->name }}
                                             @else
                                                 <span class="text-muted">
-                                                    No Company
+                                                    {{ __('common.no_company') }}
                                                 </span>
                                             @endif
                                         </td>
@@ -128,19 +128,19 @@
                                         <td>
                                             @if ($payment->status === 'Paid')
                                                 <span class="badge bg-success">
-                                                    Paid
+                                                    {{ __('common.paid') }}
                                                 </span>
                                             @elseif($payment->status === 'Pending')
                                                 <span class="badge bg-warning text-dark">
-                                                    Pending
+                                                    {{ __('common.pending') }}
                                                 </span>
                                             @elseif($payment->status === 'Failed')
                                                 <span class="badge bg-danger">
-                                                    Failed
+                                                    {{ __('common.failed') }}
                                                 </span>
                                             @elseif($payment->status === 'Cancelled')
                                                 <span class="badge bg-secondary">
-                                                    Cancelled
+                                                    {{ __('common.cancelled') }}
                                                 </span>
                                             @endif
                                         </td>
@@ -161,7 +161,7 @@
                                                         <a href="{{ route('admin.payment.show', $payment->id) }}"
                                                             class="dropdown-item">
                                                             <i class="fas fa-eye me-2"></i>
-                                                            View
+                                                            {{ __('common.view') }}
                                                         </a>
                                                     </li>
                                                     <li>
@@ -172,13 +172,13 @@
                                                             <form
                                                                 action="{{ route('admin.payment.update-status', $payment->id) }}"
                                                                 method="POST"
-                                                                onsubmit="return confirm('Are you sure you want to mark this payment as Paid?');">
+                                                                onsubmit="return confirm(@json(__('messages.delete_payment_confirm')));">
                                                                 @csrf
                                                                 @method('PATCH')
                                                                 <input type="hidden" name="status" value="Paid">
                                                                 <button type="submit" class="dropdown-item text-success">
                                                                     <i class="fas fa-check me-2"></i>
-                                                                    Mark as Paid
+                                                                    {{ __('common.mark_as_paid') }}
                                                                 </button>
                                                             </form>
                                                         </li>
@@ -193,7 +193,7 @@
                                                                 <input type="hidden" name="status" value="Failed">
                                                                 <button type="submit" class="dropdown-item text-danger">
                                                                     <i class="fas fa-times me-2"></i>
-                                                                    Mark as Failed
+                                                                    {{ __('common.mark_as_failed') }}
                                                                 </button>
                                                             </form>
                                                         </li>
@@ -208,7 +208,7 @@
                                                                 <input type="hidden" name="status" value="Cancelled">
                                                                 <button type="submit" class="dropdown-item text-secondary">
                                                                     <i class="fas fa-ban me-2"></i>
-                                                                    Cancel
+                                                                    {{ __('common.cancel') }}
                                                                 </button>
                                                             </form>
                                                         </li>
@@ -222,7 +222,7 @@
                                         <td colspan="10" class="text-center py-5">
                                             <i class="fas fa-credit-card fa-2x text-muted mb-2"></i>
                                             <div class="text-muted">
-                                                No payment found.
+                                                {{ __('common.no_payment_found') }}
                                             </div>
                                         </td>
                                     </tr>

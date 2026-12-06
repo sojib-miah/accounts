@@ -7,7 +7,7 @@
                 @csrf
                 <div class="modal-header">
                     <h5 class="modal-title">
-                        Add Sales Category
+                        {{ __('common.add_sales_category') }}
                     </h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
@@ -16,9 +16,9 @@
                         <!-- Category Name -->
                         <div class="col-md-12 mb-3">
                             <label class="form-label">
-                                Category Name <span class="text-danger">*</span>
+                                {{ __('common.category_name') }} <span class="text-danger">*</span>
                             </label>
-                            <input type="text" name="name" class="form-control" placeholder="Enter Category Name"
+                            <input type="text" name="name" class="form-control" placeholder="{{ __('common.enter_category_name_plain') }}"
                                 required value="{{ old('name') }}">
                             @error('name', 'add')
                                 <small class="text-danger">{{ $message }}</small>
@@ -27,14 +27,14 @@
                         <!-- Status -->
                         <div class="col-md-12 mb-3">
                             <label class="form-label">
-                                Status
+                                {{ __('common.status_label') }}
                             </label>
                             <select name="status" class="form-select select2">
                                 <option value="Active" selected>
-                                    Active
+                                    {{ __('common.active') }}
                                 </option>
                                 <option value="Inactive">
-                                    Inactive
+                                    {{ __('common.inactive') }}
                                 </option>
                             </select>
                             @error('status', 'add')
@@ -45,11 +45,11 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-                        Close
+                        {{ __('common.close') }}
                     </button>
                     <button type="submit" class="btn btn-primary">
                         <i class="fa fa-save me-1"></i>
-                        Save Category
+                        {{ __('common.save_category') }}
                     </button>
                 </div>
             </form>

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ app()->getLocale() }}">
 
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Delivery Challan - {{ $receipt->dm_no }}</title>
+        <title>{{ __('common.delivery_challan_title', ['number' => $receipt->dm_no]) }}</title>
 
         <style>
             :root {
@@ -589,27 +589,27 @@
 
         <div class="toolbar">
             <div class="toolbar-group">
-                <label for="designSelect">Challan Design</label>
+                <label for="designSelect">{{ __('common.challan_design') }}</label>
 
                 <select id="designSelect" onchange="changeDesign(this.value)">
                     <option value="modern" {{ $design === 'modern' ? 'selected' : '' }}>
-                        Modern Challan
+                        {{ __('common.modern_challan') }}
                     </option>
                     <option value="classic" {{ $design === 'classic' ? 'selected' : '' }}>
-                        Classic Challan
+                        {{ __('common.classic_challan') }}
                     </option>
                     <option value="compact" {{ $design === 'compact' ? 'selected' : '' }}>
-                        Compact Challan
+                        {{ __('common.compact_challan') }}
                     </option>
                     <option value="delivery" {{ $design === 'delivery' ? 'selected' : '' }}>
-                        Delivery Challan
+                        {{ __('common.delivery_challan') }}
                     </option>
                 </select>
             </div>
 
             <div class="toolbar-group">
                 <button type="button" onclick="window.print()">
-                    <span>Print Challan</span>
+                    <span>{{ __('common.print_challan') }}</span>
                 </button>
             </div>
         </div>
@@ -635,50 +635,50 @@
                     </div>
                 </div>
                 <div class="challan-heading">
-                    <h1>CHALLAN</h1>
+                    <h1>{{ __('common.challan') }}</h1>
                     <div class="challan-number">{{ $challanNo }}</div>
-                    <div class="muted">Date: {{ $challanDate }}</div>
+                    <div class="muted">{{ __('common.date_colon') }} {{ $challanDate }}</div>
                     <span
                         class="status
                 {{ strtolower($status) === 'draft' ? 'draft' : '' }}
                 {{ strtolower($status) === 'cancelled' ? 'cancelled' : '' }}">
-                        {{ $status }}
+                        {{ __('common.' . strtolower($status)) }}
                     </span>
                 </div>
             </header>
 
             <section class="section party-grid">
                 <div class="party-card">
-                    <div class="party-label">Delivery To / Receiver</div>
+                    <div class="party-label">{{ __('common.delivery_to_receiver') }}</div>
                     <div class="party-name">{{ $partyName }}</div>
                     @if ($party && $party->address)
-                        <div class="muted">Address: {{ $party->address }}</div>
+                        <div class="muted">{{ __('common.address_colon') }} {{ $party->address }}</div>
                     @endif
                     @if ($partyPhone)
-                        <div class="muted">Phone: {{ $partyPhone }}</div>
+                        <div class="muted">{{ __('common.phone_colon') }} {{ $partyPhone }}</div>
                     @endif
                     @if ($party && $party->email)
-                        <div class="muted">Email: {{ $party->email }}</div>
+                        <div class="muted">{{ __('common.email_colon') }} {{ $party->email }}</div>
                     @endif
                 </div>
                 <div class="party-card">
-                    <div class="party-label">Challan Information</div>
+                    <div class="party-label">{{ __('common.challan_information') }}</div>
                     <div>
-                        <span class="muted">Challan No:</span>
+                        <span class="muted">{{ __('common.challan_no_colon') }}</span>
                         <strong>{{ $challanNo }}</strong>
                     </div>
                     <div>
-                        <span class="muted">Date:</span>
+                        <span class="muted">{{ __('common.date_colon') }}</span>
                         <strong>{{ $challanDate }}</strong>
                     </div>
 
                     <div>
-                        <span class="muted">Branch:</span>
+                        <span class="muted">{{ __('common.branch_colon') }}</span>
                         <strong>{{ $branch->name ?? '—' }}</strong>
                     </div>
 
                     <div>
-                        <span class="muted">Prepared By:</span>
+                        <span class="muted">{{ __('common.prepared_by') }}</span>
                         <strong>{{ $receipt->creator->name ?? '—' }}</strong>
                     </div>
                 </div>
@@ -687,35 +687,35 @@
             <section class="section">
                 <div class="meta-grid">
                     <div class="meta-item">
-                        <span class="meta-label">Reference No.</span>
+                        <span class="meta-label">{{ __('common.reference_no') }}</span>
                         <div class="meta-value">
                             {{ $receipt->so_no ?? ($receipt->receipt_no ?? '—') }}
                         </div>
                     </div>
 
                     <div class="meta-item">
-                        <span class="meta-label">Delivery Date</span>
+                        <span class="meta-label">{{ __('common.delivery_date') }}</span>
                         <div class="meta-value">{{ $challanDate }}</div>
                     </div>
 
                     <div class="meta-item">
-                        <span class="meta-label">Total Items</span>
+                        <span class="meta-label">{{ __('common.total_items') }}</span>
                         <div class="meta-value">{{ $items->count() }}</div>
                     </div>
                 </div>
             </section>
 
             <section class="section">
-                <h3 class="section-title">Goods / Product Details</h3>
+                <h3 class="section-title">{{ __('common.goods_product_details') }}</h3>
 
                 <table class="items-table">
                     <thead>
                         <tr>
-                            <th style="width: 6%;">SL</th>
-                            <th style="width: 48%;">Product Description</th>
-                            <th style="width: 16%;">Reference</th>
-                            <th class="number" style="width: 12%;">Qty</th>
-                            <th style="width: 18%;">Remarks</th>
+                            <th style="width: 6%;">{{ __('common.sn') }}</th>
+                            <th style="width: 48%;">{{ __('common.product_description') }}</th>
+                            <th style="width: 16%;">{{ __('common.reference') }}</th>
+                            <th class="number" style="width: 12%;">{{ __('common.qty') }}</th>
+                            <th style="width: 18%;">{{ __('common.remarks') }}</th>
                         </tr>
                     </thead>
 
@@ -749,7 +749,7 @@
                         @empty
                             <tr>
                                 <td colspan="5" style="text-align:center;">
-                                    No items found for this challan.
+                                    {{ __('common.no_challan_items_found') }}
                                 </td>
                             </tr>
                         @endforelse
@@ -758,7 +758,7 @@
 
                 <div class="quantity-summary">
                     <div class="quantity-box">
-                        <span>Total Quantity</span>
+                        <span>{{ __('common.total_quantity') }}</span>
                         <strong>{{ $formatQty($totalQty) }}</strong>
                     </div>
                 </div>
@@ -766,42 +766,40 @@
 
             @if (!empty($receipt->remarks))
                 <section class="section remarks">
-                    <div class="remarks-title">Remarks / Delivery Instructions</div>
+                    <div class="remarks-title">{{ __('common.delivery_instructions') }}</div>
                     {{ $receipt->remarks }}
                 </section>
             @endif
 
             <section class="section declaration">
-                <strong>Receiver's Declaration</strong>
+                <strong>{{ __('common.receiver_declaration') }}</strong>
 
                 <p>
-                    I acknowledge receipt of the goods listed above in the stated
-                    quantities. Any discrepancy or damage should be recorded at the
-                    time of delivery.
+                    {{ __('common.challan_receipt_acknowledgement') }}
                 </p>
             </section>
 
             <section class="signature-grid">
                 <div class="signature">
-                    Prepared By
+                    {{ __('common.prepared_by_label') }}
                     <small>{{ $receipt->creator->name ?? '' }}</small>
                 </div>
 
                 <div class="signature">
-                    Delivered By
-                    <small>Name &amp; Signature</small>
+                    {{ __('common.delivered_by') }}
+                    <small>{{ __('common.name_signature_seal') }}</small>
                 </div>
 
                 <div class="signature">
-                    Received By
-                    <small>Name, Signature &amp; Seal</small>
+                    {{ __('common.received_by') }}
+                    <small>{{ __('common.name_signature_seal') }}</small>
                 </div>
             </section>
 
             <footer class="footer">
-                This is a goods delivery challan. It is not a tax invoice.
+                {{ __('common.challan_delivery_note') }}
                 <br>
-                Generated by {{ $companyName }}
+                {{ __('common.generated_by') }} {{ $companyName }}
             </footer>
 
         </main>

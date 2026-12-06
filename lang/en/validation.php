@@ -179,8 +179,8 @@ return [
     */
 
     'custom' => [
-        'attribute-name' => [
-            'rule-name' => 'custom-message',
+        'email' => [
+            'unique' => 'This email address has already been registered.',
         ],
     ],
 
@@ -195,6 +195,28 @@ return [
     |
     */
 
-    'attributes' => [],
+    'attributes' => [
+        'name' => 'name',
+        'email' => 'email address',
+        'password' => 'password',
+        'password_confirmation' => 'password confirmation',
+        'phone' => 'phone number',
+        'address' => 'address',
+        'company_id' => 'company',
+        'branch_id' => 'branch',
+        'product_id' => 'product',
+        'category_id' => 'category',
+        'brand_id' => 'brand',
+        'quantity' => 'quantity',
+        'price' => 'price',
+        'amount' => 'amount',
+        'date' => 'date',
+        'start_date' => 'start date',
+        'expire_date' => 'expiry date',
+        'status' => 'status',
+        'description' => 'description',
+        'remarks' => 'remarks',
+        'email_address' => 'email address',
+    ],
 
 ];

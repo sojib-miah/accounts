@@ -7,7 +7,7 @@
                 @csrf
                 @method('PUT')
                 <div class="modal-header">
-                    <h5 class="modal-title">Edit Customer</h5>
+                    <h5 class="modal-title">{{ __('common.edit_customer') }}</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body">
@@ -15,11 +15,11 @@
                         <!-- company Name -->
                         <div class="col-md-6 mb-3">
                             <label class="form-label">
-                                Customer Company
+                                {{ __('party.customer_company') }}
                             </label>
                             <select name="customer_company_id" id="edit_customer_company_id"
                                 class="form-select select2">
-                                <option value="">Select Customer Company</option>
+                                <option value="">{{ __('party.select_customer_company') }}</option>
                                 @foreach ($customerCompanies as $company)
                                     <option value="{{ $company->id }}">
                                         {{ $company->name }}
@@ -33,7 +33,7 @@
                         <!-- Customer Name -->
                         <div class="col-md-6 mb-3">
                             <label class="form-label">
-                                Customer Name <span class="text-danger">*</span>
+                                {{ __('party.customer_name') }} <span class="text-danger">*</span>
                             </label>
                             <input type="text" name="name" id="edit_name" class="form-control" required>
                             @error('name', 'edit')
@@ -42,7 +42,7 @@
                         </div>
                         <!-- designation -->
                         <div class="col-md-6 mb-3">
-                            <label class="form-label">Designation</label>
+                            <label class="form-label">{{ __('party.designation') }}</label>
                             <input type="text" name="designation" id="edit_designation" class="form-control">
                             @error('designation', 'edit')
                                 <small class="text-danger">{{ $message }}</small>
@@ -50,7 +50,7 @@
                         </div>
                         <!-- Phone -->
                         <div class="col-md-6 mb-3">
-                            <label class="form-label">Phone</label>
+                            <label class="form-label">{{ __('party.phone') }}</label>
                             <input type="text" name="phone" id="edit_phone" class="form-control">
                             @error('phone', 'edit')
                                 <small class="text-danger">{{ $message }}</small>
@@ -58,7 +58,7 @@
                         </div>
                         <!-- Email -->
                         <div class="col-md-6 mb-3">
-                            <label class="form-label">Email</label>
+                            <label class="form-label">{{ __('party.email') }}</label>
                             <input type="email" name="email" id="edit_email" class="form-control">
                             @error('email', 'edit')
                                 <small class="text-danger">{{ $message }}</small>
@@ -66,10 +66,10 @@
                         </div>
                         <!-- Status -->
                         <div class="col-md-6 mb-3">
-                            <label class="form-label">Status</label>
+                            <label class="form-label">{{ __('party.status') }}</label>
                             <select name="status" id="edit_status" class="form-select select2">
-                                <option value="Active">Active</option>
-                                <option value="Inactive">Inactive</option>
+                                <option value="Active">{{ __('party.active') }}</option>
+                                <option value="Inactive">{{ __('party.inactive') }}</option>
                             </select>
                             @error('status', 'edit')
                                 <small class="text-danger">{{ $message }}</small>
@@ -77,7 +77,7 @@
                         </div>
                         <!-- Address -->
                         <div class="col-md-12 mb-3">
-                            <label class="form-label">Address</label>
+                            <label class="form-label">{{ __('party.address') }}</label>
                             <textarea name="address" id="edit_address" rows="3" class="form-control"></textarea>
                             @error('address', 'edit')
                                 <small class="text-danger">{{ $message }}</small>
@@ -86,10 +86,10 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ __('common.close') }}</button>
                     <button type="submit" class="btn btn-success">
                         <i class="fa fa-save me-1"></i>
-                        Update Customer
+                        {{ __('party.update_customer') }}
                     </button>
                 </div>
             </form>

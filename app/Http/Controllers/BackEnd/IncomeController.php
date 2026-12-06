@@ -22,11 +22,11 @@ class IncomeController extends Controller
                         $category->where('name', 'like', "%{$search}%");
                     });
             });
-        })->where('type', 'Income')->when(!Auth::user()->hasRole('Super-Admin'), function ($query) {
+        })->where('type', 'Income')->when(! Auth::user()->hasRole('Super-Admin'), function ($query) {
             $query->where('created_by', Auth::id());
         })->latest()->get();
 
-        $categories = Category::where('status', 'Active')->where('type', 'Income')->orderBy('name')->when(!Auth::user()->hasRole('Super-Admin'), function ($query) {
+        $categories = Category::where('status', 'Active')->where('type', 'Income')->orderBy('name')->when(! Auth::user()->hasRole('Super-Admin'), function ($query) {
             $query->where('created_by', Auth::id());
         })->get();
 
@@ -48,7 +48,8 @@ class IncomeController extends Controller
             'status' => $request->status,
             'created_by' => auth()->id(),
         ]);
-        return redirect()->route('income.index')->with('success', 'Income Created Successfully');
+
+        return redirect()->route('income.index')->with('success', __('messages.income_created_successfully'));
     }
 
     public function update(Request $request, AccountHead $accountHead)
@@ -66,16 +67,16 @@ class IncomeController extends Controller
             'updated_by' => auth()->id(),
         ]);
 
-        return redirect()->route('income.index')->with('success', 'Income Updated Successfully');
+        return redirect()->route('income.index')->with('success', __('messages.income_updated_successfully'));
     }
 
     public function destroy(AccountHead $income)
     {
         if ($income->receiptItems()->exists()) {
-            return back()->with('error', 'This Account Head has already been used in transactions and cannot be deleted.');
+            return back()->with('error', __('messages.this_account_head_has_already_been_used_in_transactions_and_cannot_be_deleted'));
         }
         $income->delete();
 
-        return redirect()->route('income.index')->with('success', 'Income Deleted Successfully');
+        return redirect()->route('income.index')->with('success', __('messages.income_deleted_successfully'));
     }
 }

@@ -15,7 +15,7 @@ class PartyController extends Controller
         $parties = Party::with([
             'creator',
             'updater',
-            'customerCompany'
+            'customerCompany',
         ])
             ->when($request->filled('search'), function ($query) use ($request) {
                 $search = $request->search;
@@ -34,14 +34,14 @@ class PartyController extends Controller
                 });
             })
             ->where('type', 'Expense')
-            ->when(!Auth::user()->hasRole('Super-Admin'), function ($query) {
+            ->when(! Auth::user()->hasRole('Super-Admin'), function ($query) {
                 $query->where('created_by', Auth::id());
             })
             ->latest()
             ->get();
 
         $customerCompanies = CustomerCompany::when(
-            !Auth::user()->hasRole('Super-Admin'),
+            ! Auth::user()->hasRole('Super-Admin'),
             function ($query) {
                 $query->where('created_by', Auth::id());
             }
@@ -57,15 +57,15 @@ class PartyController extends Controller
     {
         $request->validateWithBag('add', [
             'customer_company_id' => 'nullable|exists:customer_companies,id',
-            'name'               => 'nullable|max:255',
-            'phone'              => 'nullable|max:30',
-            'email'              => 'nullable|email|max:255',
-            'address'            => 'nullable|string',
-            'designation'        => 'nullable|string',
-            'status'             => 'required|in:Active,Inactive',
+            'name' => 'nullable|max:255',
+            'phone' => 'nullable|max:30',
+            'email' => 'nullable|email|max:255',
+            'address' => 'nullable|string',
+            'designation' => 'nullable|string',
+            'status' => 'required|in:Active,Inactive',
         ]);
 
-        if (!Auth::user()->hasRole('Super-Admin')) {
+        if (! Auth::user()->hasRole('Super-Admin')) {
             // Check selected customer company belongs to current user
             if ($request->filled('customer_company_id')) {
 
@@ -73,11 +73,11 @@ class PartyController extends Controller
                     ->where('created_by', Auth::id())
                     ->first();
 
-                if (!$customerCompany) {
+                if (! $customerCompany) {
                     return back()
                         ->withInput()
                         ->withErrors([
-                            'customer_company_id' => 'Invalid customer company selected.'
+                            'customer_company_id' => 'Invalid customer company selected.',
                         ], 'add');
                 }
             }
@@ -90,38 +90,38 @@ class PartyController extends Controller
         }
 
         Party::create([
-            'company_id'          => auth()->user()->company_id,
+            'company_id' => auth()->user()->company_id,
             'customer_company_id' => $request->customer_company_id,
-            'party_id'            => random_int(100000, 999999),
-            'name'                => $request->name,
-            'designation'         => $request->designation,
-            'phone'               => $request->phone,
-            'email'               => $request->email,
-            'address'             => $request->address,
-            'type'                => 'Expense',
-            'status'              => $request->status,
-            'created_by'          => auth()->id(),
+            'party_id' => random_int(100000, 999999),
+            'name' => $request->name,
+            'designation' => $request->designation,
+            'phone' => $request->phone,
+            'email' => $request->email,
+            'address' => $request->address,
+            'type' => 'Expense',
+            'status' => $request->status,
+            'created_by' => auth()->id(),
         ]);
 
-        return redirect()->route('party.index')->with('success', 'Expense Created Successfully.');
+        return redirect()->route('party.index')->with('success', __('messages.expense_created_successfully'));
     }
 
     public function update(Request $request, Party $party)
     {
         $request->validateWithBag('edit', [
             'customer_company_id' => 'nullable|exists:customer_companies,id',
-            'name'               => 'nullable|max:255',
-            'phone'              => 'nullable|max:30',
-            'email'              => 'nullable|email|max:255',
-            'address'            => 'nullable|string',
-            'designation'        => 'nullable|string',
-            'status'             => 'required|in:Active,Inactive',
+            'name' => 'nullable|max:255',
+            'phone' => 'nullable|max:30',
+            'email' => 'nullable|email|max:255',
+            'address' => 'nullable|string',
+            'designation' => 'nullable|string',
+            'status' => 'required|in:Active,Inactive',
         ]);
 
-        if (!Auth::user()->hasRole('Super-Admin')) {
+        if (! Auth::user()->hasRole('Super-Admin')) {
 
             if ($party->created_by != Auth::id()) {
-                return back()->with('error', 'You are not allowed to update this customer.');
+                return back()->with('error', __('messages.you_are_not_allowed_to_update_this_customer'));
             }
 
             if ($request->filled('customer_company_id')) {
@@ -130,11 +130,11 @@ class PartyController extends Controller
                     ->where('created_by', Auth::id())
                     ->first();
 
-                if (!$customerCompany) {
+                if (! $customerCompany) {
                     return back()
                         ->withInput()
                         ->withErrors([
-                            'customer_company_id' => 'Invalid customer company selected.'
+                            'customer_company_id' => 'Invalid customer company selected.',
                         ], 'edit');
                 }
             }
@@ -150,25 +150,25 @@ class PartyController extends Controller
 
         $party->update([
             'customer_company_id' => $request->customer_company_id,
-            'name'               => $request->name,
-            'designation'        => $request->designation,
-            'phone'              => $request->phone,
-            'email'              => $request->email,
-            'address'            => $request->address,
-            'status'             => $request->status,
-            'updated_by'         => auth()->id(),
+            'name' => $request->name,
+            'designation' => $request->designation,
+            'phone' => $request->phone,
+            'email' => $request->email,
+            'address' => $request->address,
+            'status' => $request->status,
+            'updated_by' => auth()->id(),
         ]);
 
-        return redirect()->route('party.index')->with('success', 'Expense Updated Successfully.');
+        return redirect()->route('party.index')->with('success', __('messages.expense_updated_successfully'));
     }
 
     public function destroy(Party $party)
     {
         if ($party->receipts()->exists()) {
-            return redirect()->back()->with('error', 'This party has receipts and cannot be deleted.');
+            return redirect()->back()->with('error', __('messages.this_party_has_receipts_and_cannot_be_deleted'));
         }
         $party->delete();
 
-        return redirect()->route('party.index')->with('success', 'Party Deleted Successfully.');
+        return redirect()->route('party.index')->with('success', __('messages.party_deleted_successfully'));
     }
 }

@@ -78,7 +78,7 @@
                                 <td>{{ $supplier->address ?? '-' }}</td>
                                 <td>{{ $supplier->creator->name ?? '-' }}</td>
                                 <td>{{ date('d-m-Y', strtotime($supplier->created_at)) ?? '-' }}</td>
-                                <td>{{ $supplier->status ?? '-' }}</td>
+                                <td>{{ $supplier->status ? __('common.' . strtolower($supplier->status)) : '-' }}</td>
                                 <td class="text-center">
                                     <div class="dropdown">
                                         <button class="btn btn-sm btn-light border-0" data-bs-toggle="dropdown">
@@ -97,7 +97,7 @@
                                                 @can('supplier-delete')
                                                     <form action="{{ route('supplier.destroy', $supplier->id) }}"
                                                         method="POST"
-                                                        onsubmit="return confirm('Are you sure you want to delete this supplier?');">
+                                                        onsubmit="return confirm(@json(__('messages.are_you_sure_delete_supplier')));">
                                                         @csrf
                                                         @method('DELETE')
 

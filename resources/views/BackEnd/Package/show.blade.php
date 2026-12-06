@@ -1,6 +1,6 @@
 @extends('BackEnd.Layouts.layout')
 
-@section('title', 'Package Details')
+@section('title', __('common.package_details'))
 
 @section('content')
     <div class="p-5 mt-5">
@@ -12,13 +12,13 @@
 
                 </h3>
                 <small class="text-muted">
-                    Package Information
+                    {{ __('common.package_information') }}
                 </small>
             </div>
             <div>
                 <a href="{{ route('package.index') }}" class="btn btn-secondary">
                     <i class="fa fa-arrow-left me-1"></i>
-                    Back
+                    {{ __('common.back') }}
                 </a>
             </div>
         </div>
@@ -27,7 +27,7 @@
                 <div class="card border-start border-primary border-4 shadow-sm">
                     <div class="card-body">
                         <small class="text-muted">
-                            Price
+                            {{ __('common.price') }}
                         </small>
                         <h3 class="text-primary mt-2">
                             {{ number_format($package->price, 2) }}
@@ -39,17 +39,17 @@
                 <div class="card border-start border-success border-4 shadow-sm">
                     <div class="card-body">
                         <small class="text-muted">
-                            Status
+                            {{ __('common.status_label') }}
                         </small>
                         <h4 class="mt-2">
                             @if ($package->is_active)
                                 <span class="badge bg-success">
-                                    Active
+                                    {{ __('common.active') }}
                                 </span>
                             @else
                                 <span class="badge bg-danger">
 
-                                    Inactive
+                                    {{ __('common.inactive') }}
                                 </span>
                             @endif
                         </h4>
@@ -60,7 +60,7 @@
                 <div class="card border-start border-info border-4 shadow-sm">
                     <div class="card-body">
                         <small class="text-muted">
-                            Created
+                            {{ __('common.created') }}
                         </small>
                         <h5 class="mt-2">
                             {{ $package->created_at->format('d M Y') }}
@@ -72,7 +72,7 @@
                 <div class="card border-start border-warning border-4 shadow-sm">
                     <div class="card-body">
                         <small class="text-muted">
-                            Last Updated
+                            {{ __('common.last_updated') }}
                         </small>
                         <h5 class="mt-2">
                             {{ $package->updated_at->format('d M Y') }}
@@ -84,7 +84,7 @@
         <div class="card shadow-sm mt-3">
             <div class="card-header">
                 <h5 class="mb-0">
-                    Package Details
+                    {{ __('common.package_details') }}
                 </h5>
             </div>
             <div class="card-body">
@@ -92,23 +92,23 @@
                     <div class="col-md-6">
                         <table class="table table-bordered">
                             <tr>
-                                <th width="45%">Package Name</th>
+                                <th width="45%">{{ __('common.package_name') }}</th>
                                 <td>{{ $package->name }}</td>
                             </tr>
                             <tr>
-                                <th>Price</th>
+                                <th>{{ __('common.price') }}</th>
                                 <td>{{ number_format($package->price, 2) }}</td>
                             </tr>
                             <tr>
-                                <th>Company Limit</th>
+                                <th>{{ __('common.company_limit') }}</th>
                                 <td>{{ $package->company_limit }}</td>
                             </tr>
                             <tr>
-                                <th>Branch Limit</th>
+                                <th>{{ __('common.branch_limit') }}</th>
                                 <td>{{ $package->branch_limit }}</td>
                             </tr>
                             <tr>
-                                <th>User Limit</th>
+                                <th>{{ __('common.user_limit') }}</th>
                                 <td>{{ $package->user_limit }}</td>
                             </tr>
                         </table>
@@ -116,27 +116,27 @@
                     <div class="col-md-6">
                         <table class="table table-bordered">
                             <tr>
-                                <th width="45%">Supplier Limit</th>
+                                <th width="45%">{{ __('common.supplier_limit') }}</th>
                                 <td>{{ $package->supplier_limit }}</td>
                             </tr>
                             <tr>
-                                <th>Customer Limit</th>
+                                <th>{{ __('common.customer_limit') }}</th>
                                 <td>{{ $package->customer_limit }}</td>
                             </tr>
                             <tr>
-                                <th>Payment Type Limit</th>
+                                <th>{{ __('common.payment_type_limit') }}</th>
                                 <td>{{ $package->payment_type_limit }}</td>
                             </tr>
                             <tr>
-                                <th>Account Limit</th>
+                                <th>{{ __('common.account_limit') }}</th>
                                 <td>{{ $package->account_limit }}</td>
                             </tr>
                             <tr>
-                                <th>Product Limit</th>
+                                <th>{{ __('common.product_limit') }}</th>
                                 <td>{{ $package->product_limit }}</td>
                             </tr>
                             <tr>
-                                <th>Sales Order Limit</th>
+                                <th>{{ __('common.sales_order_limit') }}</th>
                                 <td>{{ $package->sales_order_limit }}</td>
                             </tr>
                         </table>
@@ -147,7 +147,7 @@
         <div class="card shadow-sm mt-4">
             <div class="card-header">
                 <h5 class="mb-0">
-                    Additional Information
+                    {{ __('common.additional_information') }}
                 </h5>
             </div>
             <div class="card-body">
@@ -155,21 +155,21 @@
                     <div class="col-md-6">
                         <table class="table table-bordered">
                             <tr>
-                                <th width="45%">Storage Limit</th>
+                                <th width="45%">{{ __('common.storage_limit') }}</th>
                                 <td>
                                     {{ $package->storage_limit }} MB
                                 </td>
                             </tr>
                             <tr>
-                                <th>Status</th>
+                                <th>{{ __('common.status_label') }}</th>
                                 <td>
                                     @if ($package->is_active)
                                         <span class="badge bg-success">
-                                            Active
+                                            {{ __('common.active') }}
                                         </span>
                                     @else
                                         <span class="badge bg-danger">
-                                            Inactive
+                                            {{ __('common.inactive') }}
                                         </span>
                                     @endif
                                 </td>
@@ -178,10 +178,10 @@
                     </div>
                     <div class="col-md-6">
                         <label class="fw-bold">
-                            Remarks
+                            {{ __('common.remarks') }}
                         </label>
                         <div class="border rounded p-3">
-                            {{ $package->remarks ?: 'No remarks available.' }}
+                            {{ $package->remarks ?: __('common.no_remarks_available') }}
                         </div>
                     </div>
                 </div>

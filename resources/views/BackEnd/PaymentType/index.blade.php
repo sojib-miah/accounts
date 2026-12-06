@@ -92,7 +92,7 @@
                                                             @csrf
                                                             @method('DELETE')
                                                             <button type="submit" class="dropdown-item text-danger"
-                                                                onclick="return confirm('Are you sure you want to delete this Payment Type?')">
+                                                                onclick="return confirm(@json(__('messages.delete_payment_type')))">
                                                                 <i class="fa fa-trash"></i> {{ __('common.delete') }}
                                                             </button>
                                                         </form>

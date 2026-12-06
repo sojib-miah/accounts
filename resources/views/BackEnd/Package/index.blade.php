@@ -1,16 +1,16 @@
 @extends('BackEnd.Layouts.layout')
 
-@section('title', 'Package')
+@section('title', __('common.package'))
 
 @section('content')
-    <div class="p-5">
+    <div class="p-5 package-index-page">
         <div class="card mt-5">
             <div class="card-header">
                 <div class="row align-items-center">
                     <div class="col-md-4">
                         <h4 class="mb-0">
                             <i class="fa-solid fa-list-ul me-2"></i>
-                            Package List
+                            {{ __('common.package_list') }}
                         </h4>
                     </div>
                     <div class="col-md-8">
@@ -18,18 +18,18 @@
                             <div class="d-flex justify-content-end align-items-center gap-2">
                                 <div>
                                     <input type="text" name="search" class="form-control"
-                                        placeholder="Search Package..." value="{{ request('search') }}">
+                                        placeholder="{{ __('common.search_package') }}" value="{{ request('search') }}">
                                 </div>
                                 <div>
                                     <button class="btn btn-primary w-100" type="submit">
                                         <i class="fa fa-search me-2"></i>
-                                        Search
+                                        {{ __('common.search') }}
                                     </button>
                                 </div>
                                 <div>
                                     @if (request('search'))
                                         <a href="{{ route('package.index') }}" class="btn btn-secondary w-100">
-                                            Reset
+                                            {{ __('common.reset') }}
                                         </a>
                                     @endif
                                 </div>
@@ -37,7 +37,7 @@
                                     <button type="button" class="btn btn-success w-100" data-bs-toggle="modal"
                                         data-bs-target="#addPackageModal">
                                         <i class="fa fa-plus me-2"></i>
-                                        Add
+                                        {{ __('common.add') }}
                                     </button>
                                 </div>
                             </div>
@@ -51,21 +51,21 @@
                     <table class="table table-bordered table-hover align-middle mb-0">
                         <thead>
                             <tr>
-                                <th>SL</th>
-                                <th>Package</th>
-                                <th>Price</th>
-                                <th>Company</th>
-                                <th>Branch</th>
-                                <th>User</th>
-                                <th>Supplier</th>
-                                <th>Customer</th>
-                                <th>Payment Type</th>
-                                <th>Account</th>
-                                <th>Product</th>
-                                <th>Sales Order</th>
-                                <th>Storage</th>
-                                <th>Status</th>
-                                <th>Action</th>
+                                <th>{{ __('common.sn') }}</th>
+                                <th>{{ __('common.package') }}</th>
+                                <th>{{ __('common.price') }}</th>
+                                <th>{{ __('common.company') }}</th>
+                                <th>{{ __('common.branch') }}</th>
+                                <th>{{ __('common.user') }}</th>
+                                <th>{{ __('common.supplier') }}</th>
+                                <th>{{ __('common.customer') }}</th>
+                                <th>{{ __('common.payment_type') }}</th>
+                                <th>{{ __('common.account') }}</th>
+                                <th>{{ __('common.product') }}</th>
+                                <th>{{ __('common.sales_order') }}</th>
+                                <th>{{ __('common.storage') }}</th>
+                                <th>{{ __('common.status_label') }}</th>
+                                <th>{{ __('common.action') }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -107,11 +107,11 @@
                                     <td>
                                         @if ($package->is_active)
                                             <span class="badge bg-success">
-                                                Active
+                                                {{ __('common.active') }}
                                             </span>
                                         @else
                                             <span class="badge bg-danger">
-                                                Inactive
+                                                {{ __('common.inactive') }}
                                             </span>
                                         @endif
                                     </td>
@@ -123,8 +123,8 @@
                                             <ul class="dropdown-menu dropdown-menu-end shadow">
                                                 <li>
                                                     <a href="{{ route('package.show', $package->id) }}"
-                                                        class="dropdown-item" title="View Package Details">
-                                                        <i class="fa fa-eye"></i> View
+                                                        class="dropdown-item" title="{{ __('common.view_package_details') }}">
+                                                        <i class="fa fa-eye"></i> {{ __('common.view') }}
                                                     </a>
                                                 </li>
                                                 <li>
@@ -143,7 +143,7 @@
                                                         data-storage="{{ $package->storage_limit }}"
                                                         data-status="{{ $package->is_active }}"
                                                         data-remarks="{{ $package->remarks }}">
-                                                        <i class="fa fa-edit"></i> Edit
+                                                        <i class="fa fa-edit"></i> {{ __('common.edit') }}
                                                     </button>
                                                 </li>
                                                 <li>
@@ -152,8 +152,8 @@
                                                         @csrf
                                                         @method('DELETE')
                                                         <button class="dropdown-item text-danger" type="submit"
-                                                            onclick="return confirm('Are you sure you want to delete this package?')">
-                                                            <i class="fa fa-trash"></i> Delete
+                                                            onclick="return confirm(@json(__('messages.delete_package_confirm')))">
+                                                            <i class="fa fa-trash"></i> {{ __('common.delete') }}
                                                         </button>
                                                     </form>
                                                 </li>
@@ -166,7 +166,7 @@
 
                                     <td colspan="14" class="text-center py-5">
                                         <h5 class="text-muted">
-                                            No Package Found
+                                            {{ __('common.no_package_found') }}
                                         </h5>
                                     </td>
                                 </tr>
@@ -187,6 +187,23 @@
     @include('BackEnd.Package.edit')
 
 @endsection
+
+@push('styles')
+    <style>
+        @media (max-width: 767.98px) {
+            .package-index-page .card-header form > .d-flex {
+                display: grid !important;
+                grid-template-columns: minmax(0, 1fr);
+                gap: .75rem !important;
+            }
+
+            .package-index-page .card-header form > .d-flex > div {
+                width: 100%;
+                min-width: 0;
+            }
+        }
+    </style>
+@endpush
 
 @push('scripts')
     <script>
@@ -217,13 +234,13 @@
             e.preventDefault();
             let form = this;
             Swal.fire({
-                title: 'Delete Package?',
-                text: "You won't be able to recover it!",
+                title: @json(__('messages.delete_package')),
+                text: @json(__('messages.you_wont_be_able_to_recover_it')),
                 icon: 'warning',
                 showCancelButton: true,
                 confirmButtonColor: '#d33',
                 cancelButtonColor: '#3085d6',
-                confirmButtonText: 'Yes, Delete'
+                confirmButtonText: @json(__('messages.yes_delete'))
             }).then((result) => {
                 if (result.isConfirmed) {
                     form.submit();

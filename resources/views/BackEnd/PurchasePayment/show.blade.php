@@ -1,39 +1,39 @@
 @extends('BackEnd.Layouts.layout')
 
-@section('title', 'Purchase Payment')
+@section('title', __('common.purchase_payment_title'))
 
 @section('content')
     <div class="p-5">
         <div class="mt-3">
             {{-- Header --}}
             <div class="d-flex justify-content-between align-items-center mb-4">
-                <h4><i class="fa-regular fa-credit-card me-2"></i> Purchase Payment</h4>
+                <h4><i class="fa-regular fa-credit-card me-2"></i> {{ __('common.purchase_payment_title') }}</h4>
                 <a href="{{ route('purchase.payment.index') }}" class="btn btn-secondary btn-sm">
                     <i class="fa fa-arrow-left me-2"></i>
-                    Back
+                    {{ __('common.back') }}
                 </a>
             </div>
             {{-- Purchase Summary --}}
             <div class="card shadow-sm mb-4">
                 <div class="card-header">
-                    <h5 class="mb-0"><i class="fa-solid fa-circle-info me-2"></i> Purchase Information</h5>
+                    <h5 class="mb-0"><i class="fa-solid fa-circle-info me-2"></i> {{ __('common.purchase_information') }}</h5>
                 </div>
                 <div class="card-body">
                     <div class="row">
                         <div class="col-md-3 mb-3">
-                            <strong>PO No</strong>
+                            <strong>{{ __('common.po_no') }}</strong>
                             <div>{{ $receipt->po_no ?? $receipt->receipt_no }}</div>
                         </div>
                         <div class="col-md-3 mb-3">
-                            <strong>Purchase Date</strong>
+                            <strong>{{ __('common.purchase_date') }}</strong>
                             <div>{{ \Carbon\Carbon::parse($receipt->receipt_date)->format('d-m-Y') }}</div>
                         </div>
                         <div class="col-md-3 mb-3">
-                            <strong>Supplier Company</strong>
+                            <strong>{{ __('common.supplier_company') }}</strong>
                             <div>{{ $receipt->party->customerCompany->name ?? '-' }}</div>
                         </div>
                         <div class="col-md-3 mb-3">
-                            <strong>Supplier</strong>
+                            <strong>{{ __('common.supplier') }}</strong>
                             <div>{{ $receipt->party->name ?? '-' }}</div>
                         </div>
                     </div>
@@ -41,7 +41,7 @@
                     <div class="row text-center">
                         <div class="col-md-4">
                             <div class="border rounded p-3">
-                                <small>Total Amount</small>
+                                <small>{{ __('common.total_amount') }}</small>
                                 <h4 class="mb-0">
                                     ৳
                                     {{ number_format($receipt->total_amount, 2) }}
@@ -50,7 +50,7 @@
                         </div>
                         <div class="col-md-4">
                             <div class="border rounded p-3">
-                                <small>Total Paid</small>
+                                <small>{{ __('common.total_paid') }}</small>
                                 <h4 class="text-success mb-0">
                                     ৳
                                     {{ number_format($receipt->paid_amount, 2) }}
@@ -59,7 +59,7 @@
                         </div>
                         <div class="col-md-4">
                             <div class="border border-danger rounded p-3">
-                                <small>Outstanding Due</small>
+                                <small>{{ __('common.outstanding_due') }}</small>
                                 <h4 class="text-danger mb-0">
                                     ৳
                                     {{ number_format($receipt->due_amount, 2) }}
@@ -72,18 +72,18 @@
             {{-- Products --}}
             <div class="card shadow-sm mb-4">
                 <div class="card-header">
-                    <h5 class="mb-0"><i class="fa-solid fa-tag me-2"></i> Purchase Items</h5>
+                    <h5 class="mb-0"><i class="fa-solid fa-tag me-2"></i> {{ __('common.purchase_items') }}</h5>
                 </div>
                 <div class="card-body">
                     <div class="table-responsive">
                         <table class="table table-bordered">
                             <thead>
                                 <tr>
-                                    <th>SN</th>
-                                    <th>Product</th>
-                                    <th>Qty</th>
-                                    <th>Rate</th>
-                                    <th>Amount</th>
+                                    <th>{{ __('common.sn') }}</th>
+                                    <th>{{ __('common.product') }}</th>
+                                    <th>{{ __('common.qty') }}</th>
+                                    <th>{{ __('common.rate') }}</th>
+                                    <th>{{ __('common.amount') }}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -105,7 +105,7 @@
             @if ($receipt->due_amount > 0)
                 <div class="card shadow-sm mb-4">
                     <div class="card-header d-flex justify-content-between">
-                        <h5 class="mb-0"><i class="fa-regular fa-credit-card me-2"></i> Make Payment</h5>
+                        <h5 class="mb-0"><i class="fa-regular fa-credit-card me-2"></i> {{ __('common.make_payment') }}</h5>
                         <span class="badge bg-danger fs-6">Due: ৳ {{ number_format($receipt->due_amount, 2) }}</span>
                     </div>
                     <div class="card-body">
@@ -114,10 +114,10 @@
                             <div class="row">
                                 {{-- Payment Type --}}
                                 <div class="col-md-4 mb-3">
-                                    <label class="form-label">Payment Type <span class="text-danger">*</span></label>
+                                    <label class="form-label">{{ __('common.payment_type') }} <span class="text-danger">*</span></label>
                                     <select name="payment_type_id" id="payment_type_id"
                                         class="form-select select2 @error('payment_type_id') is-invalid @enderror" required>
-                                        <option value="">Select Payment Type</option>
+                                        <option value="">{{ __('common.select_payment_type') }}</option>
                                         @foreach ($paymentTypes as $type)
                                             <option value="{{ $type->id }}">{{ $type->name }}</option>
                                         @endforeach
@@ -128,10 +128,10 @@
                                 </div>
                                 {{-- Account --}}
                                 <div class="col-md-4 mb-3">
-                                    <label class="form-label">Account <span class="text-danger">*</span></label>
+                                    <label class="form-label">{{ __('common.account') }} <span class="text-danger">*</span></label>
                                     <select name="account_id" id="account_id"
                                         class="form-select select2 @error('account_id') is-invalid @enderror" required>
-                                        <option value="">Select Account</option>
+                                        <option value="">{{ __('common.select_account') }}</option>
                                     </select>
                                     @error('account_id')
                                         <small class="invalid-feedback">{{ $message }}</small>
@@ -140,7 +140,7 @@
                                 </div>
                                 {{-- Payment Date --}}
                                 <div class="col-md-4 mb-3">
-                                    <label class="form-label">Payment Date <span class="text-danger">*</span></label>
+                                    <label class="form-label">{{ __('common.payment_date') }} <span class="text-danger">*</span></label>
                                     <input type="date" name="payment_date"
                                         class="form-control @error('payment_date') is-invalid @enderror"
                                         value="{{ date('Y-m-d') }}" required>
@@ -150,7 +150,7 @@
                                 </div>
                                 {{-- Amount --}}
                                 <div class="col-md-6 mb-3">
-                                    <label class="form-label">Payment Amount <span class="text-danger">*</span></label>
+                                    <label class="form-label">{{ __('common.payment_amount') }} <span class="text-danger">*</span></label>
                                     <div class="input-group">
                                         <span class="input-group-text">৳</span>
                                         <input type="number" name="amount" id="payment_amount"
@@ -166,9 +166,9 @@
                                 </div>
                                 {{-- Note --}}
                                 <div class="col-md-6 mb-3">
-                                    <label class="form-label">Note</label>
+                                    <label class="form-label">{{ __('common.note') }}</label>
                                     <textarea name="note" class="form-control @error('note') is-invalid @enderror" rows="1"
-                                        placeholder="Payment note">{{ old('note') }}</textarea>
+                                        placeholder="{{ __('common.payment_note_placeholder') }}">{{ old('note') }}</textarea>
                                     @error('note')
                                         <small class="invalid-feedback">{{ $message }}</small>
                                     @enderror
@@ -177,7 +177,7 @@
                             <div class="text-end">
                                 <button type="submit" class="btn btn-success" id="payButton">
                                     <i class="fa fa-money-bill-wave me-1"></i>
-                                    Make Payment
+                                    {{ __('common.make_payment') }}
                                 </button>
                             </div>
                         </form>
@@ -187,19 +187,19 @@
             {{-- Payment History --}}
             <div class="card shadow-sm">
                 <div class="card-header">
-                    <h5 class="mb-0"><i class="fa-solid fa-clock-rotate-left me-2"></i> Payment History</h5>
+                    <h5 class="mb-0"><i class="fa-solid fa-clock-rotate-left me-2"></i> {{ __('common.payment_history') }}</h5>
                 </div>
                 <div class="card-body">
                     <div class="table-responsive">
                         <table class="table table-bordered">
                             <thead>
                                 <tr>
-                                    <th>SN</th>
-                                    <th>Date</th>
-                                    <th>Payment Type</th>
-                                    <th>Account</th>
-                                    <th>Amount</th>
-                                    <th>Note</th>
+                                    <th>{{ __('common.sn') }}</th>
+                                    <th>{{ __('common.date') }}</th>
+                                    <th>{{ __('common.payment_type') }}</th>
+                                    <th>{{ __('common.account') }}</th>
+                                    <th>{{ __('common.amount') }}</th>
+                                    <th>{{ __('common.note') }}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -214,7 +214,7 @@
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="6" class="text-center">No payment history.</td>
+                                        <td colspan="6" class="text-center">{{ __('common.no_payment_history_found') }}</td>
                                     </tr>
                                 @endforelse
                             </tbody>
@@ -237,12 +237,12 @@
                 accountBalance.html('');
                 if (!paymentTypeId) {
                     accountSelect
-                        .append('<option value="">Select Payment Type First</option>')
+                        .append('<option value="">{{ __('common.select_payment_type_first') }}</option>')
                         .trigger('change.select2');
                     return;
                 }
                 accountSelect
-                    .append('<option value="">Loading Accounts...</option>')
+                    .append('<option value="">' + @json(__('common.loading_accounts_upper')) + '</option>')
                     .trigger('change.select2');
                 $.ajax({
                     url: "{{ url('/admin/ajax/payment-type') }}/" + paymentTypeId + "/accounts",
@@ -252,7 +252,7 @@
                         if (response.success && response.accounts && response.accounts.length >
                             0) {
                             accountSelect.append(
-                                '<option value="">Select Account</option>'
+                                '<option value="">{{ __('common.select_account') }}</option>'
                             );
                             $.each(
                                 response.accounts,
@@ -269,11 +269,11 @@
                             );
                             accountSelect.prop('disabled', false).prop('required', true);
                         } else {
-                            accountSelect.append(`<option value="">No Account Found</option>`);
+                            accountSelect.append(`<option value="">{{ __('common.no_account_found') }}</option>`);
                             accountBalance.html(`
                                 <div class="alert alert-warning py-2 mb-0">
                                     <i class="fa fa-exclamation-triangle me-1"></i>
-                                    No active account found for this payment type.
+                                    {{ __('common.no_active_account_for_payment_type') }}
                                 </div>
                             `);
                         }
@@ -281,13 +281,13 @@
                     },
                     error: function() {
                         accountSelect
-                            .html(`<option value="">Unable to load Account</option>`)
+                            .html(`<option value="">{{ __('common.unable_to_load_account') }}</option>`)
                             .prop('disabled', true)
                             .trigger('change.select2');
                         accountBalance.html(`
                             <div class="alert alert-danger py-2 mb-0">
                                 <i class="fa fa-times-circle me-1"></i>
-                                Unable to load payment accounts.
+                                {{ __('common.unable_to_load_payment_accounts') }}
                             </div>
                         `);
                     }
@@ -307,7 +307,7 @@
                     $('#accountBalance').html(`
                     <div class="alert alert-success py-2 mb-0">
                         <i class="fa fa-check-circle me-1"></i>
-                        Available Balance:
+                        {{ __('common.available_balance') }}:
                         <strong>
                             ৳ ${balance.toFixed(2)}
                         </strong>
@@ -316,8 +316,8 @@
                     $('#accountBalance').html(`
                     <div class="alert alert-danger py-2 mb-0">
                         <i class="fa fa-exclamation-triangle me-1"></i>
-                        Insufficient Balance.
-                        Available:
+                        {{ __('common.insufficient_balance') }}
+                        {{ __('common.available') }}:
                         <strong>
                             ৳ ${balance.toFixed(2)}
                         </strong>
@@ -343,63 +343,63 @@
                 if (!paymentTypeId) {
                     Swal.fire({
                         icon: 'warning',
-                        title: 'Payment Type Required',
-                        text: 'Please select a payment type.',
-                        confirmButtonText: 'OK'
+                        title: @json(__('messages.payment_type_required')),
+                        text: @json(__('messages.please_select_payment_type')),
+                        confirmButtonText: @json(__('messages.ok'))
                     });
                     return false;
                 }
                 if (!accountId) {
                     Swal.fire({
                         icon: 'warning',
-                        title: 'Account Required',
-                        text: 'Please select an account.',
-                        confirmButtonText: 'OK'
+                        title: @json(__('messages.account_required')),
+                        text: @json(__('messages.please_select_account')),
+                        confirmButtonText: @json(__('messages.ok'))
                     });
                     return false;
                 }
                 if (amount <= 0) {
                     Swal.fire({
                         icon: 'warning',
-                        title: 'Invalid Amount',
-                        text: 'Payment amount must be greater than zero.',
-                        confirmButtonText: 'OK'
+                        title: @json(__('messages.invalid_amount')),
+                        text: @json(__('messages.payment_amount_must_be_greater_than_zero')),
+                        confirmButtonText: @json(__('messages.ok'))
                     });
                     return false;
                 }
                 if (amount > due) {
                     Swal.fire({
                         icon: 'error',
-                        title: 'Amount Exceeds Due',
-                        html: 'Maximum payment allowed is ' + '<strong>৳ ' + due.toFixed(2) +
+                        title: @json(__('messages.amount_exceeds_due')),
+                        html: @json(__('messages.maximum_payment_allowed_prefix')) + '<strong>৳ ' + due.toFixed(2) +
                             '</strong>',
-                        confirmButtonText: 'OK'
+                        confirmButtonText: @json(__('messages.ok'))
                     });
                     return false;
                 }
                 if (balance < amount) {
                     Swal.fire({
                         icon: 'error',
-                        title: 'Insufficient Balance',
-                        html: 'Account Balance: ' + '<strong>৳ ' + balance.toFixed(2) +
+                        title: @json(__('messages.insufficient_balance')),
+                        html: @json(__('common.account_balance_colon')) + ' ' + '<strong>৳ ' + balance.toFixed(2) +
                             '</strong><br>' +
-                            'Payment Amount: ' + '<strong>৳ ' + amount.toFixed(2) + '</strong>',
-                        confirmButtonText: 'OK'
+                            @json(__('common.payment_amount_colon')) + ' ' + '<strong>৳ ' + amount.toFixed(2) + '</strong>',
+                        confirmButtonText: @json(__('messages.ok'))
                     });
                     return false;
                 }
                 Swal.fire({
-                    title: 'Confirm Payment',
-                    html: 'Payment Type: ' + '<strong>' + paymentType.find(':selected').text()
+                    title: @json(__('common.confirm_payment')),
+                    html: @json(__('common.payment_type_colon')) + ' ' + '<strong>' + paymentType.find(':selected').text()
                         .trim() + '</strong><br>' +
-                        'Account: ' + '<strong>' + account.text().trim() + '</strong><br>' +
-                        'Payment Amount: ' + '<strong>৳ ' + amount.toFixed(2) +
+                        @json(__('common.account_colon')) + ' ' + '<strong>' + account.text().trim() + '</strong><br>' +
+                        @json(__('common.payment_amount_colon')) + ' ' + '<strong>৳ ' + amount.toFixed(2) +
                         '</strong><br><br>' +
-                        'Are you sure you want to make this payment?',
+                        @json(__('common.are_you_sure_make_payment')),
                     icon: 'question',
                     showCancelButton: true,
-                    confirmButtonText: '<i class="fa fa-check me-1"></i> Yes, Make Payment',
-                    cancelButtonText: 'Cancel',
+                    confirmButtonText: '<i class="fa fa-check me-1"></i> ' + @json(__('common.yes_make_payment_label')) + '',
+                    cancelButtonText: @json(__('messages.cancel_button')),
                     reverseButtons: true
                 }).then(function(result) {
                     if (result.isConfirmed) {
@@ -407,7 +407,7 @@
                             .prop('disabled', true)
                             .html(
                                 '<i class="fa fa-spinner fa-spin me-1"></i>' +
-                                ' Processing...'
+                                ' ' + @json(__('common.processing'))
                             );
                         form.submit();
                     }

@@ -19,15 +19,15 @@ class PaymentTypeController extends Controller
         $user = Auth::user();
 
         $paymentTypes = PaymentType::when($request->filled('search'), function ($query) use ($request) {
-            $query->where('name', 'like', '%' . $request->search . '%');
+            $query->where('name', 'like', '%'.$request->search.'%');
         })->when($request->filled('company_id'), function ($query) use ($request) {
             $query->where('company_id', $request->company_id);
-        })->when(!Auth::user()->hasRole('Super-Admin'), function ($query) {
+        })->when(! Auth::user()->hasRole('Super-Admin'), function ($query) {
             $query->where('created_by', Auth::id());
         })->latest()->paginate(10)->withQueryString();
 
         $companies = Company::orderBy('name')
-            ->when(!$user->hasRole('Super-Admin'), function ($query) use ($user) {
+            ->when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
                 $query->where(function ($q) use ($user) {
                     $q->where('id', $user->company_id)->orWhere('created_by', $user->id);
                 });
@@ -41,7 +41,7 @@ class PaymentTypeController extends Controller
         $companyId = Auth::user()->company_id;
 
         $request->validateWithBag('add', [
-            'name'   => [
+            'name' => [
                 'required',
                 'string',
                 'max:100',
@@ -52,7 +52,7 @@ class PaymentTypeController extends Controller
         ]);
 
         // package limit check
-        if (!Auth::user()->hasRole('Super-Admin')) {
+        if (! Auth::user()->hasRole('Super-Admin')) {
             $totalCompany = Company::where(function ($q) {
                 $q->where('created_by', Auth::id())
                     ->orWhere('id', Auth::user()->company_id);
@@ -65,12 +65,12 @@ class PaymentTypeController extends Controller
 
         PaymentType::create([
             'company_id' => Auth::user()->company_id,
-            'name'   => $request->name,
+            'name' => $request->name,
             'status' => $request->status,
             'created_by' => Auth::id(),
         ]);
 
-        return redirect()->route('payment-type.index')->with('success', 'Payment Type Added Successfully.');
+        return redirect()->route('payment-type.index')->with('success', __('messages.payment_type_added_successfully'));
     }
 
     public function update(Request $request, PaymentType $paymentType)
@@ -78,7 +78,7 @@ class PaymentTypeController extends Controller
         $companyId = Auth::user()->company_id;
 
         $validator = Validator::make($request->all(), [
-            'name'   => [
+            'name' => [
                 'required',
                 'string',
                 'max:100',
@@ -98,20 +98,20 @@ class PaymentTypeController extends Controller
         }
 
         $paymentType->update([
-            'name'   => $request->name,
+            'name' => $request->name,
             'status' => $request->status,
         ]);
 
-        return redirect()->route('payment-type.index')->with('success', 'Payment Type Updated Successfully.');
+        return redirect()->route('payment-type.index')->with('success', __('messages.payment_type_updated_successfully'));
     }
 
     public function destroy(PaymentType $paymentType)
     {
         if (ReceiptPayment::where('payment_type_id', $paymentType->id)->exists()) {
-            return back()->with('error', 'This payment type has already been used in transactions and cannot be deleted.');
+            return back()->with('error', __('messages.this_payment_type_has_already_been_used_in_transactions_and_cannot_be_deleted'));
         }
         $paymentType->delete();
 
-        return redirect()->route('payment-type.index')->with('success', 'Payment Type Deleted Successfully.');
+        return redirect()->route('payment-type.index')->with('success', __('messages.payment_type_deleted_successfully'));
     }
 }

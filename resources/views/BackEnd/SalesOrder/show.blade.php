@@ -1,6 +1,6 @@
 @extends('BackEnd.Layouts.layout')
 
-@section('title', 'Sales Order Details')
+@section('title', __('common.sales_order_details'))
 
 @section('content')
     <div class="p-5">
@@ -18,7 +18,7 @@
                                 <div class="row">
                                     <div class="d-flex justify-content-center align-items-center gap-2">
                                         <div class="col-4 text-end">
-                                            <b>So No:</b>
+                                            <b>{{ __('common.so_no') }}</b>
                                         </div>
                                         <div class="col-8">
                                             <input type="text" class="form-control" readonly
@@ -27,7 +27,7 @@
                                     </div>
                                     <div class="d-flex justify-content-center align-items-center gap-2">
                                         <div class="col-4 text-end mt-2">
-                                            <b>Date:</b>
+                                            <b>{{ __('common.date_colon') }}</b>
                                         </div>
                                         <div class="col-8 mt-2">
                                             <input type="text" class="form-control" readonly
@@ -36,7 +36,7 @@
                                     </div>
                                     <div class="d-flex justify-content-center align-items-center gap-2">
                                         <div class="col-4 text-end mt-2">
-                                            <b>By:</b>
+                                            <b>{{ __('common.by_colon') }}</b>
                                         </div>
                                         <div class="col-8 mt-2">
                                             <input type="text" class="form-control" readonly
@@ -51,39 +51,39 @@
                             <!-- Company -->
                             <div class="col-md-3">
                                 <label class="form-label fw-bold">
-                                    Company Name
+                                    {{ __('common.company_name') }}
                                     <span class="text-danger">*</span>
                                 </label>
                                 <input type="text" class="form-control" readonly
                                     value="{{ $receipt->company->name ?? '' }}">
                                 <div class="mt-3">
-                                    <p class="mb-1"><b>Company Name :</b> {{ $receipt->company->name ?? '' }}</p>
+                                    <p class="mb-1"><b>{{ __('common.company_name_space_colon') }}</b> {{ $receipt->company->name ?? '' }}</p>
                                 </div>
                             </div>
                             <!-- Branch -->
                             <div class="col-md-3">
                                 <label class="form-label fw-bold">
-                                    Branch Name
+                                    {{ __('common.branch_name') }}
                                     <span class="text-danger">*</span>
                                 </label>
                                 <input type="text" class="form-control" readonly
                                     value="{{ $receipt->branch->name ?? '' }}">
                                 <div class="mt-3">
-                                    <p class="mb-1"><b>Company Name :</b> {{ $receipt->branch->company->name ?? '' }}</p>
+                                    <p class="mb-1"><b>{{ __('common.company_name_space_colon') }}</b> {{ $receipt->branch->company->name ?? '' }}</p>
                                     <p class="mb-1">
-                                        <b>Branch Name:</b>
+                                        <b>{{ __('common.branch_name_colon') }}</b>
                                         {{ $receipt->branch->name ?? '' }}
                                     </p>
                                     <p class="mb-1">
-                                        <b>Mobile:</b>
+                                        <b>{{ __('common.mobile_colon') }}</b>
                                         {{ $receipt->branch->phone_one ?? '' }}
                                     </p>
                                     <p class="mb-1">
-                                        <b>E-mail:</b>
+                                        <b>{{ __('common.email_colon') }}</b>
                                         {{ $receipt->branch->email ?? '' }}
                                     </p>
                                     <p class="mb-1">
-                                        <b>Address:</b>
+                                        <b>{{ __('common.address_colon') }}</b>
                                         {{ $receipt->branch->address ?? '' }}
                                     </p>
                                 </div>
@@ -91,26 +91,26 @@
                             <!-- company customer -->
                             <div class="col-md-3">
                                 <label class="form-label fw-bold">
-                                    Customer Name
+                                    {{ __('common.customer_name') }}
                                     <span class="text-danger">*</span>
                                 </label>
                                 <input type="text" class="form-control" readonly
                                     value="{{ $receipt->customerCompany->name ?? '' }}">
                                 <div class="mt-3">
                                     <p class="mb-1">
-                                        <b>Name:</b>
+                                        <b>{{ __('common.name_colon') }}</b>
                                         {{ $receipt->customerCompany->name ?? '' }}
                                     </p>
                                     <p class="mb-1">
-                                        <b>Mobile:</b>
+                                        <b>{{ __('common.mobile_colon') }}</b>
                                         {{ $receipt->customerCompany->phone ?? '' }}
                                     </p>
                                     <p class="mb-1">
-                                        <b>E-mail:</b>
+                                        <b>{{ __('common.email_colon') }}</b>
                                         {{ $receipt->customerCompany->email ?? '' }}
                                     </p>
                                     <p class="mb-1">
-                                        <b>Address:</b>
+                                        <b>{{ __('common.address_colon') }}</b>
                                         {{ $receipt->customerCompany->address ?? '' }}
                                     </p>
                                 </div>
@@ -118,30 +118,30 @@
                             <!-- customer -->
                             <div class="col-md-3">
                                 <label class="form-label fw-bold">
-                                    Contact Name
+                                    {{ __('common.contact_name') }}
                                     <span class="text-danger">*</span>
                                 </label>
                                 <input type="text" class="form-control" readonly
                                     value="{{ $receipt->party->name ?? '' }}">
                                 <div class="mt-3">
                                     <p class="mb-1">
-                                        <b>Name:</b>
+                                        <b>{{ __('common.name_colon') }}</b>
                                         {{ $receipt->party->name ?? '' }}
                                     </p>
                                     <p class="mb-1">
-                                        <b>Designation:</b>
+                                        <b>{{ __('common.designation_colon') }}</b>
                                         {{ $receipt->party->designation ?? '' }}
                                     </p>
                                     <p class="mb-1">
-                                        <b>Mobile:</b>
+                                        <b>{{ __('common.mobile_colon') }}</b>
                                         {{ $receipt->party->phone ?? '' }}
                                     </p>
                                     <p class="mb-1">
-                                        <b>E-mail:</b>
+                                        <b>{{ __('common.email_colon') }}</b>
                                         {{ $receipt->party->email ?? '' }}
                                     </p>
                                     <p class="mb-1">
-                                        <b>Address:</b>
+                                        <b>{{ __('common.address_colon') }}</b>
                                         {{ $receipt->party->address ?? '' }}
                                     </p>
                                 </div>
@@ -153,24 +153,24 @@
                 {{-- Income Receipt List --}}
                 <div class="card shadow-sm border-0 mt-3">
                     <div class="card-header" style="padding:8px!important;">
-                        <h3 class="mb-0 fw-bold"><i class="fa-solid fa-list-ul me-2"></i> Sales Order Product List</h3>
+                        <h3 class="mb-0 fw-bold"><i class="fa-solid fa-list-ul me-2"></i> {{ __('common.sales_order_product_list') }}</h3>
                     </div>
                     <div class="card-body p-0">
                         <div class="table-responsive">
                             <table class="table table-bordered table-hover mb-0">
                                 <thead>
                                     <tr>
-                                        <th width="60" class="text-center">SN</th>
-                                        <th>Product Code</th>
-                                        <th>Part No</th>
-                                        <th>Category</th>
-                                        <th>Brand</th>
-                                        <th>Product Name</th>
-                                        <th class="text-center">Unit</th>
-                                        <th width="90" class="text-end">Qty</th>
-                                        <th width="120" class="text-end">Unit Price</th>
-                                        <th width="140" class="text-end">Amount</th>
-                                        <th>Remarks</th>
+                                        <th width="60" class="text-center">{{ __('common.sn') }}</th>
+                                        <th>{{ __('common.product_code') }}</th>
+                                        <th>{{ __('common.part_no') }}</th>
+                                        <th>{{ __('common.category') }}</th>
+                                        <th>{{ __('common.brand') }}</th>
+                                        <th>{{ __('common.product_name') }}</th>
+                                        <th class="text-center">{{ __('common.unit') }}</th>
+                                        <th width="90" class="text-end">{{ __('common.qty') }}</th>
+                                        <th width="120" class="text-end">{{ __('common.unit_price') }}</th>
+                                        <th width="140" class="text-end">{{ __('common.amount') }}</th>
+                                        <th>{{ __('common.remarks') }}</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -196,7 +196,7 @@
                                         </tr>
                                     @empty
                                         <tr>
-                                            <td colspan="10" class="text-center text-muted py-4">No Product Found</td>
+                                            <td colspan="10" class="text-center text-muted py-4">{{ __('common.no_product_found') }}</td>
                                         </tr>
                                     @endforelse
                                 </tbody>
@@ -210,31 +210,31 @@
                     <div class="col-md-4">
                         <table class="table border">
                             <tr>
-                                <th width="180">Total Qty</th>
+                                <th width="180">{{ __('common.total_qty') }}</th>
                                 <td class="text-end">{{ number_format($totalQty) }}</td>
                             </tr>
                             <tr>
-                                <th>Sub Total</th>
+                                <th>{{ __('common.sub_total') }}</th>
                                 <td class="text-end">{{ number_format($receipt->sub_total, 2) }}</td>
                             </tr>
                             <tr>
-                                <th>Discount</th>
+                                <th>{{ __('common.discount') }}</th>
                                 <td class="text-end text-danger">{{ number_format($receipt->discount, 2) }}</td>
                             </tr>
                             <tr>
-                                <th>VAT</th>
+                                <th>{{ __('common.vat') }}</th>
                                 <td class="text-end">{{ number_format($receipt->vat, 2) }}</td>
                             </tr>
                             <tr class="table-primary">
-                                <th>Grand Total</th>
+                                <th>{{ __('common.grand_total') }}</th>
                                 <td class="text-end fw-bold">{{ number_format($receipt->total_amount, 2) }}</td>
                             </tr>
                             <tr class="table-success">
-                                <th>Paid Amount</th>
+                                <th>{{ __('common.paid_amount') }}</th>
                                 <td class="text-end fw-bold">{{ number_format($receipt->paid_amount, 2) }}</td>
                             </tr>
                             <tr class="table-danger">
-                                <th>Due Amount</th>
+                                <th>{{ __('common.due_amount') }}</th>
                                 <td class="text-end fw-bold">{{ number_format($receipt->due_amount, 2) }}</td>
                             </tr>
                         </table>
@@ -247,25 +247,25 @@
                 <div class="card shadow-sm border-0 mb-3">
                     <div class="card-header">
                         <i class="fa fa-chart-bar me-2"></i>
-                        <strong>Payment Status</strong>
+                        <strong>{{ __('common.payment_status') }}</strong>
                     </div>
                     <div class="card-body text-center">
                         @if ($receipt->payment_status == 'Paid')
                             <i class="fa fa-check-circle fa-3x text-success mb-3"></i>
-                            <h2 class="text-success fw-bold">Paid</h2>
+                            <h2 class="text-success fw-bold">{{ __('common.paid') }}</h2>
                         @elseif($receipt->payment_status == 'Partial')
                             <i class="fa fa-clock fa-3x text-warning mb-3"></i>
-                            <h2 class="text-warning fw-bold">Partial</h2>
+                            <h2 class="text-warning fw-bold">{{ __('common.partial') }}</h2>
                         @else
                             <i class="fa fa-exclamation-circle fa-3x text-danger mb-3"></i>
-                            <h2 class="text-danger fw-bold">Pending</h2>
+                            <h2 class="text-danger fw-bold">{{ __('common.pending') }}</h2>
                         @endif
                     </div>
                 </div>
                 {{-- Receipt Notes --}}
                 <div class="card shadow-sm border-0 mb-3">
                     <div class="card-header">
-                        <strong>Sales Order Notes</strong>
+                        <strong>{{ __('common.sales_order_notes') }}</strong>
                         <span class="text-danger">*</span>
                     </div>
                     <div class="card-body">
@@ -278,16 +278,16 @@
                         <form action="{{ route('sales.order.convert.challan', $receipt->id) }}" method="POST"
                             class="d-inline">
                             @csrf
-                            <button class="btn btn-success btn-lg w-100" onclick="return confirm('Create to Challan?')">
+                            <button class="btn btn-success btn-lg w-100" onclick="return confirm(@json(__('messages.create_to_challan')))">
                                 <i class="fa-solid fa-arrows-to-circle me-2"></i>
-                                Create Challan
+                                {{ __('common.create_challan') }}
                             </button>
                         </form>
                     @else
                         <a href="{{ route('challan.print', $receipt->id) }}" target="_blank"
                             class="btn btn-success btn-lg">
                             <i class="fa fa-print me-2"></i>
-                            Print Challan
+                            {{ __('common.print_challan') }}
                         </a>
                     @endif
 
@@ -295,16 +295,16 @@
                         <form action="{{ route('sales.order.convert.income', $receipt->id) }}" method="POST"
                             class="d-inline">
                             @csrf
-                            <button class="btn btn-secondary btn-lg w-100" onclick="return confirm('Create to Invoice?')">
+                            <button class="btn btn-secondary btn-lg w-100" onclick="return confirm(@json(__('messages.create_to_invoice')))">
                                 <i class="fa-solid fa-arrows-to-circle me-2"></i>
-                                Create Invoice
+                                {{ __('common.create_invoice') }}
                             </button>
                         </form>
                     @else
                         <a href="{{ route('sales.order.print', $receipt->id) }}" target="_blank"
                             class="btn btn-secondary btn-lg">
                             <i class="fa fa-print me-2"></i>
-                            Print Invoice
+                            {{ __('common.print_invoice') }}
                         </a>
                     @endif
 
@@ -312,13 +312,13 @@
                         @if ($receipt->is_challan && $receipt->is_invoice)
                             <button class="btn btn-primary btn-lg" data-bs-toggle="modal" data-bs-target="#paymentModal">
                                 <i class="fa fa-money-bill-wave me-2"></i>
-                                Bill Pay
+                                {{ __('common.bill_pay') }}
                             </button>
                         @else
                             <button type="button" class="btn btn-primary btn-lg"
-                                onclick="alert('Please create Challan and Invoice first, then you can make payment.')">
+                                onclick="alert(@json(__('messages.please_create_challan_and_invoice_before_payment')))">
                                 <i class="fa fa-money-bill-wave me-2"></i>
-                                Bill Pay
+                                {{ __('common.bill_pay') }}
                             </button>
                         @endif
                     @endif
@@ -328,7 +328,7 @@
                             <a href="{{ route('sales.order.edit', $receipt->id) }}"
                                 class="btn btn-warning btn-lg text-white">
                                 <i class="fa fa-edit me-2"></i>
-                                Modify
+                                {{ __('common.modify') }}
                             </a>
                         @endcan
                     @endif
@@ -339,8 +339,8 @@
                                 @method('DELETE')
 
                                 <button class="dropdown-item text-danger" type="submit"
-                                    onclick="return confirm('Permanently delete this Receipt? All related records will be removed and stock will be reduced.')">
-                                    <i class="fa fa-trash"></i> Delete
+                                    onclick="return confirm(@json(__('messages.delete_receipt_confirm')))">
+                                    <i class="fa fa-trash"></i> {{ __('common.delete') }}
                                 </button>
                             </form>
                         @endcan
@@ -349,38 +349,38 @@
                         <a href="{{ route('challan.pdf', ['receipt' => $receipt->id, 'design' => 'classic']) }}"
                             target="_blank" class="btn btn-dark btn-lg">
                             <i class="fa fa-file-pdf me-2"></i>
-                            PDF Challan
+                            {{ __('common.pdf_challan') }}
                         </a>
                     @endif
                     @if ($receipt->is_invoice)
                         <a href="{{ route('sales.order.pdf', ['receipt' => $receipt->id, 'design' => 'classic']) }}"
                             target="_blank" class="btn btn-info btn-lg">
                             <i class="fa fa-file-pdf me-2"></i>
-                            PDF Invoice
+                            {{ __('common.pdf_invoice') }}
                         </a>
                     @endif
                 </div>
                 {{-- Payment Summary --}}
                 <div class="card shadow-sm border-0 mt-3">
                     <div class="card-header">
-                        <strong>Payment Summary</strong>
+                        <strong>{{ __('common.payment_summary') }}</strong>
                     </div>
                     <div class="card-body p-0">
                         <table class="table table-bordered mb-0">
                             <tr>
-                                <th>Total Amount</th>
+                                <th>{{ __('common.total_amount') }}</th>
                                 <td class="text-end">
                                     {{ number_format($receipt->total_amount, 2) }}
                                 </td>
                             </tr>
                             <tr>
-                                <th>Paid</th>
+                                <th>{{ __('common.paid') }}</th>
                                 <td class="text-end text-success">
                                     {{ number_format($receipt->paid_amount, 2) }}
                                 </td>
                             </tr>
                             <tr>
-                                <th>Due</th>
+                                <th>{{ __('common.due') }}</th>
                                 <td class="text-end text-danger fw-bold">
                                     {{ number_format($receipt->due_amount, 2) }}
                                 </td>
@@ -389,9 +389,9 @@
                     </div>
                 </div>
                 <div>
-                    <a href="{{ route('sales.order.index') }}" class="btn d-block w-full btn-secondary mt-3">
+                    <a href="{{ route('sales.order.index') }}" class="btn d-block w-100 btn-secondary mt-3">
                         <i class="fa-solid fa-arrow-left me-2"></i>
-                        Back
+                        {{ __('common.back') }}
                     </a>
                 </div>
             </div>
@@ -411,14 +411,14 @@
                         <div>
                             <h4 class="modal-title fw-bold mb-1" id="paymentModalLabel">
                                 <i class="fa fa-money-bill-wave me-2"></i>
-                                Bill Payment
+                                {{ __('common.bill_payment') }}
                             </h4>
                             <small class="opacity-75">
-                                Receipt No: {{ $receipt->receipt_no }}
+                                {{ __('common.receipt_no_colon') }} {{ $receipt->receipt_no }}
                             </small>
                         </div>
                         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
-                            aria-label="Close">
+                            aria-label="{{ __('common.close') }}">
                         </button>
                     </div>
                     <!-- Body -->
@@ -433,12 +433,12 @@
                                             <i class="fa fa-file-invoice-dollar"></i>
                                         </div>
                                         <span class="text-muted ms-2">
-                                            Total Amount
+                                            {{ __('common.total_amount') }}
                                         </span>
                                     </div>
                                     <h4 class="fw-bold mb-0">
                                         {{ number_format($receipt->total_amount, 2) }}
-                                        <small class="fs-6 text-muted">TK</small>
+                                        <small class="fs-6 text-muted">{{ __('common.tk') }}</small>
                                     </h4>
                                 </div>
                             </div>
@@ -450,12 +450,12 @@
                                             <i class="fa fa-check-circle"></i>
                                         </div>
                                         <span class="text-muted ms-2">
-                                            Paid Amount
+                                            {{ __('common.paid_amount') }}
                                         </span>
                                     </div>
                                     <h4 class="fw-bold text-success mb-0">
                                         {{ number_format($receipt->paid_amount, 2) }}
-                                        <small class="fs-6 text-muted">TK</small>
+                                        <small class="fs-6 text-muted">{{ __('common.tk') }}</small>
                                     </h4>
                                 </div>
                             </div>
@@ -467,12 +467,12 @@
                                             <i class="fa fa-exclamation-circle"></i>
                                         </div>
                                         <span class="text-muted ms-2">
-                                            Remaining Due
+                                            {{ __('common.remaining_due') }}
                                         </span>
                                     </div>
                                     <h4 class="fw-bold text-danger mb-0">
                                         {{ number_format($receipt->due_amount, 2) }}
-                                        <small class="fs-6 text-muted">TK</small>
+                                        <small class="fs-6 text-muted">{{ __('common.tk') }}</small>
                                     </h4>
                                 </div>
                             </div>
@@ -482,19 +482,19 @@
                             <div class="card-body p-4">
                                 <h6 class="fw-bold mb-4">
                                     <i class="fa fa-credit-card me-2 text-primary"></i>
-                                    Payment Information
+                                    {{ __('common.payment_information') }}
                                 </h6>
                                 <div class="row g-3">
                                     {{-- Payment Type --}}
                                     <div class="col-md-6">
                                         <label class="form-label fw-semibold">
-                                            Payment Type
+                                            {{ __('common.payment_type') }}
                                             <span class="text-danger">*</span>
                                         </label>
                                         <select id="payment_type_id" name="payment_type_id"
                                             class="form-select select2 @error('payment_type_id') is-invalid @enderror"
                                             required>
-                                            <option value="">Select Payment Type</option>
+                                            <option value="">{{ __('common.select_payment_type') }}</option>
                                             @foreach ($paymentTypes as $type)
                                                 <option value="{{ $type->id }}">
                                                     {{ $type->name }}
@@ -507,12 +507,12 @@
                                     </div>
                                     {{-- Account --}}
                                     <div class="col-md-6">
-                                        <label class="form-label fw-semibold">Account <span
+                                        <label class="form-label fw-semibold">{{ __('common.account') }} <span
                                                 class="text-danger">*</span></label>
                                         <select id="account_id" name="account_id"
                                             class="form-select select2 @error('account_id') is-invalid @enderror" required>
                                             <option value="">
-                                                Select Payment Type First
+                                                {{ __('common.select_payment_type_first') }}
                                             </option>
                                         </select>
                                         @error('account_id')
@@ -522,10 +522,10 @@
                                     </div>
                                     <!-- Paid Amount -->
                                     <div class="col-md-6">
-                                        <label class="form-label fw-semibold">Payment Amount <span
+                                        <label class="form-label fw-semibold">{{ __('common.payment_amount') }} <span
                                                 class="text-danger">*</span></label>
                                         <div class="input-group">
-                                            <span class="input-group-text">TK</span>
+                                            <span class="input-group-text">{{ __('common.tk') }}</span>
                                             <input type="number" min="1" max="{{ $receipt->due_amount }}"
                                                 id="payment_amount" name="amount"
                                                 class="form-control fw-bold @error('amount') is-invalid @enderror"
@@ -535,14 +535,14 @@
                                             @enderror
                                         </div>
                                         <small class="text-muted">
-                                            Maximum payable: <strong>{{ number_format($receipt->due_amount, 2) }}
+                                            {{ __('common.maximum_payable') }} <strong>{{ number_format($receipt->due_amount, 2) }}
                                                 TK</strong>
                                         </small>
                                     </div>
                                     <!-- Payment Date -->
                                     <div class="col-md-6">
                                         <label class="form-label fw-semibold">
-                                            Payment Date
+                                            {{ __('common.payment_date') }}
                                             <span class="text-danger">*</span>
                                         </label>
                                         <input type="date" name="payment_date"
@@ -555,10 +555,10 @@
                                     <!-- Note -->
                                     <div class="col-12">
                                         <label class="form-label fw-semibold">
-                                            Payment Note
+                                            {{ __('common.payment_note') }}
                                         </label>
                                         <textarea name="note" rows="3" class="form-control @error('note') is-invalid @enderror"
-                                            placeholder="Write a payment note...">{{ old('note') }}</textarea>
+                                            placeholder="{{ __('common.write_a_payment_note') }}">{{ old('note') }}</textarea>
                                         @error('note')
                                             <small class="invalid-feedback">{{ $message }}</small>
                                         @enderror
@@ -570,10 +570,9 @@
                         <div class="alert alert-warning d-flex align-items-start mt-4 mb-0">
                             <i class="fa fa-info-circle fs-5 me-3 mt-1"></i>
                             <div>
-                                <strong>Payment Information</strong>
+                                <strong>{{ __('common.payment_information') }}</strong>
                                 <div class="small mt-1">
-                                    Please make sure the selected account has sufficient
-                                    balance before submitting the payment.
+                                    {{ __('common.sufficient_balance_message') }}
                                 </div>
                             </div>
                         </div>
@@ -582,11 +581,11 @@
                     <div class="modal-footer border-0 px-4 py-3">
                         <button type="button" class="btn btn-light border px-4" data-bs-dismiss="modal">
                             <i class="fa fa-times me-1"></i>
-                            Cancel
+                            {{ __('common.cancel') }}
                         </button>
                         <button type="submit" class="btn btn-primary px-4" id="paymentSubmitBtn">
                             <i class="fa fa-check-circle me-1"></i>
-                            Confirm Payment
+                            {{ __('common.confirm_payment') }}
                         </button>
                     </div>
                 </form>

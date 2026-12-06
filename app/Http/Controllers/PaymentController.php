@@ -19,7 +19,7 @@ class PaymentController extends Controller
             'company:id,name',
             'package:id,name,price',
         ]);
-        if (!$user->hasRole('Super-Admin')) {
+        if (! $user->hasRole('Super-Admin')) {
             $query->where(function ($q) use ($user) {
                 $q->where('user_id', $user->id);
                 if ($user->company_id) {
@@ -66,6 +66,7 @@ class PaymentController extends Controller
             'company',
             'package',
         ]);
+
         return view('BackEnd.Payment.show', compact('payment'));
     }
 
@@ -115,17 +116,19 @@ class PaymentController extends Controller
                     'paid_at' => $payment->paid_at ?? now(),
                 ]);
                 DB::commit();
-                return back()->with('success', 'Payment marked as Paid and package activated successfully.');
+
+                return back()->with('success', __('messages.payment_marked_as_paid_and_package_activated_successfully'));
             } catch (\Throwable $e) {
                 DB::rollBack();
                 report($e);
-                return back()->with('error', 'Unable to activate package.');
+
+                return back()->with('error', __('messages.unable_to_activate_package'));
             }
         }
         $payment->update([
             'status' => $request->status,
         ]);
 
-        return back()->with('success', 'Payment status updated successfully.');
+        return back()->with('success', __('messages.payment_status_updated_successfully'));
     }
 }

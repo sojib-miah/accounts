@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ app()->getLocale() }}">
 
     <head>
         <meta charset="UTF-8">
-        <title>Delivery Challan - {{ $receipt->dm_no }}</title>
+        <title>{{ __('common.delivery_challan_title', ['number' => $receipt->dm_no]) }}</title>
 
         <style>
             @page {
@@ -488,17 +488,17 @@
                 </div>
 
                 <div class="challan-heading">
-                    <h1>CHALLAN</h1>
+                    <h1>{{ __('common.challan') }}</h1>
 
                     <div class="challan-number">{{ $challanNo }}</div>
 
-                    <div class="muted">Date: {{ $challanDate }}</div>
+                    <div class="muted">{{ __('common.date_colon') }} {{ $challanDate }}</div>
 
                     <span
                         class="status
                 {{ strtolower($status) === 'draft' ? 'status-draft' : '' }}
                 {{ strtolower($status) === 'cancelled' ? 'status-cancelled' : '' }}">
-                        {{ $status }}
+                        {{ __('common.' . strtolower($status)) }}
                     </span>
                 </div>
             </div>
@@ -508,7 +508,7 @@
             <table class="party-table">
                 <tr>
                     <td>
-                        <div class="party-label">Delivery To / Receiver</div>
+                        <div class="party-label">{{ __('common.delivery_to_receiver') }}</div>
 
                         <div class="party-name">{{ $partyName }}</div>
 
@@ -517,34 +517,34 @@
                         @endif
 
                         @if ($partyPhone)
-                            <div>Phone: {{ $partyPhone }}</div>
+                            <div>{{ __('common.phone_colon') }} {{ $partyPhone }}</div>
                         @endif
 
                         @if ($party && $party->email)
-                            <div>Email: {{ $party->email }}</div>
+                            <div>{{ __('common.email_colon') }} {{ $party->email }}</div>
                         @endif
                     </td>
 
                     <td>
-                        <div class="party-label">Challan Information</div>
+                        <div class="party-label">{{ __('common.challan_information') }}</div>
 
                         <div>
-                            <span class="muted">Challan No:</span>
+                            <span class="muted">{{ __('common.challan_no_colon') }}</span>
                             <strong>{{ $challanNo }}</strong>
                         </div>
 
                         <div>
-                            <span class="muted">Date:</span>
+                            <span class="muted">{{ __('common.date_colon') }}</span>
                             <strong>{{ $challanDate }}</strong>
                         </div>
 
                         <div>
-                            <span class="muted">Branch:</span>
+                            <span class="muted">{{ __('common.branch_colon') }}</span>
                             <strong>{{ $branch->name ?? '—' }}</strong>
                         </div>
 
                         <div>
-                            <span class="muted">Prepared By:</span>
+                            <span class="muted">{{ __('common.prepared_by') }}</span>
                             <strong>{{ $receipt->creator->name ?? '—' }}</strong>
                         </div>
                     </td>
@@ -554,35 +554,35 @@
             <table class="meta-table">
                 <tr>
                     <td>
-                        <span class="meta-label">Reference No.</span>
+                        <span class="meta-label">{{ __('common.reference_no') }}</span>
                         <div class="meta-value">
                             {{ $receipt->so_no ?? ($receipt->receipt_no ?? '—') }}
                         </div>
                     </td>
 
                     <td>
-                        <span class="meta-label">Delivery Date</span>
+                        <span class="meta-label">{{ __('common.delivery_date') }}</span>
                         <div class="meta-value">{{ $challanDate }}</div>
                     </td>
 
                     <td>
-                        <span class="meta-label">Product Lines</span>
+                        <span class="meta-label">{{ __('common.product_lines') }}</span>
                         <div class="meta-value">{{ $items->count() }}</div>
                     </td>
                 </tr>
             </table>
 
             <section class="section">
-                <h3 class="section-title">Goods / Product Details</h3>
+                <h3 class="section-title">{{ __('common.goods_product_details') }}</h3>
 
                 <table class="items-table">
                     <thead>
                         <tr>
-                            <th style="width: 6%;">SL</th>
-                            <th style="width: 46%;">Product Description</th>
-                            <th style="width: 18%;">Product Code</th>
-                            <th class="number" style="width: 12%;">Qty</th>
-                            <th style="width: 18%;">Remarks</th>
+                            <th style="width: 6%;">{{ __('common.sn') }}</th>
+                            <th style="width: 46%;">{{ __('common.product_description') }}</th>
+                            <th style="width: 18%;">{{ __('common.product_code') }}</th>
+                            <th class="number" style="width: 12%;">{{ __('common.qty') }}</th>
+                            <th style="width: 18%;">{{ __('common.remarks') }}</th>
                         </tr>
                     </thead>
 
@@ -614,7 +614,7 @@
                         @empty
                             <tr>
                                 <td colspan="5" style="text-align:center;">
-                                    No items found for this challan.
+                                    {{ __('common.no_challan_items_found') }}
                                 </td>
                             </tr>
                         @endforelse
@@ -622,51 +622,49 @@
                 </table>
 
                 <div class="quantity-box clearfix">
-                    <span class="quantity-label">Total Quantity</span>
+                    <span class="quantity-label">{{ __('common.total_quantity') }}</span>
                     <span class="quantity-value">{{ $formatQty($totalQty) }}</span>
                 </div>
             </section>
 
             @if (!empty($receipt->remarks))
                 <div class="remarks">
-                    <div class="remarks-title">Remarks / Delivery Instructions</div>
+                    <div class="remarks-title">{{ __('common.delivery_instructions') }}</div>
                     {{ $receipt->remarks }}
                 </div>
             @endif
 
             <div class="declaration">
-                <div class="declaration-title">Receiver's Declaration</div>
+                <div class="declaration-title">{{ __('common.receiver_declaration') }}</div>
 
                 <p>
-                    I acknowledge receipt of the goods listed above in the stated
-                    quantities. Any discrepancy or damage should be recorded at the
-                    time of delivery.
+                    {{ __('common.challan_receipt_acknowledgement') }}
                 </p>
             </div>
 
             <table class="signatures">
                 <tr>
                     <td>
-                        Prepared By
+                        {{ __('common.prepared_by_label') }}
                         <small>{{ $receipt->creator->name ?? 'Name & Signature' }}</small>
                     </td>
 
                     <td>
-                        Delivered By
-                        <small>Name &amp; Signature</small>
+                        {{ __('common.delivered_by') }}
+                        <small>{{ __('common.name_signature_seal') }}</small>
                     </td>
 
                     <td>
-                        Received By
-                        <small>Name, Signature &amp; Seal</small>
+                        {{ __('common.received_by') }}
+                        <small>{{ __('common.name_signature_seal') }}</small>
                     </td>
                 </tr>
             </table>
 
             <div class="footer">
-                This is a goods delivery challan, not a tax invoice.
+                {{ __('common.challan_delivery_note_comma') }}
                 <br>
-                Generated by {{ $companyName }}
+                {{ __('common.generated_by') }} {{ $companyName }}
             </div>
 
         </div>

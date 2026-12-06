@@ -170,8 +170,8 @@
 
             Swal.fire({
                 icon: 'warning',
-                title: 'Duplicate Product',
-                text: 'This product already exists.'
+                title: @json(__('messages.duplicate_product')),
+                text: @json(__('messages.this_product_already_exists'))
             });
 
             $(this)
@@ -245,7 +245,7 @@
 
             row.find('.serialStatus')
                 .text(
-                    'No serial selected'
+                    '{{ __('common.no_serial_selected') }}'
                 )
                 .removeClass(
                     'text-success text-danger'
@@ -277,9 +277,9 @@
 
                     icon: 'warning',
 
-                    title: 'Select Product',
+                    title: @json(__('common.select_product')),
 
-                    text: 'Please select a product first.'
+                    text: @json(__('messages.please_select_a_product_first'))
 
                 });
 
@@ -305,9 +305,9 @@
 
                     icon: 'warning',
 
-                    title: 'Invalid Quantity',
+                    title: @json(__('messages.invalid_quantity')),
 
-                    text: 'Please enter quantity first.'
+                    text: @json(__('messages.please_enter_quantity_first'))
 
                 });
 
@@ -346,7 +346,7 @@
                     <i class="fa fa-spinner fa-spin fa-2x"></i>
 
                     <div class="mt-2">
-                        Loading serial numbers...
+                        {{ __('common.loading_serial_numbers') }}
                     </div>
 
                 </div>
@@ -398,7 +398,7 @@
                     ) {
 
                         showSerialError(
-                            'Unable to load serial numbers.'
+                            @json(__('common.serials_unable_to_load'))
                         );
 
                         return;
@@ -419,7 +419,7 @@
                 error: function(xhr) {
 
                     let message =
-                        'Unable to load serial numbers.';
+                        @json(__('common.serials_unable_to_load'));
 
 
                     if (
@@ -517,8 +517,8 @@
 
                             ${
                                 item.status === 'Available'
-                                ? 'Available'
-                                : 'Current'
+                                ? @json(__('common.available'))
+                                : @json(__('common.current'))
                             }
 
                         </span>
@@ -574,11 +574,11 @@
 
                     icon: 'warning',
 
-                    title: 'Maximum Serial Reached',
+                    title: @json(__('messages.maximum_serial_reached')),
 
-                    text: 'You can select only ' +
+                    text: @json(__('messages.you_can_select_only')) +
                         qty +
-                        ' serial number(s).'
+                        ' ' + @json(__('common.serial_number_plural'))
 
                 });
 
@@ -687,11 +687,11 @@
 
                     icon: 'warning',
 
-                    title: 'Serial Selection Required',
+                    title: @json(__('messages.serial_selection_required')),
 
-                    text: 'Please select exactly ' +
+                    text: @json(__('messages.please_select_exactly')) +
                         qty +
-                        ' serial number(s).'
+                        ' ' + @json(__('common.serial_number_plural'))
 
                 });
 
@@ -824,9 +824,9 @@
 
                         icon: 'warning',
 
-                        title: 'Stock Not Available',
+                        title: @json(__('messages.stock_not_available')),
 
-                        text: 'Available Stock : ' +
+                        text: @json(__('messages.available_stock')) +
                             stock
 
                     });
@@ -998,9 +998,9 @@
 
                     icon: 'warning',
 
-                    title: 'Quantity Changed',
+                    title: @json(__('messages.quantity_changed')),
 
-                    text: 'Selected serial numbers are more than the new quantity. Please select serial numbers again.'
+                    text: @json(__('messages.selected_serials_exceed_new_quantity'))
 
                 });
 
@@ -1053,7 +1053,7 @@
 
                     icon: 'warning',
 
-                    title: 'At least one product is required.'
+                    title: @json(__('messages.at_least_one_product_required'))
 
                 });
 
@@ -1067,17 +1067,17 @@
 
             Swal.fire({
 
-                title: 'Remove Product?',
+                title: @json(__('messages.remove_product')),
 
-                text: 'This product will be removed.',
+                text: @json(__('messages.this_product_will_be_removed')),
 
                 icon: 'warning',
 
                 showCancelButton: true,
 
-                confirmButtonText: 'Delete',
+                confirmButtonText: @json(__('messages.delete_button')),
 
-                cancelButtonText: 'Cancel'
+                cancelButtonText: @json(__('messages.cancel_button'))
 
             }).then(
                 function(result) {
@@ -1251,7 +1251,7 @@
                         valid = false;
 
                         message =
-                            'Please select a product.';
+                            @json(__('messages.please_select_a_product_first'));
 
                         row.addClass(
                             'table-danger'
@@ -1266,7 +1266,7 @@
                         valid = false;
 
                         message =
-                            'Quantity must be greater than zero.';
+                            @json(__('messages.quantity_must_be_greater_than_zero'));
 
                         row.addClass(
                             'table-danger'
@@ -1284,7 +1284,7 @@
                         valid = false;
 
                         message =
-                            'Please enter a valid sale price.';
+                            @json(__('messages.please_enter_valid_sale_price'));
 
                         row.addClass(
                             'table-danger'
@@ -1321,9 +1321,8 @@
                         valid = false;
 
                         message =
-                            'Please select exactly ' +
-                            qty +
-                            ' serial number(s) for this product.';
+                            @json(__('messages.please_select_exactly')) +
+                            qty + ' ' + @json(__('common.serial_number_singular')) + @json(__('messages.for_this_product'));
 
                         row.addClass(
                             'table-danger'
@@ -1345,7 +1344,7 @@
 
                     icon: 'warning',
 
-                    title: 'Incomplete Information',
+                    title: @json(__('messages.incomplete_information')),
 
                     text: message
 
@@ -1399,7 +1398,7 @@
 
                 $('#branch_id')
                     .html(
-                        '<option value="">Select Branch</option>'
+                        '<option value="">{{ __('common.select_branch') }}</option>'
                     );
 
                 $('#name')
@@ -1424,7 +1423,7 @@
 
 
                     let html =
-                        '<option value="">Select Branch</option>';
+                        '<option value="">{{ __('common.select_branch') }}</option>';
 
 
                     $.each(
@@ -1551,7 +1550,7 @@
             if (!customerCompanyId) {
 
                 $('#party_id')
-                    .html('<option value="">Select Party</option>')
+                    .html('<option value="">{{ __('common.select_party') }}</option>')
                     .val('')
                     .trigger('change');
 
@@ -1601,7 +1600,7 @@
                     }
 
                     let html =
-                        '<option value="">Select Party</option>';
+                        '<option value="">{{ __('common.select_party') }}</option>';
 
                     $.each(res.parties, function(i, party) {
 

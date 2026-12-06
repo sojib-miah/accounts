@@ -1,6 +1,6 @@
 @extends('BackEnd.Layouts.layout')
 
-@section('title', 'Inventory Product Details')
+@section('title', __('common.inventory_product_details'))
 
 @section('content')
     <div class="p-5">
@@ -9,38 +9,38 @@
                 <div class="d-flex justify-content-between align-items-center">
                     <h4 class="mb-0">
                         <i class="fa fa-box me-2"></i>
-                        Product Details
+                        {{ __('common.product_details') }}
                     </h4>
                     <a href="{{ route('inventory.index') }}" class="btn btn-secondary">
                         <i class="fa fa-arrow-left me-1"></i>
-                        Back
+                        {{ __('common.back') }}
                     </a>
                 </div>
             </div>
             <div class="card-body">
                 <div class="row">
                     <div class="col-md-2 mb-3">
-                        <label class="fw-bold">Product</label>
+                        <label class="fw-bold">{{ __('common.product') }}</label>
                         <input class="form-control" readonly value="{{ $product->name }}">
                     </div>
                     <div class="col-md-2 mb-3">
-                        <label class="fw-bold">Description</label>
+                        <label class="fw-bold">{{ __('common.description') }}</label>
                         <input class="form-control" readonly value="{{ $product->description }}">
                     </div>
                     <div class="col-md-2 mb-3">
-                        <label class="fw-bold">SKU</label>
+                        <label class="fw-bold">{{ __('common.sku') }}</label>
                         <input class="form-control" readonly value="{{ $product->sku ?? '-' }}">
                     </div>
                     <div class="col-md-2 mb-3">
-                        <label class="fw-bold">Category</label>
+                        <label class="fw-bold">{{ __('common.category') }}</label>
                         <input class="form-control" readonly value="{{ $product->category->name ?? '-' }}">
                     </div>
                     <div class="col-md-2 mb-3">
-                        <label class="fw-bold">Brand</label>
+                        <label class="fw-bold">{{ __('common.brand') }}</label>
                         <input class="form-control" readonly value="{{ $product->brand->name ?? '-' }}">
                     </div>
                     <div class="col-md-2 mb-3">
-                        <label class="fw-bold">Unit</label>
+                        <label class="fw-bold">{{ __('common.unit') }}</label>
                         <input class="form-control" readonly value="{{ $product->unit ?? '-' }}">
                     </div>
                 </div>
@@ -48,7 +48,7 @@
                     <div class="col-md-3">
                         <div class="card border-primary">
                             <div class="card-body">
-                                <small class="text-muted">Total Received Qty</small>
+                                <small class="text-muted">{{ __('common.total_received_qty') }}</small>
                                 <h4>{{ number_format($totalQty) }}</h4>
                             </div>
                         </div>
@@ -56,7 +56,7 @@
                     <div class="col-md-3">
                         <div class="card border-success">
                             <div class="card-body">
-                                <small class="text-muted">Current Stock</small>
+                                <small class="text-muted">{{ __('common.current_stock') }}</small>
                                 <h4>{{ number_format($product->current_stock) }}</h4>
                             </div>
                         </div>
@@ -64,7 +64,7 @@
                     <div class="col-md-3">
                         <div class="card border-info">
                             <div class="card-body">
-                                <small class="text-muted">Average Purchase Price</small>
+                                <small class="text-muted">{{ __('common.average_purchase_price') }}</small>
                                 <h4>{{ number_format($averageRate, 2) }}</h4>
                             </div>
                         </div>
@@ -72,7 +72,7 @@
                     <div class="col-md-3">
                         <div class="card border-warning">
                             <div class="card-body">
-                                <small class="text-muted">Serial Count</small>
+                                <small class="text-muted">{{ __('common.serial_count') }}</small>
                                 <h4>{{ number_format($serialCount) }}</h4>
                             </div>
                         </div>
@@ -84,7 +84,7 @@
             <div class="card-header">
                 <h5 class="mb-0">
                     <i class="fa fa-history me-2"></i>
-                    Purchase History
+                    {{ __('common.purchase_history') }}
                 </h5>
             </div>
             <div class="card-body">
@@ -93,12 +93,12 @@
                     <div class="row">
                         <div class="col-md-5">
                             <input type="text" name="search" class="form-control"
-                                placeholder="Search PO / Receipt / Supplier..." value="{{ request('search') }}">
+                                placeholder="{{ __('common.search_po_receipt_supplier') }}" value="{{ request('search') }}">
                         </div>
                         <div class="col-md-2">
                             <button type="submit" class="btn btn-primary">
                                 <i class="fa fa-search me-1"></i>
-                                Search
+                                {{ __('common.search') }}
                             </button>
                         </div>
                     </div>
@@ -108,16 +108,16 @@
                     <table class="table table-bordered table-hover align-middle">
                         <thead>
                             <tr>
-                                <th width="60">SN</th>
-                                <th>PO No</th>
-                                <th>Receive Date</th>
-                                <th>Supplier Company</th>
-                                <th>Supplier</th>
-                                <th class="text-end">Qty</th>
-                                <th class="text-end">Stock</th>
-                                <th class="text-end">Rate</th>
-                                <th class="text-end">Amount</th>
-                                <th>Serial</th>
+                                <th width="60">{{ __('common.sn') }}</th>
+                                <th>{{ __('common.po_no') }}</th>
+                                <th>{{ __('common.receive_date') }}</th>
+                                <th>{{ __('common.supplier_company') }}</th>
+                                <th>{{ __('common.supplier') }}</th>
+                                <th class="text-end">{{ __('common.qty') }}</th>
+                                <th class="text-end">{{ __('common.stock') }}</th>
+                                <th class="text-end">{{ __('common.rate') }}</th>
+                                <th class="text-end">{{ __('common.amount') }}</th>
+                                <th>{{ __('common.serial') }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -148,19 +148,19 @@
                                                 @endforeach
                                             </div>
                                         @else
-                                            <span class="text-muted">No Serial</span>
+                                            <span class="text-muted">{{ __('common.no_serial') }}</span>
                                         @endif
                                     </td>
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="8" class="text-center py-5">No Purchase History Found.</td>
+                                    <td colspan="8" class="text-center py-5">{{ __('common.no_purchase_history_found') }}</td>
                                 </tr>
                             @endforelse
                         </tbody>
                         <tfoot>
                             <tr>
-                                <th colspan="4" class="text-end">Total</th>
+                                <th colspan="4" class="text-end">{{ __('common.total') }}</th>
                                 <th class="text-end">{{ number_format($totalQty) }}</th>
                                 <th></th>
                                 <th class="text-end">{{ number_format($totalValue, 2) }}</th>

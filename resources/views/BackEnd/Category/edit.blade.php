@@ -8,32 +8,32 @@
                     @csrf
                     @method('PUT')
                     <div class="modal-header">
-                        <h5 class="modal-title"><i class="fa fa-edit me-2"></i> Edit Category</h5>
+                        <h5 class="modal-title"><i class="fa fa-edit me-2"></i> {{ __('common.edit_category') }}</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
                     <div class="modal-body">
                         <div class="row">
                             <!-- Category Name -->
                             <div class="col-md-12 mb-3">
-                                <label class="form-label">Category Name <span class="text-danger">*</span></label>
+                                <label class="form-label">{{ __('common.category_name') }} <span class="text-danger">*</span></label>
                                 <input type="text" name="name"
                                     value="{{ session('edit_category_id') == $category->id && $errors->getBag('edit')->any() ? old('edit_category_id', $category->name) : $category->name }}"
                                     class="form-control @error('name', 'edit') is-invalid @enderror"
-                                    placeholder="Enter Category Name..." required>
+                                    placeholder="{{ __('common.enter_category_name') }}" required>
                                 @error('name', 'edit')
                                     <small class="invalid-feedback">{{ $message }}</small>
                                 @enderror
                             </div>
                             <!-- Status -->
                             <div class="col-md-12 mb-3">
-                                <label class="form-label">Status <span class="text-danger">*</span></label>
+                                <label class="form-label">{{ __('common.status_label') }} <span class="text-danger">*</span></label>
                                 <select name="status"
                                     class="form-select select2 @error('status', 'edit') is-invalid @enderror">
                                     <option value="Active"
-                                        {{ old('status', $category->status) == 'Active' ? 'selected' : '' }}>Active
+                                        {{ old('status', $category->status) == 'Active' ? 'selected' : '' }}>{{ __('common.active') }}
                                     </option>
                                     <option value="Inactive"
-                                        {{ old('status', $category->status) == 'Inactive' ? 'selected' : '' }}>Inactive
+                                        {{ old('status', $category->status) == 'Inactive' ? 'selected' : '' }}>{{ __('common.inactive') }}
                                     </option>
                                 </select>
                                 @error('status', 'edit')
@@ -44,11 +44,11 @@
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-                            <i class="fa fa-times me-1"></i> Close
+                            <i class="fa fa-times me-1"></i> {{ __('common.close') }}
                         </button>
                         <button type="submit" class="btn btn-success">
                             <i class="fa fa-save me-1"></i>
-                            Update Category
+                            {{ __('common.update_category') }}
                         </button>
                     </div>
                 </form>

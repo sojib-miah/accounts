@@ -42,48 +42,49 @@ class RoleController extends Controller
             $groupPermissions[$module][] = $permission;
         }
         ksort($groupPermissions);
+
         return view('BackEnd.Role.role', compact('roles', 'permissions', 'users', 'groupPermissions'));
     }
 
     public function store(Request $request)
     {
         $request->validateWithBag('add', [
-            'name' => 'required|unique:roles,name'
+            'name' => 'required|unique:roles,name',
         ]);
 
         $role = Role::create([
             'name' => $request->name,
-            'guard_name' => 'web'
+            'guard_name' => 'web',
         ]);
 
         $role->syncPermissions(
             $request->permissions ?? []
         );
 
-        return redirect()->back()->with('success', 'Role Created Successfully');
+        return redirect()->back()->with('success', __('messages.role_created_successfully'));
     }
 
     public function update(Request $request, Role $role)
     {
         $request->validateWithBag('edit', [
-            'name' => 'required|unique:roles,name,' . $role->id
+            'name' => 'required|unique:roles,name,'.$role->id,
         ]);
 
         $role->update([
-            'name' => $request->name
+            'name' => $request->name,
         ]);
 
         $role->syncPermissions(
             $request->permissions ?? []
         );
 
-        return redirect()->back()->with('success', 'Role Updated Successfully');
+        return redirect()->back()->with('success', __('messages.role_updated_successfully'));
     }
 
     public function destroy(Role $role)
     {
         $role->delete();
 
-        return redirect()->back()->with('success', 'Role Deleted Successfully');
+        return redirect()->back()->with('success', __('messages.role_deleted_successfully'));
     }
 }

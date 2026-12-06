@@ -1,17 +1,17 @@
 @extends('BackEnd.Layouts.layout')
 
-@section('title', 'Products List')
+@section('title', __('common.products_list'))
 
 @section('content')
     <div class="p-5">
         <div class="my-4">
-            <h2 class="fw-bold"><i class="fa-solid fa-list-ul me-2"></i> Products List</h2>
+            <h2 class="fw-bold"><i class="fa-solid fa-list-ul me-2"></i> {{ __('common.products_list') }}</h2>
         </div>
         <div class="row mb-4">
             <div class="col-md-3">
                 <div class="card shadow">
                     <div class="card-body">
-                        <h6>Total Products</h6>
+                        <h6>{{ __('common.total_products') }}</h6>
                         <h2>{{ $statistics['total'] }}</h2>
                     </div>
                 </div>
@@ -19,7 +19,7 @@
             <div class="col-md-3">
                 <div class="card shadow">
                     <div class="card-body">
-                        <h6>Active Products</h6>
+                        <h6>{{ __('common.active_products') }}</h6>
                         <h2 class="text-success">{{ $statistics['active'] }}</h2>
                     </div>
                 </div>
@@ -27,7 +27,7 @@
             <div class="col-md-3">
                 <div class="card shadow">
                     <div class="card-body">
-                        <h6>Inactive Products</h6>
+                        <h6>{{ __('common.inactive_products') }}</h6>
                         <h2 class="text-danger">{{ $statistics['inactive'] }}</h2>
                     </div>
                 </div>
@@ -35,7 +35,7 @@
             <div class="col-md-3">
                 <div class="card shadow">
                     <div class="card-body">
-                        <h6>Low Stock Products</h6>
+                        <h6>{{ __('common.low_stock_products') }}</h6>
                         <h2 class="text-warning">{{ $statistics['low_stock'] }}</h2>
                     </div>
                 </div>
@@ -47,7 +47,7 @@
                     <div class="row">
                         <div class="col-md-2">
                             <select name="company_id" class="form-select select2 form-control">
-                                <option value="">Select Company</option>
+                                <option value="">{{ __('common.select_company') }}</option>
                                 @foreach ($companies as $company)
                                     <option value="{{ $company->id }}"
                                         {{ request('company_id') == $company->id ? 'selected' : '' }}>
@@ -58,11 +58,11 @@
                         </div>
                         <div class="col-md-2">
                             <input type="text" name="search" class="form-control"
-                                placeholder="Search Name, Code, Sku..." value="{{ request('search') }}">
+                                placeholder="{{ __('common.search_name_code_sku') }}" value="{{ request('search') }}">
                         </div>
                         <div class="col-md-2">
                             <select name="category" class="form-select select2">
-                                <option value="">All Category</option>
+                                <option value="">{{ __('common.all_category') }}</option>
                                 @foreach ($categories as $category)
                                     <option value="{{ $category->id }}"
                                         {{ request('category') == $category->id ? 'selected' : '' }}>
@@ -73,10 +73,10 @@
                         </div>
                         <div class="col-md-2">
                             <select name="status" class="form-select">
-                                <option value="">All Status</option>
-                                <option value="Active" {{ request('status') == 'Active' ? 'selected' : '' }}>Active
+                                <option value="">{{ __('common.all_status') }}</option>
+                                <option value="Active" {{ request('status') == 'Active' ? 'selected' : '' }}>{{ __('common.active') }}
                                 </option>
-                                <option value="Inactive" {{ request('status') == 'Inactive' ? 'selected' : '' }}>Inactive
+                                <option value="Inactive" {{ request('status') == 'Inactive' ? 'selected' : '' }}>{{ __('common.inactive') }}
                                 </option>
                             </select>
                         </div>
@@ -84,10 +84,10 @@
                             <div class="d-flex justify-content-between align-items-center">
                                 <div>
                                     <button type="submit" class="btn btn-primary"><i class="fa fa-search me-1"></i>
-                                        Search</button>
+                                        {{ __('common.search') }}</button>
                                     @if (request('search') || request('company_id') || request('category') || request('status'))
                                         <a href="{{ route('product.index') }}" class="btn btn-secondary">
-                                            <i class="fa-solid fa-rotate-left me-1"></i> Reset
+                                            <i class="fa-solid fa-rotate-left me-1"></i> {{ __('common.reset') }}
                                         </a>
                                     @endif
                                 </div>
@@ -95,7 +95,7 @@
                                     <button type="button" class="ms-3 btn btn-primary" data-bs-toggle="modal"
                                         data-bs-target="#createProductModal">
                                         <i class="fa fa-plus me-2"></i>
-                                        Create Product
+                                        {{ __('common.create_product') }}
                                     </button>
                                 @endcan
                             </div>
@@ -109,16 +109,16 @@
                 <table class="table table-hover align-middle">
                     <thead>
                         <tr>
-                            <th>SN</th>
-                            <th>Company Name</th>
-                            <th>Product Code</th>
-                            <th>Part No</th>
-                            <th>Category</th>
-                            <th>Item Name</th>
-                            <th>Description</th>
-                            <th>Stock</th>
-                            <th>Status</th>
-                            <th width="80">Action</th>
+                            <th>{{ __('common.sn') }}</th>
+                            <th>{{ __('common.company_name') }}</th>
+                            <th>{{ __('product.product_code') }}</th>
+                            <th>{{ __('common.part_no') }}</th>
+                            <th>{{ __('common.category') }}</th>
+                            <th>{{ __('common.item_name') }}</th>
+                            <th>{{ __('product.description') }}</th>
+                            <th>{{ __('common.stock') }}</th>
+                            <th>{{ __('common.status_label') }}</th>
+                            <th width="80">{{ __('common.action') }}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -144,9 +144,9 @@
                                 </td>
                                 <td>
                                     @if ($product->status == 'Active')
-                                        <span class="badge bg-success">Active</span>
+                                        <span class="badge bg-success">{{ __('common.active') }}</span>
                                     @else
-                                        <span class="badge bg-danger">Inactive</span>
+                                        <span class="badge bg-danger">{{ __('common.inactive') }}</span>
                                     @endif
                                 </td>
                                 <td>
@@ -157,14 +157,14 @@
                                         <ul class="dropdown-menu">
                                             <li>
                                                 <a class="dropdown-item" href="{{ route('product.show', $product->id) }}">
-                                                    <i class="fa fa-eye"></i> View
+                                                    <i class="fa fa-eye"></i> {{ __('common.view') }}
                                                 </a>
                                             </li>
                                             @can('product-edit')
                                                 <li>
                                                     <button type="button" class="dropdown-item" data-bs-toggle="modal"
                                                         data-bs-target="#editProductModal{{ $product->id }}">
-                                                        <i class="fa fa-edit"></i> Edit
+                                                        <i class="fa fa-edit"></i> {{ __('common.edit') }}
                                                     </button>
                                                 </li>
                                             @endcan
@@ -174,7 +174,7 @@
                                                         @csrf
                                                         @method('DELETE')
                                                         <button type="submit" class="dropdown-item text-danger delete-btn">
-                                                            <i class="fa fa-trash"></i> Delete
+                                                            <i class="fa fa-trash"></i> {{ __('common.delete') }}
                                                         </button>
                                                     </form>
                                                 </li>
@@ -185,7 +185,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="10" class="text-center">No Product Found</td>
+                                <td colspan="10" class="text-center">{{ __('common.no_product_found') }}</td>
                             </tr>
                         @endforelse
                     </tbody>

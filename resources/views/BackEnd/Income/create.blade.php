@@ -7,19 +7,19 @@
                 @csrf
                 <div class="modal-header">
                     <h5 class="modal-title" id="addAccountHeadModalLabel">
-                        Add Item
+                        {{ __('common.add_item') }}
                     </h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('common.close') }}"></button>
                 </div>
                 <div class="modal-body">
                     <div class="row">
                         <!-- Category -->
                         <div class="col-md-12 mb-3">
                             <label class="form-label">
-                                Category <span class="text-danger">*</span>
+                                {{ __('common.category') }} <span class="text-danger">*</span>
                             </label>
                             <select name="category_id" class="form-select select2" required>
-                                <option value="">Select Category</option>
+                                <option value="">{{ __('common.select_category') }}</option>
                                 @foreach ($categories as $category)
                                     <option value="{{ $category->id }}">
                                         {{ $category->name }}
@@ -33,9 +33,9 @@
                         <!-- Income Name -->
                         <div class="col-md-12 mb-3">
                             <label class="form-label">
-                                Item Description <span class="text-danger">*</span>
+                                {{ __('common.item_description') }} <span class="text-danger">*</span>
                             </label>
-                            <input type="text" name="name" class="form-control" placeholder="Enter Income Name"
+                            <input type="text" name="name" class="form-control" placeholder="{{ __('common.enter_income_name_plain') }}"
                                 required value="{{ old('name') }}">
                             @error('name', 'add')
                                 <small class="text-danger">{{ $message }}</small>
@@ -44,14 +44,14 @@
                         <!-- Status -->
                         <div class="col-md-12 mb-3">
                             <label class="form-label">
-                                Status
+                                {{ __('common.status_label') }}
                             </label>
                             <select name="status" class="form-select select2">
                                 <option value="Active" selected>
-                                    Active
+                                    {{ __('common.active') }}
                                 </option>
                                 <option value="Inactive">
-                                    Inactive
+                                    {{ __('common.inactive') }}
                                 </option>
                             </select>
                             @error('status', 'add')
@@ -62,11 +62,11 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-                        Close
+                        {{ __('common.close') }}
                     </button>
                     <button type="submit" class="btn btn-primary">
                         <i class="fa fa-save me-1"></i>
-                        Save Item
+                        {{ __('common.save_item') }}
                     </button>
                 </div>
             </form>

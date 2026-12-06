@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ app()->getLocale() }}">
 
     <head>
         <meta charset="UTF-8">
         <title>
-            Direct Income - {{ $receipt->receipt_no }}
+            {{ __('common.direct_income_title', ['number' => $receipt->receipt_no]) }}
         </title>
         <link rel="icon" type="image/x-icon"
             href="{{ optional(setting())->favaicon ? public_path('uploads/settings/' . setting()->favaicon) : asset('default-favicon.ico') }}" />
@@ -279,24 +279,24 @@
                         </div>
                         @if ($receipt->branch)
                             <p>
-                                <strong>Branch:</strong>
+                                <strong>{{ __('common.branch_colon') }}</strong>
                                 {{ $receipt->branch->name }}
                             </p>
                             @if ($receipt->branch->address)
                                 <p>
-                                    <strong>Address:</strong>
+                                    <strong>{{ __('common.address_colon') }}</strong>
                                     {{ $receipt->branch->address }}
                                 </p>
                             @endif
                             @if ($receipt->branch->phone_one)
                                 <p>
-                                    <strong>Phone:</strong>
+                                    <strong>{{ __('common.phone_colon') }}</strong>
                                     {{ $receipt->branch->phone_one }}
                                 </p>
                             @endif
                             @if ($receipt->branch->email)
                                 <p>
-                                    <strong>Email:</strong>
+                                    <strong>{{ __('common.email_colon') }}</strong>
                                     {{ $receipt->branch->email }}
                                 </p>
                             @endif
@@ -304,31 +304,31 @@
                     </td>
                     <td class="document-info">
                         <div class="document-title">
-                            DIRECT SALES
+                            {{ __('common.direct_sales_upper') }}
                         </div>
                         <table>
                             <tr>
-                                <td>Receipt No:</td>
+                                <td>{{ __('common.receipt_no_colon') }}</td>
                                 <td>
                                     {{ $receipt->receipt_no }}
                                 </td>
                             </tr>
                             <tr>
-                                <td>Date:</td>
+                                <td>{{ __('common.date_colon') }}</td>
                                 <td>
                                     {{ $receipt->receipt_date ? \Carbon\Carbon::parse($receipt->receipt_date)->format('d-m-Y') : '' }}
                                 </td>
                             </tr>
                             <tr>
-                                <td>Status:</td>
+                                <td>{{ __('common.status_colon') }}</td>
                                 <td>
-                                    {{ $receipt->status }}
+                                    {{ __('common.' . strtolower($receipt->status)) }}
                                 </td>
                             </tr>
                             <tr>
-                                <td>Payment:</td>
+                                <td>{{ __('common.payment_colon') }}</td>
                                 <td class="status">
-                                    {{ $receipt->payment_status }}
+                                    {{ __('common.' . strtolower($receipt->payment_status)) }}
                                 </td>
                             </tr>
                         </table>
@@ -337,14 +337,14 @@
             </table>
         </div>
         <div class="section-title">
-            Customer Information
+            {{ __('common.customer_information') }}
         </div>
         <table class="info-table">
             <tr>
                 <td>
                     <table class="inner-table">
                         <tr>
-                            <td>Name:</td>
+                            <td>{{ __('common.name_colon') }}</td>
                             <td>
                                 @if ($receipt->customer_name)
                                     {{ $receipt->customer_name ?? '' }}
@@ -358,7 +358,7 @@
                         @if ($receipt->customerCompany)
                             @if ($receipt->customerCompany->phone)
                                 <tr>
-                                    <td>Mobile:</td>
+                                    <td>{{ __('common.mobile_colon') }}</td>
                                     <td>
                                         {{ $receipt->customerCompany->phone }}
                                     </td>
@@ -366,7 +366,7 @@
                             @endif
                             @if ($receipt->customerCompany->email)
                                 <tr>
-                                    <td>Email:</td>
+                                    <td>{{ __('common.email_colon') }}</td>
                                     <td>
                                         {{ $receipt->customerCompany->email }}
                                     </td>
@@ -374,7 +374,7 @@
                             @endif
                             @if ($receipt->customerCompany->address)
                                 <tr>
-                                    <td>Address:</td>
+                                    <td>{{ __('common.address_colon') }}</td>
                                     <td>
                                         {{ $receipt->customerCompany->address }}
                                     </td>
@@ -387,25 +387,25 @@
                     <table class="inner-table">
                         @if ($receipt->customer_phone)
                             <tr>
-                                <td>Phone:</td>
+                                <td>{{ __('common.phone_colon') }}</td>
                                 <td>
                                     {{ $receipt->customer_phone ?? '' }}
                                 </td>
                             </tr>
                         @elseif ($receipt->party->name)
                             <tr>
-                                <td>Name:</td>
+                                <td>{{ __('common.name_colon') }}</td>
                                 <td>
                                     {{ $receipt->party->name ?? '' }}
                                 </td>
                             </tr>
                         @else
                             <tr>
-                                <td>Phone:</td>
+                                <td>{{ __('common.phone_colon') }}</td>
                                 <td>
                                     {{ $receipt->customer_phone ?? '' }}
                                 </td>
-                                <td>Name:</td>
+                                <td>{{ __('common.name_colon') }}</td>
                                 <td>
                                     {{ $receipt->party->name ?? '' }}
                                 </td>
@@ -415,7 +415,7 @@
                         @if ($receipt->party)
                             @if ($receipt->party->designation)
                                 <tr>
-                                    <td>Designation:</td>
+                                    <td>{{ __('common.designation_colon') }}</td>
                                     <td>
                                         {{ $receipt->party->designation ?? '' }}
                                     </td>
@@ -423,7 +423,7 @@
                             @endif
                             @if ($receipt->party->phone)
                                 <tr>
-                                    <td>Mobile:</td>
+                                    <td>{{ __('common.mobile_colon') }}</td>
                                     <td>
                                         {{ $receipt->party->phone ?? '' }}
                                     </td>
@@ -431,7 +431,7 @@
                             @endif
                             @if ($receipt->party->email)
                                 <tr>
-                                    <td>Email:</td>
+                                    <td>{{ __('common.email_colon') }}</td>
                                     <td>
                                         {{ $receipt->party->email ?? '' }}
                                     </td>
@@ -439,7 +439,7 @@
                             @endif
                             @if ($receipt->party->address)
                                 <tr>
-                                    <td>Address:</td>
+                                    <td>{{ __('common.address_colon') }}</td>
                                     <td>
                                         {{ $receipt->party->address ?? '' }}
                                     </td>
@@ -451,7 +451,7 @@
             </tr>
         </table>
         <div class="section-title">
-            Income Details
+            {{ __('common.income_details') }}
         </div>
         <table class="items-table">
             <thead>
@@ -460,16 +460,16 @@
                         SL
                     </th>
                     <th>
-                        Details
+                        {{ __('common.details') }}
                     </th>
                     <th width="70">
-                        Qty
+                        {{ __('common.qty') }}
                     </th>
                     <th width="90">
-                        Rate
+                        {{ __('common.rate') }}
                     </th>
                     <th width="100">
-                        Amount
+                        {{ __('common.amount') }}
                     </th>
                 </tr>
             </thead>
@@ -495,7 +495,7 @@
                 @empty
                     <tr>
                         <td colspan="5" class="text-center">
-                            No income items found.
+                            {{ __('common.no_income_items_found') }}
                         </td>
                     </tr>
                 @endforelse
@@ -505,7 +505,7 @@
             <table class="totals-table">
                 <tr>
                     <td>
-                        Total Qty
+                        {{ __('common.total_qty') }}
                     </td>
                     <td>
                         {{ number_format($receipt->items->sum('qty'), 2) }}
@@ -513,7 +513,7 @@
                 </tr>
                 <tr>
                     <td>
-                        Sub Total
+                        {{ __('common.sub_total') }}
                     </td>
                     <td>
                         {{ number_format($receipt->sub_total, 2) }}
@@ -521,7 +521,7 @@
                 </tr>
                 <tr>
                     <td>
-                        Discount
+                        {{ __('common.discount') }}
                     </td>
                     <td>
                         {{ number_format($receipt->discount, 2) }}
@@ -537,7 +537,7 @@
                 </tr>
                 <tr class="grand-total">
                     <td>
-                        Grand Total
+                        {{ __('common.grand_total') }}
                     </td>
                     <td>
                         {{ number_format($receipt->total_amount, 2) }}
@@ -547,7 +547,7 @@
         </div>
         <div class="payment-section">
             <div class="section-title">
-                Payment History
+                {{ __('common.payment_history') }}
             </div>
             @if ($receipt->payments->count())
                 <table class="payment-table">
@@ -557,19 +557,19 @@
                                 SL
                             </th>
                             <th width="75">
-                                Date
+                                {{ __('common.date') }}
                             </th>
                             <th>
-                                Payment Type
+                                {{ __('common.payment_type') }}
                             </th>
                             <th>
-                                Account
+                                {{ __('common.account') }}
                             </th>
                             <th width="90">
-                                Amount
+                                {{ __('common.amount') }}
                             </th>
                             <th>
-                                Note
+                                {{ __('common.note') }}
                             </th>
                         </tr>
                     </thead>
@@ -590,7 +590,7 @@
                                     @if ($payment->account?->account_number)
                                         <br>
                                         <small>
-                                            A/C:
+                                            {{ __('common.account_colon') }}
                                             {{ $payment->account->account_number }}
                                         </small>
                                     @endif
@@ -607,14 +607,14 @@
                 </table>
             @else
                 <p>
-                    No payment has been received yet.
+                    {{ __('common.no_payment_received_yet') }}
                 </p>
             @endif
             {{-- Payment Summary --}}
             <table class="payment-summary">
                 <tr>
                     <td>
-                        Grand Total
+                        {{ __('common.grand_total') }}
                     </td>
                     <td>
                         {{ number_format($receipt->total_amount, 2) }}
@@ -622,7 +622,7 @@
                 </tr>
                 <tr>
                     <td>
-                        Paid Amount
+                        {{ __('common.paid_amount') }}
                     </td>
                     <td>
                         {{ number_format($receipt->paid_amount, 2) }}
@@ -630,7 +630,7 @@
                 </tr>
                 <tr>
                     <td>
-                        Due Amount
+                        {{ __('common.due_amount') }}
                     </td>
                     <td>
                         {{ number_format($receipt->due_amount, 2) }}
@@ -638,10 +638,10 @@
                 </tr>
                 <tr>
                     <td>
-                        Payment Status
+                        {{ __('common.payment_status') }}
                     </td>
                     <td class="status">
-                        {{ $receipt->payment_status }}
+                        {{ __('common.' . strtolower($receipt->payment_status)) }}
                     </td>
                 </tr>
             </table>
@@ -651,25 +651,25 @@
                 <tr>
                     <td>
                         <div class="signature-line">
-                            Prepared By
+                            {{ __('common.prepared_by_label') }}
                         </div>
                         {{ $receipt->creator->name ?? '' }}
                     </td>
                     <td>
                         <div class="signature-line">
-                            Customer Signature
+                            {{ __('common.customer_signature') }}
                         </div>
                     </td>
                     <td>
                         <div class="signature-line">
-                            Authorized Signature
+                            {{ __('common.authorized_signature') }}
                         </div>
                     </td>
                 </tr>
             </table>
         </div>
         <div class="printed">
-            Printed on:
+            {{ __('common.printed_on') }}
             {{ now()->format('d-m-Y h:i A') }}
         </div>
     </body>

@@ -1,6 +1,6 @@
 @extends('BackEnd.Layouts.layout')
 
-@section('title', 'Packages')
+@section('title', __('common.packages'))
 
 @section('content')
     <div class="container py-5 mt-5">
@@ -8,14 +8,13 @@
             <div class="col-xl-8 col-lg-10 text-center">
                 <span class="badge rounded-pill bg-primary-subtle text-primary px-3 py-2 mb-3">
                     <i class="fas fa-crown me-1"></i>
-                    Flexible Plans
+                    {{ __('common.flexible_plans') }}
                 </span>
                 <h1 class="fw-bold text-dark mb-2">
-                    Choose Your Perfect Package
+                    {{ __('common.choose_your_perfect_package') }}
                 </h1>
                 <p class="text-muted mb-0">
-                    Simple and transparent pricing designed to help
-                    your business grow faster.
+                    {{ __('common.simple_transparent_pricing') }}
                 </p>
             </div>
         </div>
@@ -26,38 +25,38 @@
                         [
                             'class' => 'primary',
                             'icon' => 'fa-paper-plane',
-                            'description' => 'Perfect for small businesses getting started.',
+                            'description' => __('common.package_description_small'),
                         ],
                         [
                             'class' => 'success',
                             'icon' => 'fa-crown',
-                            'description' => 'Great for growing businesses with more needs.',
+                            'description' => __('common.package_description_growing'),
                         ],
                         [
                             'class' => 'purple',
                             'icon' => 'fa-star',
-                            'description' => 'Ideal for established businesses with higher volume.',
+                            'description' => __('common.package_description_established'),
                         ],
                         [
                             'class' => 'orange',
                             'icon' => 'fa-gem',
-                            'description' => 'For large organizations with unlimited potential.',
+                            'description' => __('common.package_description_large'),
                         ],
                     ];
                     $style = $styles[$index % count($styles)];
                     $isPopular = $index === 1;
                     // Actual database fields
                     $features = [
-                        'Companies' => $package->company_limit,
-                        'Branches' => $package->branch_limit,
-                        'Users' => $package->user_limit,
-                        'Suppliers' => $package->supplier_limit,
-                        'Customers' => $package->customer_limit,
-                        'Payment Types' => $package->payment_type_limit,
-                        'Accounts' => $package->account_limit,
-                        'Products' => $package->product_limit,
-                        'Sales Orders' => $package->sales_order_limit,
-                        'Storage' => $package->storage_limit,
+                        __('common.companies_feature') => $package->company_limit,
+                        __('common.branches_feature') => $package->branch_limit,
+                        __('common.users_feature') => $package->user_limit,
+                        __('common.suppliers_feature') => $package->supplier_limit,
+                        __('common.customers_feature') => $package->customer_limit,
+                        __('common.payment_types_feature') => $package->payment_type_limit,
+                        __('common.accounts_feature') => $package->account_limit,
+                        __('common.products_feature') => $package->product_limit,
+                        __('common.sales_orders_feature') => $package->sales_order_limit,
+                        __('common.storage_feature') => $package->storage_limit,
                     ];
                     // Format package limits
                     $formatLimit = function ($name, $value) {
@@ -66,7 +65,7 @@
                             strtolower(trim((string) $value)) === 'unlimited' ||
                             (string) $value === '-1'
                         ) {
-                            return 'Unlimited';
+                            return __('common.unlimited');
                         }
                         if ($name === 'Storage') {
                             return number_format((float) $value) . ' MB';
@@ -83,7 +82,7 @@
                             <div class="popular-badge">
                                 <span class="badge rounded-pill bg-success px-3 py-2">
                                     <i class="fas fa-star me-1"></i>
-                                    Most Popular
+                                    {{ __('home.most_popular') }}
                                 </span>
                             </div>
                         @endif
@@ -141,7 +140,7 @@
                                     <button type="submit"
                                         class="btn btn-{{ $style['class'] }}
                             package-button w-100 py-2">
-                                        Get Started
+                                        {{ __('common.get_started') }}
                                         <i class="fas fa-arrow-right ms-2"></i>
                                     </button>
                                 </form>
@@ -150,13 +149,13 @@
                             <div class="text-center mt-2">
                                 <small class="text-muted">
                                     @if ($index === 0)
-                                        Best for small teams.
+                                        {{ __('common.best_for_small_teams') }}
                                     @elseif ($index === 1)
-                                        Most popular choice.
+                                        {{ __('common.most_popular_choice') }}
                                     @elseif ($index === 2)
-                                        Power up your business.
+                                        {{ __('common.power_up_your_business') }}
                                     @else
-                                        Maximum flexibility.
+                                        {{ __('common.maximum_flexibility') }}
                                     @endif
                                 </small>
                             </div>
@@ -171,10 +170,10 @@
                                 <i class="fas fa-box-open fa-3x"></i>
                             </div>
                             <h5 class="fw-bold">
-                                No Packages Available
+                                {{ __('common.no_packages_available') }}
                             </h5>
                             <p class="text-muted mb-0">
-                                Please create a package to display it here.
+                                {{ __('common.please_create_package_to_display') }}
                             </p>
                         </div>
                     </div>
@@ -191,7 +190,7 @@
                             <i class="fas fa-shield-alt"></i>
                         </span>
                         <small>
-                            Secure & Reliable
+                            {{ __('common.secure_reliable') }}
                         </small>
                     </div>
                     <div class="d-flex align-items-center gap-2">
@@ -207,7 +206,7 @@
                             <i class="fas fa-sync-alt"></i>
                         </span>
                         <small>
-                            Upgrade Anytime
+                            {{ __('common.upgrade_anytime') }}
                         </small>
                     </div>
                 </div>

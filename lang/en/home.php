@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'page_title' => 'Home',
     'smart_company' => 'Smart Company Management System',
     'manage_business' => 'Manage Your Business Smarter with BIMS',
     'bims_description_top' => ' BIMS (Business Integration Management System) brings Purchase, Inventory, Sales, Accounting,
@@ -153,7 +154,7 @@ return [
     'help_keep' => 'Help keep your business operations running
                             smoothly with dependable technical assistance.',
 
-    // custimize 
+    // custimize
     'customization_services' => 'Customization Services',
     'a_business' => 'A Business Solution That Fits Your Requirements',
     'about_customize' => 'About Customization',
@@ -177,7 +178,7 @@ return [
                             by aligning its functionality with the
                             way you work.',
 
-    // maintaince 
+    // maintaince
     'software_updates' => 'Software Updates & Maintenance',
     'keep_your_business' => 'Keep Your Business System Updated and Reliable',
     'about_software' => 'About Software Maintenance',
@@ -199,7 +200,7 @@ return [
                             business management system that supports
                             your changing business needs.',
 
-    // about us 
+    // about us
     'bims' => 'BIMS',
     'bims_full_meaning' => 'BUSINESS INTEGRATION MANAGEMENT SYSTEM',
     'empowering' => 'Empowering Businesses Through',
@@ -397,221 +398,221 @@ return [
                                         We encourage users to review the applicable
                                         policies of those providers.',
     'childran' => "Children's Privacy",
-    "bims_is_a" => "BIMS is a business management platform
+    'bims_is_a' => "BIMS is a business management platform
                                         and is not intended to be directed toward
                                         children. We do not knowingly seek to
                                         collect children's personal information
                                         through our services.",
-    "changes_to" => "Changes to This Privacy Policy",
-    "we_may" => "We may update this Privacy Policy from
+    'changes_to' => 'Changes to This Privacy Policy',
+    'we_may' => 'We may update this Privacy Policy from
                                         time to time to reflect changes in our
                                         services, business practices, or applicable
-                                        legal requirements.",
-    "any_update" => "Any updated version will be published
+                                        legal requirements.',
+    'any_update' => 'Any updated version will be published
                                         on our website with the revised
-                                        effective date.",
-    "contact_us" => "Contact Us",
-    "questions" => "If you have questions, concerns, or requests
+                                        effective date.',
+    'contact_us' => 'Contact Us',
+    'questions' => 'If you have questions, concerns, or requests
                                     regarding this Privacy Policy or your personal
-                                    information, please contact our team.",
-    "developed_by_comits" => "Developed by COMITS",
+                                    information, please contact our team.',
+    'developed_by_comits' => 'Developed by COMITS',
 
-    // terme and condition 
-    "terms_service" => "Terms of Service",
-    "terms" => "Terms &",
-    "conditions" => "Conditions",
-    "please_read" => "Please read these terms carefully before accessing
-                        or using BIMS services.",
-    "service_agreement" => "Service Agreement",
-    "user_responsibilities" => "User Responsibilities",
-    "welcome_to" => "Welcome to",
-    "these_terms" => "These Terms & Conditions govern your access to
+    // terme and condition
+    'terms_service' => 'Terms of Service',
+    'terms' => 'Terms &',
+    'conditions' => 'Conditions',
+    'please_read' => 'Please read these terms carefully before accessing
+                        or using BIMS services.',
+    'service_agreement' => 'Service Agreement',
+    'user_responsibilities' => 'User Responsibilities',
+    'welcome_to' => 'Welcome to',
+    'these_terms' => 'These Terms & Conditions govern your access to
                                 and use of the BIMS website, software platform,
-                                features, and related services.",
-    "by_registering" => "By registering for an account, purchasing a
+                                features, and related services.',
+    'by_registering' => 'By registering for an account, purchasing a
                                 subscription, or using BIMS, you acknowledge
                                 that you have read and understood these terms
-                                and agree to be bound by them.",
-    "acceptance" => "Acceptance of Terms",
-    "by_accessing" => "By accessing or using BIMS, you agree
+                                and agree to be bound by them.',
+    'acceptance' => 'Acceptance of Terms',
+    'by_accessing' => 'By accessing or using BIMS, you agree
                                         to comply with these Terms & Conditions
-                                        and our Privacy Policy.",
-    "if_you_do" => "If you do not agree with any part of
+                                        and our Privacy Policy.',
+    'if_you_do' => 'If you do not agree with any part of
                                         these terms, you should not use the
-                                        platform or its services.",
-    "bims_services" => "BIMS Services",
-    "bims_is_a_business" => "BIMS is a business management software
+                                        platform or its services.',
+    'bims_services' => 'BIMS Services',
+    'bims_is_a_business' => 'BIMS is a business management software
                                         platform designed to help businesses
                                         organize and manage their operational
-                                        activities.",
-    "depending" => "Depending on the selected package and
+                                        activities.',
+    'depending' => 'Depending on the selected package and
                                         available features, the platform may
-                                        provide:",
-    "sales_billing" => "Sales & Billing",
-    "company_branch" => "Company & Branch Management",
-    "we_reserve" => "We reserve the right to improve, modify,
+                                        provide:',
+    'sales_billing' => 'Sales & Billing',
+    'company_branch' => 'Company & Branch Management',
+    'we_reserve' => 'We reserve the right to improve, modify,
                                         add, or discontinue features as part
                                         of ongoing product development, subject
-                                        to applicable contractual obligations.",
-    "user_account_register" => "User Account & Registration",
-    "to_access" => "To access certain BIMS features, you
+                                        to applicable contractual obligations.',
+    'user_account_register' => 'User Account & Registration',
+    'to_access' => 'To access certain BIMS features, you
                                         may need to register and maintain
-                                        an account.",
-    "you_agree" => "You agree to:",
-    "provide_accurate" => "Provide accurate and complete registration information.",
-    "keep_your" => "Keep your login credentials confidential.",
-    "maintain" => "Maintain the accuracy of your account information.",
-    "notify" => "Notify us promptly about suspected unauthorized account access.",
-    "ensure" => "Ensure that users accessing your company account have appropriate
-                                                authorization.",
-    "subscription" => "Subscription & Packages",
-    "bims_may_offer" => "BIMS may offer different subscription
+                                        an account.',
+    'you_agree' => 'You agree to:',
+    'provide_accurate' => 'Provide accurate and complete registration information.',
+    'keep_your' => 'Keep your login credentials confidential.',
+    'maintain' => 'Maintain the accuracy of your account information.',
+    'notify' => 'Notify us promptly about suspected unauthorized account access.',
+    'ensure' => 'Ensure that users accessing your company account have appropriate
+                                                authorization.',
+    'subscription' => 'Subscription & Packages',
+    'bims_may_offer' => 'BIMS may offer different subscription
                                         packages with different features,
-                                        usage limits, and service periods.",
-    "subscription_conditions" => "Subscription Conditions",
-    "each_package" => "Each package provides the features and limits described at the
-                                                    time of purchase.",
-    "package_limits" => "Package limits may apply to companies, branches, users, customers,
-                                                    suppliers, products, sales orders, and storage.",
-    "access_to" => "Access to subscription features may depend on the active
-                                                    subscription period.",
-    "upgrades" => "Upgrades, renewals, and package changes are subject to the
-                                                    available subscription options.",
-    "we_will" => "We will communicate applicable package
+                                        usage limits, and service periods.',
+    'subscription_conditions' => 'Subscription Conditions',
+    'each_package' => 'Each package provides the features and limits described at the
+                                                    time of purchase.',
+    'package_limits' => 'Package limits may apply to companies, branches, users, customers,
+                                                    suppliers, products, sales orders, and storage.',
+    'access_to' => 'Access to subscription features may depend on the active
+                                                    subscription period.',
+    'upgrades' => 'Upgrades, renewals, and package changes are subject to the
+                                                    available subscription options.',
+    'we_will' => 'We will communicate applicable package
                                         changes and pricing updates through
-                                        appropriate channels.",
-    "payment" => "Payment & Billing",
-    "paid_bims" => "Paid BIMS subscriptions must be
+                                        appropriate channels.',
+    'payment' => 'Payment & Billing',
+    'paid_bims' => 'Paid BIMS subscriptions must be
                                         purchased using the payment methods
-                                        made available on the platform.",
-    "subscription_prices" => "Subscription prices and applicable charges will be displayed before
-                                                purchase.",
-    "payments_are" => "Payments are subject to confirmation from the relevant payment
-                                                provider.",
-    "users_are" => "Users are responsible for providing correct billing and payment
-                                                information.",
-    "applicable" => "Applicable taxes, fees, and charges will be handled according to the
-                                                displayed pricing and applicable requirements.",
-    "any_refound" => "Any refund or cancellation request
+                                        made available on the platform.',
+    'subscription_prices' => 'Subscription prices and applicable charges will be displayed before
+                                                purchase.',
+    'payments_are' => 'Payments are subject to confirmation from the relevant payment
+                                                provider.',
+    'users_are' => 'Users are responsible for providing correct billing and payment
+                                                information.',
+    'applicable' => 'Applicable taxes, fees, and charges will be handled according to the
+                                                displayed pricing and applicable requirements.',
+    'any_refound' => 'Any refund or cancellation request
                                         will be handled according to our
-                                        applicable Refund & Cancellation Policy.",
-    "user_responsibility" => "User Responsibilities",
-    "users_are_responsible" => "Users are responsible for their use
+                                        applicable Refund & Cancellation Policy.',
+    'user_responsibility' => 'User Responsibilities',
+    'users_are_responsible' => 'Users are responsible for their use
                                         of BIMS and the information entered
-                                        into their accounts.",
-    "maintain_accurate" => "Maintain accurate business and transaction records.",
-    "ensure_appropriate" => "Ensure appropriate access permissions for employees and authorized
-                                                users.",
-    "maintain_independent" => "Maintain independent backups of important business records where
-                                                appropriate.",
-    "use_bims" => "Use BIMS in compliance with applicable laws and regulations.",
-    "acceptable" => "Acceptable Use Policy",
-    "you_must" => "You must not use BIMS for unlawful,
+                                        into their accounts.',
+    'maintain_accurate' => 'Maintain accurate business and transaction records.',
+    'ensure_appropriate' => 'Ensure appropriate access permissions for employees and authorized
+                                                users.',
+    'maintain_independent' => 'Maintain independent backups of important business records where
+                                                appropriate.',
+    'use_bims' => 'Use BIMS in compliance with applicable laws and regulations.',
+    'acceptable' => 'Acceptable Use Policy',
+    'you_must' => 'You must not use BIMS for unlawful,
                                         harmful, fraudulent, or unauthorized
-                                        activities.",
-    "prohibited" => "Prohibited activities include:",
-    "attempting" => "Attempting unauthorized access to accounts, systems, or
-                                                infrastructure.",
-    "uploading" => "Uploading malicious code, malware, or harmful content.",
-    "interfering" => "Interfering with platform security, availability, or
-                                                performance.",
-    "using_the" => "Using the platform to violate the rights of other individuals or
-                                                organizations.",
-    "copying" => "Copying, reverse engineering, or exploiting the platform except where
-                                                permitted by applicable law.",
-    "data_ownership" => "Data Ownership & Privacy",
-    "subject_to_applicable" => "Subject to applicable rights and
+                                        activities.',
+    'prohibited' => 'Prohibited activities include:',
+    'attempting' => 'Attempting unauthorized access to accounts, systems, or
+                                                infrastructure.',
+    'uploading' => 'Uploading malicious code, malware, or harmful content.',
+    'interfering' => 'Interfering with platform security, availability, or
+                                                performance.',
+    'using_the' => 'Using the platform to violate the rights of other individuals or
+                                                organizations.',
+    'copying' => 'Copying, reverse engineering, or exploiting the platform except where
+                                                permitted by applicable law.',
+    'data_ownership' => 'Data Ownership & Privacy',
+    'subject_to_applicable' => 'Subject to applicable rights and
                                         obligations, users retain their
                                         rights to the business information
-                                        and data they submit to BIMS.",
-    "comits_does" => "COMITS does not claim ownership of
+                                        and data they submit to BIMS.',
+    'comits_does' => 'COMITS does not claim ownership of
                                         customer business records simply
                                         because they are stored or processed
-                                        through the platform.",
-    "we_process" => "We process information as necessary
+                                        through the platform.',
+    'we_process' => 'We process information as necessary
                                         to provide, secure, and improve the
                                         services, in accordance with our
                                         Privacy Policy and applicable
-                                        requirements.",
-    "read_our" => "Read our Privacy Policy",
-    "intellectual" => "Intellectual Property",
-    "the_bims" => "The BIMS platform, including its
+                                        requirements.',
+    'read_our' => 'Read our Privacy Policy',
+    'intellectual' => 'Intellectual Property',
+    'the_bims' => 'The BIMS platform, including its
                                         software, source code, design,
                                         interface, branding, logos,
                                         documentation, and related materials,
                                         is owned by or licensed to COMITS
                                         and is protected by applicable
-                                        intellectual property laws.",
-    "users_are_granted" => "Users are granted a limited,
+                                        intellectual property laws.',
+    'users_are_granted' => 'Users are granted a limited,
                                         non-exclusive, non-transferable
                                         right to access and use BIMS
                                         according to their subscription
-                                        and these terms.",
-    "no_ownership" => "No ownership rights in the software
+                                        and these terms.',
+    'no_ownership' => 'No ownership rights in the software
                                         are transferred to users through
-                                        subscription or access.",
-    "service" => "Service Availability & Maintenance",
-    "we_aim" => "We aim to maintain reliable access
+                                        subscription or access.',
+    'service' => 'Service Availability & Maintenance',
+    'we_aim' => 'We aim to maintain reliable access
                                         to BIMS. However, uninterrupted
-                                        availability cannot be guaranteed.",
-    "access_may" => "Access may occasionally be affected
+                                        availability cannot be guaranteed.',
+    'access_may' => 'Access may occasionally be affected
                                         by scheduled maintenance, software
                                         updates, infrastructure issues,
                                         security incidents, third-party
                                         service disruptions, or circumstances
-                                        beyond our reasonable control.",
-    "limitation" => "Limitation of Liability",
-    "bims_is_provided" => "BIMS is provided as a business
+                                        beyond our reasonable control.',
+    'limitation' => 'Limitation of Liability',
+    'bims_is_provided' => 'BIMS is provided as a business
                                         management tool. Users remain
                                         responsible for verifying their
                                         business records, calculations,
                                         reports, and decisions made using
-                                        information generated by the platform.",
-    "to_the_content" => "To the extent permitted by applicable
+                                        information generated by the platform.',
+    'to_the_content' => 'To the extent permitted by applicable
                                         law, COMITS will not be liable for
                                         indirect, incidental, or consequential
                                         losses arising from the use of the
-                                        platform.",
-    "nothing" => "Nothing in these terms excludes
+                                        platform.',
+    'nothing' => 'Nothing in these terms excludes
                                         liability that cannot legally be
-                                        excluded under applicable law.",
-    "suspension" => "Suspension & Termination",
-    "we_may_restrict" => "We may restrict, suspend, or terminate
+                                        excluded under applicable law.',
+    'suspension' => 'Suspension & Termination',
+    'we_may_restrict' => 'We may restrict, suspend, or terminate
                                         access to BIMS where reasonably
-                                        necessary, including when:",
-    "these_terms_are" => "These terms are materially violated.",
-    "there_is" => "There is suspected fraud, abuse, or unauthorized access.",
-    "a_subscription" => "A subscription expires or payment obligations remain
-                                                unresolved.",
-    "required" => "Required by law or necessary to protect the platform and its
-                                                users.",
-    "where" => "Where reasonably possible and legally
+                                        necessary, including when:',
+    'these_terms_are' => 'These terms are materially violated.',
+    'there_is' => 'There is suspected fraud, abuse, or unauthorized access.',
+    'a_subscription' => 'A subscription expires or payment obligations remain
+                                                unresolved.',
+    'required' => 'Required by law or necessary to protect the platform and its
+                                                users.',
+    'where' => 'Where reasonably possible and legally
                                         permitted, we will provide notice
-                                        before taking such action.",
-    "changes" => "Changes to These Terms",
-    "we_may_update" => "We may update these Terms &
+                                        before taking such action.',
+    'changes' => 'Changes to These Terms',
+    'we_may_update' => 'We may update these Terms &
                                         Conditions from time to time
                                         to reflect changes in our services,
                                         operations, or applicable legal
-                                        requirements.",
-    "updated" => "Updated terms will be published
+                                        requirements.',
+    'updated' => 'Updated terms will be published
                                         on our website. Where appropriate,
                                         we may notify users of material
                                         changes through the platform
-                                        or other communication channels.",
-    "governing" => "Governing Law & Jurisdiction",
-    "these_terms_are_intended" => "These terms are intended to be
+                                        or other communication channels.',
+    'governing' => 'Governing Law & Jurisdiction',
+    'these_terms_are_intended' => 'These terms are intended to be
                                         interpreted in accordance with
                                         the laws of Bangladesh, subject
                                         to applicable mandatory legal
-                                        requirements.",
-    "any_dispute" => "Any dispute arising in connection
+                                        requirements.',
+    'any_dispute' => 'Any dispute arising in connection
                                         with these terms will be handled
                                         by the competent courts or
                                         authorities having jurisdiction
-                                        under applicable law.",
-    "if_you_have" => "If you have any questions regarding
+                                        under applicable law.',
+    'if_you_have' => 'If you have any questions regarding
                                     these Terms & Conditions or need
                                     assistance with BIMS, please contact
-                                    our team.",
+                                    our team.',
 ];

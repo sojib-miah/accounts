@@ -35,8 +35,8 @@ class ContactController extends Controller
         Contact::create($validated);
 
         return redirect()
-            ->to(url()->previous() . '#form')
-            ->with('success', 'Your demo request has been submitted successfully.');
+            ->to(url()->previous().'#form')
+            ->with('success', __('messages.your_demo_request_has_been_submitted_successfully'));
     }
 
     /**
@@ -46,6 +46,6 @@ class ContactController extends Controller
     {
         $contact->delete();
 
-        return back()->with('success', 'Contact deleted successfully.');
+        return back()->with('success', __('messages.contact_deleted_successfully'));
     }
 }

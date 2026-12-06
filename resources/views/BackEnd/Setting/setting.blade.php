@@ -1,13 +1,13 @@
 @extends('BackEnd.Layouts.layout')
 
-@section('title', 'Site Setting Management')
+@section('title', __('common.site_setting_management'))
 
 @section('content')
     <div class="p-5">
         <div class="container-p-y">
             <div class="mb-4">
                 <h4 class="mb-0">
-                    <i class="fa-solid fa-list-ul"></i> Site Settings
+                    <i class="fa-solid fa-list-ul"></i> {{ __('common.site_settings') }}
                 </h4>
             </div>
             <div class="card">
@@ -15,7 +15,7 @@
                     <form action="{{ route('settings.store') }}" method="POST" enctype="multipart/form-data">
                         @csrf
                         <div class="mb-3">
-                            <label>Logo</label>
+                            <label>{{ __('company.logo') }}</label>
                             <input type="file" name="logo" class="form-control">
                             @error('logo')
                                 <small class="text-danger">{{ $message }}</small>
@@ -26,7 +26,7 @@
                         </div>
 
                         <div class="mb-3">
-                            <label>Favicon</label>
+                            <label>{{ __('common.favicon') }}</label>
                             <input type="file" name="favaicon" class="form-control">
                             @error('favaicon')
                                 <small class="text-danger">{{ $message }}</small>
@@ -37,10 +37,10 @@
                             @endif
                         </div>
                         <div class="mb-3">
-                            <label>Currency</label>
+                            <label>{{ __('common.currency') }}</label>
                             <select name="currency" class="form-select select2">
                                 <option value="BDT" @selected($setting?->currency === 'BDT')>
-                                    BDT
+                                    {{ __('common.bdt') }}
                                 </option>
                                 <option value="USD" @selected($setting?->currency === 'USD')>
                                     USD
@@ -51,15 +51,15 @@
                             @enderror
                         </div>
                         <div class="mb-3">
-                            <label>Footer Text</label>
-                            <textarea name="footer_text" class="form-control" rows="4" placeholder="Enter Footer Text...">{{ $setting?->footer_text }}</textarea>
+                            <label>{{ __('common.footer_text') }}</label>
+                            <textarea name="footer_text" class="form-control" rows="4" placeholder="{{ __('common.enter_footer_text') }}">{{ $setting?->footer_text }}</textarea>
                             @error('footer_text')
                                 <small class="text-danger">{{ $message }}</small>
                             @enderror
                         </div>
                         @can('general-settings-create')
                             <button type="submit" class="btn btn-primary">
-                                Save Settings
+                                {{ __('common.save_settings') }}
                             </button>
                         @endcan
                     </form>

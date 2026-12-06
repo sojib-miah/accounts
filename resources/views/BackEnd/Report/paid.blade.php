@@ -1,25 +1,25 @@
 @extends('BackEnd.Layouts.layout')
-@section('title', 'Money Paid Report')
+@section('title', __('common.money_paid_report'))
 @section('content')
     <div class="p-5 mt-5">
         {{-- Header --}}
         <div class="d-flex justify-content-between align-items-center mb-3">
             <div>
-                <h4 class="mb-1">Paid Report</h4>
+                <h4 class="mb-1">{{ __('common.paid_report') }}</h4>
                 <small class="text-muted">
-                    Fully paid customer sales and supplier purchase invoices
+                    {{ __('common.fully_paid_invoices_summary') }}
                 </small>
             </div>
 
             <button type="button" onclick="window.print()" class="btn btn-primary">
-                <i class="fa fa-print"></i> Print Report
+                <i class="fa fa-print"></i> {{ __('common.print_report') }}
             </button>
         </div>
 
         {{-- Filters --}}
         <div class="card mb-3">
             <div class="card-header">
-                <h5 class="mb-0">Report Filters</h5>
+                <h5 class="mb-0">{{ __('common.report_filters') }}</h5>
             </div>
 
             <div class="card-body">
@@ -27,39 +27,39 @@
                     <div class="row g-3">
 
                         <div class="col-md-2">
-                            <label class="form-label">Date Range</label>
+                            <label class="form-label">{{ __('common.date_range') }}</label>
                             <select name="period" id="period" class="form-select select2">
-                                <option value="all" {{ $period == 'all' ? 'selected' : '' }}>All Dates</option>
-                                <option value="today" {{ $period == 'today' ? 'selected' : '' }}>Today</option>
-                                <option value="yesterday" {{ $period == 'yesterday' ? 'selected' : '' }}>Yesterday</option>
-                                <option value="last7" {{ $period == 'last7' ? 'selected' : '' }}>Last 7 Days</option>
-                                <option value="last15" {{ $period == 'last15' ? 'selected' : '' }}>Last 15 Days</option>
-                                <option value="last30" {{ $period == 'last30' ? 'selected' : '' }}>Last 30 Days</option>
-                                <option value="this_month" {{ $period == 'this_month' ? 'selected' : '' }}>This Month
+                                <option value="all" {{ $period == 'all' ? 'selected' : '' }}>{{ __('common.all_dates') }}</option>
+                                <option value="today" {{ $period == 'today' ? 'selected' : '' }}>{{ __('common.today') }}</option>
+                                <option value="yesterday" {{ $period == 'yesterday' ? 'selected' : '' }}>{{ __('common.yesterday') }}</option>
+                                <option value="last7" {{ $period == 'last7' ? 'selected' : '' }}>{{ __('common.last_7_days') }}</option>
+                                <option value="last15" {{ $period == 'last15' ? 'selected' : '' }}>{{ __('common.last_15_days') }}</option>
+                                <option value="last30" {{ $period == 'last30' ? 'selected' : '' }}>{{ __('common.last_30_days') }}</option>
+                                <option value="this_month" {{ $period == 'this_month' ? 'selected' : '' }}>{{ __('common.this_month') }}
                                 </option>
-                                <option value="last_month" {{ $period == 'last_month' ? 'selected' : '' }}>Last Month
+                                <option value="last_month" {{ $period == 'last_month' ? 'selected' : '' }}>{{ __('common.last_month') }}
                                 </option>
-                                <option value="this_year" {{ $period == 'this_year' ? 'selected' : '' }}>This Year</option>
-                                <option value="custom" {{ $period == 'custom' ? 'selected' : '' }}>Custom Date</option>
+                                <option value="this_year" {{ $period == 'this_year' ? 'selected' : '' }}>{{ __('common.this_year') }}</option>
+                                <option value="custom" {{ $period == 'custom' ? 'selected' : '' }}>{{ __('common.custom_date') }}</option>
                             </select>
                         </div>
 
                         <div class="col-md-2 custom-date">
-                            <label class="form-label">Start Date</label>
+                            <label class="form-label">{{ __('common.start_date') }}</label>
                             <input type="date" name="start_date" value="{{ request('start_date') }}"
                                 class="form-control">
                         </div>
 
                         <div class="col-md-2 custom-date">
-                            <label class="form-label">End Date</label>
+                            <label class="form-label">{{ __('common.end_date') }}</label>
                             <input type="date" name="end_date" value="{{ request('end_date') }}" class="form-control">
                         </div>
 
                         @if (auth()->user()->hasRole('Super-Admin'))
                             <div class="col-md-2">
-                                <label class="form-label">Company</label>
+                                <label class="form-label">{{ __('common.company') }}</label>
                                 <select name="company_id" class="form-select select2">
-                                    <option value="">All Companies</option>
+                                    <option value="">{{ __('common.all_companies') }}</option>
                                     @foreach ($companies as $company)
                                         <option value="{{ $company->id }}"
                                             {{ $companyId == $company->id ? 'selected' : '' }}>
@@ -71,9 +71,9 @@
                         @endif
 
                         <div class="col-md-2">
-                            <label class="form-label">Customer / Supplier</label>
+                            <label class="form-label">{{ __('common.customer_supplier') }}</label>
                             <select name="party_id" class="form-select select2">
-                                <option value="">All Customers & Suppliers</option>
+                                <option value="">{{ __('common.all_customers_and_suppliers') }}</option>
                                 @foreach ($parties as $party)
                                     <option value="{{ $party->id }}" {{ $partyId == $party->id ? 'selected' : '' }}>
                                         {{ $party->name }}
@@ -86,18 +86,18 @@
                         </div>
 
                         <div class="col-md-2">
-                            <label class="form-label">Search</label>
+                            <label class="form-label">{{ __('common.search') }}</label>
                             <input type="text" name="search" value="{{ $search }}" class="form-control"
-                                placeholder="Invoice, PO, SO, customer, supplier, phone...">
+                                placeholder="{{ __('common.invoice_po_so_customer_supplier_phone') }}">
                         </div>
 
                         <div class="col-md-4 d-flex gap-2 align-items-end">
                             <button type="submit" class="btn btn-primary">
-                                <i class="fa fa-search me-1"></i> Filter
+                                <i class="fa fa-search me-1"></i> {{ __('common.filter') }}
                             </button>
 
                             <a href="{{ route('report.paid') }}" class="btn btn-secondary">
-                                <i class="fa fa-refresh me-1"></i> Reset
+                                <i class="fa fa-refresh me-1"></i> {{ __('common.reset') }}
                             </a>
                         </div>
 
@@ -112,13 +112,13 @@
             <div class="col-md-3">
                 <div class="card border-start border-primary border-4 shadow-sm">
                     <div class="card-body">
-                        <small class="text-muted">Customer Paid Invoices</small>
+                        <small class="text-muted">{{ __('common.customer_paid_invoices') }}</small>
                         <div class="d-flex gap-2 align-items-center">
                             <h4 class="mb-0">
                                 {{ number_format($customerSummary->total_invoices ?? 0) }}
                             </h4>
                             <small class="text-muted">
-                                Qty: {{ number_format($customerSummary->total_qty ?? 0, 2) }}
+                                {{ __('common.qty_colon') }} {{ number_format($customerSummary->total_qty ?? 0, 2) }}
                             </small>
                         </div>
                     </div>
@@ -128,7 +128,7 @@
             <div class="col-md-3">
                 <div class="card border-start border-success border-4 shadow-sm">
                     <div class="card-body">
-                        <small class="text-muted">Customer Total Received</small>
+                        <small class="text-muted">{{ __('common.customer_total_received') }}</small>
                         <h4 class="mb-0 text-success">
                             ৳{{ number_format($customerSummary->total_paid ?? 0, 2) }}
                         </h4>
@@ -139,13 +139,13 @@
             <div class="col-md-3">
                 <div class="card border-start border-info border-4 shadow-sm">
                     <div class="card-body">
-                        <small class="text-muted">Supplier Paid Invoices</small>
+                        <small class="text-muted">{{ __('common.supplier_paid_invoices') }}</small>
                         <div class="d-flex gap-2 align-items-center">
                             <h4 class="mb-0">
                                 {{ number_format($supplierSummary->total_invoices ?? 0) }}
                             </h4>
                             <small class="text-muted">
-                                Qty: {{ number_format($supplierSummary->total_qty ?? 0, 2) }}
+                                {{ __('common.qty_colon') }} {{ number_format($supplierSummary->total_qty ?? 0, 2) }}
                             </small>
                         </div>
                     </div>
@@ -155,7 +155,7 @@
             <div class="col-md-3">
                 <div class="card border-start border-warning border-4 shadow-sm">
                     <div class="card-body">
-                        <small class="text-muted">Supplier Total Paid</small>
+                        <small class="text-muted">{{ __('common.supplier_total_paid') }}</small>
                         <h4 class="mb-0">
                             ৳{{ number_format($supplierSummary->total_paid ?? 0, 2) }}
                         </h4>
@@ -174,13 +174,13 @@
                     <li class="nav-item">
                         <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#customerPaid"
                             type="button">
-                            <i class="fa fa-users"></i> Customer Paid
+                            <i class="fa fa-users"></i> {{ __('common.customer_paid') }}
                         </button>
                     </li>
 
                     <li class="nav-item">
                         <button class="nav-link" data-bs-toggle="tab" data-bs-target="#supplierPaid" type="button">
-                            <i class="fa fa-truck"></i> Supplier Paid
+                            <i class="fa fa-truck"></i> {{ __('common.supplier_paid') }}
                         </button>
                     </li>
 
@@ -196,21 +196,21 @@
                     <div class="tab-pane fade show active" id="customerPaid">
 
                         <div class="d-flex justify-content-between align-items-center mb-3">
-                            <h5 class="mb-0">Customer Paid Report</h5>
-                            <span class="badge bg-success">Fully Paid Sales Invoices</span>
+                            <h5 class="mb-0">{{ __('common.customer_paid_report') }}</h5>
+                            <span class="badge bg-success">{{ __('common.fully_paid_sales_invoices') }}</span>
                         </div>
 
                         <ul class="nav nav-pills mb-3" role="tablist">
                             <li class="nav-item">
                                 <button class="nav-link active" data-bs-toggle="tab"
                                     data-bs-target="#customerInvoiceWise" type="button">
-                                    Invoice Wise
+                                    {{ __('common.invoice_wise') }}
                                 </button>
                             </li>
                             <li class="nav-item">
                                 <button class="nav-link" data-bs-toggle="tab" data-bs-target="#customerWise"
                                     type="button">
-                                    Customer Wise
+                                    {{ __('common.customer_wise') }}
                                 </button>
                             </li>
                         </ul>
@@ -225,19 +225,19 @@
                                         <thead>
                                             <tr>
                                                 <th>#</th>
-                                                <th>Date</th>
-                                                <th>Receipt No</th>
-                                                <th>Invoice No</th>
-                                                <th>SO No</th>
-                                                <th>Customer</th>
-                                                <th>Company</th>
-                                                <th>Branch</th>
-                                                <th class="text-end">Qty</th>
-                                                <th class="text-end">Invoice Amount</th>
-                                                <th class="text-end">Paid Amount</th>
-                                                <th>Status</th>
-                                                <th>Created By</th>
-                                                <th>Payment Details</th>
+                                                <th>{{ __('common.date') }}</th>
+                                                <th>{{ __('common.receipt_no') }}</th>
+                                                <th>{{ __('common.invoice_no') }}</th>
+                                                <th>{{ __('common.so_no') }}</th>
+                                                <th>{{ __('common.customer') }}</th>
+                                                <th>{{ __('common.company') }}</th>
+                                                <th>{{ __('common.branch') }}</th>
+                                                <th class="text-end">{{ __('common.qty') }}</th>
+                                                <th class="text-end">{{ __('common.invoice_amount') }}</th>
+                                                <th class="text-end">{{ __('common.paid_amount') }}</th>
+                                                <th>{{ __('common.status_label') }}</th>
+                                                <th>{{ __('common.created_by') }}</th>
+                                                <th>{{ __('common.payment_details') }}</th>
                                             </tr>
                                         </thead>
 
@@ -258,7 +258,7 @@
 
                                                     <td>
                                                         <strong>
-                                                            {{ $invoice->party->name ?? ($invoice->customer_name ?? 'N/A') }}
+                                                            {{ $invoice->party->name ?? ($invoice->customer_name ?? __('common.not_available')) }}
                                                         </strong>
                                                         <br>
                                                         <small class="text-muted">
@@ -282,7 +282,7 @@
                                                     </td>
 
                                                     <td>
-                                                        <span class="badge bg-success">Paid</span>
+                                                        <span class="badge bg-success">{{ __('common.paid') }}</span>
                                                     </td>
 
                                                     <td>{{ $invoice->creator->name ?? '-' }}</td>
@@ -304,17 +304,17 @@
                                                 @if ($invoice->payments->count())
                                                     <tr class="collapse" id="customerPayments{{ $invoice->id }}">
                                                         <td colspan="14">
-                                                            <strong>Payment History</strong>
+                                                            <strong>{{ __('common.payment_history') }}</strong>
 
                                                             <div class="table-responsive mt-2">
                                                                 <table class="table table-sm table-bordered mb-0">
                                                                     <thead>
                                                                         <tr>
-                                                                            <th>Payment Date</th>
-                                                                            <th>Payment Type</th>
-                                                                            <th>Account</th>
-                                                                            <th>Note</th>
-                                                                            <th class="text-end">Amount</th>
+                                                                            <th>{{ __('common.payment_date') }}</th>
+                                                                            <th>{{ __('common.payment_type') }}</th>
+                                                                            <th>{{ __('common.account') }}</th>
+                                                                            <th>{{ __('common.note') }}</th>
+                                                                            <th class="text-end">{{ __('common.amount') }}</th>
                                                                         </tr>
                                                                     </thead>
 
@@ -350,7 +350,7 @@
                                             @empty
                                                 <tr>
                                                     <td colspan="14" class="text-center py-4">
-                                                        No fully paid customer invoices found.
+                                                        {{ __('common.no_fully_paid_customer_invoices') }}
                                                     </td>
                                                 </tr>
                                             @endforelse
@@ -360,7 +360,7 @@
                                             <tfoot>
                                                 <tr>
                                                     <th colspan="8" class="text-end">
-                                                        Current Page Total
+                                                        {{ __('common.current_page_total') }}
                                                     </th>
                                                     <th class="text-end">
                                                         {{ number_format($customerInvoices->sum('total_qty'), 2) }}
@@ -390,12 +390,12 @@
                                         <thead>
                                             <tr>
                                                 <th>#</th>
-                                                <th>Customer Name</th>
-                                                <th>Phone</th>
-                                                <th class="text-center">Invoices</th>
-                                                <th class="text-end">Total Qty</th>
-                                                <th class="text-end">Total Sales</th>
-                                                <th class="text-end">Total Received</th>
+                                                <th>{{ __('common.customer_name') }}</th>
+                                                <th>{{ __('common.phone') }}</th>
+                                                <th class="text-center">{{ __('common.invoices') }}</th>
+                                                <th class="text-end">{{ __('common.total_qty') }}</th>
+                                                <th class="text-end">{{ __('common.total_sales') }}</th>
+                                                <th class="text-end">{{ __('common.total_received') }}</th>
                                             </tr>
                                         </thead>
 
@@ -429,7 +429,7 @@
                                             @empty
                                                 <tr>
                                                     <td colspan="7" class="text-center py-4">
-                                                        No customer data found.
+                                                        {{ __('common.no_customer_data_found') }}
                                                     </td>
                                                 </tr>
                                             @endforelse
@@ -438,7 +438,7 @@
                                         @if ($customerWise->count())
                                             <tfoot>
                                                 <tr>
-                                                    <th colspan="4" class="text-end">Current Page Total</th>
+                                                    <th colspan="4" class="text-end">{{ __('common.current_page_total') }}</th>
                                                     <th class="text-end">
                                                         {{ number_format($customerWise->sum('total_qty'), 2) }}
                                                     </th>
@@ -466,8 +466,8 @@
                     <div class="tab-pane fade" id="supplierPaid">
 
                         <div class="d-flex justify-content-between align-items-center mb-3">
-                            <h5 class="mb-0">Supplier Paid Report</h5>
-                            <span class="badge bg-success">Fully Paid Purchase Invoices</span>
+                            <h5 class="mb-0">{{ __('common.supplier_paid_report') }}</h5>
+                            <span class="badge bg-success">{{ __('common.fully_paid_purchase_invoices') }}</span>
                         </div>
 
                         <ul class="nav nav-pills mb-3" role="tablist">
@@ -475,14 +475,14 @@
                             <li class="nav-item">
                                 <button class="nav-link active" data-bs-toggle="tab"
                                     data-bs-target="#supplierInvoiceWise" type="button">
-                                    Invoice Wise
+                                    {{ __('common.invoice_wise') }}
                                 </button>
                             </li>
 
                             <li class="nav-item">
                                 <button class="nav-link" data-bs-toggle="tab" data-bs-target="#supplierWise"
                                     type="button">
-                                    Supplier Wise
+                                    {{ __('common.supplier_wise') }}
                                 </button>
                             </li>
 
@@ -498,18 +498,18 @@
                                         <thead>
                                             <tr>
                                                 <th>#</th>
-                                                <th>Date</th>
-                                                <th>Receipt No</th>
-                                                <th>PO No</th>
-                                                <th>Supplier</th>
-                                                <th>Company</th>
-                                                <th>Branch</th>
-                                                <th class="text-end">Qty</th>
-                                                <th class="text-end">Purchase Amount</th>
-                                                <th class="text-end">Paid Amount</th>
-                                                <th>Status</th>
-                                                <th>Created By</th>
-                                                <th>Payment Details</th>
+                                                <th>{{ __('common.date') }}</th>
+                                                <th>{{ __('common.receipt_no') }}</th>
+                                                <th>{{ __('common.po_no') }}</th>
+                                                <th>{{ __('common.supplier') }}</th>
+                                                <th>{{ __('common.company') }}</th>
+                                                <th>{{ __('common.branch') }}</th>
+                                                <th class="text-end">{{ __('common.qty') }}</th>
+                                                <th class="text-end">{{ __('common.purchase_amount') }}</th>
+                                                <th class="text-end">{{ __('common.paid_amount') }}</th>
+                                                <th>{{ __('common.status_label') }}</th>
+                                                <th>{{ __('common.created_by') }}</th>
+                                                <th>{{ __('common.payment_details') }}</th>
                                             </tr>
                                         </thead>
 
@@ -529,7 +529,7 @@
 
                                                     <td>
                                                         <strong>
-                                                            {{ $invoice->party->name ?? ($invoice->customer_name ?? 'N/A') }}
+                                                            {{ $invoice->party->name ?? ($invoice->customer_name ?? __('common.not_available')) }}
                                                         </strong>
                                                         <br>
                                                         <small class="text-muted">
@@ -553,7 +553,7 @@
                                                     </td>
 
                                                     <td>
-                                                        <span class="badge bg-success">Paid</span>
+                                                        <span class="badge bg-success">{{ __('common.paid') }}</span>
                                                     </td>
 
                                                     <td>{{ $invoice->creator->name ?? '-' }}</td>
@@ -575,17 +575,17 @@
                                                 @if ($invoice->payments->count())
                                                     <tr class="collapse" id="supplierPayments{{ $invoice->id }}">
                                                         <td colspan="13">
-                                                            <strong>Payment History</strong>
+                                                            <strong>{{ __('common.payment_history') }}</strong>
 
                                                             <div class="table-responsive mt-2">
                                                                 <table class="table table-sm table-bordered mb-0">
                                                                     <thead>
                                                                         <tr>
-                                                                            <th>Payment Date</th>
-                                                                            <th>Payment Type</th>
-                                                                            <th>Account</th>
-                                                                            <th>Note</th>
-                                                                            <th class="text-end">Amount</th>
+                                                                            <th>{{ __('common.payment_date') }}</th>
+                                                                            <th>{{ __('common.payment_type') }}</th>
+                                                                            <th>{{ __('common.account') }}</th>
+                                                                            <th>{{ __('common.note') }}</th>
+                                                                            <th class="text-end">{{ __('common.amount') }}</th>
                                                                         </tr>
                                                                     </thead>
 
@@ -621,7 +621,7 @@
                                             @empty
                                                 <tr>
                                                     <td colspan="13" class="text-center py-4">
-                                                        No fully paid supplier invoices found.
+                                                        {{ __('common.no_fully_paid_supplier_invoices') }}
                                                     </td>
                                                 </tr>
                                             @endforelse
@@ -631,7 +631,7 @@
                                             <tfoot>
                                                 <tr>
                                                     <th colspan="7" class="text-end">
-                                                        Current Page Total
+                                                        {{ __('common.current_page_total') }}
                                                     </th>
                                                     <th class="text-end">
                                                         {{ number_format($supplierInvoices->sum('total_qty'), 2) }}
@@ -662,12 +662,12 @@
                                         <thead>
                                             <tr>
                                                 <th>#</th>
-                                                <th>Supplier Name</th>
-                                                <th>Phone</th>
-                                                <th class="text-center">Invoices</th>
-                                                <th class="text-end">Total Qty</th>
-                                                <th class="text-end">Total Purchase</th>
-                                                <th class="text-end">Total Paid</th>
+                                                <th>{{ __('party.supplier_name') }}</th>
+                                                <th>{{ __('common.phone') }}</th>
+                                                <th class="text-center">{{ __('common.invoices') }}</th>
+                                                <th class="text-end">{{ __('common.total_qty') }}</th>
+                                                <th class="text-end">{{ __('common.total_purchase') }}</th>
+                                                <th class="text-end">{{ __('common.total_paid') }}</th>
                                             </tr>
                                         </thead>
 
@@ -701,7 +701,7 @@
                                             @empty
                                                 <tr>
                                                     <td colspan="7" class="text-center py-4">
-                                                        No supplier data found.
+                                                        {{ __('common.no_supplier_data_found') }}
                                                     </td>
                                                 </tr>
                                             @endforelse
@@ -710,7 +710,7 @@
                                         @if ($supplierWise->count())
                                             <tfoot>
                                                 <tr>
-                                                    <th colspan="4" class="text-end">Current Page Total</th>
+                                                    <th colspan="4" class="text-end">{{ __('common.current_page_total') }}</th>
                                                     <th class="text-end">
                                                         {{ number_format($supplierWise->sum('total_qty'), 2) }}
                                                     </th>

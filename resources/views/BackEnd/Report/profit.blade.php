@@ -1,6 +1,6 @@
 @extends('BackEnd.Layouts.layout')
 
-@section('title', 'Profit Report')
+@section('title', __('common.profit_report'))
 
 @section('content')
 
@@ -9,12 +9,12 @@
         {{-- Header --}}
         <div class="d-flex justify-content-between align-items-center mb-4">
             <div>
-                <h4 class="mb-1">Profit & Loss Report</h4>
-                <p class="text-muted mb-0">Sales revenue, product cost and gross profit analysis</p>
+                <h4 class="mb-1">{{ __('common.profit_loss_report') }}</h4>
+                <p class="text-muted mb-0">{{ __('common.sales_revenue_analysis') }}</p>
             </div>
 
             <button type="button" onclick="window.print()" class="btn btn-primary">
-                <i class="fa fa-print me-1"></i> Print Report
+                <i class="fa fa-print me-1"></i> {{ __('common.print_report') }}
             </button>
         </div>
 
@@ -22,7 +22,7 @@
         <div class="card shadow-sm border-0 mb-4">
             <div class="card-header bg-white">
                 <h6 class="mb-0">
-                    <i class="fa fa-filter me-1"></i> Report Filters
+                    <i class="fa fa-filter me-1"></i> {{ __('common.report_filters') }}
                 </h6>
             </div>
 
@@ -32,35 +32,35 @@
                     <div class="row g-3">
 
                         <div class="col-md-2">
-                            <label class="form-label">Date Range</label>
+                            <label class="form-label">{{ __('common.date_range') }}</label>
                             <select name="period" id="period" class="form-select select2">
-                                <option value="today" @selected($period == 'today')>Today</option>
-                                <option value="yesterday" @selected($period == 'yesterday')>Yesterday</option>
-                                <option value="last_7_days" @selected($period == 'last_7_days')>Last 7 Days</option>
-                                <option value="last_15_days" @selected($period == 'last_15_days')>Last 15 Days</option>
-                                <option value="last_30_days" @selected($period == 'last_30_days')>Last 30 Days</option>
-                                <option value="this_month" @selected($period == 'this_month')>This Month</option>
-                                <option value="last_month" @selected($period == 'last_month')>Last Month</option>
-                                <option value="this_year" @selected($period == 'this_year')>This Year</option>
-                                <option value="custom" @selected($period == 'custom')>Custom Date</option>
-                                <option value="all" @selected($period == 'all')>All Time</option>
+                                <option value="today" @selected($period == 'today')>{{ __('common.today') }}</option>
+                                <option value="yesterday" @selected($period == 'yesterday')>{{ __('common.yesterday') }}</option>
+                                <option value="last_7_days" @selected($period == 'last_7_days')>{{ __('common.last_7_days') }}</option>
+                                <option value="last_15_days" @selected($period == 'last_15_days')>{{ __('common.last_15_days') }}</option>
+                                <option value="last_30_days" @selected($period == 'last_30_days')>{{ __('common.last_30_days') }}</option>
+                                <option value="this_month" @selected($period == 'this_month')>{{ __('common.this_month') }}</option>
+                                <option value="last_month" @selected($period == 'last_month')>{{ __('common.last_month') }}</option>
+                                <option value="this_year" @selected($period == 'this_year')>{{ __('common.this_year') }}</option>
+                                <option value="custom" @selected($period == 'custom')>{{ __('common.custom_date') }}</option>
+                                <option value="all" @selected($period == 'all')>{{ __('common.all_time') }}</option>
                             </select>
                         </div>
 
                         <div class="col-md-2 custom-date">
-                            <label class="form-label">From Date</label>
+                            <label class="form-label">{{ __('common.from_date') }}</label>
                             <input type="date" name="from_date" value="{{ request('from_date') }}" class="form-control">
                         </div>
 
                         <div class="col-md-2 custom-date">
-                            <label class="form-label">To Date</label>
+                            <label class="form-label">{{ __('common.to_date') }}</label>
                             <input type="date" name="to_date" value="{{ request('to_date') }}" class="form-control">
                         </div>
 
                         <div class="col-md-2">
-                            <label class="form-label">Company</label>
+                            <label class="form-label">{{ __('common.company') }}</label>
                             <select name="company_id" class="form-select select2">
-                                <option value="">All Companies</option>
+                                <option value="">{{ __('common.all_companies') }}</option>
                                 @foreach ($companies as $company)
                                     <option value="{{ $company->id }}" @selected($companyId == $company->id)>
                                         {{ $company->name }}
@@ -70,24 +70,24 @@
                         </div>
 
                         <div class="col-md-2">
-                            <label class="form-label">Customer Name</label>
+                            <label class="form-label">{{ __('common.customer_name') }}</label>
                             <input type="text" name="customer_name" value="{{ $customerName }}" class="form-control"
-                                placeholder="Search customer name">
+                                placeholder="{{ __('common.search_customer_name') }}">
                         </div>
 
                         <div class="col-md-2">
-                            <label class="form-label">Search Invoice / Order / Product</label>
+                            <label class="form-label">{{ __('common.search_invoice_order_product') }}</label>
                             <input type="text" name="search" value="{{ $search }}" class="form-control"
-                                placeholder="Invoice, SO, product...">
+                                placeholder="{{ __('common.invoice_so_product') }}">
                         </div>
 
                         <div class="col-md-3 d-flex align-items-end gap-2">
                             <button type="submit" class="btn btn-primary">
-                                <i class="fa fa-search me-1"></i> Apply Filter
+                                <i class="fa fa-search me-1"></i> {{ __('common.apply_filter') }}
                             </button>
 
                             <a href="{{ route('report.profit') }}" class="btn btn-secondary">
-                                <i class="fa fa-refresh me-1"></i> Reset
+                                <i class="fa fa-refresh me-1"></i> {{ __('common.reset') }}
                             </a>
                         </div>
 
@@ -103,7 +103,7 @@
             <div class="col-xl-2 col-md-4 col-6">
                 <div class="card border-0 shadow-sm h-100">
                     <div class="card-body">
-                        <div class="text-muted small">Total Orders</div>
+                        <div class="text-muted small">{{ __('common.total_orders') }}</div>
                         <h4 class="mb-0 text-primary">
                             {{ number_format($summary->total_orders) }}
                         </h4>
@@ -114,7 +114,7 @@
             <div class="col-xl-2 col-md-4 col-6">
                 <div class="card border-0 shadow-sm h-100">
                     <div class="card-body">
-                        <div class="text-muted small">Total Quantity</div>
+                        <div class="text-muted small">{{ __('common.total_quantity') }}</div>
                         <h4 class="mb-0 text-info">
                             {{ number_format($summary->total_qty, 2) }}
                         </h4>
@@ -125,11 +125,11 @@
             <div class="col-xl-2 col-md-4 col-6">
                 <div class="card border-0 shadow-sm h-100">
                     <div class="card-body">
-                        <div class="text-muted small">Total Sales</div>
+                        <div class="text-muted small">{{ __('common.total_sales') }}</div>
                         <h5 class="mb-0">
                             {{ number_format($totalSales, 2) }}
                         </h5>
-                        <small class="text-muted">BDT</small>
+                        <small class="text-muted">{{ __('common.bdt') }}</small>
                     </div>
                 </div>
             </div>
@@ -137,11 +137,11 @@
             <div class="col-xl-2 col-md-4 col-6">
                 <div class="card border-0 shadow-sm h-100">
                     <div class="card-body">
-                        <div class="text-muted small">Total Cost (COGS)</div>
+                        <div class="text-muted small">{{ __('common.total_cost_cogs') }}</div>
                         <h5 class="mb-0 text-danger">
                             {{ number_format($totalCost, 2) }}
                         </h5>
-                        <small class="text-muted">BDT</small>
+                        <small class="text-muted">{{ __('common.bdt') }}</small>
                     </div>
                 </div>
             </div>
@@ -149,11 +149,11 @@
             <div class="col-xl-2 col-md-4 col-6">
                 <div class="card border-0 shadow-sm h-100">
                     <div class="card-body">
-                        <div class="text-muted small">Gross Profit / Loss</div>
+                        <div class="text-muted small">{{ __('common.gross_profit_loss') }}</div>
                         <h5 class="mb-0 {{ $grossProfit >= 0 ? 'text-success' : 'text-danger' }}">
                             {{ number_format($grossProfit, 2) }}
                         </h5>
-                        <small class="text-muted">BDT</small>
+                        <small class="text-muted">{{ __('common.bdt') }}</small>
                     </div>
                 </div>
             </div>
@@ -161,7 +161,7 @@
             <div class="col-xl-2 col-md-4 col-6">
                 <div class="card border-0 shadow-sm h-100">
                     <div class="card-body">
-                        <div class="text-muted small">Profit Margin</div>
+                        <div class="text-muted small">{{ __('common.profit_margin') }}</div>
                         <h5 class="mb-0 {{ $profitMargin >= 0 ? 'text-success' : 'text-danger' }}">
                             {{ number_format($profitMargin, 2) }}%
                         </h5>
@@ -181,14 +181,14 @@
                         <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#invoiceProfit"
                             type="button">
                             <i class="fa fa-file-invoice me-1"></i>
-                            Invoice Wise Profit
+                            {{ __('common.invoice_wise_profit') }}
                         </button>
                     </li>
 
                     <li class="nav-item">
                         <button class="nav-link" data-bs-toggle="tab" data-bs-target="#productProfit" type="button">
                             <i class="fa fa-cubes me-1"></i>
-                            Product Wise Profit
+                            {{ __('common.product_wise_profit') }}
                         </button>
                     </li>
 
@@ -199,13 +199,13 @@
 
                 <div class="tab-content">
 
-                    {{-- Invoice Wise Profit --}}
+                    {{-- {{ __('common.invoice_wise_profit') }} --}}
                     <div class="tab-pane fade show active" id="invoiceProfit">
 
                         <div class="d-flex justify-content-between align-items-center mb-3">
-                            <h5 class="mb-0">Invoice Wise Profit Details</h5>
+                            <h5 class="mb-0">{{ __('common.invoice_wise_profit') }} {{ __('common.details') }}</h5>
                             <span class="badge bg-primary">
-                                {{ number_format($sales->total()) }} Invoices
+                                {{ number_format($sales->total()) }} {{ __('common.invoices_count') }}
                             </span>
                         </div>
 
@@ -215,18 +215,18 @@
 
                                 <thead>
                                     <tr>
-                                        <th>SL</th>
-                                        <th>Date</th>
-                                        <th>Invoice No</th>
-                                        <th>Order No</th>
-                                        <th>Company</th>
-                                        <th>Customer</th>
-                                        <th class="text-end">Quantity</th>
-                                        <th class="text-end">Sales Amount</th>
-                                        <th class="text-end">Cost (COGS)</th>
-                                        <th class="text-end">Gross Profit</th>
-                                        <th class="text-end">Margin</th>
-                                        <th>Created By</th>
+                                        <th>{{ __('common.sl') }}</th>
+                                        <th>{{ __('common.date') }}</th>
+                                        <th>{{ __('common.invoice_no') }}</th>
+                                        <th>{{ __('common.order_no') }}</th>
+                                        <th>{{ __('common.company') }}</th>
+                                        <th>{{ __('common.customer') }}</th>
+                                        <th class="text-end">{{ __('common.quantity') }}</th>
+                                        <th class="text-end">{{ __('common.sales_amount') }}</th>
+                                        <th class="text-end">{{ __('common.cost_of_goods_sold') }}</th>
+                                        <th class="text-end">{{ __('common.gross_profit') }}</th>
+                                        <th class="text-end">{{ __('common.margin') }}</th>
+                                        <th>{{ __('common.created_by') }}</th>
                                     </tr>
                                 </thead>
 
@@ -253,12 +253,12 @@
                                                 <strong>{{ $sale->inv_no ?? $sale->receipt_no }}</strong>
                                             </td>
 
-                                            <td>{{ $sale->so_no ?? 'N/A' }}</td>
+                                            <td>{{ $sale->so_no ?? __('common.not_available') }}</td>
 
-                                            <td>{{ $sale->company->name ?? 'N/A' }}</td>
+                                            <td>{{ $sale->company->name ?? __('common.not_available') }}</td>
 
                                             <td>
-                                                {{ $sale->customer_name ?? ($sale->party->name ?? 'N/A') }}
+                                                {{ $sale->customer_name ?? ($sale->party->name ?? __('common.not_available')) }}
                                                 <br>
                                                 <small class="text-muted">
                                                     {{ $sale->customer_phone ?? ($sale->party->phone ?? '') }}
@@ -286,12 +286,12 @@
                                                 {{ number_format($invoiceMargin, 2) }}%
                                             </td>
 
-                                            <td>{{ $sale->creator->name ?? 'N/A' }}</td>
+                                            <td>{{ $sale->creator->name ?? __('common.not_available') }}</td>
                                         </tr>
                                     @empty
                                         <tr>
                                             <td colspan="12" class="text-center py-4 text-muted">
-                                                No profit records found.
+                                                {{ __('common.no_profit_records_found') }}
                                             </td>
                                         </tr>
                                     @endforelse
@@ -300,7 +300,7 @@
                                     <tfoot>
                                         <tr>
                                             <th colspan="7" class="text-end">
-                                                Current Page Total:
+                                                {{ __('common.current_page_total_label') }}
                                             </th>
                                             <th class="text-end">
                                                 {{ number_format($sales->sum('total_amount'), 2) }}
@@ -325,23 +325,23 @@
                     {{-- Product Wise Profit --}}
                     <div class="tab-pane fade" id="productProfit">
                         <div class="d-flex justify-content-between align-items-center mb-3">
-                            <h5 class="mb-0">Product Wise Profit Details</h5>
+                            <h5 class="mb-0">{{ __('common.product_wise_profit_details') }}</h5>
                             <span class="badge bg-primary">
-                                {{ number_format($productProfits->total()) }} Products
+                                {{ __('common.products_count', ['count' => number_format($productProfits->total())]) }}
                             </span>
                         </div>
                         <div class="table-responsive">
                             <table class="table table-bordered table-hover align-middle">
                                 <thead>
                                     <tr>
-                                        <th>SL</th>
-                                        <th>Product Code</th>
-                                        <th>Product Name</th>
-                                        <th class="text-end">Sold Quantity</th>
-                                        <th class="text-end">Sales Amount</th>
-                                        <th class="text-end">Cost (COGS)</th>
-                                        <th class="text-end">Gross Profit</th>
-                                        <th class="text-end">Profit Margin</th>
+                                        <th>{{ __('common.sl') }}</th>
+                                        <th>{{ __('common.product_code') }}</th>
+                                        <th>{{ __('common.product_name') }}</th>
+                                        <th class="text-end">{{ __('common.sold_quantity') }}</th>
+                                        <th class="text-end">{{ __('common.sales_amount') }}</th>
+                                        <th class="text-end">{{ __('common.cost_of_goods_sold') }}</th>
+                                        <th class="text-end">{{ __('common.gross_profit') }}</th>
+                                        <th class="text-end">{{ __('common.profit_margin') }}</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -355,9 +355,9 @@
                                         @endphp
                                         <tr>
                                             <td>{{ $productProfits->firstItem() + $key }}</td>
-                                            <td>{{ $product->product_code ?? 'N/A' }}</td>
+                                            <td>{{ $product->product_code ?? __('common.not_available') }}</td>
                                             <td>
-                                                <strong>{{ $product->product_name ?? 'Deleted Product' }}</strong>
+                                                <strong>{{ $product->product_name ?? __('common.deleted_product') }}</strong>
                                             </td>
                                             <td class="text-end">
                                                 {{ number_format($product->total_qty, 2) }}
@@ -379,7 +379,7 @@
                                     @empty
                                         <tr>
                                             <td colspan="8" class="text-center py-4 text-muted">
-                                                No product profit records found.
+                                                {{ __('common.no_product_profit_records_found') }}
                                             </td>
                                         </tr>
                                     @endforelse
@@ -388,7 +388,7 @@
                                 @if ($productProfits->count())
                                     <tfoot>
                                         <tr>
-                                            <th colspan="3" class="text-end">Current Page Total:</th>
+                                            <th colspan="3" class="text-end">{{ __('common.current_page_total_label') }}</th>
 
                                             <th class="text-end">
                                                 {{ number_format($productProfits->sum('total_qty'), 2) }}

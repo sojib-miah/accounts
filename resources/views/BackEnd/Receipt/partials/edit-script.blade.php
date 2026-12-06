@@ -30,7 +30,7 @@
             if (!customerCompanyId) {
 
                 $('#party_id')
-                    .html('<option value="">Select Party</option>')
+                    .html('<option value="">{{ __('common.select_party') }}</option>')
                     .val('')
                     .trigger('change');
 
@@ -81,7 +81,7 @@
                     }
 
                     let html =
-                        '<option value="">Select Party</option>';
+                        '<option value="">{{ __('common.select_party') }}</option>';
 
                     $.each(res.parties, function(i, party) {
 
@@ -207,7 +207,7 @@
                 $select.select2({
                     width: '100%',
                     allowClear: true,
-                    placeholder: 'Select value'
+                    placeholder: @json(__('common.select_value'))
                 });
             });
         }
@@ -226,7 +226,7 @@
 
         function loadBranches(companyId, selectedBranchId = null) {
             const $branch = $('#branch_id');
-            $branch.empty().append('<option value="">Loading branches...</option>').prop('disabled', true);
+            $branch.empty().append('<option value="">{{ __('common.loading_branches') }}</option>').prop('disabled', true);
             refreshBranchSelect();
             const url = "{{ url('/admin/ajax/company') }}/" + companyId + "/branches";
             $.ajax({
@@ -234,7 +234,7 @@
                 type: 'GET',
                 dataType: 'json',
                 success: function(response) {
-                    $branch.empty().append('<option value="">Select Branch</option>');
+                    $branch.empty().append('<option value="">{{ __('common.select_branch') }}</option>');
                     if (response.branches && Array.isArray(response.branches)) {
                         response.branches.forEach(
                             function(branch) {
@@ -268,13 +268,13 @@
                 },
                 error: function(xhr) {
                     console.error('Branch loading error:', xhr.responseText);
-                    $branch.empty().append('<option value="">Unable to load branches</option>')
+                    $branch.empty().append('<option value="">{{ __('common.unable_load_branches') }}</option>')
                         .prop('disabled', true);
                     refreshBranchSelect();
                     Swal.fire({
                         icon: 'error',
-                        title: 'Error',
-                        text: 'Unable to load branches for this company.'
+                        title: @json(__('messages.error')),
+                        text: @json(__('messages.unable_to_load_branches_for_company'))
                     });
                 }
             });
@@ -288,7 +288,7 @@
             $branch.select2({
                 width: '100%',
                 allowClear: true,
-                placeholder: 'Select Branch'
+                placeholder: @json(__('common.select_branch'))
             });
         }
 
@@ -308,7 +308,7 @@
 
         function resetBranch() {
             const $branch = $('#branch_id');
-            $branch.empty().append('<option value="">Select Branch</option>').val('').prop('disabled', true);
+            $branch.empty().append('<option value="">{{ __('common.select_branch') }}</option>').val('').prop('disabled', true);
             refreshBranchSelect();
             resetBranchInfo();
         }
@@ -393,7 +393,7 @@
 
                     value: '',
 
-                    text: 'Select Category'
+                    text: @json(__('common.select_category'))
 
                 })
 
@@ -454,7 +454,7 @@
 
                     value: '',
 
-                    text: 'Select Expense'
+                    text: @json(__('common.select_expense'))
 
                 })
 
@@ -511,7 +511,7 @@
                     value: item ?
                         item.details || '' : '',
 
-                    placeholder: 'Remarks'
+                    placeholder: @json(__('common.remarks'))
 
                 });
 
@@ -522,7 +522,7 @@
 
                     class: 'btn btn-danger btn-sm removeRow',
 
-                    title: 'Remove'
+                    title: @json(__('messages.remove_button'))
 
                 });
 
@@ -640,7 +640,7 @@
             $accountHead
                 .empty()
                 .append(
-                    '<option value="">Select Expense</option>'
+                    '<option value="">{{ __('common.select_expense') }}</option>'
                 )
                 .prop(
                     'disabled',
@@ -658,7 +658,7 @@
             $accountHead.select2({
                 width: '100%',
                 allowClear: true,
-                placeholder: 'Select Expense'
+                placeholder: @json(__('common.select_expense'))
             });
             if (!categoryId) {
                 return;
@@ -666,7 +666,7 @@
             $accountHead
                 .empty()
                 .append(
-                    '<option value="">Loading...</option>'
+                    '<option value="">{{ __('common.loading') }}</option>'
                 )
                 .prop(
                     'disabled',
@@ -690,7 +690,7 @@
                     $accountHead
                         .empty()
                         .append(
-                            '<option value="">Select Expense</option>'
+                            '<option value="">{{ __('common.select_expense') }}</option>'
                         );
                     let accounts = [];
                     if (
@@ -794,7 +794,7 @@
                     $accountHead
                         .empty()
                         .append(
-                            '<option value="">Unable to load Expense</option>'
+                            '<option value="">{{ __('messages.unable_to_load_expense') }}</option>'
                         )
                         .prop(
                             'disabled',
@@ -809,9 +809,9 @@
 
                         icon: 'error',
 
-                        title: 'Error',
+                        title: @json(__('messages.error')),
 
-                        text: 'Unable to load Expense.'
+                        text: @json(__('messages.unable_to_load_expense'))
 
                     });
 
@@ -1067,8 +1067,8 @@
             if (rows.length <= 1) {
                 Swal.fire({
                     icon: 'warning',
-                    title: 'Cannot Remove',
-                    text: 'At least one expense item is required.'
+                    title: @json(__('messages.cannot_remove')),
+                    text: @json(__('messages.at_least_one_expense_item_is_required'))
                 });
                 return;
             }
@@ -1093,7 +1093,7 @@
                 valid = false;
 
                 message =
-                    'Please select Company.';
+                    @json(__('common.please_select_company'));
 
             }
 
@@ -1105,7 +1105,7 @@
                 valid = false;
 
                 message =
-                    'Please select Branch.';
+                    @json(__('common.please_select_branch'));
 
             }
             if (
@@ -1116,7 +1116,7 @@
                 valid = false;
 
                 message =
-                    'Please select Customer.';
+                    @json(__('common.please_select_customer'));
 
             }
 
@@ -1177,7 +1177,7 @@
                             valid = false;
 
                             message =
-                                'Please select Category.';
+                                @json(__('common.please_select_category'));
 
                             return false;
 
@@ -1187,7 +1187,7 @@
                             valid = false;
 
                             message =
-                                'Please select Expense.';
+                                @json(__('common.please_select_expense'));
 
                             return false;
 
@@ -1200,7 +1200,7 @@
                             valid = false;
 
                             message =
-                                'Quantity must be greater than 0.';
+                                @json(__('common.quantity_must_be_greater_than_zero'));
 
                             return false;
 
@@ -1213,7 +1213,7 @@
                             valid = false;
 
                             message =
-                                'Unit Price cannot be negative.';
+                                '{{ __('messages.unit_price_cannot_be_negative') }}';
 
                             return false;
 
@@ -1252,7 +1252,7 @@
 
                     icon: 'warning',
 
-                    title: 'Required',
+                    title: @json(__('messages.required')),
 
                     text: message
 

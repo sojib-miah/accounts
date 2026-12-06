@@ -39,7 +39,7 @@ class CompanyUserController extends Controller
                         });
                 });
             })
-            ->when(!$user->hasRole('Super-Admin'), function ($query) use ($user) {
+            ->when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
                 if ($user->company_id) {
                     $query->where('company_id', $user->company_id)->orWhere('created_by', $user->id);
                 } else {
@@ -48,7 +48,7 @@ class CompanyUserController extends Controller
             })->latest()->paginate(10)->withQueryString();
 
         $companies = Company::orderBy('name')
-            ->when(!$user->hasRole('Super-Admin'), function ($query) use ($user) {
+            ->when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
                 $query->where(function ($q) use ($user) {
                     $q->where('id', $user->company_id)
                         ->orWhere('created_by', $user->id);
@@ -57,7 +57,7 @@ class CompanyUserController extends Controller
             ->get();
 
         $branches = Branch::orderBy('name')
-            ->when(!$user->hasRole('Super-Admin'), function ($query) use ($user) {
+            ->when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
                 $query->where(function ($q) use ($user) {
                     $q->where('company_id', $user->company_id)
                         ->orWhere('created_by', $user->id);
@@ -76,11 +76,11 @@ class CompanyUserController extends Controller
             'phone' => 'required|max:30',
             'company_id' => 'required|exists:companies,id',
             'branch_id' => 'required|exists:branches,id',
-            'password' => 'required|min:6'
+            'password' => 'required|min:6',
         ]);
 
         // package limit check
-        if (!Auth::user()->hasRole('Super-Admin')) {
+        if (! Auth::user()->hasRole('Super-Admin')) {
             $totalCompany = Company::where(function ($q) {
                 $q->where('created_by', Auth::id())
                     ->orWhere('id', Auth::user()->company_id);
@@ -104,23 +104,23 @@ class CompanyUserController extends Controller
         if ($trialPackage) {
             CompanyPackage::create([
                 'company_id' => $request->company_id,
-                'user_id'    => $user->id,
+                'user_id' => $user->id,
                 'package_id' => $trialPackage->id,
                 'start_date' => now(),
                 'expire_date' => now()->addDays(15), // or addYear() if your trial is 1 year
-                'status'     => 'Active',
+                'status' => 'Active',
             ]);
         }
         $user->assignRole('User');
 
-        return redirect()->route('user.index')->with('success', 'User Created Successfully');
+        return redirect()->route('user.index')->with('success', __('messages.user_created_successfully'));
     }
 
     public function update(Request $request, User $user)
     {
         $validator = Validator::make($request->all(), [
             'name' => 'required|max:255',
-            'email' => 'required|email|unique:users,email,' . $user->id,
+            'email' => 'required|email|unique:users,email,'.$user->id,
             'phone' => 'required|max:30',
             'company_id' => 'required|exists:companies,id',
             'branch_id' => 'required|exists:branches,id',
@@ -144,7 +144,7 @@ class CompanyUserController extends Controller
             // 'password' => Hash::make($request->password),
         ]);
 
-        return redirect()->route('user.index')->with('success', 'User Updated Successfully');
+        return redirect()->route('user.index')->with('success', __('messages.user_updated_successfully'));
     }
 
     public function destroy(User $user)
@@ -153,11 +153,13 @@ class CompanyUserController extends Controller
         try {
             // $user->syncRoles([]);
             $user->delete();
-            CompanyPackage::where('user_id', $user->id)->update(['status' => 'Cancelled',]);
+            CompanyPackage::where('user_id', $user->id)->update(['status' => 'Cancelled']);
             DB::commit();
-            return back()->with('success', 'User deleted successfully.');
+
+            return back()->with('success', __('messages.user_deleted_successfully'));
         } catch (\Exception $e) {
             DB::rollBack();
+
             return back()->with('error', $e->getMessage());
         }
     }

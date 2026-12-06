@@ -1,23 +1,23 @@
 @extends('BackEnd.Layouts.layout')
 
-@section('title', 'Warehouse')
+@section('title', __('common.warehouse'))
 
 @section('content')
     <div class="p-5">
         <div class="card shadow-sm mt-3">
             <div class="card-header">
-                <div class="d-flex justify-content-between align-items-center gap-3">
+                <div class="d-flex justify-content-between align-items-center gap-3 flex-wrap">
                     {{-- Title --}}
                     <div class="">
-                        <h4 class="mb-0"><i class="fa fa-warehouse me-2"></i> Warehouse Receive List</h4>
+                        <h4 class="mb-0"><i class="fa fa-warehouse me-2"></i> {{ __('common.warehouse_receive_list') }}</h4>
                     </div>
                     {{-- Filters --}}
                     <div class="">
                         <form action="{{ route('warehouse.index') }}" method="GET"
-                            class="d-flex justify-content-center align-items-center gap-2">
+                            class="d-flex justify-content-center align-items-center gap-2 flex-wrap">
                             <div style="width: 200px;">
                                 <select name="company_id" class="form-select select2 w-100">
-                                    <option value="">Select Company</option>
+                                    <option value="">{{ __('common.select_company') }}</option>
                                     @foreach ($companies as $company)
                                         <option value="{{ $company->id }}"
                                             {{ request('company_id') == $company->id ? 'selected' : '' }}>
@@ -28,11 +28,11 @@
                             </div>
                             <div>
                                 <input type="search" name="search" class="form-control" value="{{ $search }}"
-                                    placeholder="PO No, Part No, Item Name...">
+                                    placeholder="{{ __('common.po_part_no_item_name') }}">
                             </div>
                             <div style="width: 200px;">
                                 <select name="party_id" class="form-select select2 w-100">
-                                    <option value="">All Suppliers</option>
+                                    <option value="">{{ __('common.all_suppliers') }}</option>
                                     @foreach ($suppliers as $supplier)
                                         <option value="{{ $supplier->id }}"
                                             {{ $supplierId == $supplier->id ? 'selected' : '' }}>
@@ -43,22 +43,25 @@
                             </div>
                             <div style="width: 200px;">
                                 <select name="status" class="form-select select2 w-100">
-                                    <option value="">All Status</option>
-                                    <option value="Draft" {{ $status == 'Draft' ? 'selected' : '' }}>Waiting Receive
+                                    <option value="">{{ __('common.all_status') }}</option>
+                                    <option value="Draft" {{ $status == 'Draft' ? 'selected' : '' }}>
+                                        {{ __('common.waiting_receive') }}
                                     </option>
-                                    <option value="Completed" {{ $status == 'Completed' ? 'selected' : '' }}>Completed
+                                    <option value="Completed" {{ $status == 'Completed' ? 'selected' : '' }}>
+                                        {{ __('common.completed') }}
                                     </option>
-                                    <option value="Cancelled" {{ $status == 'Cancelled' ? 'selected' : '' }}>Cancelled
+                                    <option value="Cancelled" {{ $status == 'Cancelled' ? 'selected' : '' }}>
+                                        {{ __('common.cancelled') }}
                                     </option>
                                 </select>
                             </div>
                             <button type="submit" class="btn btn-primary">
                                 <i class="fa fa-search me-1"></i>
-                                Search
+                                {{ __('common.search') }}
                             </button>
                             @if (request('search') || request('company_id') || request('party_id') || request('status'))
                                 <a href="{{ route('warehouse.index') }}" class="btn btn-secondary">
-                                    <i class="fa-solid fa-rotate-left me-1"></i> Reset
+                                    <i class="fa-solid fa-rotate-left me-1"></i> {{ __('common.reset') }}
                                 </a>
                             @endif
                         </form>
@@ -66,7 +69,7 @@
                     {{-- Pending --}}
                     <div class="">
                         <div class="d-inline-flex align-items-center gap-2">
-                            <span class="text-muted small">Pending</span>
+                            <span class="text-muted small">{{ __('common.pending') }}</span>
                             <span class="badge bg-warning text-dark fs-6">
                                 {{ number_format($pendingCount) }}
                             </span>
@@ -79,19 +82,19 @@
                     <table class="table table-bordered table-hover align-middle">
                         <thead>
                             <tr>
-                                <th>SN</th>
-                                <th>Company Name</th>
-                                <th>Date</th>
-                                <th>PO No</th>
-                                <th>Supplier</th>
-                                <th>Part No</th>
-                                <th>Item Name</th>
-                                <th>Description</th>
-                                <th class="text-end">Qty</th>
-                                <th class="text-end">Unit Price</th>
-                                <th class="text-end">Total Price</th>
-                                <th>Status</th>
-                                <th>Action</th>
+                                <th>{{ __('common.sn') }}</th>
+                                <th>{{ __('common.company_name') }}</th>
+                                <th>{{ __('common.date') }}</th>
+                                <th>{{ __('common.po_no') }}</th>
+                                <th>{{ __('common.supplier') }}</th>
+                                <th>{{ __('common.part_no') }}</th>
+                                <th>{{ __('common.item_name') }}</th>
+                                <th>{{ __('common.description') }}</th>
+                                <th class="text-end">{{ __('common.qty') }}</th>
+                                <th class="text-end">{{ __('common.unit_price') }}</th>
+                                <th class="text-end">{{ __('common.total_price') }}</th>
+                                <th>{{ __('common.status_label') }}</th>
+                                <th>{{ __('common.action') }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -152,15 +155,15 @@
                                     <td>
                                         @if ($purchase->status == 'Completed')
                                             <span class="badge bg-success">
-                                                Completed
+                                                {{ __('common.completed') }}
                                             </span>
                                         @elseif ($purchase->status == 'Cancelled')
                                             <span class="badge bg-danger">
-                                                Cancelled
+                                                {{ __('common.cancelled') }}
                                             </span>
                                         @else
                                             <span class="badge bg-warning text-dark">
-                                                Waiting Receive
+                                                {{ __('common.waiting_receive') }}
                                             </span>
                                         @endif
                                     </td>
@@ -172,8 +175,8 @@
                                             <ul class="dropdown-menu dropdown-menu-end shadow">
                                                 <li class="mb-2">
                                                     <a href="{{ route('warehouse.show', $purchase) }}"
-                                                        class="dropdown-item" title="View">
-                                                        <i class="fa fa-eye"></i> View
+                                                        class="dropdown-item" title="{{ __('common.view') }}">
+                                                        <i class="fa fa-eye"></i> {{ __('common.view') }}
                                                     </a>
                                                 </li>
                                             </ul>
@@ -186,7 +189,7 @@
                                         <div class="text-muted">
                                             <i class="fa fa-search fa-2x mb-2"></i>
                                             <div class="fw-semibold">
-                                                No Purchase Found
+                                                {{ __('common.no_purchase_found') }}
                                             </div>
                                         </div>
                                     </td>

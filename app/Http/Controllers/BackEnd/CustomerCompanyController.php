@@ -18,7 +18,7 @@ class CustomerCompanyController extends Controller
         $customerCompanies = CustomerCompany::query()
             ->where('status', 'Customer')
             ->when(
-                !$user->hasRole('Super-Admin'),
+                ! $user->hasRole('Super-Admin'),
                 function ($query) use ($user) {
                     $query->where('created_by', $user->id);
                 }
@@ -38,7 +38,7 @@ class CustomerCompanyController extends Controller
             })->latest()->paginate(10)->withQueryString();
 
         $companies = Company::orderBy('name')
-            ->when(!$user->hasRole('Super-Admin'), function ($query) use ($user) {
+            ->when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
                 $query->where(function ($q) use ($user) {
                     $q->where('id', $user->company_id)->orWhere('created_by', $user->id);
                 });
@@ -59,7 +59,7 @@ class CustomerCompanyController extends Controller
         ]);
 
         // package limit check
-        if (!Auth::user()->hasRole('Super-Admin')) {
+        if (! Auth::user()->hasRole('Super-Admin')) {
             $totalCompany = Company::where(function ($q) {
                 $q->where('created_by', Auth::id())
                     ->orWhere('id', Auth::user()->company_id);
@@ -80,7 +80,7 @@ class CustomerCompanyController extends Controller
             'created_by' => Auth::id(),
         ]);
 
-        return redirect()->route('customer-company.index')->with('success', 'Customer Company created successfully.');
+        return redirect()->route('customer-company.index')->with('success', __('messages.customer_company_created_successfully'));
     }
 
     public function update(Request $request, CustomerCompany $customerCompany)
@@ -108,7 +108,7 @@ class CustomerCompanyController extends Controller
             'updated_by' => Auth::id(),
         ]);
 
-        return redirect()->route('customer-company.index')->with('success', 'Customer Company updated successfully.');
+        return redirect()->route('customer-company.index')->with('success', __('messages.customer_company_updated_successfully'));
     }
 
     public function destroy(CustomerCompany $customerCompany)
@@ -128,15 +128,14 @@ class CustomerCompanyController extends Controller
         );
     }
 
-
-    // expense method 
+    // expense method
     public function expenseIndex(Request $request)
     {
         $user = Auth::user();
         $customerCompanies = CustomerCompany::query()
             ->where('status', 'Expense')
             ->when(
-                !$user->hasRole('Super-Admin'),
+                ! $user->hasRole('Super-Admin'),
                 function ($query) use ($user) {
                     $query->where('created_by', $user->id);
                 }
@@ -155,6 +154,7 @@ class CustomerCompanyController extends Controller
             ->latest()
             ->paginate(20)
             ->withQueryString();
+
         return view('BackEnd.ExpenseCustomer.index', compact('customerCompanies'));
     }
 
@@ -249,6 +249,7 @@ class CustomerCompanyController extends Controller
                 );
             }
             $customerCompany->delete();
+
             return response()->json([
                 'success' => true,
                 'message' => 'Customer Company deleted successfully.',

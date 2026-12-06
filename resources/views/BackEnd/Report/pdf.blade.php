@@ -3,7 +3,7 @@
 
     <head>
         <meta charset="UTF-8">
-        <title>Dashboard Report</title>
+        <title>{{ __('common.dashboard_report') }}</title>
         <style>
             @page {
                 margin: 15mm;
@@ -94,43 +94,43 @@
                         ComitsBD
                     </div>
                     <div>
-                        Corporate Office
+                        {{ __('common.corporate_office') }}
                     </div>
                     <div>
                         Dhaka, Bangladesh
                     </div>
                     <div>
-                        Phone : +8801571276348
+                        {{ __('common.phone_colon') }} +8801571276348
                     </div>
                 </td>
                 <td align="right">
                     <b>
-                        Dashboard Report
+                        {{ __('common.dashboard_report') }}
                     </b>
                     <br>
-                    Generated :
+                    {{ __('common.generated_colon') }}
                     {{ now()->format('d M Y h:i A') }}
                 </td>
             </tr>
         </table>
         <!-- ================================= -->
         <div class="title">
-            FINANCIAL DASHBOARD SUMMARY
+            {{ __('common.financial_dashboard_summary') }}
         </div>
         <!-- ================================= -->
         <div class="section">
-            Financial Summary
+            {{ __('common.financial_summary') }}
         </div>
         <table class="summary">
             <tr>
                 <td class="summary-title">
-                    Today's Income
+                    {{ __('common.todays_income') }}
                 </td>
                 <td class="income text-right">
                     {{ number_format($todayIncome, 2) }}
                 </td>
                 <td class="summary-title">
-                    Today's Expense
+                    {{ __('dashboard.todays_expense') }}
                 </td>
                 <td class="expense text-right">
                     {{ number_format($todayExpense, 2) }}
@@ -138,13 +138,13 @@
             </tr>
             <tr>
                 <td class="summary-title">
-                    Total Income
+                    {{ __('dashboard.total_income') }}
                 </td>
                 <td class="income text-right">
                     {{ number_format($totalIncome, 2) }}
                 </td>
                 <td class="summary-title">
-                    Total Expense
+                    {{ __('common.total_expense') }}
                 </td>
                 <td class="expense text-right">
                     {{ number_format($totalExpense, 2) }}
@@ -152,13 +152,13 @@
             </tr>
             <tr>
                 <td class="summary-title">
-                    Gross Profit
+                    {{ __('common.gross_profit') }}
                 </td>
                 <td class="profit text-right">
                     {{ number_format($grossProfit, 2) }}
                 </td>
                 <td class="summary-title">
-                    Current Balance
+                    {{ __('common.current_balance') }}
                 </td>
                 <td class="profit text-right">
                     {{ number_format($currentBalance, 2) }}
@@ -166,13 +166,13 @@
             </tr>
             <tr>
                 <td class="summary-title">
-                    Receivable
+                    {{ __('dashboard.receivable') }}
                 </td>
                 <td class="text-right">
                     {{ number_format($totalReceivable, 2) }}
                 </td>
                 <td class="summary-title">
-                    Payable
+                    {{ __('dashboard.payable') }}
                 </td>
                 <td class="text-right">
                     {{ number_format($totalPayable, 2) }}
@@ -181,18 +181,18 @@
         </table>
         <!-- ================================= -->
         <div class="section">
-            System Statistics
+            {{ __('common.system_statistics') }}
         </div>
         <table class="summary">
             <tr>
                 <td class="summary-title">
-                    Customers
+                    {{ __('common.customers') }}
                 </td>
                 <td class="text-right">
                     {{ $totalCustomer }}
                 </td>
                 <td class="summary-title">
-                    Suppliers
+                    {{ __('common.suppliers') }}
                 </td>
                 <td class="text-right">
                     {{ $totalSupplier }}
@@ -200,13 +200,13 @@
             </tr>
             <tr>
                 <td class="summary-title">
-                    Branches
+                    {{ __('common.branches') }}
                 </td>
                 <td class="text-right">
                     {{ $totalBranch }}
                 </td>
                 <td class="summary-title">
-                    Accounts
+                    {{ __('common.accounts') }}
                 </td>
                 <td class="text-right">
                     {{ $totalAccount }}
@@ -214,19 +214,19 @@
             </tr>
         </table>
         <!-- ================================= -->
-        <!-- Recent Receipts -->
+        <!-- {{ __('common.recent_receipts') }} -->
         <!-- ================================= -->
         <div class="section">
-            Recent Receipts
+            {{ __('common.recent_receipts') }}
         </div>
         <table class="summary">
             <thead>
                 <tr style="background:#f3f4f8;">
-                    <th width="15%">Receipt No</th>
-                    <th width="30%">Party</th>
-                    <th width="15%">Type</th>
-                    <th width="20%">Date</th>
-                    <th width="20%" class="text-right">Amount</th>
+                    <th width="15%">{{ __('common.receipt_no') }}</th>
+                    <th width="30%">{{ __('common.party') }}</th>
+                    <th width="15%">{{ __('common.type') }}</th>
+                    <th width="20%">{{ __('common.date') }}</th>
+                    <th width="20%" class="text-right">{{ __('common.amount') }}</th>
                 </tr>
             </thead>
             <tbody>
@@ -234,7 +234,7 @@
                     <tr>
                         <td>{{ $receipt->receipt_no }}</td>
                         <td>{{ $receipt->party->name ?? '-' }}</td>
-                        <td>{{ $receipt->type }}</td>
+                        <td>{{ __('common.' . strtolower($receipt->type)) }}</td>
                         <td>{{ \Carbon\Carbon::parse($receipt->receipt_date)->format('d-m-Y') }}</td>
                         <td class="text-right">
                             {{ number_format($receipt->total_amount, 2) }}
@@ -243,27 +243,27 @@
                 @empty
                     <tr>
                         <td colspan="5" align="center">
-                            No Receipt Found
+                            {{ __('common.no_receipt_found') }}
                         </td>
                     </tr>
                 @endforelse
             </tbody>
         </table>
         <!-- ================================= -->
-        <!-- Recent Payments -->
+        <!-- {{ __('common.recent_payments') }} -->
         <!-- ================================= -->
         <div class="section">
-            Recent Payments
+            {{ __('common.recent_payments') }}
         </div>
         <table class="summary">
             <thead>
                 <tr style="background:#f3f4f8;">
-                    <th width="15%">Receipt</th>
-                    <th width="25%">Payment Type</th>
-                    <th width="20%">Date</th>
-                    <th width="20%">Account</th>
+                    <th width="15%">{{ __('common.receipt_title') }}</th>
+                    <th width="25%">{{ __('common.payment_type') }}</th>
+                    <th width="20%">{{ __('common.date') }}</th>
+                    <th width="20%">{{ __('common.account') }}</th>
                     <th width="20%" class="text-right">
-                        Amount
+                        {{ __('common.amount') }}
                     </th>
                 </tr>
             </thead>
@@ -289,30 +289,30 @@
                 @empty
                     <tr>
                         <td colspan="5" align="center">
-                            No Payment Found
+                            {{ __('common.no_payment_found') }}
                         </td>
                     </tr>
                 @endforelse
             </tbody>
         </table>
         <!-- ================================= -->
-        <!-- Recent Account Transactions -->
+        <!-- {{ __('common.recent_account_transactions') }} -->
         <!-- ================================= -->
         <div class="section">
-            Recent Account Transactions
+            {{ __('common.recent_account_transactions') }}
         </div>
         <table class="summary">
             <thead>
                 <tr style="background:#f3f4f8;">
-                    <th width="18%">Voucher</th>
-                    <th width="15%">Type</th>
-                    <th width="22%">Date</th>
-                    <th width="20%">Account</th>
+                    <th width="18%">{{ __('common.voucher') }}</th>
+                    <th width="15%">{{ __('common.type') }}</th>
+                    <th width="22%">{{ __('common.date') }}</th>
+                    <th width="20%">{{ __('common.account') }}</th>
                     <th width="12%" class="text-right">
-                        Credit
+                        {{ __('common.credit') }}
                     </th>
                     <th width="13%" class="text-right">
-                        Debit
+                        {{ __('common.debit') }}
                     </th>
                 </tr>
             </thead>
@@ -341,28 +341,28 @@
                 @empty
                     <tr>
                         <td colspan="6" align="center">
-                            No Transaction Found
+                            {{ __('common.no_transaction_found') }}
                         </td>
                     </tr>
                 @endforelse
             </tbody>
         </table>
         <!-- ================================= -->
-        <!-- Report Highlights -->
+        <!-- {{ __('common.report_highlights') }} -->
         <!-- ================================= -->
         <div class="section">
-            Report Highlights
+            {{ __('common.report_highlights') }}
         </div>
         <table class="summary">
             <tr>
                 <td class="summary-title">
-                    Total Receipts
+                    {{ __('common.total_receipts') }}
                 </td>
                 <td class="text-right">
                     {{ $recentReceipts->count() }}
                 </td>
                 <td class="summary-title">
-                    Total Payments
+                    {{ __('common.total_payments') }}
                 </td>
                 <td class="text-right">
                     {{ $recentPayments->count() }}
@@ -370,13 +370,13 @@
             </tr>
             <tr>
                 <td class="summary-title">
-                    Total Receivable
+                    {{ __('common.total_receivable') }}
                 </td>
                 <td class="text-right">
                     {{ number_format($totalReceivable, 2) }}
                 </td>
                 <td class="summary-title">
-                    Total Payable
+                    {{ __('common.total_payable') }}
                 </td>
                 <td class="text-right">
                     {{ number_format($totalPayable, 2) }}
@@ -384,7 +384,7 @@
             </tr>
             <tr>
                 <td class="summary-title">
-                    Net Balance
+                    {{ __('common.net_balance') }}
                 </td>
                 <td colspan="3" class="text-right profit">
                     {{ number_format($currentBalance, 2) }}
@@ -392,15 +392,15 @@
             </tr>
         </table>
         <!-- ================================= -->
-        <!-- Business Summary -->
+        <!-- {{ __('common.business_summary') }} -->
         <!-- ================================= -->
         <div class="section">
-            Business Summary
+            {{ __('common.business_summary') }}
         </div>
         <table class="summary">
             <tr>
                 <td>
-                    ✔ Total Income
+                    ✔ {{ __('dashboard.total_income') }}
                 </td>
                 <td class="income text-right">
                     {{ number_format($totalIncome, 2) }}
@@ -408,7 +408,7 @@
             </tr>
             <tr>
                 <td>
-                    ✔ Total Expense
+                    ✔ {{ __('dashboard.total_expense') }}
                 </td>
                 <td class="expense text-right">
                     {{ number_format($totalExpense, 2) }}
@@ -416,7 +416,7 @@
             </tr>
             <tr>
                 <td>
-                    ✔ Gross Profit
+                    ✔ {{ __('common.gross_profit') }}
                 </td>
                 <td class="profit text-right">
                     {{ number_format($grossProfit, 2) }}
@@ -427,14 +427,13 @@
         <!-- Notes -->
         <!-- ================================= -->
         <div class="section">
-            Remarks
+            {{ __('common.remarks') }}
         </div>
         <table class="summary">
             <tr>
                 <td>
-                    This report is automatically generated from the ERP Accounting
-                    System and summarizes the latest financial information available
-                    at the time of printing.
+                    {{ __('common.report_auto_generated_erp') }}
+
                 </td>
             </tr>
         </table>
@@ -447,17 +446,17 @@
                 <td align="center" style="border:none;width:33%;">
                     ______________________
                     <br><br>
-                    Prepared By
+                    {{ __('common.prepared_by_label') }}
                 </td>
                 <td align="center" style="border:none;width:34%;">
                     ______________________
                     <br><br>
-                    Checked By
+                    {{ __('common.checked_by') }}
                 </td>
                 <td align="center" style="border:none;width:33%;">
                     ______________________
                     <br><br>
-                    Approved By
+                    {{ __('common.approved_by') }}
                 </td>
             </tr>
         </table>
@@ -468,14 +467,14 @@
         <table style="width:100%;border:none;font-size:10px;">
             <tr>
                 <td style="border:none;">
-                    ERP Financial Dashboard Report
+                    {{ __('common.erp_financial_dashboard_report') }}
                 </td>
                 <td align="center" style="border:none;">
-                    Generated :
+                    {{ __('common.generated_colon') }}
                     {{ now()->format('d M Y h:i A') }}
                 </td>
                 <td align="right" style="border:none;">
-                    Powered By AKHI PRINTS ERP
+                    {{ __('common.powered_by_akhi_prints') }}
                 </td>
             </tr>
         </table>

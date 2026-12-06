@@ -1,6 +1,6 @@
 @extends('BackEnd.Layouts.layout')
 
-@section('title', 'User Packages')
+@section('title', __('common.user_packages'))
 
 @section('content')
     <div class="p-5">
@@ -8,10 +8,10 @@
             <div class="d-flex justify-content-between align-items-center mb-4">
                 <div>
                     <h4 class="mb-1">
-                        User Packages
+                        {{ __('common.user_packages') }}
                     </h4>
                     <small class="text-muted">
-                        Manage company and user package subscriptions
+                        {{ __('common.manage_package_subscriptions') }}
                     </small>
                 </div>
                 <div class="d-flex justify-content-center align-items-center gap-2">
@@ -21,7 +21,7 @@
                         {{-- Company --}}
                         <div style="width: 220px;">
                             <select name="company_id" class="form-select select2 w-100">
-                                <option value="">All Companies</option>
+                                <option value="">{{ __('common.all_companies') }}</option>
 
                                 @foreach ($companies as $company)
                                     <option value="{{ $company->id }}"
@@ -36,14 +36,14 @@
                         {{-- Search --}}
                         <div style="width: 280px;">
                             <input type="search" name="search" value="{{ request('search') }}" class="form-control"
-                                placeholder="Search User / Package / Company...">
+                                placeholder="{{ __('common.search_user_package_company') }}">
                         </div>
 
 
                         {{-- Search Button --}}
                         <button type="submit" class="btn btn-primary">
                             <i class="fa fa-search me-1"></i>
-                            Search
+                            {{ __('common.search') }}
                         </button>
 
 
@@ -51,7 +51,7 @@
                         @if (request()->filled('search') || request()->filled('company_id'))
                             <a href="{{ route('admin.company-package.index') }}" class="btn btn-secondary">
                                 <i class="fa fa-refresh me-1"></i>
-                                Reset
+                                {{ __('common.reset') }}
                             </a>
                         @endif
 
@@ -59,14 +59,14 @@
                     <button type="button" class="btn btn-primary" data-bs-toggle="modal"
                         data-bs-target="#createPackageModal">
                         <i class="fa fa-plus-circle me-1"></i>
-                        Assign Package
+                        {{ __('common.assign_package') }}
                     </button>
                 </div>
             </div>
 
             @if ($errors->any())
                 <div class="alert alert-danger">
-                    <strong>Please fix the following:</strong>
+                    <strong>{{ __('common.please_fix_following') }}</strong>
                     <ul class="mb-0 mt-2">
                         @foreach ($errors->all() as $error)
                             <li>{{ $error }}</li>
@@ -82,13 +82,13 @@
                             <thead>
                                 <tr>
                                     <th width="60">#</th>
-                                    <th>Company</th>
-                                    <th>User</th>
-                                    <th>Package</th>
-                                    <th>Start Date</th>
-                                    <th>Expire Date</th>
-                                    <th>Status</th>
-                                    <th width="150">Action</th>
+                                    <th>{{ __('common.company') }}</th>
+                                    <th>{{ __('common.user') }}</th>
+                                    <th>{{ __('common.package') }}</th>
+                                    <th>{{ __('common.start_date') }}</th>
+                                    <th>{{ __('common.expire_date') }}</th>
+                                    <th>{{ __('common.status_label') }}</th>
+                                    <th width="150">{{ __('common.action') }}</th>
                                 </tr>
                             </thead>
 
@@ -105,7 +105,7 @@
 
                                         <td>
                                             <div class="fw-semibold">
-                                                {{ $companyPackage->company?->name ?? 'N/A' }}
+                                                {{ $companyPackage->company?->name ?? __('common.not_available') }}
                                             </div>
                                         </td>
 
@@ -118,35 +118,35 @@
                                                     {{ $companyPackage->user->email }}
                                                 </small>
                                             @else
-                                                <span class="text-muted">All Users</span>
+                                                <span class="text-muted">{{ __('common.all_users') }}</span>
                                             @endif
                                         </td>
 
                                         <td>
                                             <span class="fw-semibold">
-                                                {{ $companyPackage->package?->name ?? 'N/A' }}
+                                                {{ $companyPackage->package?->name ?? __('common.not_available') }}
                                             </span>
                                         </td>
 
                                         <td>
-                                            {{ $companyPackage->start_date?->format('d M Y') ?? 'N/A' }}
+                                            {{ $companyPackage->start_date?->format('d M Y') ?? __('common.not_available') }}
                                         </td>
 
                                         <td>
-                                            {{ $companyPackage->expire_date?->format('d M Y') ?? 'No Expiry' }}
+                                            {{ $companyPackage->expire_date?->format('d M Y') ?? __('common.no_expiry') }}
                                         </td>
 
                                         <td>
                                             @if ($companyPackage->display_status === 'Active')
-                                                <span class="badge bg-success">Active</span>
+                                                <span class="badge bg-success">{{ __('common.active') }}</span>
                                             @elseif ($companyPackage->display_status === 'Expired')
-                                                <span class="badge bg-danger">Expired</span>
+                                                <span class="badge bg-danger">{{ __('dashboard.expired') }}</span>
                                             @else
-                                                <span class="badge bg-secondary">Cancelled</span>
+                                                <span class="badge bg-secondary">{{ __('common.cancelled') }}</span>
                                             @endif
 
                                             <div class="small text-muted mt-1">
-                                                Latest Assignment
+                                                {{ __('common.latest_assignment') }}
                                             </div>
                                         </td>
 
@@ -162,7 +162,7 @@
                                                         <button type="button" class="dropdown-item" data-bs-toggle="modal"
                                                             data-bs-target="#editPackageModal{{ $companyPackage->id }}">
                                                             <i class="fa fa-pencil me-2"></i>
-                                                            Edit Latest
+                                                            {{ __('common.edit_latest') }}
                                                         </button>
                                                     </li>
 
@@ -170,13 +170,13 @@
                                                         <form
                                                             action="{{ route('admin.company-package.destroy', $companyPackage->id) }}"
                                                             method="POST"
-                                                            onsubmit="return confirm('Are you sure you want to delete this assignment?')">
+                                                            onsubmit="return confirm(@json(__('messages.are_you_sure_delete_assignment')))">
                                                             @csrf
                                                             @method('DELETE')
 
                                                             <button type="submit" class="dropdown-item text-danger">
                                                                 <i class="fa fa-trash me-2"></i>
-                                                                Delete Latest
+                                                                {{ __('common.delete_latest') }}
                                                             </button>
                                                         </form>
                                                     </li>
@@ -192,7 +192,7 @@
                                                                 data-bs-target="#{{ $historyId }}" aria-expanded="false"
                                                                 aria-controls="{{ $historyId }}">
                                                                 <i class="fa fa-history me-2"></i>
-                                                                Previous Assignments
+                                                                {{ __('common.previous_assignments') }}
                                                                 <span class="badge bg-primary ms-1">
                                                                     {{ $group['previous']->count() }}
                                                                 </span>
@@ -216,11 +216,11 @@
                                                                 class="d-flex justify-content-between align-items-center mb-3">
                                                                 <h6 class="mb-0">
                                                                     <i class="fa fa-history me-2 text-primary"></i>
-                                                                    Previous Package Assignments
+                                                                    {{ __('common.previous_package_assignments') }}
                                                                 </h6>
 
                                                                 <span class="badge bg-secondary">
-                                                                    {{ $group['previous']->count() }} Records
+                                                                    {{ __('common.records_count', ['count' => $group['previous']->count()]) }}
                                                                 </span>
                                                             </div>
 
@@ -229,13 +229,13 @@
                                                                     class="table table-sm table-bordered align-middle mb-0">
                                                                     <thead class="table-light">
                                                                         <tr>
-                                                                            <th>ID</th>
-                                                                            <th>Package</th>
-                                                                            <th>Start Date</th>
-                                                                            <th>Expire Date</th>
-                                                                            <th>Status</th>
-                                                                            <th>Created At</th>
-                                                                            <th class="text-center">Action</th>
+                                                                            <th>{{ __('common.id') }}</th>
+                                                                            <th>{{ __('common.package') }}</th>
+                                                                            <th>{{ __('common.start_date') }}</th>
+                                                                            <th>{{ __('common.expire_date') }}</th>
+                                                                            <th>{{ __('common.status_label') }}</th>
+                                                                            <th>{{ __('common.created_at') }}</th>
+                                                                            <th class="text-center">{{ __('common.action') }}</th>
                                                                         </tr>
                                                                     </thead>
 
@@ -245,29 +245,29 @@
                                                                                 <td>{{ $previous->id }}</td>
 
                                                                                 <td>
-                                                                                    {{ $previous->package?->name ?? 'N/A' }}
+                                                                                    {{ $previous->package?->name ?? __('common.not_available') }}
                                                                                 </td>
 
                                                                                 <td>
-                                                                                    {{ $previous->start_date?->format('d M Y') ?? 'N/A' }}
+                                                                                    {{ $previous->start_date?->format('d M Y') ?? __('common.not_available') }}
                                                                                 </td>
 
                                                                                 <td>
-                                                                                    {{ $previous->expire_date?->format('d M Y') ?? 'No Expiry' }}
+                                                                                    {{ $previous->expire_date?->format('d M Y') ?? __('common.no_expiry') }}
                                                                                 </td>
 
                                                                                 <td>
                                                                                     @if ($previous->display_status === 'Active')
                                                                                         <span
-                                                                                            class="badge bg-success">Active</span>
+                                                                                            class="badge bg-success">{{ __('common.active') }}</span>
                                                                                     @endif
                                                                                     @if ($previous->display_status === 'Expired')
                                                                                         <span
-                                                                                            class="badge bg-danger">Expired</span>
+                                                                                            class="badge bg-danger">{{ __('dashboard.expired') }}</span>
                                                                                     @endif
                                                                                     @if ($previous->display_status === 'Cancelled')
                                                                                         <span
-                                                                                            class="badge bg-secondary">Cancelled</span>
+                                                                                            class="badge bg-secondary">{{ __('common.cancelled') }}</span>
                                                                                     @endif
                                                                                 </td>
 
@@ -292,7 +292,7 @@
                                                                                                     data-bs-target="#editPackageModal{{ $previous->id }}">
                                                                                                     <i
                                                                                                         class="fa fa-pencil me-2"></i>
-                                                                                                    Edit
+                                                                                                    {{ __('common.edit') }}
                                                                                                 </button>
                                                                                             </li>
 
@@ -300,7 +300,7 @@
                                                                                                 <form
                                                                                                     action="{{ route('admin.company-package.destroy', $previous->id) }}"
                                                                                                     method="POST"
-                                                                                                    onsubmit="return confirm('Delete this previous assignment?')">
+                                                                                                    onsubmit="return confirm(@json(__('messages.delete_previous_assignment')))">
                                                                                                     @csrf
                                                                                                     @method('DELETE')
 
@@ -308,7 +308,7 @@
                                                                                                         class="dropdown-item text-danger">
                                                                                                         <i
                                                                                                             class="fa fa-trash me-2"></i>
-                                                                                                        Delete
+                                                                                                        {{ __('common.delete') }}
                                                                                                     </button>
                                                                                                 </form>
                                                                                             </li>
@@ -333,7 +333,7 @@
                                         <td colspan="8" class="text-center py-5">
                                             <div class="text-muted">
                                                 <i class="fa-solid fa-boxes-stacked" style="font-size: 40px;"></i>
-                                                <div class="mt-2">No packages assigned yet.</div>
+                                                <div class="mt-2">{{ __('common.no_packages_assigned_yet') }}</div>
                                             </div>
                                         </td>
                                     </tr>
@@ -362,7 +362,7 @@
                         <div class="modal-header">
                             <h5 class="modal-title">
                                 <i class="fa fa-pencil me-2"></i>
-                                Update Package Assignment
+                                {{ __('common.update_package_assignment') }}
                             </h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                         </div>
@@ -376,28 +376,28 @@
                                 <div class="bg-light rounded p-3 mb-3">
                                     <div class="row g-3">
                                         <div class="col-md-6">
-                                            <small class="text-muted">Company</small>
+                                            <small class="text-muted">{{ __('common.company') }}</small>
                                             <div class="fw-semibold">
-                                                {{ $companyPackage->company?->name ?? 'N/A' }}
+                                                {{ $companyPackage->company?->name ?? __('common.not_available') }}
                                             </div>
                                         </div>
 
                                         <div class="col-md-6">
-                                            <small class="text-muted">User</small>
+                                            <small class="text-muted">{{ __('common.user') }}</small>
                                             <div class="fw-semibold">
-                                                {{ $companyPackage->user?->name ?? 'All Users' }}
+                                                {{ $companyPackage->user?->name ?? __('common.all_users') }}
                                             </div>
                                         </div>
 
                                         <div class="col-md-6">
-                                            <small class="text-muted">Package</small>
+                                            <small class="text-muted">{{ __('common.package') }}</small>
                                             <div class="fw-semibold">
-                                                {{ $companyPackage->package?->name ?? 'N/A' }}
+                                                {{ $companyPackage->package?->name ?? __('common.not_available') }}
                                             </div>
                                         </div>
 
                                         <div class="col-md-6">
-                                            <small class="text-muted">Assignment ID</small>
+                                            <small class="text-muted">{{ __('common.assignment_id') }}</small>
                                             <div class="fw-semibold">
                                                 #{{ $companyPackage->id }}
                                             </div>
@@ -406,39 +406,39 @@
                                 </div>
 
                                 <div class="mb-3">
-                                    <label class="form-label">Start Date</label>
+                                    <label class="form-label">{{ __('common.start_date') }}</label>
                                     <input type="text" class="form-control"
                                         value="{{ $companyPackage->start_date?->format('d M Y') }}" readonly>
                                 </div>
 
                                 <div class="mb-3">
-                                    <label class="form-label">Expire Date</label>
+                                    <label class="form-label">{{ __('common.expire_date') }}</label>
                                     <input type="date" name="expire_date" class="form-control"
                                         value="{{ $companyPackage->expire_date?->format('Y-m-d') }}">
                                 </div>
 
                                 <div class="mb-3">
-                                    <label class="form-label">Status</label>
+                                    <label class="form-label">{{ __('common.status_label') }}</label>
                                     <select name="status" class="form-select select2" required>
                                         <option value="Active" @selected($companyPackage->status === 'Active')>
-                                            Active
+                                            {{ __('common.active') }}
                                         </option>
                                         <option value="Expired" @selected($companyPackage->status === 'Expired')>
-                                            Expired
+                                            {{ __('dashboard.expired') }}
                                         </option>
                                         <option value="Cancelled" @selected($companyPackage->status === 'Cancelled')>
-                                            Cancelled
+                                            {{ __('common.cancelled') }}
                                         </option>
                                     </select>
                                 </div>
                             </div>
                             <div class="modal-footer">
                                 <button type="button" class="btn btn-light" data-bs-dismiss="modal">
-                                    Close
+                                    {{ __('common.close') }}
                                 </button>
                                 <button type="submit" class="btn btn-primary">
                                     <i class="fa fa-save me-1"></i>
-                                    Update Package
+                                    {{ __('common.update_package') }}
                                 </button>
                             </div>
                         </form>
@@ -457,7 +457,7 @@
                 <div class="modal-header">
                     <h5 class="modal-title">
                         <i class="fa-solid fa-boxes-stacked me-1"></i>
-                        Assign Package
+                        {{ __('common.assign_package') }}
                     </h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
@@ -467,11 +467,11 @@
                         <div class="row g-3">
                             <div class="col-md-6">
                                 <label class="form-label">
-                                    Company
+                                    {{ __('common.company') }}
                                     <span class="text-danger">*</span>
                                 </label>
                                 <select name="company_id" id="company_id" class="form-select select2" required>
-                                    <option value="">Select Company</option>
+                                    <option value="">{{ __('common.select_company') }}</option>
                                     @foreach ($companies as $company)
                                         <option value="{{ $company->id }}"
                                             {{ old('company_id') == $company->id ? 'selected' : '' }}>
@@ -482,10 +482,10 @@
                             </div>
                             <div class="col-md-6">
                                 <label class="form-label">
-                                    User
+                                    {{ __('common.user') }}
                                 </label>
                                 <select name="user_id" id="user_id" class="form-select select2">
-                                    <option value="">All Users</option>
+                                    <option value="">{{ __('common.all_users') }}</option>
                                     @foreach ($users as $user)
                                         <option value="{{ $user->id }}" data-company="{{ $user->company_id }}"
                                             {{ old('user_id') == $user->id ? 'selected' : '' }}>
@@ -497,16 +497,16 @@
                                     @endforeach
                                 </select>
                                 <small class="text-muted">
-                                    Leave empty if the package is for the company.
+                                    {{ __('common.leave_empty_company_package') }}
                                 </small>
                             </div>
                             <div class="col-md-6">
                                 <label class="form-label">
-                                    Package
+                                    {{ __('common.package') }}
                                     <span class="text-danger">*</span>
                                 </label>
                                 <select name="package_id" class="form-select select2" required>
-                                    <option value="">Select Package</option>
+                                    <option value="">{{ __('common.select_package') }}</option>
                                     @foreach ($packages as $package)
                                         <option value="{{ $package->id }}"
                                             {{ old('package_id') == $package->id ? 'selected' : '' }}>
@@ -518,7 +518,7 @@
                             {{-- START DATE --}}
                             <div class="col-md-6">
                                 <label class="form-label">
-                                    Start Date
+                                    {{ __('common.start_date') }}
                                     <span class="text-danger">*</span>
                                 </label>
                                 <input type="date" name="start_date" class="form-control"
@@ -526,23 +526,23 @@
                             </div>
                             {{-- EXPIRE DATE --}}
                             <div class="col-md-6">
-                                <label class="form-label">Expire Date</label>
+                                <label class="form-label">{{ __('common.expire_date') }}</label>
                                 <input type="date" name="expire_date" class="form-control"
                                     value="{{ old('expire_date') }}">
                                 <small class="text-muted">
-                                    Leave empty for no expiry.
+                                    {{ __('common.leave_empty_no_expiry') }}
                                 </small>
                             </div>
                             {{-- STATUS --}}
                             <div class="col-md-6">
                                 <label class="form-label">
-                                    Status
+                                    {{ __('common.status_label') }}
                                     <span class="text-danger">*</span>
                                 </label>
                                 <select name="status" class="form-select select2" required>
-                                    <option value="Active">Active</option>
-                                    <option value="Expired">Expired</option>
-                                    <option value="Cancelled">Cancelled</option>
+                                    <option value="Active">{{ __('common.active') }}</option>
+                                    <option value="Expired">{{ __('dashboard.expired') }}</option>
+                                    <option value="Cancelled">{{ __('common.cancelled') }}</option>
                                 </select>
                             </div>
                         </div>
@@ -550,11 +550,11 @@
                     <div class="modal-footer">
                         <button type="button" class="btn btn-light" data-bs-dismiss="modal">
                             <i class="fa fa-times me-1"></i>
-                            Close
+                            {{ __('common.close') }}
                         </button>
                         <button type="submit" class="btn btn-primary">
                             <i class="fa fa-save me-1"></i>
-                            Assign Package
+                            {{ __('common.assign_package') }}
                         </button>
                     </div>
                 </form>
@@ -588,7 +588,7 @@
             document.querySelectorAll('.delete-form').forEach(function(form) {
                 form.addEventListener('submit', function(e) {
                     if (!confirm(
-                            'Are you sure you want to delete this package assignment?'
+                            @json(__('common.delete_package_assignment_confirm'))
                         )) {
                         e.preventDefault();
                     }

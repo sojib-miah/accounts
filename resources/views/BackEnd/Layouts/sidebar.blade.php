@@ -162,14 +162,14 @@
                     {{-- @can('supplier-company-list')
                         <li class="menu-item {{ request()->routeIs('supplier-company.index') ? 'active' : '' }}">
                             <a href="{{ route('supplier-company.index') }}" class="menu-link">
-                                Supplier Company
+                                {{ __('common.supplier_company') }}
                             </a>
                         </li>
                     @endcan
                     @can('supplier-list')
                         <li class="menu-item {{ request()->routeIs('supplier.index') ? 'active' : '' }}">
                             <a href="{{ route('supplier.index') }}" class="menu-link">
-                                Supplier List
+                                {{ __('common.supplier_list') }}
                             </a>
                         </li>
                     @endcan --}}
@@ -255,28 +255,28 @@
                     {{-- @can('receiver-company-list')
                         <li class="menu-item {{ request()->routeIs('customer-company.index') ? 'active' : '' }}">
                             <a href="{{ route('customer-company.index') }}" class="menu-link">
-                                Customer Company
+                                {{ __('common.customer_company') }}
                             </a>
                         </li>
                     @endcan
                     @can('receiver-list-list')
                         <li class="menu-item {{ request()->routeIs('receiver.index') ? 'active' : '' }}">
                             <a href="{{ route('receiver.index') }}" class="menu-link">
-                                Customer List
+                                {{ __('common.customer_list') }}
                             </a>
                         </li>
                     @endcan --}}
                     {{-- @can('income-category-list-list')
                         <li class="menu-item {{ request()->routeIs('income.category.index') ? 'active' : '' }}">
                             <a href="{{ route('income.category.index') }}" class="menu-link">
-                                Category List
+                                {{ __('common.category_list') }}
                             </a>
                         </li>
                     @endcan
                     @can('income-list-list')
                         <li class="menu-item {{ request()->routeIs('income.index') ? 'active' : '' }}">
                             <a href="{{ route('income.index') }}" class="menu-link">
-                                Item List
+                                {{ __('common.item_list') }}
                             </a>
                         </li>
                     @endcan --}}
@@ -339,14 +339,14 @@
                     {{-- @can('payee-company-list')
                         <li class="menu-item {{ request()->routeIs('customer-expense.index') ? 'active' : '' }}">
                             <a href="{{ route('customer-expense.index') }}" class="menu-link">
-                                Customer Company
+                                {{ __('common.customer_company') }}
                             </a>
                         </li>
                     @endcan
                     @can('payee-list-list')
                         <li class="menu-item {{ request()->routeIs('party.index') ? 'active' : '' }}">
                             <a href="{{ route('party.index') }}" class="menu-link">
-                                Customer List
+                                {{ __('common.customer_list') }}
                             </a>
                         </li>
                     @endcan --}}

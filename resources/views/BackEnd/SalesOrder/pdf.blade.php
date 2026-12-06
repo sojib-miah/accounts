@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ app()->getLocale() }}">
 
     <head>
         <meta charset="UTF-8">
 
-        <title>Sales Invoice - {{ $receipt->inv_no ?? $receipt->so_no }}</title>
+        <title>{{ __('common.sales_invoice_title', ['number' => $receipt->inv_no ?? $receipt->so_no]) }}</title>
 
         <style>
             @page {
@@ -475,15 +475,15 @@
                     @endif
                 </div>
                 <div class="invoice-heading">
-                    <h1>INVOICE</h1>
+                    <h1>{{ __('common.invoice_label') }}</h1>
                     <div class="invoice-number">{{ $orderNumber }}</div>
-                    <div class="muted">Date: {{ $receiptDate }}</div>
+                    <div class="muted">{{ __('common.date_colon') }} {{ $receiptDate }}</div>
                     <div>
                         <span
                             class="status
                     {{ strtolower($status) === 'draft' ? 'status-draft' : '' }}
                     {{ strtolower($status) === 'cancelled' ? 'status-cancelled' : '' }}">
-                            {{ $status }}
+                            {{ __('common.' . strtolower($status)) }}
                         </span>
                     </div>
                 </div>
@@ -494,43 +494,43 @@
             <table class="details-table">
                 <tr>
                     <td>
-                        <div class="detail-heading">Bill To</div>
+                        <div class="detail-heading">{{ __('common.bill_to') }}</div>
 
                         <div class="customer-name">{{ $customerName }}</div>
 
                         @if ($party && $party->address)
-                            <div>Address: {{ $party->address }}</div>
+                            <div>{{ __('common.address_colon') }} {{ $party->address }}</div>
                         @endif
 
                         @if ($party && ($party->phone ?? ($party->phone_one ?? null)))
-                            <div>Phone: {{ $party->phone ?? $party->phone_one }}</div>
+                            <div>{{ __('common.phone_colon') }} {{ $party->phone ?? $party->phone_one }}</div>
                         @endif
 
                         @if ($party && $party->email)
-                            <div>Email: {{ $party->email }}</div>
+                            <div>{{ __('common.email_colon') }} {{ $party->email }}</div>
                         @endif
                     </td>
 
                     <td>
-                        <div class="detail-heading">Invoice Details</div>
+                        <div class="detail-heading">{{ __('common.invoice_details') }}</div>
 
                         <div>
-                            <span class="muted">Invoice No:</span>
+                            <span class="muted">{{ __('common.invoice_no_colon') }}</span>
                             <strong>{{ $orderNumber }}</strong>
                         </div>
 
                         <div>
-                            <span class="muted">Sales Order:</span>
+                            <span class="muted">{{ __('common.sales_order_label') }}</span>
                             <strong>{{ $receipt->so_no ?? $orderNumber }}</strong>
                         </div>
 
                         <div>
-                            <span class="muted">Invoice Date:</span>
+                            <span class="muted">{{ __('common.invoice_date_colon') }}</span>
                             <strong>{{ $receiptDate }}</strong>
                         </div>
 
                         <div>
-                            <span class="muted">Prepared By:</span>
+                            <span class="muted">{{ __('common.prepared_by') }}</span>
                             <strong>{{ $receipt->creator->name ?? '—' }}</strong>
                         </div>
                     </td>
@@ -540,26 +540,26 @@
             <table class="meta-table">
                 <tr>
                     <td>
-                        <span class="muted">Branch</span><br>
+                        <span class="muted">{{ __('common.branch') }}</span><br>
                         <strong>{{ $branch->name ?? '—' }}</strong>
                     </td>
                     <td>
-                        <span class="muted">Payment Status</span><br>
-                        <strong>{{ $receipt->payment_status ?? ($dueAmount <= 0 ? 'Paid' : 'Due') }}</strong>
+                        <span class="muted">{{ __('common.payment_status') }}</span><br>
+                        <strong>{{ __('common.' . strtolower($receipt->payment_status ?? ($dueAmount <= 0 ? 'Paid' : 'Due'))) }}</strong>
                     </td>
                 </tr>
             </table>
 
-            <h3 class="section-title" style="margin-top:22px;">Invoice Items</h3>
+            <h3 class="section-title" style="margin-top:22px;">{{ __('common.invoice_items') }}</h3>
 
             <table class="items-table">
                 <thead>
                     <tr>
                         <th style="width:5%;">#</th>
-                        <th style="width:43%;">Product / Description</th>
-                        <th class="number" style="width:12%;">Qty</th>
-                        <th class="number" style="width:19%;">Unit Price</th>
-                        <th class="number" style="width:21%;">Amount</th>
+                        <th style="width:43%;">{{ __('common.product_or_description') }}</th>
+                        <th class="number" style="width:12%;">{{ __('common.qty') }}</th>
+                        <th class="number" style="width:19%;">{{ __('common.unit_price') }}</th>
+                        <th class="number" style="width:21%;">{{ __('common.amount') }}</th>
                     </tr>
                 </thead>
 
@@ -588,7 +588,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="text-center">No items found.</td>
+                            <td colspan="5" class="text-center">{{ __('common.no_items_found') }}</td>
                         </tr>
                     @endforelse
                 </tbody>
@@ -600,13 +600,13 @@
                 <div class="totals">
                     <table class="summary-table">
                         <tr>
-                            <td>Subtotal</td>
+                            <td>{{ __('common.subtotal') }}</td>
                             <td class="number">{{ $money($subtotal) }}</td>
                         </tr>
 
                         @if ($discount > 0)
                             <tr>
-                                <td>Discount</td>
+                                <td>{{ __('common.discount') }}</td>
                                 <td class="number">- {{ $money($discount) }}</td>
                             </tr>
                         @endif
@@ -619,17 +619,17 @@
                         @endif
 
                         <tr class="grand-total">
-                            <td>Grand Total</td>
+                            <td>{{ __('common.grand_total') }}</td>
                             <td class="number">{{ $money($grandTotal) }}</td>
                         </tr>
 
                         <tr class="paid">
-                            <td>Paid Amount</td>
+                            <td>{{ __('common.paid_amount') }}</td>
                             <td class="number">{{ $money($paidAmount) }}</td>
                         </tr>
 
                         <tr class="due">
-                            <td>Due Amount</td>
+                            <td>{{ __('common.due_amount') }}</td>
                             <td class="number">{{ $money($dueAmount) }}</td>
                         </tr>
                     </table>
@@ -638,16 +638,16 @@
 
             @if ($payments->isNotEmpty())
                 <div class="payments-section">
-                    <h3 class="section-title">Payment History</h3>
+                    <h3 class="section-title">{{ __('common.payment_history') }}</h3>
 
                     <table class="payments-table">
                         <thead>
                             <tr>
-                                <th>Date</th>
-                                <th>Method</th>
-                                <th>Account</th>
-                                <th>Received By</th>
-                                <th class="text-right">Amount</th>
+                                <th>{{ __('common.date') }}</th>
+                                <th>{{ __('common.method') }}</th>
+                                <th>{{ __('common.account') }}</th>
+                                <th>{{ __('common.received_by') }}</th>
+                                <th class="text-right">{{ __('common.amount') }}</th>
                             </tr>
                         </thead>
 
@@ -676,25 +676,25 @@
 
             @if ($receipt->remarks)
                 <div class="remarks">
-                    <strong>Remarks / Notes</strong><br>
+                    <strong>{{ __('common.remarks_notes') }}</strong><br>
                     {{ $receipt->remarks }}
                 </div>
             @endif
 
             <div class="footer clearfix">
                 <div class="footer-left">
-                    <strong>Terms &amp; Conditions</strong>
-                    <p>Please verify the invoice details and contact us if you have any questions.</p>
-                    <p>Thank you for your business.</p>
+                    <strong>{{ __('common.terms_conditions') }}</strong>
+                    <p>{{ __('common.please_verify_invoice_details') }}</p>
+                    <p>{{ __('common.thank_you_business') }}</p>
                 </div>
 
                 <div class="signature">
-                    Authorized Signature
+                    {{ __('common.authorized_signature') }}
                 </div>
             </div>
 
             <div class="thank-you">
-                Thank you for choosing {{ $companyName }}!
+                {{ __('common.thank_you_for_choosing', ['company' => $companyName]) }}
             </div>
 
         </div>

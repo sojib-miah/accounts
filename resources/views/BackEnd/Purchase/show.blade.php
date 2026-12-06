@@ -1,16 +1,16 @@
 @extends('BackEnd.Layouts.layout')
 
-@section('title', 'Purchase Details')
+@section('title', __('common.purchase_details'))
 
 @section('content')
     <div class="p-5">
         <div class="card shadow mt-3">
             <div class="card-header d-flex justify-content-between">
-                <h4>Purchase Details</h4>
+                <h4>{{ __('common.purchase_details') }}</h4>
                 <div>
                     <a href="{{ route('purchase.index') }}" class="btn btn-secondary">
                         <i class="fa-solid fa-arrow-left me-2"></i>
-                        Back
+                        {{ __('common.back') }}
                     </a>
                 </div>
             </div>
@@ -25,24 +25,24 @@
                     <div class="col-md-6 text-end">
                         <table class="table table-borderless">
                             <tr>
-                                <th width="150">Receipt No</th>
+                                <th width="150">{{ __('common.receipt_no') }}</th>
                                 <td>{{ $purchase->receipt_no ?? '' }}</td>
                             </tr>
                             <tr>
-                                <th>Purchase Date</th>
+                                <th>{{ __('common.purchase_date') }}</th>
                                 <td>{{ date('d-m-Y', strtotime($purchase->receipt_date)) }}</td>
                             </tr>
                             <tr>
-                                <th>Supplier Company</th>
+                                <th>{{ __('common.supplier_company') }}</th>
                                 <td>{{ $purchase->customerCompany->name ?? '' }}</td>
                             </tr>
                             <tr>
-                                <th>Supplier Name</th>
+                                <th>{{ __('party.supplier_name') }}</th>
                                 <td>{{ $purchase->supplier->name ?? '' }}</td>
                             </tr>
                             <tr>
-                                <th>Payment Status</th>
-                                <td>{{ $purchase->payment_status ?? '' }}</td>
+                                <th>{{ __('common.payment_status') }}</th>
+                                <td>{{ $purchase->payment_status ? __('common.' . strtolower($purchase->payment_status)) : '' }}</td>
                             </tr>
                         </table>
                     </div>
@@ -51,15 +51,15 @@
                     <table class="table table-bordered">
                         <thead>
                             <tr>
-                                <th width="60">SN</th>
-                                <th>Product Name</th>
-                                <th>Description</th>
-                                <th>Part No</th>
-                                <th width='250'>Serial No</th>
-                                <th>Unit</th>
-                                <th class="text-end">Qty</th>
-                                <th class="text-end">Rate</th>
-                                <th class="text-end">Amount</th>
+                                <th width="60">{{ __('common.sn') }}</th>
+                                <th>{{ __('common.product_name') }}</th>
+                                <th>{{ __('common.description') }}</th>
+                                <th>{{ __('common.part_no') }}</th>
+                                <th width='250'>{{ __('common.serial_no') }}</th>
+                                <th>{{ __('common.unit') }}</th>
+                                <th class="text-end">{{ __('common.qty') }}</th>
+                                <th class="text-end">{{ __('common.rate') }}</th>
+                                <th class="text-end">{{ __('common.amount') }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -94,31 +94,31 @@
                         <div class="border">
                             <table class="table table-bordered">
                                 <tr>
-                                    <th>Total Qty</th>
+                                    <th>{{ __('common.total_qty') }}</th>
                                     <td class="text-end">{{ $purchase->total_qty }}</td>
                                 </tr>
                                 <tr>
-                                    <th>Sub Total</th>
+                                    <th>{{ __('common.sub_total') }}</th>
                                     <td class="text-end">{{ number_format($purchase->sub_total, 2) }}</td>
                                 </tr>
                                 <tr>
-                                    <th>Discount</th>
+                                    <th>{{ __('common.discount') }}</th>
                                     <td class="text-end">{{ number_format($purchase->discount, 2) }}</td>
                                 </tr>
                                 <tr>
-                                    <th>VAT</th>
+                                    <th>{{ __('common.vat') }}</th>
                                     <td class="text-end">{{ number_format($purchase->vat, 2) }}</td>
                                 </tr>
                                 <tr>
-                                    <th>Grand Total</th>
+                                    <th>{{ __('common.grand_total') }}</th>
                                     <td class="text-end fw-bold">{{ number_format($purchase->total_amount, 2) }}</td>
                                 </tr>
                                 <tr>
-                                    <th>Paid</th>
+                                    <th>{{ __('common.paid') }}</th>
                                     <td class="text-end">{{ number_format($purchase->paid_amount, 2) }}</td>
                                 </tr>
                                 <tr>
-                                    <th>Due</th>
+                                    <th>{{ __('common.due') }}</th>
                                     <td class="text-end text-danger">{{ number_format($purchase->due_amount, 2) }}</td>
                                 </tr>
                             </table>
@@ -127,7 +127,7 @@
                 </div>
                 @if ($purchase->remarks)
                     <div class="mt-3">
-                        <strong>Remarks</strong>
+                        <strong>{{ __('common.remarks') }}</strong>
                         <hr>
                         {{ $purchase->remarks }}
                     </div>
