@@ -22,7 +22,7 @@ class CompanyPackageController extends Controller
             ->with(['company', 'user', 'package']);
 
         // Access control
-        if (!$user->hasRole('Super-Admin')) {
+        if (! $user->hasRole('Super-Admin')) {
             $query->where('company_id', $user->company_id);
         }
 
@@ -84,7 +84,7 @@ class CompanyPackageController extends Controller
         });
 
         // Apply the same access restriction to the records query
-        if (!$user->hasRole('Super-Admin')) {
+        if (! $user->hasRole('Super-Admin')) {
             $recordsQuery->where('company_id', $user->company_id);
         }
 
@@ -123,7 +123,7 @@ class CompanyPackageController extends Controller
         // Dropdown data
         $companiesQuery = Company::query();
 
-        if (!$user->hasRole('Super-Admin')) {
+        if (! $user->hasRole('Super-Admin')) {
             $companiesQuery->where('id', $user->company_id);
         }
 
@@ -131,7 +131,7 @@ class CompanyPackageController extends Controller
 
         $usersQuery = User::query();
 
-        if (!$user->hasRole('Super-Admin')) {
+        if (! $user->hasRole('Super-Admin')) {
             $usersQuery->where('company_id', $user->company_id);
         }
 
@@ -153,26 +153,26 @@ class CompanyPackageController extends Controller
     {
         $user = Auth::user();
         $rules = [
-            'company_id' => ['required', 'exists:companies,id',],
-            'user_id' => ['nullable', 'exists:users,id',],
-            'package_id' => ['required', 'exists:packages,id',],
-            'start_date' => ['required', 'date',],
-            'expire_date' => ['nullable', 'date', 'after_or_equal:start_date',],
-            'status' => ['required', Rule::in(['Active', 'Expired', 'Cancelled',]),],
+            'company_id' => ['required', 'exists:companies,id'],
+            'user_id' => ['nullable', 'exists:users,id'],
+            'package_id' => ['required', 'exists:packages,id'],
+            'start_date' => ['required', 'date'],
+            'expire_date' => ['nullable', 'date', 'after_or_equal:start_date'],
+            'status' => ['required', Rule::in(['Active', 'Expired', 'Cancelled'])],
         ];
 
-        if (!$user->hasRole('Super-Admin')) {
+        if (! $user->hasRole('Super-Admin')) {
             $rules['company_id'][] = Rule::in([
-                $user->company_id
+                $user->company_id,
             ]);
         }
 
         $validated = $request->validate($rules);
 
-        if (!empty($validated['user_id'])) {
+        if (! empty($validated['user_id'])) {
             $validUser = User::where('id', $validated['user_id'])->where('company_id', $validated['company_id'])->exists();
-            if (!$validUser) {
-                return back()->withInput()->with('error', 'Selected user does not belong to the selected company.');
+            if (! $validUser) {
+                return back()->withInput()->with('error', __('messages.selected_user_does_not_belong_to_the_selected_company'));
             }
         }
 
@@ -185,19 +185,19 @@ class CompanyPackageController extends Controller
             'status' => $validated['status'],
         ]);
 
-        return back()->with('success', 'Package assigned successfully.');
+        return back()->with('success', __('messages.package_assigned_successfully'));
     }
 
     public function update(Request $request, CompanyPackage $companyPackage)
     {
         $user = Auth::user();
 
-        if (!$user->hasRole('Super-Admin') && $companyPackage->company_id != $user->company_id) {
+        if (! $user->hasRole('Super-Admin') && $companyPackage->company_id != $user->company_id) {
             abort(403);
         }
 
         $validated = $request->validate([
-            'expire_date' => ['nullable', 'date', 'after_or_equal:' . $companyPackage->start_date->format('Y-m-d'),],
+            'expire_date' => ['nullable', 'date', 'after_or_equal:'.$companyPackage->start_date->format('Y-m-d')],
             'status' => [
                 'required',
                 Rule::in([
@@ -214,19 +214,19 @@ class CompanyPackageController extends Controller
             'status' => $validated['status'],
         ]);
 
-        return back()->with('success', 'Package updated successfully.');
+        return back()->with('success', __('messages.package_updated_successfully'));
     }
 
     public function destroy(CompanyPackage $companyPackage)
     {
         $user = Auth::user();
 
-        if (!$user->hasRole('Super-Admin') && $companyPackage->company_id != $user->company_id) {
+        if (! $user->hasRole('Super-Admin') && $companyPackage->company_id != $user->company_id) {
             abort(403);
         }
 
         $companyPackage->delete();
 
-        return back()->with('success', 'Package deleted successfully.');
+        return back()->with('success', __('messages.package_deleted_successfully'));
     }
 }

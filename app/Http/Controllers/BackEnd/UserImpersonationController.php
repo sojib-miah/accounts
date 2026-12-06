@@ -41,7 +41,7 @@ class UserImpersonationController extends Controller
             ->where('name', $validated['name'])
             ->first();
 
-        if (!$targetUser) {
+        if (! $targetUser) {
             throw ValidationException::withMessages([
                 'name' => 'User ID and Username do not match.',
             ]);
@@ -85,7 +85,7 @@ class UserImpersonationController extends Controller
             'time' => now()->toDateTimeString(),
         ]);
 
-        return redirect()->route('dashboard.index')->with('success', 'Successfully logged in as ' . $targetUser->name);
+        return redirect()->route('dashboard.index')->with('success', __('messages.successfully_logged_in_as').$targetUser->name);
     }
 
     /**
@@ -95,14 +95,14 @@ class UserImpersonationController extends Controller
     {
         $adminId = $request->session()->get('impersonator_id');
 
-        if (!$adminId) {
+        if (! $adminId) {
             abort(403, 'No active impersonation session.');
         }
 
         // Find original admin
         $admin = User::find($adminId);
 
-        if (!$admin || !$admin->hasRole('Super-Admin')) {
+        if (! $admin || ! $admin->hasRole('Super-Admin')) {
             abort(403, 'Original Super Admin account is unavailable.');
         }
 
@@ -127,6 +127,6 @@ class UserImpersonationController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->route('dashboard.index')->with('success', 'Returned to your Super Admin account.');
+        return redirect()->route('dashboard.index')->with('success', __('messages.returned_to_your_super_admin_account'));
     }
 }

@@ -82,7 +82,7 @@
     function renderSerialList() {
         let html = '';
         if (serialArray.length === 0) {
-            $('#serialStatus').removeClass('text-success text-danger').addClass('text-warning').text('No Serial');
+            $('#serialStatus').removeClass('text-success text-danger').addClass('text-warning').text('{{ __('common.no_serial') }}');
             return;
         } else {
             $.each(serialArray,
@@ -109,20 +109,21 @@
         $('#serialCount').text(serialArray.length);
         $('#requiredQty').text(serialArray.length);
         if (!currentRow) {
-            $('#serialStatus').removeClass('text-success text-danger text-warning').text('Waiting...');
+            $('#serialStatus').removeClass('text-success text-danger text-warning').text(@json(__('common.waiting')));
             return;
         }
         let qty = parseFloat(currentRow.find('.qty').val()) || 0;
         if (serialArray.length === 0) {
-            $('#serialStatus').removeClass('text-success text-danger').addClass('text-warning').text('No Serial');
+            $('#serialStatus').removeClass('text-success text-danger').addClass('text-warning').text('{{ __('common.no_serial') }}');
             return;
         }
         if (serialArray.length == qty) {
-            $('#serialStatus').removeClass('text-warning text-danger').addClass('text-success').text('Serial Complete');
+            $('#serialStatus').removeClass('text-warning text-danger').addClass('text-success').text('{{ __('common.serial_complete') }}');
             return;
         }
-        $('#serialStatus').removeClass('text-warning text-success').addClass('text-danger').text('Serial ' + serialArray
-            .length + ' / Qty ' + qty);
+        $('#serialStatus').removeClass('text-warning text-success').addClass('text-danger').text(
+            @json(__('common.serial_number')) + ' ' + serialArray.length + ' / ' + @json(__('common.qty')) + ' ' + qty
+        );
     }
     $(document).on('click', '.serialBtn', function() {
         currentRow = $(this).closest('tr');
@@ -158,8 +159,8 @@
         if (serial === '') {
             Swal.fire({
                 icon: 'warning',
-                title: 'Serial Required',
-                text: 'Please enter a serial number.'
+                title: @json(__('messages.serial_required')),
+                text: @json(__('messages.please_enter_serial'))
             });
             $('#serialInput').val('').focus();
             return;
@@ -174,8 +175,8 @@
         if (currentDuplicate) {
             Swal.fire({
                 icon: 'error',
-                title: 'Duplicate Serial',
-                text: 'This serial number is already added.'
+                title: @json(__('messages.duplicate_serial')),
+                text: @json(__('messages.serial_number_already_added'))
             });
             $('#serialInput').val('').focus();
             return;
@@ -184,8 +185,8 @@
         if (otherRowsSerials.includes(normalizedSerial)) {
             Swal.fire({
                 icon: 'error',
-                title: 'Duplicate Serial Number',
-                text: 'This serial number is already used for another product.'
+                title: @json(__('messages.duplicate_serial_number')),
+                text: @json(__('messages.this_serial_number_used_for_another_product'))
             });
             $('#serialInput').val('').focus();
             return;
@@ -202,9 +203,9 @@
                 if (response.exists) {
                     Swal.fire({
                         icon: 'error',
-                        title: 'Serial Already Exists',
+                        title: @json(__('messages.serial_already_exists')),
                         text: response.message ||
-                            'This serial number already exists in the system.'
+                            @json(__('messages.serial_number_already_exists'))
                     });
                     $('#serialInput').val('').focus();
                     return;
@@ -214,13 +215,13 @@
                 $('#serialInput').val('').focus();
             },
             error: function(xhr) {
-                let message = 'Unable to check serial number. Please try again.';
+                let message = @json(__('messages.unable_to_check_serial_number_please_try_again'));
                 if (xhr.responseJSON && xhr.responseJSON.message) {
                     message = xhr.responseJSON.message;
                 }
                 Swal.fire({
                     icon: 'error',
-                    title: 'Serial Check Failed',
+                    title: @json(__('messages.serial_check_failed')),
                     text: message
                 });
             },
@@ -241,12 +242,12 @@
             return;
         }
         Swal.fire({
-            title: 'Remove Serial?',
-            text: 'Are you sure you want to remove this serial number?',
+            title: @json(__('messages.remove_serial')),
+            text: @json(__('messages.are_you_sure_remove_serial_number')),
             icon: 'warning',
             showCancelButton: true,
-            confirmButtonText: 'Yes, Remove',
-            cancelButtonText: 'Cancel'
+            confirmButtonText: @json(__('messages.yes_remove')),
+            cancelButtonText: @json(__('messages.cancel_button'))
         }).then(function(result) {
             if (result.isConfirmed) {
                 serialArray.splice(index, 1);
@@ -297,8 +298,8 @@
         if (duplicate) {
             Swal.fire({
                 icon: 'warning',
-                title: 'Duplicate Product',
-                text: 'This product has already been added.'
+                title: @json(__('messages.duplicate_product')),
+                text: @json(__('messages.product_already_added'))
             });
             current.val('');
             if (current.hasClass('select2-hidden-accessible')) {
@@ -375,11 +376,11 @@
         serialArray = [];
         $('#serialInput').val('');
         $('#serialProductName').val('');
-        $('#serialList').html('<tr>' + '<td colspan="3" class="text-center text-muted">' + 'No Serial Added' +
+        $('#serialList').html('<tr>' + '<td colspan="3" class="text-center text-muted">' + '{{ __('common.no_serial_added') }}' +
             '</td>' + '</tr>');
         $('#serialCount').text('0');
         $('#requiredQty').text('0');
-        $('#serialStatus').removeClass('text-success text-danger text-warning').text('Waiting...');
+        $('#serialStatus').removeClass('text-success text-danger text-warning').text(@json(__('common.waiting')));
         $('#saveSerial').prop('disabled', false);
         calculateSummary();
         newRow.find('.product').focus();
@@ -389,18 +390,18 @@
         if (rows <= 1) {
             Swal.fire({
                 icon: 'warning',
-                title: 'Cannot Remove',
-                text: 'At least one product is required.'
+                title: @json(__('messages.cannot_remove')),
+                text: @json(__('messages.at_least_one_product_required'))
             });
             return;
         }
         Swal.fire({
-            title: 'Remove Product?',
-            text: 'Are you sure you want to remove this product?',
+            title: @json(__('messages.remove_product')),
+            text: @json(__('messages.are_you_sure_remove_product')),
             icon: 'warning',
             showCancelButton: true,
-            confirmButtonText: 'Yes, Remove',
-            cancelButtonText: 'Cancel'
+            confirmButtonText: @json(__('messages.yes_remove')),
+            cancelButtonText: @json(__('messages.cancel_button'))
         }).then(function(result) {
             if (result.isConfirmed) {
                 $(this).closest('tr').remove();
@@ -427,8 +428,8 @@
             e.preventDefault();
             Swal.fire({
                 icon: 'warning',
-                title: 'Supplier Required',
-                text: 'Please select supplier.'
+                title: @json(__('messages.supplier_required')),
+                text: @json(__('messages.please_select_supplier'))
             });
             return false;
         }
@@ -468,8 +469,8 @@
                         row.addClass('table-danger');
                         Swal.fire({
                             icon: 'warning',
-                            title: 'Serial Quantity Mismatch',
-                            text: 'Product Qty is ' + qty + ' but Serial count is ' + serials
+                            title: @json(__('messages.serial_quantity_mismatch')),
+                            text: @json(__('messages.product_qty_is')) + qty + @json(__('messages.serial_count_is')) + serials
                                 .length + '.'
                         });
                         return false;
@@ -485,8 +486,8 @@
                         row.addClass('table-danger');
                         Swal.fire({
                             icon: 'error',
-                            title: 'Duplicate Serial',
-                            text: 'Duplicate serial found for this product.'
+                            title: @json(__('messages.duplicate_serial')),
+                            text: @json(__('messages.duplicate_serial_found_for_product'))
                         });
                         return false;
                     }
@@ -532,8 +533,8 @@
             e.preventDefault();
             Swal.fire({
                 icon: 'error',
-                title: 'Duplicate Serial Number',
-                text: 'Serial number "' + duplicateSerial + '" is used more than once.'
+                title: @json(__('messages.duplicate_serial_number')),
+                text: @json(__('messages.serial_number_quote_prefix')) + duplicateSerial + '"' + @json(__('messages.duplicate_serial_used_more_than_once'))
             });
             return false;
         }
@@ -553,7 +554,7 @@
         let partySelect = $('#party_id');
         partySelect.empty();
         partySelect.append(
-            '<option value="">Select Supplier</option>'
+            '<option value="">{{ __('common.select_supplier') }}</option>'
         );
         if (!customerCompanyId) {
             partySelect.val('').trigger('change');
@@ -582,8 +583,8 @@
                 console.log(xhr.responseText);
                 Swal.fire({
                     icon: 'error',
-                    title: 'Error',
-                    text: 'Unable to load suppliers.'
+                    title: @json(__('messages.error')),
+                    text: @json(__('messages.unable_to_load_suppliers'))
                 });
             },
             complete: function() {

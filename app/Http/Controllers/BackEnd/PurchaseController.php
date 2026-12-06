@@ -24,12 +24,13 @@ class PurchaseController extends Controller
     protected function generateReceiptNo()
     {
         $last = Receipt::where('type', 'Purchase-Order')->orderByDesc('id')->first();
-        if (!$last) {
+        if (! $last) {
             return 'PO-10001';
         }
         preg_match('/(\d+)$/', $last->receipt_no, $matches);
-        $number = isset($matches[1]) ? (int)$matches[1] : 10000;
-        return 'PO-' . ($number + 1);
+        $number = isset($matches[1]) ? (int) $matches[1] : 10000;
+
+        return 'PO-'.($number + 1);
     }
 
     /**
@@ -41,7 +42,7 @@ class PurchaseController extends Controller
 
         $query = Receipt::with('supplier')
             ->where('type', 'Purchase-Order')
-            ->when(!auth()->user()->hasRole('Super-Admin'), function ($query) {
+            ->when(! auth()->user()->hasRole('Super-Admin'), function ($query) {
                 $query->where('created_by', auth()->id());
             });
 
@@ -77,11 +78,11 @@ class PurchaseController extends Controller
 
         $suppliers = Party::whereIn('type', ['Supplier', 'Both'])
             ->where('status', 'Active')
-            ->when(!auth()->user()->hasRole('Super-Admin'), function ($query) {
+            ->when(! auth()->user()->hasRole('Super-Admin'), function ($query) {
                 $query->where('created_by', auth()->id());
             })->orderBy('name')->get();
         $companies = Company::orderBy('name')
-            ->when(!$user->hasRole('Super-Admin'), function ($query) use ($user) {
+            ->when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
                 $query->where(function ($q) use ($user) {
                     $q->where('id', $user->company_id)->orWhere('created_by', $user->id);
                 });
@@ -96,18 +97,19 @@ class PurchaseController extends Controller
     public function create()
     {
         $receiptNo = $this->generateReceiptNo();
-        $suppliers = Party::whereIn('type', ['Supplier', 'Both'])->where('status', 'Active')->when(!auth()->user()->hasRole('Super-Admin'), function ($query) {
+        $suppliers = Party::whereIn('type', ['Supplier', 'Both'])->where('status', 'Active')->when(! auth()->user()->hasRole('Super-Admin'), function ($query) {
             $query->where('created_by', auth()->id());
         })->orderBy('name')->get();
-        $products = Product::where('status', 'Active')->when(!auth()->user()->hasRole('Super-Admin'), function ($query) {
+        $products = Product::where('status', 'Active')->when(! auth()->user()->hasRole('Super-Admin'), function ($query) {
             $query->where(function ($q) {
                 $q->where('company_id', Auth::user()->company_id)
                     ->where('created_by', Auth::id());
             });
         })->orderBy('name')->get();
-        $customerCompanies = CustomerCompany::where('status', 'Supplier')->when(!Auth::user()->hasRole('Super-Admin'), function ($query) {
+        $customerCompanies = CustomerCompany::where('status', 'Supplier')->when(! Auth::user()->hasRole('Super-Admin'), function ($query) {
             $query->where('created_by', Auth::id());
         })->get();
+
         return view('BackEnd.Purchase.create', compact('receiptNo', 'suppliers', 'products', 'customerCompanies'));
     }
 
@@ -117,47 +119,47 @@ class PurchaseController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'receipt_date'      => 'required|date',
+            'receipt_date' => 'required|date',
             'customer_company_id' => 'required|exists:customer_companies,id',
-            'party_id'          => 'required|exists:parties,id',
-            'product_id'        => 'required|array|min:1',
-            'product_id.*'      => 'required|exists:products,id',
-            'qty'               => 'required|array',
-            'qty.*'             => 'required|numeric|min:1',
-            'rate'              => 'required|array',
-            'rate.*'            => 'required|numeric|min:0',
-            'discount'          => 'nullable|numeric|min:0',
-            'vat'               => 'nullable|numeric|min:0',
-            'paid_amount'       => 'nullable|numeric|min:0',
-            'serial_json'       => 'nullable|array',
-            'serial_json.*'     => 'nullable',
+            'party_id' => 'required|exists:parties,id',
+            'product_id' => 'required|array|min:1',
+            'product_id.*' => 'required|exists:products,id',
+            'qty' => 'required|array',
+            'qty.*' => 'required|numeric|min:1',
+            'rate' => 'required|array',
+            'rate.*' => 'required|numeric|min:0',
+            'discount' => 'nullable|numeric|min:0',
+            'vat' => 'nullable|numeric|min:0',
+            'paid_amount' => 'nullable|numeric|min:0',
+            'serial_json' => 'nullable|array',
+            'serial_json.*' => 'nullable',
         ]);
         DB::beginTransaction();
         try {
             $companyId = auth()->user()->company_id;
-            $branchId  = auth()->user()->branch_id;
-            $userId    = auth()->id();
+            $branchId = auth()->user()->branch_id;
+            $userId = auth()->id();
             $receipt = Receipt::create([
-                'receipt_no'   => $this->generateReceiptNo(),
-                'po_no'        => $this->generateReceiptNo(),
-                'type'         => 'Purchase-Order',
-                'company_id'   => $companyId,
-                'branch_id'    => $branchId,
+                'receipt_no' => $this->generateReceiptNo(),
+                'po_no' => $this->generateReceiptNo(),
+                'type' => 'Purchase-Order',
+                'company_id' => $companyId,
+                'branch_id' => $branchId,
                 'customer_company_id' => $request->customer_company_id,
-                'party_id'     => $request->party_id,
+                'party_id' => $request->party_id,
                 'receipt_date' => $request->receipt_date,
-                'remarks'      => $request->remarks,
-                'discount'     => $request->discount ?? 0,
-                'vat'          => $request->vat ?? 0,
-                'paid_amount'  => $request->paid_amount ?? 0,
-                'status'       => 'Draft',
-                'is_receive'   => false,
-                'created_by'   => $userId,
+                'remarks' => $request->remarks,
+                'discount' => $request->discount ?? 0,
+                'vat' => $request->vat ?? 0,
+                'paid_amount' => $request->paid_amount ?? 0,
+                'status' => 'Draft',
+                'is_receive' => false,
+                'created_by' => $userId,
             ]);
             $totalQty = 0;
             $subTotal = 0;
             foreach ($request->product_id as $key => $productId) {
-                $qty  = (float) $request->qty[$key];
+                $qty = (float) $request->qty[$key];
                 $rate = (float) $request->rate[$key];
                 $amount = $qty * $rate;
                 $product = Product::findOrFail($productId);
@@ -165,7 +167,7 @@ class PurchaseController extends Controller
 
                 $serials = json_decode($serialJson, true);
 
-                if (!is_array($serials)) {
+                if (! is_array($serials)) {
                     $serials = [];
                 }
 
@@ -182,8 +184,8 @@ class PurchaseController extends Controller
                 if (count($serials) > 0 && count($serials) != $qty) {
 
                     throw new \Exception(
-                        "Serial quantity does not match Qty for product: {$product->name}. " .
-                            "Qty: {$qty}, Serial: " . count($serials)
+                        "Serial quantity does not match Qty for product: {$product->name}. ".
+                            "Qty: {$qty}, Serial: ".count($serials)
                     );
                 }
                 if (count($serials) !== count(array_unique($serials))) {
@@ -208,26 +210,26 @@ class PurchaseController extends Controller
                 $receiptItem = ReceiptItem::create([
                     'receipt_id' => $receipt->id,
                     'product_id' => $productId,
-                    'qty'        => $qty,
-                    'rate'       => $rate,
-                    'amount'     => $amount,
+                    'qty' => $qty,
+                    'rate' => $rate,
+                    'amount' => $amount,
                 ]);
                 foreach ($serials as $serial) {
                     SerialNumber::create([
-                        'company_id'      => $companyId,
-                        'branch_id'       => $branchId,
-                        'product_id'      => $productId,
-                        'receipt_id'      => $receipt->id,
+                        'company_id' => $companyId,
+                        'branch_id' => $branchId,
+                        'product_id' => $productId,
+                        'receipt_id' => $receipt->id,
                         'receipt_item_id' => $receiptItem->id,
-                        'serial_no'       => $serial,
-                        'status'          => 'Pending',
-                        'created_by'      => $userId,
+                        'serial_no' => $serial,
+                        'status' => 'Pending',
+                        'created_by' => $userId,
                     ]);
                 }
                 $totalQty += $qty;
                 $subTotal += $amount;
             }
-            $discount   = (float) ($request->discount ?? 0);
+            $discount = (float) ($request->discount ?? 0);
             $vatPercent = (float) ($request->vat ?? 0);
             $afterDiscount = $subTotal - $discount;
             if ($afterDiscount < 0) {
@@ -248,19 +250,21 @@ class PurchaseController extends Controller
                 $paymentStatus = 'Partial';
             }
             $receipt->update([
-                'total_qty'      => $totalQty,
-                'sub_total'      => $subTotal,
-                'total_amount'   => $grandTotal,
-                'vat'            => $vatPercent,
-                'discount'       => $discount,
-                'paid_amount'    => $paid,
-                'due_amount'     => $due,
+                'total_qty' => $totalQty,
+                'sub_total' => $subTotal,
+                'total_amount' => $grandTotal,
+                'vat' => $vatPercent,
+                'discount' => $discount,
+                'paid_amount' => $paid,
+                'due_amount' => $due,
                 'payment_status' => $paymentStatus,
             ]);
             DB::commit();
-            return redirect()->route('purchase.index')->with('success', 'Purchase saved successfully.');
+
+            return redirect()->route('purchase.index')->with('success', __('messages.purchase_saved_successfully'));
         } catch (\Exception $e) {
             DB::rollBack();
+
             return back()->withInput()->with('error', $e->getMessage());
         }
     }
@@ -276,7 +280,7 @@ class PurchaseController extends Controller
             'branch',
             'items.product',
             'items.serialNumbers',
-            'customerCompany'
+            'customerCompany',
         ]);
 
         return view('BackEnd.Purchase.show', compact('purchase'));
@@ -288,21 +292,22 @@ class PurchaseController extends Controller
     public function edit(Receipt $purchase)
     {
         if ($purchase->status == 'Cancelled') {
-            return redirect()->route('purchase.index')->with('error', 'Cancelled purchase cannot be edited.');
+            return redirect()->route('purchase.index')->with('error', __('messages.cancelled_purchase_cannot_be_edited'));
         }
         $purchase->load('items.product', 'items.serialNumbers', 'party');
-        $suppliers = Party::whereIn('type', ['Supplier', 'Both'])->where('status', 'Active')->when(!auth()->user()->hasRole('Super-Admin'), function ($query) {
+        $suppliers = Party::whereIn('type', ['Supplier', 'Both'])->where('status', 'Active')->when(! auth()->user()->hasRole('Super-Admin'), function ($query) {
             $query->where('created_by', auth()->id());
         })->orderBy('name')->get();
-        $products = Product::where('status', 'Active')->when(!auth()->user()->hasRole('Super-Admin'), function ($query) {
+        $products = Product::where('status', 'Active')->when(! auth()->user()->hasRole('Super-Admin'), function ($query) {
             $query->where(function ($q) {
                 $q->where('company_id', Auth::user()->company_id)
                     ->where('created_by', Auth::id());
             });
         })->orderBy('name')->get();
-        $customerCompanies = CustomerCompany::where('status', 'Supplier')->when(!Auth::user()->hasRole('Super-Admin'), function ($query) {
+        $customerCompanies = CustomerCompany::where('status', 'Supplier')->when(! Auth::user()->hasRole('Super-Admin'), function ($query) {
             $query->where('created_by', Auth::id());
         })->get();
+
         return view('BackEnd.Purchase.edit', compact('purchase', 'suppliers', 'products', 'customerCompanies'));
     }
 
@@ -312,29 +317,29 @@ class PurchaseController extends Controller
     public function update(Request $request, Receipt $purchase)
     {
         $request->validate([
-            'receipt_date'      => 'required|date',
+            'receipt_date' => 'required|date',
             'customer_company_id' => 'required|exists:customer_companies,id',
-            'party_id'          => 'required|exists:parties,id',
-            'product_id'        => 'required|array|min:1',
-            'product_id.*'      => 'required|exists:products,id',
-            'qty'               => 'required|array',
-            'qty.*'             => 'required|numeric|min:1',
-            'rate'              => 'required|array',
-            'rate.*'            => 'required|numeric|min:0',
-            'discount'          => 'nullable|numeric|min:0',
-            'vat'               => 'nullable|numeric|min:0',
-            'paid_amount'       => 'nullable|numeric|min:0',
-            'serial_json'       => 'nullable|array',
-            'serial_json.*'     => 'nullable',
+            'party_id' => 'required|exists:parties,id',
+            'product_id' => 'required|array|min:1',
+            'product_id.*' => 'required|exists:products,id',
+            'qty' => 'required|array',
+            'qty.*' => 'required|numeric|min:1',
+            'rate' => 'required|array',
+            'rate.*' => 'required|numeric|min:0',
+            'discount' => 'nullable|numeric|min:0',
+            'vat' => 'nullable|numeric|min:0',
+            'paid_amount' => 'nullable|numeric|min:0',
+            'serial_json' => 'nullable|array',
+            'serial_json.*' => 'nullable',
         ]);
         if ($purchase->status == 'Cancelled') {
-            return back()->with('error', 'Cancelled purchase cannot be updated.');
+            return back()->with('error', __('messages.cancelled_purchase_cannot_be_updated'));
         }
         DB::beginTransaction();
         try {
             $companyId = auth()->user()->company_id;
-            $branchId  = auth()->user()->branch_id;
-            $userId    = auth()->id();
+            $branchId = auth()->user()->branch_id;
+            $userId = auth()->id();
             $wasReceived = (bool) $purchase->is_receive;
             if ($wasReceived) {
                 foreach ($purchase->items as $oldItem) {
@@ -346,13 +351,13 @@ class PurchaseController extends Controller
             $purchase->items()->delete();
             $purchase->update([
                 'customer_company_id' => $request->customer_company_id,
-                'party_id'     => $request->party_id,
+                'party_id' => $request->party_id,
                 'receipt_date' => $request->receipt_date,
-                'remarks'      => $request->remarks,
-                'discount'     => $request->discount ?? 0,
-                'vat'          => $request->vat ?? 0,
-                'paid_amount'  => $request->paid_amount ?? 0,
-                'updated_by'   => $userId,
+                'remarks' => $request->remarks,
+                'discount' => $request->discount ?? 0,
+                'vat' => $request->vat ?? 0,
+                'paid_amount' => $request->paid_amount ?? 0,
+                'updated_by' => $userId,
             ]);
             $totalQty = 0;
             $subTotal = 0;
@@ -366,16 +371,16 @@ class PurchaseController extends Controller
                 $receiptItem = ReceiptItem::create([
                     'receipt_id' => $purchase->id,
                     'product_id' => $productId,
-                    'qty'        => $qty,
-                    'rate'       => $rate,
-                    'amount'     => $amount,
+                    'qty' => $qty,
+                    'rate' => $rate,
+                    'amount' => $amount,
                 ]);
                 $totalQty += $qty;
                 $subTotal += $amount;
                 $serialJson = $request->serial_json[$key] ?? '[]';
                 $serials = json_decode($serialJson, true);
 
-                if (!is_array($serials)) {
+                if (! is_array($serials)) {
                     $serials = [];
                 }
                 $serials = collect($serials)
@@ -391,37 +396,37 @@ class PurchaseController extends Controller
                     })->values()->toArray();
                 if (count($serials) > 0 && count($serials) != $qty) {
                     throw new \Exception(
-                        "Serial quantity does not match Qty for product: " . $product->name . ". Qty: " . $qty . ", Serial: " . count($serials)
+                        'Serial quantity does not match Qty for product: '.$product->name.'. Qty: '.$qty.', Serial: '.count($serials)
                     );
                 }
                 if (count($serials) !== count(array_unique($serials))) {
                     throw new \Exception(
-                        "Duplicate serial found for product: " . $product->name
+                        'Duplicate serial found for product: '.$product->name
                     );
                 }
                 foreach ($serials as $serial) {
                     $exists = SerialNumber::where('company_id', $companyId)->where('serial_no', $serial)->exists();
                     if ($exists) {
-                        throw new \Exception("Duplicate Serial Number: " . $serial);
+                        throw new \Exception('Duplicate Serial Number: '.$serial);
                     }
                 }
                 foreach ($serials as $serial) {
                     SerialNumber::create([
-                        'company_id'      => $companyId,
-                        'branch_id'       => $branchId,
-                        'product_id'      => $productId,
-                        'receipt_id'      => $purchase->id,
+                        'company_id' => $companyId,
+                        'branch_id' => $branchId,
+                        'product_id' => $productId,
+                        'receipt_id' => $purchase->id,
                         'receipt_item_id' => $receiptItem->id,
-                        'serial_no'       => $serial,
-                        'status'          => $wasReceived ? 'Available' : 'Pending',
-                        'receive_date'    => $wasReceived ? today() : null,
-                        'created_by'      => $userId,
+                        'serial_no' => $serial,
+                        'status' => $wasReceived ? 'Available' : 'Pending',
+                        'receive_date' => $wasReceived ? today() : null,
+                        'created_by' => $userId,
                     ]);
                 }
                 if ($wasReceived) {
                     $product->increment('current_stock', $qty);
                     $product->update([
-                        'purchase_price' => $rate
+                        'purchase_price' => $rate,
                     ]);
                     $product->refresh();
                     StockTransaction::create([
@@ -470,9 +475,11 @@ class PurchaseController extends Controller
                 'payment_status' => $paymentStatus,
             ]);
             DB::commit();
-            return redirect()->route('purchase.index')->with('success', 'Purchase Updated Successfully.');
+
+            return redirect()->route('purchase.index')->with('success', __('messages.purchase_updated_successfully'));
         } catch (\Exception $e) {
             DB::rollBack();
+
             return back()->withInput()->with('error', $e->getMessage());
         }
     }
@@ -483,7 +490,7 @@ class PurchaseController extends Controller
     public function cancel(Receipt $purchase)
     {
         if ($purchase->status === 'Cancelled') {
-            return back()->with('error', 'Purchase is already cancelled.');
+            return back()->with('error', __('messages.purchase_is_already_cancelled'));
         }
         try {
             DB::transaction(function () use ($purchase) {
@@ -495,10 +502,10 @@ class PurchaseController extends Controller
                     $stockToReverse[$productId] = ($stockToReverse[$productId] ?? 0) + (float) $transaction->stock_in - (float) $transaction->stock_out;
                 }
                 foreach ($items as $item) {
-                    if (!$item->product_id) {
+                    if (! $item->product_id) {
                         continue;
                     }
-                    if (!array_key_exists($item->product_id, $stockToReverse)) {
+                    if (! array_key_exists($item->product_id, $stockToReverse)) {
                         $stockToReverse[$item->product_id] = (float) $item->qty;
                     }
                 }
@@ -510,11 +517,11 @@ class PurchaseController extends Controller
                 }
                 $accountTransactions = AccountTransaction::where('receipt_id', $purchase->id)->lockForUpdate()->get();
                 foreach ($accountTransactions as $transaction) {
-                    if (!$transaction->account_id) {
+                    if (! $transaction->account_id) {
                         continue;
                     }
                     $account = Account::where('id', $transaction->account_id)->lockForUpdate()->first();
-                    if (!$account) {
+                    if (! $account) {
                         continue;
                     }
                     $reverseAmount = (float) $transaction->credit - (float) $transaction->debit;
@@ -540,23 +547,24 @@ class PurchaseController extends Controller
             });
             $type = $purchase->type;
             if ($type == 'Expense') {
-                return redirect()->route('receipt.expense.index')->with('success', 'Expense Receipt Deleted Successfully.');
+                return redirect()->route('receipt.expense.index')->with('success', __('messages.expense_receipt_deleted_successfully'));
             } elseif ($type == 'Income') {
-                return redirect()->route('income.receipt.index')->with('success', 'Income Receipt Deleted Successfully.');
+                return redirect()->route('income.receipt.index')->with('success', __('messages.income_receipt_deleted_successfully'));
             } elseif ($type == 'Challan') {
-                return redirect()->route('challan.index')->with('success', 'Challan Deleted Successfully.');
+                return redirect()->route('challan.index')->with('success', __('messages.challan_deleted_successfully'));
             } elseif ($type == 'Sales-Order') {
-                return redirect()->route('sales.order.index')->with('success', 'Sales Order Deleted Successfully.');
+                return redirect()->route('sales.order.index')->with('success', __('messages.sales_order_deleted_successfully'));
             } elseif ($type == 'Purchase-Order') {
-                return redirect()->route('purchase.index')->with('success', 'Purchase Order Deleted Successfully.');
+                return redirect()->route('purchase.index')->with('success', __('messages.purchase_order_deleted_successfully'));
             } elseif ($type == 'Direct-Income') {
-                return redirect()->route('direct.income.index')->with('success', 'Direct Income Deleted Successfully.');
+                return redirect()->route('direct.income.index')->with('success', __('messages.direct_income_deleted_successfully'));
             }
         } catch (\Throwable $e) {
             Log::error('Cancellation failed', [
                 'error' => $e->getMessage(),
             ]);
-            return back()->with('error', 'Cancellation failed. Please check the stock and related records.');
+
+            return back()->with('error', __('messages.cancellation_failed_please_check_the_stock_and_related_records'));
         }
     }
 
@@ -572,10 +580,10 @@ class PurchaseController extends Controller
                     $stockToReverse[$productId] = ($stockToReverse[$productId] ?? 0) + (float) $transaction->stock_in - (float) $transaction->stock_out;
                 }
                 foreach ($items as $item) {
-                    if (!$item->product_id) {
+                    if (! $item->product_id) {
                         continue;
                     }
-                    if (!array_key_exists($item->product_id, $stockToReverse)) {
+                    if (! array_key_exists($item->product_id, $stockToReverse)) {
                         $stockToReverse[$item->product_id] = (float) $item->qty;
                     }
                 }
@@ -587,11 +595,11 @@ class PurchaseController extends Controller
                 }
                 $accountTransactions = AccountTransaction::where('receipt_id', $purchase->id)->lockForUpdate()->get();
                 foreach ($accountTransactions as $transaction) {
-                    if (!$transaction->account_id) {
+                    if (! $transaction->account_id) {
                         continue;
                     }
                     $account = Account::where('id', $transaction->account_id)->lockForUpdate()->first();
-                    if (!$account) {
+                    if (! $account) {
                         continue;
                     }
                     $reverseAmount = (float) $transaction->credit - (float) $transaction->debit;
@@ -606,23 +614,24 @@ class PurchaseController extends Controller
             });
             $type = $purchase->type;
             if ($type == 'Expense') {
-                return redirect()->route('receipt.expense.index')->with('success', 'Expense Receipt Deleted Successfully.');
+                return redirect()->route('receipt.expense.index')->with('success', __('messages.expense_receipt_deleted_successfully'));
             } elseif ($type == 'Income') {
-                return redirect()->route('income.receipt.index')->with('success', 'Income Receipt Deleted Successfully.');
+                return redirect()->route('income.receipt.index')->with('success', __('messages.income_receipt_deleted_successfully'));
             } elseif ($type == 'Challan') {
-                return redirect()->route('challan.index')->with('success', 'Challan Deleted Successfully.');
+                return redirect()->route('challan.index')->with('success', __('messages.challan_deleted_successfully'));
             } elseif ($type == 'Sales-Order') {
-                return redirect()->route('sales.order.index')->with('success', 'Sales Order Deleted Successfully.');
+                return redirect()->route('sales.order.index')->with('success', __('messages.sales_order_deleted_successfully'));
             } elseif ($type == 'Purchase-Order') {
-                return redirect()->route('purchase.index')->with('success', 'Purchase Order Deleted Successfully.');
+                return redirect()->route('purchase.index')->with('success', __('messages.purchase_order_deleted_successfully'));
             } elseif ($type == 'Direct-Income') {
-                return redirect()->route('direct.income.index')->with('success', 'Direct Income Deleted Successfully.');
+                return redirect()->route('direct.income.index')->with('success', __('messages.direct_income_deleted_successfully'));
             }
         } catch (\Throwable $e) {
             Log::error('Deletion failed', [
                 'error' => $e->getMessage(),
             ]);
-            return back()->with('error', 'Deletion failed. Please check related records and database constraints.');
+
+            return back()->with('error', __('messages.deletion_failed_please_check_related_records_and_database_constraints'));
         }
     }
 
@@ -630,12 +639,12 @@ class PurchaseController extends Controller
     {
         $user = Auth::user();
 
-        if (!$user->hasRole('Super-Admin')) {
+        if (! $user->hasRole('Super-Admin')) {
 
             if ($customerCompany->created_by != $user->id) {
                 return response()->json([
                     'success' => false,
-                    'message' => 'You are not allowed to access this supplier company.'
+                    'message' => 'You are not allowed to access this supplier company.',
                 ], 403);
             }
         }
@@ -644,7 +653,7 @@ class PurchaseController extends Controller
             ->whereIn('type', ['Supplier', 'Both'])
             ->where('status', 'Active')
             ->when(
-                !$user->hasRole('Super-Admin'),
+                ! $user->hasRole('Super-Admin'),
                 function ($query) use ($user) {
                     $query->where('created_by', $user->id);
                 }
@@ -683,20 +692,20 @@ class PurchaseController extends Controller
         if ($exists) {
             return response()->json([
                 'exists' => true,
-                'message' => "Serial Number '{$serial}' already exists."
+                'message' => "Serial Number '{$serial}' already exists.",
             ]);
         }
 
         return response()->json([
             'exists' => false,
-            'message' => 'Serial Number is available.'
+            'message' => 'Serial Number is available.',
         ]);
     }
 
     public function editCheckSerial(Request $request)
     {
         $request->validate([
-            'serial_no'  => 'required|string',
+            'serial_no' => 'required|string',
             'product_id' => 'required|exists:products,id',
             'receipt_id' => 'nullable|exists:receipts,id',
         ]);
@@ -710,7 +719,7 @@ class PurchaseController extends Controller
 
         $serialNumber = $query->first();
 
-        if (!$serialNumber) {
+        if (! $serialNumber) {
 
             return response()->json([
                 'exists' => false,
@@ -725,11 +734,9 @@ class PurchaseController extends Controller
         return response()->json([
             'exists' => true,
 
-            'belongs_to_current_receipt' =>
-            $belongsToCurrentReceipt,
+            'belongs_to_current_receipt' => $belongsToCurrentReceipt,
 
-            'message' =>
-            $belongsToCurrentReceipt
+            'message' => $belongsToCurrentReceipt
                 ? 'Serial belongs to current purchase order.'
                 : 'Serial number already exists.',
         ]);

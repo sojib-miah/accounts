@@ -18,7 +18,7 @@
             row.find('.total').val('0.00');
             row.find('.serial_json').val('[]');
             row.find('.serialBtn').prop('disabled', true);
-            row.find('.serialCountText').html('<small class="text-muted">No Serial</small>');
+            row.find('.serialCountText').html('<small class="text-muted">{{ __('common.no_serial') }}</small>');
             serial();
             calculate();
             rowNo++;
@@ -55,7 +55,7 @@
                 row.find('.description').val('');
                 row.find('.serialBtn').prop('disabled', true);
                 row.find('.serial_json').val('[]');
-                row.find('.serialCountText').html('<small class="text-muted">No Serial</small>');
+                row.find('.serialCountText').html('<small class="text-muted">{{ __('common.no_serial') }}</small>');
                 calculate();
                 return;
             }
@@ -68,8 +68,8 @@
             if (duplicate) {
                 Swal.fire({
                     icon: 'warning',
-                    title: 'Duplicate Product',
-                    text: 'This product has already been added.'
+                    title: @json(__('messages.duplicate_product')),
+                    text: @json(__('messages.product_already_added'))
                 });
                 $(this).val('').trigger('change');
                 return;
@@ -81,7 +81,7 @@
             let description = option.data('description') || '';
             row.find('.description').val(description);
             row.find('.serial_json').val('[]');
-            row.find('.serialCountText').html('<small class="text-muted">Loading...</small>');
+            row.find('.serialCountText').html('<small class="text-muted">{{ __('common.loading') }}</small>');
             row.find('.serialBtn').prop('disabled', false);
             row.find('.qty').val(1);
             loadSerialCount(row, productId);
@@ -92,7 +92,7 @@
         function loadSerialCount(row, productId) {
             let branchId = $('#branch_id').val();
             if (!branchId) {
-                row.find('.serialCountText').html('<small class="text-warning">Select Branch</small>');
+                row.find('.serialCountText').html('<small class="text-warning">{{ __('common.select_branch') }}</small>');
                 return;
             }
             let url = "{{ route('ajax.product.availableSerials', ':product') }}";
@@ -105,21 +105,21 @@
                 },
                 success: function(res) {
                     if (!res.success) {
-                        row.find('.serialCountText').html('<small class="text-danger">' + 'Error' + '</small>');
+                        row.find('.serialCountText').html('<small class="text-danger">' + @json(__('common.error')) + '</small>');
                         return;
                     }
                     let count = parseInt(res.count) || 0;
                     if (count > 0) {
                         row.find('.serialCountText').html('<small class="text-success">' + count +
-                            ' Available' + '</small>');
+                            ' ' + @json(__('common.available')) + '</small>');
                     } else {
-                        row.find('.serialCountText').html('<small class="text-muted">' + 'No Serial' +
+                        row.find('.serialCountText').html('<small class="text-muted">' + @json(__('common.no_serial')) +
                             '</small>');
                     }
                 },
                 error: function(xhr) {
                     console.log(xhr.responseText);
-                    row.find('.serialCountText').html('<small class="text-danger">' + 'Unable to load' +
+                    row.find('.serialCountText').html('<small class="text-danger">' + @json(__('common.unable_to_load')) +
                         '</small>');
                 }
             });
@@ -131,8 +131,8 @@
             if (!productId) {
                 Swal.fire({
                     icon: 'warning',
-                    title: 'Select Product',
-                    text: 'Please select a product first.'
+                    title: @json(__('common.select_product')),
+                    text: @json(__('messages.please_select_a_product_first'))
                 });
                 return;
             }
@@ -147,7 +147,7 @@
                     '<div class="spinner-border text-primary">' +
                     '</div>' +
                     '<div class="mt-2">' +
-                    'Loading serial numbers...' +
+                    @json(__('common.loading_serial_numbers')) +
                     '</div>' +
                     '</div>'
                 );
@@ -176,19 +176,19 @@
                 },
                 success: function(res) {
                     if (!res.success) {
-                        showSerialError(res.message || 'Unable to load serial numbers.');
+                        showSerialError(res.message || @json(__('common.serials_unable_to_load')));
                         return;
                     }
                     let serials = res.serials || [];
                     let selected = getCurrentSelectedSerials();
                     $('#serialAvailableText')
-                        .text(serials.length + ' Available');
+                        .text(serials.length + ' ' + @json(__('common.available')));
                     if (serials.length === 0) {
                         $('#serialList')
                             .html(
                                 '<div class="alert alert-warning mb-0">' +
                                 '<i class="fa fa-info-circle me-1"></i>' +
-                                'No available serial number found for this product.' +
+                                @json(__('common.no_available_serial_for_product')) +
                                 '</div>'
                             );
                         $('#selectAllSerial')
@@ -231,7 +231,7 @@
                     updateSelectAll();
                 },
                 error: function(xhr) {
-                    let message = 'Unable to load serial numbers.';
+                    let message = @json(__('common.serials_unable_to_load'));
                     if (xhr.responseJSON && xhr.responseJSON.message) {
                         message = xhr.responseJSON.message;
                     }
@@ -274,8 +274,8 @@
                     .prop('checked', false);
                 Swal.fire({
                     icon: 'warning',
-                    title: 'Quantity Limit',
-                    text: 'You can select only ' + qty + ' serial number(s).'
+                    title: @json(__('messages.quantity_limit')),
+                    text: @json(__('messages.you_can_select_only')) + qty + ' ' + @json(__('common.serial_number_plural'))
                 });
                 updateSelectedCount();
                 updateSelectAll();
@@ -346,7 +346,7 @@
                     }
                 );
             if (selected.length !== qty) {
-                showSerialError('Please select exactly ' + qty + ' serial number(s). ' + 'Currently selected: ' +
+                showSerialError(@json(__('messages.please_select_exactly')) + qty + ' ' + @json(__('common.serial_number_singular')) + ' ' + @json(__('common.currently_selected')) + ' ' +
                     selected.length);
                 return;
             }
@@ -368,9 +368,9 @@
         function updateRowSerialDisplay(row, serials) {
             let html = '';
             if (!serials || serials.length === 0) {
-                html = '<small class="text-muted">' + 'No Serial' + '</small>';
+                html = '<small class="text-muted">' + @json(__('common.no_serial')) + '</small>';
             } else {
-                html = '<span class="badge bg-success">' + serials.length + ' Selected' + '</span>';
+                html = '<span class="badge bg-success">' + serials.length + ' ' + @json(__('common.selected')) + '</span>';
             }
             row.find('.serialCountText').html(html);
         }
@@ -389,8 +389,8 @@
             if (qty > stock) {
                 Swal.fire({
                     icon: 'warning',
-                    title: 'Stock Not Available',
-                    text: 'Available Stock : ' + stock
+                    title: @json(__('messages.stock_not_available')),
+                    text: @json(__('messages.available_stock')) + stock
                 });
                 qty = stock;
                 $(this).val(stock);
@@ -463,18 +463,18 @@
             if ($('#salesBody tr').length <= 1) {
                 Swal.fire({
                     icon: 'warning',
-                    title: 'At least one product is required.'
+                    title: @json(__('messages.at_least_one_product_required'))
                 });
                 return;
             }
             let row = $(this).closest('tr');
             Swal.fire({
-                title: 'Remove Product?',
-                text: 'This product will be removed.',
+                title: @json(__('messages.remove_product')),
+                text: @json(__('messages.this_product_will_be_removed')),
                 icon: 'warning',
                 showCancelButton: true,
-                confirmButtonText: 'Yes',
-                cancelButtonText: 'Cancel'
+                confirmButtonText: @json(__('messages.yes')),
+                cancelButtonText: @json(__('messages.cancel_button'))
             }).then(
                 function(result) {
                     if (result.isConfirmed) {
@@ -542,8 +542,8 @@
                 e.preventDefault();
                 Swal.fire({
                     icon: 'warning',
-                    title: 'Incomplete Data',
-                    text: 'Please complete all product and serial information.'
+                    title: @json(__('messages.incomplete_data')),
+                    text: @json(__('messages.please_complete_product_and_serial_information'))
                 });
                 return false;
             }
@@ -558,7 +558,7 @@
             let company = $(this).val();
             if (company === '') {
                 $('#branch_id')
-                    .html('<option value="">Select Branch</option>');
+                    .html('<option value="">{{ __('common.select_branch') }}</option>');
                 $('#name').text('');
                 return;
             }
@@ -567,7 +567,7 @@
                 function(res) {
                     $('#name')
                         .text(res.company.name ?? '');
-                    let html = '<option value="">Select Branch</option>';
+                    let html = '<option value="">{{ __('common.select_branch') }}</option>';
                     $.each(
                         res.branches,
                         function(i, item) {
@@ -610,7 +610,7 @@
             let companyId = $(this).val();
 
             $('#party_id')
-                .html('<option value="">Select Customer</option>')
+                .html('<option value="">{{ __('common.select_customer') }}</option>')
                 .val('')
                 .trigger('change');
 
@@ -652,20 +652,20 @@
 
                         Swal.fire({
                             icon: 'error',
-                            title: 'Error',
-                            text: res.message ?? 'Unable to load customers.'
+                            title: @json(__('messages.error')),
+                            text: res.message ?? @json(__('messages.unable_to_load_customers'))
                         });
 
                         return;
                     }
 
                     let html =
-                        '<option value="">Select Customer</option>';
+                        '<option value="">{{ __('common.select_customer') }}</option>';
 
                     if (res.parties.length === 0) {
 
                         html =
-                            '<option value="">No Customer Found</option>';
+                            '<option value="">{{ __('common.no_customer_found') }}</option>';
 
                     } else {
 
@@ -694,8 +694,8 @@
 
                 Swal.fire({
                     icon: 'error',
-                    title: 'Error',
-                    text: 'Unable to load customers.'
+                    title: @json(__('messages.error')),
+                    text: @json(__('messages.unable_to_load_customers'))
                 });
 
             });

@@ -23,7 +23,7 @@
                         </div>
                         <div>
                             <input type="search" name="search" value="{{ request('search') }}" class="form-control"
-                                placeholder="Search Customer">
+                                placeholder="{{ __('common.search_customer') }}">
                         </div>
                         <button type="submit" class="btn btn-primary">
                             <i class="fa fa-search me-1"></i>
@@ -108,7 +108,7 @@
                                                                 @csrf
                                                                 @method('DELETE')
                                                                 <button class="dropdown-item text-danger"
-                                                                    onclick="return confirm('Are you sure you want to delete this Customer?')">
+                                                                    onclick="return confirm(@json(__('messages.are_you_sure_delete_customer')))">
                                                                     <i class="fa fa-trash"></i> {{ __('common.delete') }}
                                                                 </button>
                                                             </form>

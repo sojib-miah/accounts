@@ -1,31 +1,31 @@
 @extends('BackEnd.Layouts.layout')
 
-@section('title', 'Party Management')
+@section('title', __('common.party_management'))
 
 @section('content')
     <div class="p-5">
         <div class="container-p-y">
             <div class="d-flex justify-content-between align-items-center mb-4">
-                <h4 class="mb-0">Customer List</h4>
+                <h4 class="mb-0">{{ __('party.customer_list') }}</h4>
                 <div class="d-flex justify-content-center align-items-center gap-2">
                     <form action="{{ route('party.index') }}" method="GET"
                         class="d-flex justify-content-center align-items-center gap-2">
                         <input type="search" name="search" value="{{ request('search') }}" class="form-control"
-                            placeholder="Search Customer List">
+                            placeholder="{{ __('common.search_customer_list') }}">
                         <button type="submit" class="btn btn-primary">
                             <i class="fa fa-search me-1"></i>
-                            Search
+                            {{ __('common.search') }}
                         </button>
                         @if (request('search'))
                             <a href="{{ route('party.index') }}" class="btn btn-secondary">
-                                Reset
+                                {{ __('common.reset') }}
                             </a>
                         @endif
                     </form>
                     @can('payee-list-create')
                         <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addPartyModal">
                             <i class="fa fa-plus me-2"></i>
-                            Add Customer
+                            {{ __('party.add_customer') }}
                         </button>
                     @endcan
                 </div>
@@ -36,18 +36,18 @@
                         <table class="table table-bordered table-hover align-middle">
                             <thead>
                                 <tr>
-                                    <th width="60">SN</th>
-                                    <th>Customer ID</th>
-                                    <th>Company Name</th>
-                                    <th>Customer Name</th>
-                                    <th>Designation</th>
-                                    <th>Phone</th>
-                                    <th>E-mail</th>
-                                    <th>Address</th>
-                                    <th>Type</th>
-                                    <th>Status</th>
-                                    <th>Created By</th>
-                                    <th width="150">Action</th>
+                                    <th width="60">{{ __('common.sn') }}</th>
+                                    <th>{{ __('party.customer_id') }}</th>
+                                    <th>{{ __('party.company_name') }}</th>
+                                    <th>{{ __('party.customer_name') }}</th>
+                                    <th>{{ __('party.designation') }}</th>
+                                    <th>{{ __('party.phone') }}</th>
+                                    <th>{{ __('company.email') }}</th>
+                                    <th>{{ __('party.address') }}</th>
+                                    <th>{{ __('common.type') }}</th>
+                                    <th>{{ __('party.status') }}</th>
+                                    <th>{{ __('party.created_by') }}</th>
+                                    <th width="150">{{ __('party.action') }}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -67,18 +67,18 @@
                                         <td>{{ $party->address ?? '-' }}</td>
                                         <td>
                                             @if ($party->type == 'Income')
-                                                <span class="badge bg-success">Income</span>
+                                                <span class="badge bg-success">{{ __('common.income') }}</span>
                                             @elseif($party->type == 'Expense')
-                                                <span class="badge bg-danger">Expense</span>
+                                                <span class="badge bg-danger">{{ __('common.expense') }}</span>
                                             @else
-                                                <span class="badge bg-primary">Both</span>
+                                                <span class="badge bg-primary">{{ __('common.both') }}</span>
                                             @endif
                                         </td>
                                         <td>
                                             @if ($party->status == 'Active')
-                                                <span class="badge bg-success">Active</span>
+                                                <span class="badge bg-success">{{ __('party.active') }}</span>
                                             @else
-                                                <span class="badge bg-secondary">Inactive</span>
+                                                <span class="badge bg-secondary">{{ __('party.inactive') }}</span>
                                             @endif
                                         </td>
                                         <td>{{ $party->creator->name ?? '-' }}</td>
@@ -99,7 +99,7 @@
                                                     @csrf
                                                     @method('DELETE')
                                                     <button class="btn btn-danger btn-sm"
-                                                        onclick="return confirm('Are you sure you want to delete this party?')">
+                                                        onclick="return confirm(@json(__('messages.delete_party_confirm')))">
                                                         <i class="fa fa-trash"></i>
                                                     </button>
                                                 </form>
@@ -109,7 +109,7 @@
                                 @empty
                                     <tr>
                                         <td colspan="12" class="text-center">
-                                            No Customer Found.
+                                            {{ __('party.no_customer_found') }}
                                         </td>
                                     </tr>
                                 @endforelse

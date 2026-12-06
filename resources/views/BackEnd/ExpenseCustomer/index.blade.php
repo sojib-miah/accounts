@@ -1,34 +1,36 @@
 @extends('BackEnd.Layouts.layout')
 
+@section('title', __('party.customer_company_list'))
+
 @section('content')
-    <div class="p-5">
+    <div class="p-5 expense-customer-index-page">
         <div class="mt-3">
             {{-- HEADER --}}
             <div class="d-flex justify-content-between align-items-center mb-3">
                 <div>
                     <h4 class="mb-0">
-                        Customer Company
+                        {{ __('party.customer_company') }}
                     </h4>
                     <small class="text-muted">
-                        Manage customer companies
+                        {{ __('party.manage_customer_companies') }}
                     </small>
                 </div>
                 <div class="d-flex gap-3 align-items-center">
                     <form action="{{ route('customer-expense.index') }}" method="GET" class="d-flex gap-2">
                         <input type="search" name="search" value="{{ request('search') }}" class="form-control"
-                            placeholder="Search Customer Company...">
+                            placeholder="{{ __('common.search_customer_company') }}">
                         <button type="submit" class="btn btn-primary">
                             <i class="fa fa-search me-1"></i>
-                            Search
+                            {{ __('common.search') }}
                         </button>
                         <a href="{{ route('customer-expense.index') }}" class="btn btn-secondary">
                             <i class="fa fa-refresh me-1"></i>
-                            Reset
+                            {{ __('common.reset') }}
                         </a>
                     </form>
                     <button type="button" class="btn btn-primary" id="addCustomerCompany">
                         <i class="fa fa-plus me-1"></i>
-                        Add Customer Company
+                        {{ __('party.add_customer_company') }}
                     </button>
                 </div>
             </div>
@@ -50,27 +52,27 @@
                                     </th>
 
                                     <th>
-                                        Company Name
+                                        {{ __('party.company_name') }}
                                     </th>
 
                                     <th>
-                                        Email
+                                        {{ __('party.email') }}
                                     </th>
 
                                     <th>
-                                        Phone
+                                        {{ __('party.phone') }}
                                     </th>
 
                                     <th>
-                                        Address
+                                        {{ __('party.address') }}
                                     </th>
 
                                     <th width="100">
-                                        Status
+                                        {{ __('party.status') }}
                                     </th>
 
                                     <th width="130">
-                                        Action
+                                        {{ __('party.action') }}
                                     </th>
 
                                 </tr>
@@ -108,11 +110,11 @@
 
                                             @if ($company->status === 'Sales')
                                                 <span class="badge bg-success">
-                                                    Sales
+                                                    {{ __('common.sales') }}
                                                 </span>
                                             @else
                                                 <span class="badge bg-warning text-dark">
-                                                    Expense
+                                                    {{ __('common.expense') }}
                                                 </span>
                                             @endif
 
@@ -144,7 +146,7 @@
                                     <tr>
 
                                         <td colspan="7" class="text-center text-muted py-4">
-                                            No Customer Company Found
+                                            {{ __('party.no_customer_company_found') }}
                                         </td>
 
                                     </tr>
@@ -169,7 +171,7 @@
                 <div class="modal-header">
                     <h5 class="modal-title" id="customerCompanyModalTitle">
                         <i class="fa fa-building me-2"></i>
-                        Add Customer Company
+                        {{ __('party.add_customer_company') }}
                     </h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
@@ -180,36 +182,36 @@
                         <div class="row">
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">
-                                    Company Name
+                                    {{ __('party.company_name') }}
                                     <span class="text-danger">
                                         *
                                     </span>
                                 </label>
                                 <input type="text" name="name" id="company_name" class="form-control"
-                                    placeholder="Enter company name" required>
+                                    placeholder="{{ __('common.enter_company_name_plain') }}" required>
                                 <div class="invalid-feedback" id="error-name"></div>
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">
-                                    Email
+                                    {{ __('party.email') }}
                                 </label>
                                 <input type="email" name="email" id="company_email" class="form-control"
-                                    placeholder="company@example.com">
+                                    placeholder="{{ __('party.company_email') }}">
                                 <div class="invalid-feedback" id="error-email"></div>
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">
-                                    Phone
+                                    {{ __('party.phone') }}
                                 </label>
                                 <input type="text" name="phone" id="company_phone" class="form-control"
-                                    placeholder="Enter phone number">
+                                    placeholder="{{ __('common.enter_phone_number') }}">
                                 <div class="invalid-feedback" id="error-phone"></div>
                             </div>
                             <div class="col-md-12 mb-3">
                                 <label class="form-label">
-                                    Address
+                                    {{ __('party.address') }}
                                 </label>
-                                <textarea name="address" id="company_address" class="form-control" rows="3" placeholder="Enter company address"></textarea>
+                                <textarea name="address" id="company_address" class="form-control" rows="3" placeholder="{{ __('common.enter_company_address') }}"></textarea>
                                 <div class="invalid-feedback" id="error-address"></div>
                             </div>
                         </div>
@@ -217,12 +219,12 @@
                     {{-- FOOTER --}}
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-                            Close
+                            {{ __('common.close') }}
                         </button>
                         <button type="submit" class="btn btn-primary" id="saveCompanyBtn">
                             <i class="fa fa-save me-1"></i>
                             <span id="saveCompanyText">
-                                Save
+                                {{ __('common.save') }}
                             </span>
                         </button>
                     </div>
@@ -243,9 +245,9 @@
                 $('#company_id').val('');
                 clearErrors();
                 $('#customerCompanyModalTitle').html(
-                    '<i class="fa fa-building me-2"></i> Add Customer Company'
+                    '<i class="fa fa-building me-2"></i> ' + @json(__('common.add_customer_company'))
                 );
-                $('#saveCompanyText').text('Save');
+                $('#saveCompanyText').text(@json(__('common.save')));
                 $('#customerCompanyModal')
                     .modal('show');
             });
@@ -256,9 +258,9 @@
                 clearErrors();
                 $('#customerCompanyForm')[0].reset();
                 $('#customerCompanyModalTitle').html(
-                    '<i class="fa fa-edit me-2"></i> Edit Customer Company'
+                    '<i class="fa fa-edit me-2"></i> ' + @json(__('common.edit_customer_company'))
                 );
-                $('#saveCompanyText').text('Update');
+                $('#saveCompanyText').text(@json(__('common.update')));
                 $('#customerCompanyModal')
                     .modal('show');
                 $.ajax({
@@ -286,7 +288,7 @@
                         } else {
                             Swal.fire({
                                 icon: 'error',
-                                title: 'Error',
+                                title: @json(__('messages.error')),
                                 text: response.message
                             });
 
@@ -298,8 +300,8 @@
 
                         Swal.fire({
                             icon: 'error',
-                            title: 'Error',
-                            text: 'Unable to load customer company.'
+                            title: @json(__('messages.error')),
+                            text: @json(__('messages.unable_to_load_customer_company'))
                         });
 
                     }
@@ -342,8 +344,8 @@
                     $('#saveCompanyText')
                         .text(
                             editMode ?
-                            'Updating...' :
-                            'Saving...'
+                            @json(__('messages.updating')) :
+                            @json(__('messages.saving'))
                         );
                     $.ajax({
 
@@ -405,9 +407,9 @@
 
                                 Swal.fire({
                                     icon: 'error',
-                                    title: 'Error',
+                                    title: @json(__('messages.error')),
                                     text: xhr.responseJSON?.message ||
-                                        'Something went wrong.'
+                                        @json(__('common.something_went_wrong'))
                                 });
 
                             }
@@ -422,8 +424,8 @@
                             $('#saveCompanyText')
                                 .text(
                                     editMode ?
-                                    'Update' :
-                                    'Save'
+                                    @json(__('common.update')) :
+                                    @json(__('common.save'))
                                 );
 
                         }
@@ -445,17 +447,17 @@
 
                     Swal.fire({
                         icon: 'warning',
-                        title: 'Delete Company?',
-                        text: 'Are you sure you want to delete "' +
+                        title: @json(__('messages.delete_company')),
+                        text: @json(__('messages.are_you_sure_delete_company_prefix')) +
                             name +
                             '"?',
                         showCancelButton: true,
                         confirmButtonColor: '#d33',
                         cancelButtonColor: '#6c757d',
 
-                        confirmButtonText: 'Yes, Delete',
+                        confirmButtonText: @json(__('messages.yes_delete')),
 
-                        cancelButtonText: 'Cancel'
+                        cancelButtonText: @json(__('messages.cancel_button'))
 
                     }).then(function(result) {
 
@@ -512,9 +514,9 @@
 
                                 Swal.fire({
                                     icon: 'error',
-                                    title: 'Error',
+                                    title: @json(__('messages.error')),
                                     text: xhr.responseJSON?.message ||
-                                        'Unable to delete company.'
+                                        @json(__('common.unable_to_delete_company'))
                                 });
                             }
                         });
@@ -543,4 +545,20 @@
 
         });
     </script>
+@endpush
+
+@push('styles')
+    <style>
+        @media (max-width: 767.98px) {
+            .expense-customer-index-page { padding: 1rem !important; }
+            .expense-customer-index-page .mt-3 > .d-flex { align-items: stretch !important; flex-direction: column; gap: 1rem; }
+            .expense-customer-index-page .mt-3 > .d-flex > div:last-child,
+            .expense-customer-index-page .mt-3 > .d-flex > div:last-child > form,
+            .expense-customer-index-page .mt-3 > .d-flex > div:last-child > button { width: 100%; }
+            .expense-customer-index-page .mt-3 > .d-flex > div:last-child { align-items: stretch !important; flex-direction: column; }
+            .expense-customer-index-page .mt-3 > .d-flex form { flex-wrap: wrap; }
+            .expense-customer-index-page .mt-3 > .d-flex form > button,
+            .expense-customer-index-page .mt-3 > .d-flex form > a { flex: 1 1 100%; width: 100%; }
+        }
+    </style>
 @endpush

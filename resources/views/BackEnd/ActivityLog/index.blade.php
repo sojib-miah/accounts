@@ -1,6 +1,6 @@
 @extends('BackEnd.Layouts.layout')
 
-@section('title', 'Activity Logs')
+@section('title', __('common.activity_logs'))
 
 @section('content')
     <div class="p-4">
@@ -8,9 +8,9 @@
             {{-- Header --}}
             <div class="d-flex justify-content-between align-items-center mb-4">
                 <div>
-                    <h4 class="mb-1"><i class="fa-solid fa-user-check me-2"></i> Activity Logs</h4>
+                    <h4 class="mb-1"><i class="fa-solid fa-user-check me-2"></i> {{ __('common.activity_logs') }}</h4>
                     <small class="text-muted">
-                        Monitor user activities and system changes
+                        {{ __('common.monitor_user_activities') }}
                     </small>
                 </div>
             </div>
@@ -23,16 +23,16 @@
 
                             {{-- Search --}}
                             <div class="col-md-3">
-                                <label class="form-label">Search</label>
+                                <label class="form-label">{{ __('common.search') }}</label>
                                 <input type="search" name="search" value="{{ request('search') }}" class="form-control"
-                                    placeholder="Search activity or user">
+                                    placeholder="{{ __('common.search_activity_user') }}">
                             </div>
 
                             {{-- User --}}
                             <div class="col-md-2">
-                                <label class="form-label">User</label>
+                                <label class="form-label">{{ __('common.user') }}</label>
                                 <select name="user_id" class="form-select select2">
-                                    <option value="">All Users</option>
+                                    <option value="">{{ __('common.all_users') }}</option>
 
                                     @foreach ($users as $user)
                                         <option value="{{ $user->id }}" @selected(request('user_id') == $user->id)>
@@ -44,28 +44,28 @@
 
                             {{-- Module --}}
                             <div class="col-md-2">
-                                <label class="form-label">Module</label>
+                                <label class="form-label">{{ __('common.module') }}</label>
                                 <select name="module" class="form-select select2">
-                                    <option value="">All Modules</option>
+                                    <option value="">{{ __('common.all_modules') }}</option>
 
                                     @foreach ([
-            'system' => 'System',
-            'authentication' => 'Authentication',
-            'company' => 'Company',
-            'branch' => 'Branch',
-            'user' => 'User',
-            'product' => 'Product',
-            'package' => 'Package',
-            'companypackage' => 'Company Package',
-            'receipt' => 'Receipt',
-            'receiptitem' => 'Receipt Item',
-            'party' => 'Party',
-            'sales' => 'Sales',
-            'purchase' => 'Purchase',
-            'inventory' => 'Inventory',
-            'stocktransaction' => 'Stock Transaction',
-            'accounts' => 'Accounts',
-            'accounttransaction' => 'Account Transaction',
+            'system' => __('common.activity_system'),
+            'authentication' => __('common.activity_authentication'),
+            'company' => __('common.activity_company'),
+            'branch' => __('common.activity_branch'),
+            'user' => __('common.activity_user'),
+            'product' => __('common.activity_product'),
+            'package' => __('common.activity_package'),
+            'companypackage' => __('common.activity_company_package'),
+            'receipt' => __('common.activity_receipt'),
+            'receiptitem' => __('common.activity_receipt_item'),
+            'party' => __('common.activity_party'),
+            'sales' => __('common.activity_sales'),
+            'purchase' => __('common.activity_purchase'),
+            'inventory' => __('common.activity_inventory'),
+            'stocktransaction' => __('common.activity_stock_transaction'),
+            'accounts' => __('common.activity_accounts'),
+            'accounttransaction' => __('common.activity_account_transaction'),
         ] as $key => $value)
                                         <option value="{{ $key }}" @selected(request('module') == $key)>
                                             {{ $value }}
@@ -76,19 +76,19 @@
 
                             {{-- Event --}}
                             <div class="col-md-2">
-                                <label class="form-label">Event</label>
+                                <label class="form-label">{{ __('common.event') }}</label>
                                 <select name="event" class="form-select select2">
-                                    <option value="">All Events</option>
+                                    <option value="">{{ __('common.all_events') }}</option>
 
                                     @foreach ([
-            'created' => 'Created',
-            'updated' => 'Updated',
-            'deleted' => 'Deleted',
-            'registered' => 'Registered',
-            'login' => 'Login',
-            'logout' => 'Logout',
-            'failed_login' => 'Failed Login',
-            'custom' => 'Custom',
+            'created' => __('common.activity_created'),
+            'updated' => __('common.activity_updated'),
+            'deleted' => __('common.activity_deleted'),
+            'registered' => __('common.activity_registered'),
+            'login' => __('common.activity_login'),
+            'logout' => __('common.activity_logout'),
+            'failed_login' => __('common.activity_failed_login'),
+            'custom' => __('common.activity_custom'),
         ] as $key => $value)
                                         <option value="{{ $key }}" @selected(request('event') == $key)>
                                             {{ $value }}
@@ -99,14 +99,14 @@
 
                             {{-- From Date --}}
                             <div class="col-md-3">
-                                <label class="form-label">From Date</label>
+                                <label class="form-label">{{ __('common.from_date') }}</label>
                                 <input type="date" name="from_date" value="{{ request('from_date') }}"
                                     class="form-control">
                             </div>
 
                             {{-- To Date --}}
                             <div class="col-md-3">
-                                <label class="form-label">To Date</label>
+                                <label class="form-label">{{ __('common.to_date') }}</label>
                                 <input type="date" name="to_date" value="{{ request('to_date') }}" class="form-control">
                             </div>
 
@@ -114,12 +114,12 @@
                             <div class="col-md-3 d-flex align-items-end gap-2">
                                 <button type="submit" class="btn btn-primary">
                                     <i class="fa fa-search me-1"></i>
-                                    Filter
+                                    {{ __('common.filter') }}
                                 </button>
 
                                 <a href="{{ route('admin.activity-log.index') }}" class="btn btn-secondary">
                                     <i class="fa fa-refresh me-1"></i>
-                                    Reset
+                                    {{ __('common.reset') }}
                                 </a>
                             </div>
 
@@ -135,13 +135,13 @@
                             <thead>
                                 <tr>
                                     <th>#</th>
-                                    <th>User</th>
-                                    <th>Activity</th>
-                                    <th>Module</th>
-                                    <th>Event</th>
-                                    <th>IP Address</th>
-                                    <th>Date & Time</th>
-                                    <th>Details</th>
+                                    <th>{{ __('common.user') }}</th>
+                                    <th>{{ __('common.activity') }}</th>
+                                    <th>{{ __('common.module') }}</th>
+                                    <th>{{ __('common.event') }}</th>
+                                    <th>{{ __('common.ip_address') }}</th>
+                                    <th>{{ __('common.date_time') }}</th>
+                                    <th>{{ __('common.details') }}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -165,7 +165,7 @@
                                         </td>
                                         <td>
                                             <div class="fw-semibold">
-                                                {{ $activity->causer?->name ?? 'System / Guest' }}
+                                                {{ $activity->causer?->name ?? __('common.system_guest') }}
                                             </div>
                                             <small class="text-muted">
                                                 {{ $activity->causer?->email ?? '' }}
@@ -176,16 +176,16 @@
                                         </td>
                                         <td>
                                             <span class="badge bg-light text-dark">
-                                                {{ ucfirst($activity->log_name ?? 'System') }}
+                                                {{ __('common.activity_' . strtolower($activity->log_name ?? 'system')) }}
                                             </span>
                                         </td>
                                         <td>
                                             <span class="badge {{ $badgeClass }}">
-                                                {{ ucfirst($event) }}
+                                                {{ __('common.activity_' . $event) }}
                                             </span>
                                         </td>
                                         <td>
-                                            {{ data_get($properties, 'ip_address', 'N/A') }}
+                                            {{ data_get($properties, 'ip_address', __('common.not_available')) }}
                                         </td>
                                         <td>
                                             {{ $activity->created_at?->format('d M Y h:i A') }}
@@ -194,7 +194,7 @@
                                             <button type="button" class="btn btn-sm btn-outline-primary"
                                                 data-bs-toggle="modal" data-bs-target="#activityModal{{ $activity->id }}">
                                                 <i class="fa fa-eye"></i>
-                                                View
+                                                {{ __('common.view') }}
                                             </button>
                                         </td>
                                     </tr>
@@ -207,7 +207,7 @@
 
                                                 <div class="modal-header">
                                                     <h5 class="modal-title">
-                                                        <i class="fa-solid fa-user-check me-2"></i> Activity Details
+                                                        <i class="fa-solid fa-user-check me-2"></i> {{ __('common.activity_details') }}
                                                         #{{ $activity->id }}
                                                     </h5>
                                                     <button type="button" class="btn-close" data-bs-dismiss="modal">
@@ -218,53 +218,53 @@
 
                                                     <div class="row g-3 mb-3">
                                                         <div class="col-md-6">
-                                                            <strong>User</strong>
+                                                            <strong>{{ __('common.user') }}</strong>
                                                             <div>
-                                                                {{ $activity->causer?->name ?? 'System / Guest' }}
+                                                                {{ $activity->causer?->name ?? __('common.system_guest') }}
                                                             </div>
                                                         </div>
 
                                                         <div class="col-md-6">
-                                                            <strong>Activity</strong>
+                                                            <strong>{{ __('common.activity') }}</strong>
                                                             <div>{{ $activity->description }}</div>
                                                         </div>
 
                                                         <div class="col-md-6">
-                                                            <strong>IP Address</strong>
+                                                            <strong>{{ __('common.ip_address') }}</strong>
                                                             <div>
-                                                                {{ data_get($properties, 'ip_address', 'N/A') }}
+                                                                {{ data_get($properties, 'ip_address', __('common.not_available')) }}
                                                             </div>
                                                         </div>
 
                                                         <div class="col-md-6">
-                                                            <strong>Date</strong>
+                                                            <strong>{{ __('common.date') }}</strong>
                                                             <div>
                                                                 {{ $activity->created_at?->format('d M Y h:i:s A') }}
                                                             </div>
                                                         </div>
 
                                                         <div class="col-md-6">
-                                                            <strong>URL</strong>
+                                                            <strong>{{ __('common.url') }}</strong>
                                                             <div class="text-break">
-                                                                {{ data_get($properties, 'url', 'N/A') }}
+                                                                {{ data_get($properties, 'url', __('common.not_available')) }}
                                                             </div>
                                                         </div>
 
                                                         <div class="col-md-6">
-                                                            <strong>Branch ID</strong>
+                                                            <strong>{{ __('company.branch_id') }}</strong>
                                                             <div>
-                                                                {{ data_get($properties, 'branch_id', 'N/A') }}
+                                                                {{ data_get($properties, 'branch_id', __('common.not_available')) }}
                                                             </div>
                                                         </div>
                                                     </div>
 
                                                     <hr>
 
-                                                    <h6>Changed Attributes</h6>
+                                                    <h6>{{ __('common.changed_attributes') }}</h6>
 
                                                     <pre class="bg-light rounded p-3 small" style="max-height: 300px; overflow:auto;">{{ json_encode($changes, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) }}</pre>
 
-                                                    <h6>Additional Properties</h6>
+                                                    <h6>{{ __('common.additional_properties') }}</h6>
 
                                                     <pre class="bg-light rounded p-3 small" style="max-height: 250px; overflow:auto;">{{ json_encode($properties, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) }}</pre>
 
@@ -273,7 +273,7 @@
                                                 <div class="modal-footer">
                                                     <button type="button" class="btn btn-secondary"
                                                         data-bs-dismiss="modal">
-                                                        <i class="fa fa-times me-1"></i> Close
+                                                        <i class="fa fa-times me-1"></i> {{ __('common.close') }}
                                                     </button>
                                                 </div>
 
@@ -283,7 +283,7 @@
                                 @empty
                                     <tr>
                                         <td colspan="8" class="text-center py-5">
-                                            No activity found.
+                                            {{ __('common.no_activity_found') }}
                                         </td>
                                     </tr>
                                 @endforelse

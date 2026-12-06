@@ -1,4 +1,4 @@
-<h1>Cart Page</h1>
+<h1>{{ __('common.cart') }}</h1>
 
 @php $total = 0; @endphp
 
@@ -11,31 +11,31 @@
 
             <br>
 
-            {{ $item['variant_name'] ?? 'Default' }}
+            {{ $item['variant_name'] ?? __('common.default') }}
             :
             {{ $item['variant_value'] ?? '' }}
 
             <br>
 
-            Qty :
+            {{ __('common.qty') }} :
             {{ $item['qty'] }}
 
             <br>
 
-            Price :
+            {{ __('common.price') }} :
             ৳ {{ $item['price'] }}
 
             <br>
 
-            Total :
+            {{ __('common.total') }} :
             ৳ {{ $item['price'] * $item['qty'] }}
 
         </p>
     @endforeach
 
-    <h3>Total: {{ $total }}</h3>
+    <h3>{{ __('common.total') }}: {{ $total }}</h3>
 
-    <a href="{{ route('checkout') }}">Checkout</a>
+    <a href="{{ route('checkout') }}">{{ __('common.checkout') }}</a>
 @else
-    <h3>Cart is empty</h3>
+    <h3>{{ __('common.cart_is_empty') }}</h3>
 @endif

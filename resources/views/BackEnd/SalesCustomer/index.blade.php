@@ -3,7 +3,7 @@
 @section('title', __('party.customer_company_list'))
 
 @section('content')
-    <div class="p-5 mt-5">
+    <div class="p-5 mt-5 sales-customer-index-page">
         {{-- HEADER --}}
         <div class="d-flex justify-content-between align-items-center mb-3">
             <div>
@@ -99,7 +99,7 @@
                                                         @csrf
                                                         @method('DELETE')
                                                         <button type="submit" class="dropdown-item text-danger"
-                                                            onclick="return confirm('Are you sure you want to delete this company?')">
+                                                            onclick="return confirm(@json(__('messages.are_you_sure_delete_company')))">
                                                             <i class="fa fa-trash"></i> {{ __('common.delete') }}
                                                         </button>
                                                     </form>
@@ -279,4 +279,21 @@
             });
         </script>
     @endif
+@endpush
+
+@push('styles')
+    <style>
+        @media (max-width: 767.98px) {
+            .sales-customer-index-page { padding: 1rem !important; }
+            .sales-customer-index-page > .d-flex { align-items: stretch !important; flex-direction: column; gap: 1rem; }
+            .sales-customer-index-page > .d-flex > div:last-child,
+            .sales-customer-index-page > .d-flex > div:last-child > form,
+            .sales-customer-index-page > .d-flex > div:last-child > button { width: 100%; }
+            .sales-customer-index-page > .d-flex > div:last-child { align-items: stretch !important; flex-direction: column; }
+            .sales-customer-index-page > .d-flex form { flex-wrap: wrap; }
+            .sales-customer-index-page > .d-flex form > div,
+            .sales-customer-index-page > .d-flex form > button,
+            .sales-customer-index-page > .d-flex form > a { flex: 1 1 100%; width: 100% !important; min-width: 0; }
+        }
+    </style>
 @endpush

@@ -32,16 +32,16 @@ class AccountHeadController extends Controller
                             $category->where('name', 'like', "%{$search}%");
                         });
                 });
-            })->where('type', 'Expense')->when(!Auth::user()->hasRole('Super-Admin'), function ($query) {
+            })->where('type', 'Expense')->when(! Auth::user()->hasRole('Super-Admin'), function ($query) {
                 $query->where('created_by', Auth::id());
             })->latest()->paginate(10)->withQueryString();
 
-        $categories = Category::where('status', 'Active')->where('type', 'Expense')->orderBy('name')->when(!Auth::user()->hasRole('Super-Admin'), function ($query) {
+        $categories = Category::where('status', 'Active')->where('type', 'Expense')->orderBy('name')->when(! Auth::user()->hasRole('Super-Admin'), function ($query) {
             $query->where('created_by', Auth::id());
         })->get();
 
         $companies = Company::orderBy('name')
-            ->when(!$user->hasRole('Super-Admin'), function ($query) use ($user) {
+            ->when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
                 $query->where(function ($q) use ($user) {
                     $q->where('id', $user->company_id)->orWhere('created_by', $user->id);
                 });
@@ -73,7 +73,8 @@ class AccountHeadController extends Controller
             'status' => $request->status,
             'created_by' => auth()->id(),
         ]);
-        return redirect()->route('account-head.index')->with('success', 'Account Head Created Successfully');
+
+        return redirect()->route('account-head.index')->with('success', __('messages.account_head_created_successfully'));
     }
 
     public function update(Request $request, AccountHead $accountHead)
@@ -108,7 +109,7 @@ class AccountHeadController extends Controller
             'updated_by' => auth()->id(),
         ]);
 
-        return redirect()->route('account-head.index')->with('success', 'Account Head Updated Successfully');
+        return redirect()->route('account-head.index')->with('success', __('messages.account_head_updated_successfully'));
     }
 
     public function destroy(AccountHead $accountHead)
@@ -122,6 +123,6 @@ class AccountHeadController extends Controller
         }
         $accountHead->delete();
 
-        return redirect()->route('account-head.index')->with('success', 'Account Head Deleted Successfully');
+        return redirect()->route('account-head.index')->with('success', __('messages.account_head_deleted_successfully'));
     }
 }

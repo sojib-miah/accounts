@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ app()->getLocale() }}">
 
     <head>
         <meta charset="UTF-8">
@@ -416,16 +416,16 @@
                                         <ul class="space-y-4 text-sm text-slate-600">
                                             @php
                                                 $features = [
-                                                    'Companies' => $package->company_limit,
-                                                    'Branches' => $package->branch_limit,
-                                                    'Users' => $package->user_limit,
-                                                    'Suppliers' => $package->supplier_limit,
-                                                    'Customers' => $package->customer_limit,
-                                                    'Payment Types' => $package->payment_type_limit,
-                                                    'Accounts' => $package->account_limit,
-                                                    'Products' => $package->product_limit,
-                                                    'Sales Orders' => $package->sales_order_limit,
-                                                    'Storage' => $package->storage_limit . ' MB',
+                                                    __('common.companies_feature') => $package->company_limit,
+                                                    __('common.branches_feature') => $package->branch_limit,
+                                                    __('common.users_feature') => $package->user_limit,
+                                                    __('common.suppliers_feature') => $package->supplier_limit,
+                                                    __('common.customers_feature') => $package->customer_limit,
+                                                    __('common.payment_types_feature') => $package->payment_type_limit,
+                                                    __('common.accounts_feature') => $package->account_limit,
+                                                    __('common.products_feature') => $package->product_limit,
+                                                    __('common.sales_orders_feature') => $package->sales_order_limit,
+                                                    __('common.storage_feature') => $package->storage_limit . ' MB',
                                                 ];
                                             @endphp
                                             @foreach ($features as $label => $value)
@@ -439,7 +439,7 @@
                                                     </span>
                                                     <span class="font-semibold text-slate-800 text-right">
                                                         @if ($value === 'Unlimited' || $value === '-1')
-                                                            Unlimited
+                                                            {{ __('common.unlimited') }}
                                                         @else
                                                             {{ $value }}
                                                         @endif
@@ -585,7 +585,7 @@
                                     </div>
 
                                     <button type="button" onclick="this.parentElement.remove()"
-                                        class="ml-4 text-green-600 hover:text-green-900" aria-label="Close">
+                                        class="ml-4 text-green-600 hover:text-green-900" aria-label="{{ __('common.close') }}">
                                         ✕
                                     </button>
                                 </div>

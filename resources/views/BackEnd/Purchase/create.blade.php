@@ -1,6 +1,6 @@
 @extends('BackEnd.Layouts.layout')
 
-@section('title', 'Add Purchase')
+@section('title', __('common.add_purchase'))
 
 @section('content')
     <div class="p-5 mt-3">
@@ -9,10 +9,10 @@
             @include('BackEnd.Purchase.partials.form')
             <div class="card mt-3">
                 <div class="card-header d-flex justify-content-between">
-                    <h5 class="mb-0"><i class="fa-solid fa-tag me-2"></i> Purchase Items</h5>
+                    <h5 class="mb-0"><i class="fa-solid fa-tag me-2"></i> {{ __('common.purchase_items') }}</h5>
                     <button type="button" class="btn btn-primary btn-sm" id="addRow">
                         <i class="fa fa-plus me-2"></i>
-                        Add Product
+                        {{ __('product.add_product') }}
                     </button>
                 </div>
                 <div class="card-body">
@@ -22,55 +22,55 @@
             <div class="row mt-3">
                 <div class="col-md-8">
                     <label class="form-label">
-                        Remarks
+                        {{ __('common.remarks') }}
                     </label>
-                    <textarea name="remarks" rows="5" class="form-control" placeholder="Write remarks if necessary...">{{ old('remarks') }}</textarea>
+                    <textarea name="remarks" rows="5" class="form-control" placeholder="{{ __('common.write_remarks_if_necessary') }}">{{ old('remarks') }}</textarea>
                 </div>
                 <div class="col-md-4">
                     <table class="table border">
                         <tr>
-                            <th>Total Qty</th>
+                            <th>{{ __('common.total_qty') }}</th>
                             <td>
                                 <input type="text" id="totalQty" name="total_qty" class="form-control text-end" readonly
                                     disabled>
                             </td>
                         </tr>
                         <tr>
-                            <th>Sub Total</th>
+                            <th>{{ __('common.sub_total') }}</th>
                             <td>
                                 <input type="text" id="subTotal" name="sub_total" class="form-control text-end" readonly
                                     disabled>
                             </td>
                         </tr>
                         <tr>
-                            <th>Discount</th>
+                            <th>{{ __('common.discount') }}</th>
                             <td>
                                 <input type="number" step="1" id="discount" name="discount" value="0"
                                     class="form-control text-end">
                             </td>
                         </tr>
                         <tr>
-                            <th>VAT(%)</th>
+                            <th>{{ __('common.vat') }} (%)</th>
                             <td>
                                 <input type="number" step="1" id="vat" name="vat" value="0"
                                     class="form-control text-end">
                             </td>
                         </tr>
                         <tr>
-                            <th>Grand Total</th>
+                            <th>{{ __('common.grand_total') }}</th>
                             <td>
                                 <input type="text" id="grandTotal" class="form-control text-end" readonly disabled>
                             </td>
                         </tr>
                         <tr class="d-none">
-                            <th>Paid Amount</th>
+                            <th>{{ __('common.paid_amount') }}</th>
                             <td>
                                 <input type="number" step="1" id="paidAmount" name="paid_amount" value="0"
                                     class="form-control text-end">
                             </td>
                         </tr>
                         <tr>
-                            <th>Due Amount</th>
+                            <th>{{ __('common.due_amount') }}</th>
                             <td>
                                 <input type="text" id="dueAmount" class="form-control text-end" readonly disabled>
                             </td>
@@ -80,11 +80,11 @@
                     <div class="d-flex gap-3 mt-3">
                         <a href="{{ route('purchase.index') }}" class="btn w-100 btn-secondary me-3">
                             <i class="fa-solid fa-arrow-left me-2"></i>
-                            Back
+                            {{ __('common.back') }}
                         </a>
                         <button class="btn btn-success w-100">
                             <i class="fa fa-save me-2"></i>
-                            Save Purchase
+                            {{ __('common.save_purchase') }}
                         </button>
                     </div>
                 </div>
@@ -99,7 +99,7 @@
                 <div class="modal-header">
                     <h5 class="modal-title fw-bold">
                         <i class="fa fa-barcode me-2"></i>
-                        Serial / IMEI Number
+                        {{ __('common.serial_imei_number') }}
                     </h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal">
                     </button>
@@ -108,21 +108,21 @@
                     <!-- Product Name -->
                     <div class="mb-3">
                         <label class="form-label fw-bold">
-                            Product
+                            {{ __('common.product') }}
                         </label>
                         <input type="text" id="serialProductName" class="form-control" readonly disabled>
                     </div>
                     <!-- Serial Input -->
                     <div class="mb-3">
                         <label class="form-label fw-bold">
-                            Serial Number
+                            {{ __('common.serial_number') }}
                         </label>
                         <div class="input-group">
-                            <input type="text" id="serialInput" class="form-control" placeholder="Enter Serial Number"
+                            <input type="text" id="serialInput" class="form-control" placeholder="{{ __('common.enter_serial_number') }}"
                                 autocomplete="off">
                             <button type="button" class="btn btn-primary" id="addSerial">
                                 <i class="fa fa-plus"></i>
-                                Add
+                                {{ __('common.add') }}
                             </button>
                         </div>
                     </div>
@@ -130,7 +130,7 @@
                     <div class="row mb-3">
                         <div class="col-md-4">
                             <div class="alert alert-primary py-2 mb-0">
-                                <strong>Total Serial :</strong>
+                                <strong>{{ __('common.total_serial') }} :</strong>
                                 <span id="serialCount">
                                     0
                                 </span>
@@ -138,7 +138,7 @@
                         </div>
                         <div class="col-md-4">
                             <div class="alert alert-success py-2 mb-0">
-                                <strong>Total Qty :</strong>
+                                <strong>{{ __('common.total_qty') }} :</strong>
                                 <span id="requiredQty">
                                     0
                                 </span>
@@ -147,7 +147,7 @@
                         <div class="col-md-4">
                             <div class="alert alert-warning py-2 mb-0 text-center">
                                 <span id="serialStatus">
-                                    Waiting...
+                                    {{ __('common.waiting') }}
                                 </span>
                             </div>
                         </div>
@@ -161,17 +161,17 @@
                                         SL
                                     </th>
                                     <th>
-                                        Serial / IMEI Number
+                                        {{ __('common.serial_imei_number') }}
                                     </th>
                                     <th width="80" class="text-center">
-                                        Action
+                                        {{ __('common.action') }}
                                     </th>
                                 </tr>
                             </thead>
                             <tbody id="serialList">
                                 <tr>
                                     <td colspan="3" class="text-center text-muted">
-                                        No Serial Added
+                                        {{ __('common.no_serial_added') }}
                                     </td>
                                 </tr>
                             </tbody>
@@ -179,21 +179,19 @@
                     </div>
                     <div class="mt-3">
                         <small class="text-danger">
-                            <b>Note :</b>
-                            Add one serial at a time.
-                            Quantity will be calculated automatically
-                            from total serial numbers.
+                            <b>{{ __('common.note') }} :</b>
+                            {{ __('common.add_serial_instruction') }}
                         </small>
                     </div>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
                         <i class="fa fa-times me-1"></i>
-                        Close
+                        {{ __('common.close') }}
                     </button>
                     <button type="button" id="saveSerial" class="btn btn-success">
                         <i class="fa fa-save me-1"></i>
-                        Save
+                        {{ __('common.save') }}
                     </button>
                 </div>
             </div>

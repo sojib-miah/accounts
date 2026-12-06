@@ -24,7 +24,7 @@
                 <div class="relative z-10">
 
                     {{-- Close Button --}}
-                    <button type="button" id="closeAboutUs" aria-label="Close About Us"
+                    <button type="button" id="closeAboutUs" aria-label="{{ __('common.close_about_us') }}"
                         class="absolute -top-3 -right-2 sm:top-0 sm:right-0 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20 hover:rotate-90 transition-all duration-300">
 
                         <i class="fa-solid fa-xmark text-lg"></i>

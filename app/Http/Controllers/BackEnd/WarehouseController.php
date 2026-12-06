@@ -23,7 +23,7 @@ class WarehouseController extends Controller
         $status = $request->status;
 
         $suppliers = Party::when(
-            !$user->hasRole('Super-Admin'),
+            ! $user->hasRole('Super-Admin'),
             function ($query) use ($user) {
                 $query->where('created_by', $user->id);
             }
@@ -35,7 +35,7 @@ class WarehouseController extends Controller
         ])
             ->where('type', 'Purchase-Order')
             ->when(
-                !$user->hasRole('Super-Admin'),
+                ! $user->hasRole('Super-Admin'),
                 function ($query) use ($user) {
                     $query->where('created_by', $user->id);
                 }
@@ -74,7 +74,7 @@ class WarehouseController extends Controller
         $purchases = $purchaseQuery->paginate(10)->withQueryString();
 
         $companies = Company::orderBy('name')
-            ->when(!$user->hasRole('Super-Admin'), function ($query) use ($user) {
+            ->when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
                 $query->where(function ($q) use ($user) {
                     $q->where('id', $user->company_id)->orWhere('created_by', $user->id);
                 });
@@ -97,7 +97,7 @@ class WarehouseController extends Controller
     public function show(Receipt $receipt)
     {
         if ($receipt->status == 'Cancelled') {
-            return redirect()->route('warehouse.index')->with('error', 'Cancelled warehouse cannot be view.');
+            return redirect()->route('warehouse.index')->with('error', __('messages.cancelled_warehouse_cannot_be_view'));
         }
         $receipt->load([
             'supplier.customerCompany',
@@ -120,7 +120,7 @@ class WarehouseController extends Controller
             $product = Product::findOrFail($receiptItem->product_id);
             $serialJson = $request->input('serial_json', '[]');
             $serials = json_decode($serialJson, true);
-            if (!is_array($serials)) {
+            if (! is_array($serials)) {
                 throw new \Exception('Invalid serial data.');
             }
             $serials = collect($serials)->map(function ($serial) {
@@ -133,7 +133,7 @@ class WarehouseController extends Controller
             }
             if (count($serials) > 0 && count($serials) != (int) $receiptItem->qty) {
                 throw new \Exception(
-                    $product->name . ' serial quantity does not match Qty. ' . 'Qty: ' . $receiptItem->qty . ', Serial: ' . count($serials)
+                    $product->name.' serial quantity does not match Qty. '.'Qty: '.$receiptItem->qty.', Serial: '.count($serials)
                 );
             }
             $companyId = $receipt->company_id ?? auth()->user()->company_id;
@@ -142,7 +142,7 @@ class WarehouseController extends Controller
                     ->where('serial_no', $serial)
                     ->where('receipt_id', '!=', $receipt->id)->exists();
                 if ($exists) {
-                    throw new \Exception('Duplicate Serial Number: ' . $serial);
+                    throw new \Exception('Duplicate Serial Number: '.$serial);
                 }
             }
             SerialNumber::where('receipt_item_id', $receiptItem->id)->delete();
@@ -161,9 +161,11 @@ class WarehouseController extends Controller
                 ]);
             }
             DB::commit();
-            return back()->with('success', 'Serial numbers updated successfully.');
+
+            return back()->with('success', __('messages.serial_numbers_updated_successfully'));
         } catch (\Exception $e) {
             DB::rollBack();
+
             return back()->withInput()->with('error', $e->getMessage());
         }
     }
@@ -171,23 +173,23 @@ class WarehouseController extends Controller
     public function receive(Request $request, Receipt $receipt)
     {
         if ($receipt->is_receive) {
-            return back()->with('error', 'This purchase has already been received.');
+            return back()->with('error', __('messages.this_purchase_has_already_been_received'));
         }
         DB::beginTransaction();
         try {
             $receipt->load([
                 'items.product',
-                'items.serialNumbers'
+                'items.serialNumbers',
             ]);
             foreach ($receipt->items as $item) {
                 $product = $item->product;
                 $qty = (int) $item->qty;
                 $serialCount = $item->serialNumbers->count();
                 if ($serialCount === 0) {
-                    throw new \Exception('Serial number is required for ' . $product->name . '. Please add serial number before receiving.');
+                    throw new \Exception('Serial number is required for '.$product->name.'. Please add serial number before receiving.');
                 }
                 if ($serialCount !== $qty) {
-                    throw new \Exception('Serial quantity does not match Qty for ' . $product->name . '. ' . 'Qty: ' . $qty . ', Serial: ' . $serialCount);
+                    throw new \Exception('Serial quantity does not match Qty for '.$product->name.'. '.'Qty: '.$qty.', Serial: '.$serialCount);
                 }
                 $serials = $item->serialNumbers->pluck('serial_no')
                     ->map(function ($serial) {
@@ -196,7 +198,7 @@ class WarehouseController extends Controller
                         );
                     })->filter()->values()->toArray();
                 if (count($serials) !== count(array_unique($serials))) {
-                    throw new \Exception('Duplicate serial number found for ' . $product->name);
+                    throw new \Exception('Duplicate serial number found for '.$product->name);
                 }
             }
             foreach ($receipt->items as $item) {
@@ -231,9 +233,11 @@ class WarehouseController extends Controller
                 'status' => 'Completed',
             ]);
             DB::commit();
-            return redirect()->route('warehouse.index')->with('success', 'Goods received successfully.');
+
+            return redirect()->route('warehouse.index')->with('success', __('messages.goods_received_successfully'));
         } catch (\Exception $e) {
             DB::rollBack();
+
             return back()->with('error', $e->getMessage());
         }
     }
@@ -241,7 +245,7 @@ class WarehouseController extends Controller
     public function checkSerial(Request $request)
     {
         $request->validate([
-            'serial_no'       => 'required|string',
+            'serial_no' => 'required|string',
             'receipt_item_id' => 'required|exists:receipt_items,id',
         ]);
 
@@ -253,7 +257,7 @@ class WarehouseController extends Controller
         )->first();
 
         // Serial does not exist anywhere in database
-        if (!$exists) {
+        if (! $exists) {
             return response()->json([
                 'exists' => false,
                 'allowed' => true,

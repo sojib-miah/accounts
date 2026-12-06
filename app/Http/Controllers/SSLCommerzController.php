@@ -24,23 +24,23 @@ class SSLCommerzController extends Controller
     {
         $user = Auth::user();
 
-        if (!$user) {
-            return redirect()->route('admin.login')->with('error', 'Please login before making a payment.');
+        if (! $user) {
+            return redirect()->route('admin.login')->with('error', __('messages.please_login_before_making_a_payment'));
         }
 
-        if (!$package->is_active) {
-            return back()->with('error', 'This package is currently unavailable.');
+        if (! $package->is_active) {
+            return back()->with('error', __('messages.this_package_is_currently_unavailable'));
         }
 
-        if (!is_numeric($package->price) || (float) $package->price <= 0) {
-            return back()->with('error', 'Invalid package price.');
+        if (! is_numeric($package->price) || (float) $package->price <= 0) {
+            return back()->with('error', __('messages.invalid_package_price'));
         }
 
         $storeId = config('services.sslcommerz.store_id');
         $storePassword = config('services.sslcommerz.store_password');
 
         if (empty($storeId) || empty($storePassword)) {
-            return back()->with('error', 'Payment gateway is not configured. Please contact support.');
+            return back()->with('error', __('messages.payment_gateway_is_not_configured_please_contact_support'));
         }
 
         // $existingPayment = Payment::where('user_id', $user->id)->where('package_id', $package->id)
@@ -60,12 +60,12 @@ class SSLCommerzController extends Controller
             ->first();
 
         try {
-            if (!$payment) {
+            if (! $payment) {
                 $payment = Payment::create([
                     'user_id' => $user->id,
                     'company_id' => $user->company_id,
                     'package_id' => $package->id,
-                    'tran_id' => 'COMITS-' . now()->format('YmdHis') . '-' . strtoupper(Str::random(8)),
+                    'tran_id' => 'COMITS-'.now()->format('YmdHis').'-'.strtoupper(Str::random(8)),
                     'amount' => $package->price,
                     'currency' => 'BDT',
                     'status' => 'Pending',
@@ -98,7 +98,7 @@ class SSLCommerzController extends Controller
                 'value_d' => (string) ($user->company_id ?? ''),
             ];
 
-            $response = Http::asForm()->acceptJson()->connectTimeout(10)->timeout(30)->post($this->gatewayBaseUrl() . '/gwprocess/v4/api.php', $data);
+            $response = Http::asForm()->acceptJson()->connectTimeout(10)->timeout(30)->post($this->gatewayBaseUrl().'/gwprocess/v4/api.php', $data);
 
             $gatewayResult = $response->json() ?? [];
 
@@ -129,10 +129,10 @@ class SSLCommerzController extends Controller
             }
 
             if ($payment) {
-                return redirect()->route('payment.result', $payment->id)->with('error', 'Unable to start payment. Please check the payment record before retrying.');
+                return redirect()->route('payment.result', $payment->id)->with('error', __('messages.unable_to_start_payment_please_check_the_payment_record_before_retrying'));
             }
 
-            return back()->with('error', 'Unable to create the payment. Please contact support.');
+            return back()->with('error', __('messages.unable_to_create_the_payment_please_contact_support'));
         }
     }
 
@@ -163,12 +163,13 @@ class SSLCommerzController extends Controller
 
         if ($tranId === '' || $valId === '') {
             $payment = $tranId !== '' ? Payment::where('tran_id', $tranId)->first() : null;
+
             return $this->callbackResponse($isIpn, 'FAILED', 'Callback is missing the transaction ID or validation ID.', $payment, 400);
         }
 
         $payment = Payment::where('tran_id', $tranId)->first();
 
-        if (!$payment) {
+        if (! $payment) {
             return $this->callbackResponse($isIpn, 'FAILED', 'Payment record not found.', null, 404);
         }
 
@@ -184,7 +185,7 @@ class SSLCommerzController extends Controller
             $response = Http::acceptJson()->connectTimeout(10)->timeout(30)
                 ->get(
                     $this->gatewayBaseUrl()
-                        . '/validator/api/validationserverAPI.php',
+                        .'/validator/api/validationserverAPI.php',
                     [
                         'val_id' => $valId,
                         'store_id' => config('services.sslcommerz.store_id'),
@@ -195,7 +196,7 @@ class SSLCommerzController extends Controller
 
             $validated = $response->json() ?? [];
 
-            if (!$response->successful() || empty($validated)) {
+            if (! $response->successful() || empty($validated)) {
                 return $this->callbackResponse($isIpn, 'FAILED', 'SSLCommerz validation service returned an invalid response.', $payment, 502);
             }
         } catch (Throwable $e) {
@@ -206,7 +207,7 @@ class SSLCommerzController extends Controller
             (string) ($validated['status'] ?? '')
         );
 
-        if (!in_array($validationStatus, ['VALID', 'VALIDATED'], true)) {
+        if (! in_array($validationStatus, ['VALID', 'VALIDATED'], true)) {
             return $this->callbackResponse($isIpn, 'FAILED', 'SSLCommerz did not validate this payment.', $payment, 400);
         }
 
@@ -277,7 +278,7 @@ class SSLCommerzController extends Controller
                         $startDate = $existingExpiry->greaterThan($today) ? $existingExpiry : $today;
                     }
 
-                    $currentPackage->update(['status' => 'Cancelled',]);
+                    $currentPackage->update(['status' => 'Cancelled']);
                 }
 
                 $expireDate = $startDate->copy()->addMonthNoOverflow();
@@ -322,7 +323,7 @@ class SSLCommerzController extends Controller
             $payment = DB::transaction(function () use ($tranId, $newStatus, $request) {
                 $lockedPayment = Payment::where('tran_id', $tranId)->lockForUpdate()->first();
 
-                if (!$lockedPayment) {
+                if (! $lockedPayment) {
                     return null;
                 }
 
@@ -339,7 +340,7 @@ class SSLCommerzController extends Controller
                 return $lockedPayment->fresh();
             });
 
-            if (!$payment) {
+            if (! $payment) {
                 return redirect()->route('dashboard.index');
             }
 
@@ -375,12 +376,12 @@ class SSLCommerzController extends Controller
     {
         $hasFlash = session()->has('success') || session()->has('error') || session()->has('info');
 
-        if (!$hasFlash) {
+        if (! $hasFlash) {
             [$type, $message] = match ($payment->status) {
-                'Paid' => ['success', 'Payment completed successfully. Your package is now active.',],
-                'Failed' => ['error', 'Payment failed. No package was activated. You can try again.',],
-                'Cancelled' => ['info', 'Payment was cancelled.',],
-                default => ['info', 'Your payment is still being verified. Please do not pay again yet. Refresh this page in a few minutes.',],
+                'Paid' => ['success', 'Payment completed successfully. Your package is now active.'],
+                'Failed' => ['error', 'Payment failed. No package was activated. You can try again.'],
+                'Cancelled' => ['info', 'Payment was cancelled.'],
+                default => ['info', 'Your payment is still being verified. Please do not pay again yet. Refresh this page in a few minutes.'],
             };
 
             session()->now($type, $message);

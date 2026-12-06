@@ -1,24 +1,24 @@
 @extends('BackEnd.Layouts.layout')
 
-@section('title', 'Soft Delete Users List')
+@section('title', __('common.soft_delete_users_list'))
 
 @section('content')
     <div class="p-5">
         <div class="card mt-5">
             <div class="card-header">
-                <h4><i class="fa-solid fa-list-ul me-2"></i> Deleted Users List</h4>
+                <h4><i class="fa-solid fa-list-ul me-2"></i> {{ __('common.deleted_users_list') }}</h4>
             </div>
             <div class="card-body table-responsive">
                 <table class="table table-bordered table-hover align-middle">
                     <thead>
                         <tr>
-                            <th>Sn</th>
-                            <th>Name</th>
-                            <th>Email</th>
-                            <th>Company</th>
-                            <th>Branch</th>
-                            <th>Deleted At</th>
-                            <th width="180">Action</th>
+                            <th>{{ __('common.sn') }}</th>
+                            <th>{{ __('common.name') }}</th>
+                            <th>{{ __('common.email') }}</th>
+                            <th>{{ __('common.company') }}</th>
+                            <th>{{ __('common.branch') }}</th>
+                            <th>{{ __('common.deleted_at') }}</th>
+                            <th width="180">{{ __('common.action') }}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -41,9 +41,9 @@
                                                     @csrf
                                                     @method('PUT')
                                                     <button class="dropdown-item" type="submit"
-                                                        onclick="return confirm('Are you sure you want to restore this user?')"
-                                                        title="Restore User">
-                                                        <i class="fa fa-sync"></i> Restore
+                                                        onclick="return confirm(@json(__('messages.restore_user')))"
+                                                        title="{{ __('common.restore_user_label') }}">
+                                                        <i class="fa fa-sync"></i> {{ __('common.restore') }}
                                                     </button>
                                                 </form>
                                             </li>
@@ -52,9 +52,9 @@
                                                     @csrf
                                                     @method('DELETE')
                                                     <button class="dropdown-item text-danger" type="submit"
-                                                        title="Permanent Delete User"
-                                                        onclick="return confirm('Are you sure you want to permanently delete this user? This action cannot be undone.')">
-                                                        <i class="fa fa-trash"></i> Permanent Delete
+                                                        title="{{ __('common.permanent_delete_user') }}"
+                                                        onclick="return confirm(@json(__('messages.permanently_delete_user_confirm')))">
+                                                        <i class="fa fa-trash"></i> {{ __('common.permanent_delete') }}
                                                     </button>
                                                 </form>
                                             </li>
@@ -65,7 +65,7 @@
                         @empty
                             <tr>
                                 <td colspan="7" class="text-center">
-                                    No deleted users found.
+                                    {{ __('common.no_deleted_users_found') }}
                                 </td>
                             </tr>
                         @endforelse

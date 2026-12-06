@@ -1,6 +1,6 @@
 @extends('BackEnd.Layouts.layout')
 
-@section('title', 'Create Income Receipt')
+@section('title', __('common.create_income_receipt'))
 
 @section('content')
     <div class="py-4">
@@ -12,7 +12,7 @@
                             <li>{{ $error }}</li>
                         @endforeach
                     </ul>
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="{{ __('common.close') }}"></button>
                 </div>
             @endif
             <form action="{{ route('income.receipt.store') }}" method="POST" id="receiptForm">
@@ -35,7 +35,7 @@
                                             <div class="row">
                                                 <div class="d-flex justify-content-center align-items-center gap-2">
                                                     <div class="col-4 text-end">
-                                                        <b>Date :</b>
+                                                        <b>{{ __('common.date_space_colon') }}</b>
                                                     </div>
                                                     <div class="col-8">
                                                         <input type="date" name="receipt_date" class="form-control"
@@ -44,7 +44,7 @@
                                                 </div>
                                                 <div class="d-flex justify-content-center align-items-center gap-2">
                                                     <div class="col-4 text-end mt-2">
-                                                        <b>By :</b>
+                                                        <b>{{ __('common.by_colon') }}</b>
                                                     </div>
                                                     <div class="col-8 mt-2">
                                                         <input type="text" class="form-control" readonly
@@ -59,11 +59,11 @@
                                         {{-- company --}}
                                         <div class="col-md-4">
                                             <label class="form-label">
-                                                Company Name <span class="text-danger">*</span>
+                                                {{ __('common.company_name') }} <span class="text-danger">*</span>
                                             </label>
 
                                             <select name="company_id" id="company_id" class="form-select select2" required>
-                                                <option value="">Select Company</option>
+                                                <option value="">{{ __('common.select_company') }}</option>
 
                                                 @foreach ($companies as $company)
                                                     <option value="{{ $company->id }}">
@@ -72,17 +72,17 @@
                                                 @endforeach
                                             </select>
                                             <div class="mt-3">
-                                                <p><b>Company Name :</b> <span id="name"></span></p>
+                                                <p><b>{{ __('common.company_name_space_colon') }}</b> <span id="name"></span></p>
                                             </div>
                                         </div>
                                         <!-- Branch -->
                                         <div class="col-md-4">
                                             <label class="form-label">
-                                                Branch Name <span class="text-danger">*</span>
+                                                {{ __('common.branch_name') }} <span class="text-danger">*</span>
                                             </label>
                                             <select name="branch_id" id="branch_id" class="form-select select2" required>
                                                 <option value="">
-                                                    Select Branch
+                                                    {{ __('common.select_branch') }}
                                                 </option>
                                                 {{-- @foreach ($branches as $branch)
                                                     <option value="{{ $branch->id }}">
@@ -91,21 +91,21 @@
                                                 @endforeach --}}
                                             </select>
                                             <div class="mt-3">
-                                                <p class="mb-1"><b>Company Name :</b> <span id="company_name"></span></p>
-                                                <p class="mb-1"><b>Branch Name :</b> <span id="branch_name"></span></p>
-                                                <p class="mb-1"><b>Mobile :</b> <span id="branch_phone"></span></p>
-                                                <p class="mb-1"><b>E-mail :</b> <span id="branch_email"></span></p>
-                                                <p class="mb-1"><b>Address :</b> <span id="branch_address"></span></p>
+                                                <p class="mb-1"><b>{{ __('common.company_name_space_colon') }}</b> <span id="company_name"></span></p>
+                                                <p class="mb-1"><b>{{ __('common.branch_name_space_colon') }}</b> <span id="branch_name"></span></p>
+                                                <p class="mb-1"><b>{{ __('common.mobile_space_colon') }}</b> <span id="branch_phone"></span></p>
+                                                <p class="mb-1"><b>{{ __('common.email_space_colon') }}</b> <span id="branch_email"></span></p>
+                                                <p class="mb-1"><b>{{ __('common.address_space_colon') }}</b> <span id="branch_address"></span></p>
                                             </div>
                                         </div>
                                         <!-- Party -->
                                         <div class="col-md-4">
                                             <label class="form-label">
-                                                Customer Name <span class="text-danger">*</span>
+                                                {{ __('common.customer_name') }} <span class="text-danger">*</span>
                                             </label>
                                             <select name="party_id" id="party_id" class="form-select select2" required>
                                                 <option value="">
-                                                    Select Customer
+                                                    {{ __('common.select_customer') }}
                                                 </option>
                                                 @foreach ($parties as $party)
                                                     <option value="{{ $party->id }}">
@@ -114,12 +114,12 @@
                                                 @endforeach
                                             </select>
                                             <div class="mt-3">
-                                                <p class="mb-1"><b>Name :</b> <span id="party_name"></span></p>
-                                                <p class="mb-1"><b>Designation :</b> <span id="party_designation"></span>
+                                                <p class="mb-1"><b>{{ __('common.name_space_colon') }}</b> <span id="party_name"></span></p>
+                                                <p class="mb-1"><b>{{ __('common.designation_space_colon') }}</b> <span id="party_designation"></span>
                                                 </p>
-                                                <p class="mb-1"><b>Mobile :</b> <span id="party_phone"></span></p>
-                                                <p class="mb-1"><b>E-mail :</b> <span id="party_email"></span></p>
-                                                <p class="mb-1"><b>Address :</b> <span id="party_address"></span></p>
+                                                <p class="mb-1"><b>{{ __('common.mobile_space_colon') }}</b> <span id="party_phone"></span></p>
+                                                <p class="mb-1"><b>{{ __('common.email_space_colon') }}</b> <span id="party_email"></span></p>
+                                                <p class="mb-1"><b>{{ __('common.address_space_colon') }}</b> <span id="party_address"></span></p>
                                             </div>
                                         </div>
                                     </div>
@@ -131,11 +131,11 @@
                             <div class="card shadow-sm mt-3">
                                 <div class="card-header d-flex justify-content-between align-items-center">
                                     <h4 class="mb-0">
-                                        Invoice Items
+                                        {{ __('common.invoice_items') }}
                                     </h4>
                                     <button type="button" id="addRow" class="btn btn-primary btn-sm">
                                         <i class="fa fa-plus me-2"></i>
-                                        Add Row
+                                        {{ __('common.add_row') }}
                                     </button>
                                 </div>
                                 <div class="card-body p-0">
@@ -147,25 +147,25 @@
                                                         Sn
                                                     </th>
                                                     <th width="180">
-                                                        Category
+                                                        {{ __('common.category') }}
                                                     </th>
                                                     <th width="220">
-                                                        Item
+                                                        {{ __('common.item') }}
                                                     </th>
                                                     <th width="120">
-                                                        Qty
+                                                        {{ __('common.qty') }}
                                                     </th>
                                                     <th width="130">
-                                                        Unit Price
+                                                        {{ __('common.unit_price') }}
                                                     </th>
                                                     <th width="130">
-                                                        Total
+                                                        {{ __('common.total') }}
                                                     </th>
                                                     <th>
-                                                        Remarks
+                                                        {{ __('common.remarks') }}
                                                     </th>
                                                     <th width="70">
-                                                        Action
+                                                        {{ __('common.action') }}
                                                     </th>
                                                 </tr>
                                             </thead>
@@ -185,7 +185,7 @@
                                     <table class="table table-bordered">
                                         <tr>
                                             <th width="180">
-                                                Total Qty
+                                                {{ __('common.total_qty') }}
                                             </th>
                                             <td>
                                                 <input type="text" id="total_qty" class="form-control text-end"
@@ -194,7 +194,7 @@
                                         </tr>
                                         <tr>
                                             <th>
-                                                Sub Total
+                                                {{ __('common.sub_total') }}
                                             </th>
                                             <td>
                                                 <input type="text" id="sub_total" class="form-control text-end"
@@ -203,7 +203,7 @@
                                         </tr>
                                         <tr>
                                             <th>
-                                                Discount
+                                                {{ __('common.discount') }}
                                             </th>
                                             <td>
                                                 <input type="number" name="discount" id="discount" value="0"
@@ -212,8 +212,8 @@
                                         </tr>
                                         <tr>
                                             <th class="d-flex align-items-center gap-2">
-                                                <span>VAT</span>
-                                                <i class="fa-solid fa-circle-info mt-1" title="Vat Count Percentege."></i>
+                                                <span>{{ __('common.vat') }}</span>
+                                                <i class="fa-solid fa-circle-info mt-1" title="{{ __('common.vat_count_percentage') }}"></i>
                                             </th>
                                             <td>
                                                 <input type="number" name="vat" id="vat" value="0"
@@ -222,7 +222,7 @@
                                         </tr>
                                         <tr class="table-primary">
                                             <th>
-                                                Grand Total
+                                                {{ __('common.grand_total') }}
                                             </th>
                                             <td>
                                                 <input type="text" id="grand_total"
@@ -240,13 +240,13 @@
                             <div class="card shadow-sm">
                                 <div class="card-header">
                                     <strong>
-                                        Invoice Notes
+                                        {{ __('common.invoice_notes') }}
                                     </strong>
                                 </div>
                                 <div class="card-body">
-                                    <textarea name="remarks" rows="5" class="form-control" placeholder="Enter Notes"></textarea>
+                                    <textarea name="remarks" rows="5" class="form-control" placeholder="{{ __('common.enter_notes') }}"></textarea>
                                     <button class="btn btn-primary w-100 mt-3">
-                                        Save Invoice
+                                        {{ __('common.save_invoice') }}
                                     </button>
                                 </div>
                             </div>

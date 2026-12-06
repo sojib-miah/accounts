@@ -52,7 +52,7 @@
         function renderSerialList() {
             let html = '';
             if (serialArray.length === 0) {
-                html = `<tr><td colspan="3" class="text-center text-muted">No Serial Added</td></tr>`;
+                html = `<tr><td colspan="3" class="text-center text-muted">{{ __('common.no_serial_added') }}</td></tr>`;
             } else {
                 $.each(
                     serialArray,
@@ -84,10 +84,11 @@
 
             if (serialArray.length === 0) {
                 $('#serialStatus')
-                    .removeClass('text-success text-danger').addClass('text-warning').text('No Serial Added');
+                    .removeClass('text-success text-danger').addClass('text-warning').text('{{ __('common.no_serial_added') }}');
             } else {
                 $('#serialStatus').removeClass('text-warning text-danger').addClass('text-success').text(
-                    serialArray.length + ' Serial Added');
+                    serialArray.length + ' ' + @json(__('common.serial_added'))
+                );
             }
         }
 
@@ -156,8 +157,8 @@
             if (duplicate) {
                 Swal.fire({
                     icon: 'warning',
-                    title: 'Duplicate Product',
-                    text: 'This product is already selected.'
+                    title: @json(__('messages.duplicate_product')),
+                    text: @json(__('messages.this_product_is_already_selected'))
                 });
                 current.val('').trigger('change');
                 let duplicateRow = current.closest('tr');
@@ -191,9 +192,9 @@
             if (serials.length > 0 && qty !== serials.length) {
                 Swal.fire({
                     icon: 'warning',
-                    title: 'Serial Quantity',
-                    text: 'This product has ' + serials.length +
-                        ' serial number(s). Please use Serial button to change quantity.'
+                    title: @json(__('messages.serial_quantity')),
+                    text: @json(__('messages.this_product_has_serials')) + serials.length +
+                        @json(__('messages.serials_added_use_button'))
                 });
                 $(this).val(serials.length);
             }
@@ -224,19 +225,19 @@
             if ($('#purchaseBody tr').length <= 1) {
                 Swal.fire({
                     icon: 'warning',
-                    title: 'Cannot Remove',
-                    text: 'Minimum one product is required.'
+                    title: @json(__('messages.cannot_remove')),
+                    text: @json(__('messages.minimum_one_product_is_required'))
                 });
                 return;
             }
             let row = $(this).closest('tr');
             Swal.fire({
                 icon: 'warning',
-                title: 'Remove Product?',
-                text: 'Are you sure you want to remove this product?',
+                title: @json(__('messages.remove_product')),
+                text: @json(__('messages.are_you_sure_remove_product')),
                 showCancelButton: true,
-                confirmButtonText: 'Yes, Remove',
-                cancelButtonText: 'Cancel'
+                confirmButtonText: @json(__('messages.yes_remove')),
+                cancelButtonText: @json(__('messages.cancel_button'))
             }).then(function(result) {
                 if (result.isConfirmed) {
                     row.remove();
@@ -250,8 +251,8 @@
             if (!productId) {
                 Swal.fire({
                     icon: 'warning',
-                    title: 'Select Product',
-                    text: 'Please select a product first.'
+                    title: @json(__('common.select_product')),
+                    text: @json(__('messages.please_select_a_product_first'))
                 });
                 return;
             }
@@ -283,8 +284,8 @@
             if (serial === '') {
                 Swal.fire({
                     icon: 'warning',
-                    title: 'Serial Required',
-                    text: 'Please enter serial number.'
+                    title: @json(__('messages.serial_required')),
+                    text: @json(__('messages.please_enter_serial_number'))
                 });
                 $('#serialInput').focus();
                 return;
@@ -295,8 +296,8 @@
             if (currentDuplicate) {
                 Swal.fire({
                     icon: 'warning',
-                    title: 'Duplicate Serial',
-                    text: 'This serial number is already added.'
+                    title: @json(__('messages.duplicate_serial')),
+                    text: @json(__('messages.serial_number_already_added'))
                 });
                 $('#serialInput').val('').focus();
                 return;
@@ -324,8 +325,8 @@
             if (otherRowsSerials.includes(serial)) {
                 Swal.fire({
                     icon: 'error',
-                    title: 'Duplicate Serial Number',
-                    text: 'This serial number is already used for another product in this purchase.'
+                    title: @json(__('messages.duplicate_serial_number')),
+                    text: @json(__('messages.serial_used_for_another_product_in_purchase'))
                 });
                 $('#serialInput').val('').focus();
                 return;
@@ -336,8 +337,8 @@
             if (!productId) {
                 Swal.fire({
                     icon: 'warning',
-                    title: 'Product Required',
-                    text: 'Please select a product first.'
+                    title: @json(__('messages.product_required')),
+                    text: @json(__('messages.please_select_a_product_first'))
                 });
                 return;
             }
@@ -346,7 +347,7 @@
             addButton
                 .prop('disabled', true)
                 .html(
-                    '<i class="fa fa-spinner fa-spin"></i> Checking...'
+                    '<i class="fa fa-spinner fa-spin"></i> {{ __('common.check_serial') }}'
                 );
             $.ajax({
                 url: "{{ url('/admin/ajax/editcheck-serial') }}",
@@ -367,8 +368,8 @@
                     ) {
                         Swal.fire({
                             icon: 'error',
-                            title: 'Serial Already Exists',
-                            text: 'This serial number already exists in the system.'
+                            title: @json(__('messages.serial_already_exists')),
+                            text: @json(__('messages.serial_number_already_exists'))
                         });
                         $('#serialInput')
                             .val('')
@@ -397,7 +398,7 @@
                         .prop('disabled', false)
                         .html(originalButtonHtml);
                     let message =
-                        'Unable to check serial number. Please try again.';
+                        @json(__('messages.unable_to_check_serial_number_please_try_again'));
                     if (
                         xhr.responseJSON &&
                         xhr.responseJSON.message
@@ -406,7 +407,7 @@
                     }
                     Swal.fire({
                         icon: 'error',
-                        title: 'Serial Check Failed',
+                        title: @json(__('messages.serial_check_failed')),
                         text: message
                     });
                 }
@@ -426,11 +427,11 @@
             }
             Swal.fire({
                 icon: 'warning',
-                title: 'Remove Serial?',
-                text: 'Are you sure you want to remove this serial?',
+                title: @json(__('messages.remove_serial')),
+                text: @json(__('messages.are_you_sure_remove_serial')),
                 showCancelButton: true,
-                confirmButtonText: 'Yes, Remove',
-                cancelButtonText: 'Cancel'
+                confirmButtonText: @json(__('messages.yes_remove')),
+                cancelButtonText: @json(__('messages.cancel_button'))
             }).then(
                 function(result) {
                     if (
@@ -502,8 +503,8 @@
             if ($('select[name="party_id"]').val() === '') {
                 Swal.fire({
                     icon: 'warning',
-                    title: 'Supplier Required',
-                    text: 'Please select supplier.'
+                    title: @json(__('messages.supplier_required')),
+                    text: @json(__('messages.please_select_supplier'))
                 });
                 e.preventDefault();
                 return false;
@@ -520,8 +521,8 @@
             if (!valid) {
                 Swal.fire({
                     icon: 'warning',
-                    title: 'Product Required',
-                    text: 'Please select all products.'
+                    title: @json(__('messages.product_required')),
+                    text: @json(__('messages.please_select_all_products'))
                 });
                 e.preventDefault();
                 return false;
@@ -549,7 +550,7 @@
                         let unique = [...new Set(serials)];
                         if (unique.length !== serials.length) {
                             serialValid = false;
-                            serialError = productName + ' → Duplicate serial found.';
+                            serialError = productName + ' → {{ __('messages.duplicate_serial_found') }}';
                             return false;
                         }
                     }
@@ -557,7 +558,7 @@
             if (!serialValid) {
                 Swal.fire({
                     icon: 'warning',
-                    title: 'Serial Quantity Error',
+                    title: @json(__('messages.serial_quantity_error')),
                     text: serialError
                 });
                 e.preventDefault();
@@ -589,13 +590,13 @@
             let partySelect = $('#party_id');
 
             partySelect.html(
-                '<option value="">Loading Supplier...</option>'
+                '<option value="">{{ __('common.loading_supplier') }}</option>'
             );
 
             if (!customerCompanyId) {
 
                 partySelect.html(
-                    '<option value="">Select Supplier</option>'
+                    '<option value="">{{ __('common.select_supplier') }}</option>'
                 );
 
                 partySelect.trigger('change');
@@ -615,7 +616,7 @@
                     partySelect.empty();
 
                     partySelect.append(
-                        '<option value="">Select Supplier</option>'
+                        '<option value="">{{ __('common.select_supplier') }}</option>'
                     );
 
                     if (response.success && response.parties.length > 0) {
@@ -647,7 +648,7 @@
                     } else {
 
                         partySelect.append(
-                            '<option value="">No Supplier Found</option>'
+                            '<option value="">{{ __('common.no_supplier_found') }}</option>'
                         );
                     }
 
@@ -657,7 +658,7 @@
                 error: function(xhr) {
 
                     partySelect.html(
-                        '<option value="">Unable to load Supplier</option>'
+                        '<option value="">{{ __('common.unable_to_load_supplier') }}</option>'
                     );
 
                     partySelect.trigger('change');

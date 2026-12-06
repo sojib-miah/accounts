@@ -1,29 +1,29 @@
 @extends('BackEnd.Layouts.layout')
 
-@section('title', 'Item List Management')
+@section('title', __('common.item_list_management'))
 
 @section('content')
     <div class="p-5">
         <div class="container-p-y">
             <div class="d-flex justify-content-between align-items-center mb-4">
                 <h4 class="mb-0">
-                    Item List
+                    {{ __('common.item_list') }}
                 </h4>
                 <div class="d-flex align-items-center gap-2">
                     <form action="{{ route('income.index') }}" method="GET"
                         class="d-flex justify-content-center align-items-center gap-2">
 
                         <input type="search" name="search" value="{{ request('search') }}" class="form-control"
-                            placeholder="Search Income List">
+                            placeholder="{{ __('common.search_income_list') }}">
 
                         <button type="submit" class="btn btn-primary">
                             <i class="fa fa-search me-1"></i>
-                            Search
+                            {{ __('common.search') }}
                         </button>
 
                         @if (request('search'))
                             <a href="{{ route('income.index') }}" class="btn btn-secondary">
-                                Reset
+                                {{ __('common.reset') }}
                             </a>
                         @endif
 
@@ -31,7 +31,7 @@
                     @can('income-list-create')
                         <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addAccountHeadModal">
                             <i class="fa fa-plus me-1"></i>
-                            Add Item
+                            {{ __('common.add_item') }}
                         </button>
                     @endcan
                 </div>
@@ -43,14 +43,14 @@
                         <table class="table table-bordered table-hover align-middle">
                             <thead>
                                 <tr>
-                                    <th width="60">SN</th>
-                                    <th>Category</th>
-                                    <th>Item Description</th>
-                                    <th>Type</th>
-                                    <th>Status</th>
-                                    <th>Created By</th>
-                                    <th>Created At</th>
-                                    <th width="150">Action</th>
+                                    <th width="60">{{ __('common.sn') }}</th>
+                                    <th>{{ __('common.category') }}</th>
+                                    <th>{{ __('common.item_description') }}</th>
+                                    <th>{{ __('common.type') }}</th>
+                                    <th>{{ __('common.status_label') }}</th>
+                                    <th>{{ __('common.created_by') }}</th>
+                                    <th>{{ __('common.created_at') }}</th>
+                                    <th width="150">{{ __('common.action') }}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -62,22 +62,22 @@
                                         <td>
                                             @if ($head->type == 'Income')
                                                 <span class="badge bg-success">
-                                                    Income
+                                                    {{ __('common.income') }}
                                                 </span>
                                             @else
                                                 <span class="badge bg-danger">
-                                                    Expense
+                                                    {{ __('common.expense') }}
                                                 </span>
                                             @endif
                                         </td>
                                         <td>
                                             @if ($head->status == 'Active')
                                                 <span class="badge bg-success">
-                                                    Active
+                                                    {{ __('common.active') }}
                                                 </span>
                                             @else
                                                 <span class="badge bg-secondary">
-                                                    Inactive
+                                                    {{ __('common.inactive') }}
                                                 </span>
                                             @endif
                                         </td>
@@ -101,7 +101,7 @@
                                                     @csrf
                                                     @method('DELETE')
                                                     <button class="btn btn-danger btn-sm"
-                                                        onclick="return confirm('Delete this Income?')">
+                                                        onclick="return confirm(@json(__('messages.delete_income')))">
                                                         <i class="fa fa-trash"></i>
                                                     </button>
                                                 </form>
@@ -111,7 +111,7 @@
                                 @empty
                                     <tr>
                                         <td colspan="9" class="text-center">
-                                            No Income Found.
+                                            {{ __('common.no_income_found') }}
                                         </td>
                                     </tr>
                                 @endforelse

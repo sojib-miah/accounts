@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ app()->getLocale() }}">
 
     <head>
         <meta charset="UTF-8">
-        <title>Expense Receipt - {{ $receipt->receipt_no }}</title>
+        <title>{{ __('common.expense_receipt_title', ['number' => $receipt->receipt_no]) }}</title>
 
         <style>
             @page {
@@ -484,7 +484,7 @@
 
             $companyName = $company->name ?? ($company->company_name ?? config('app.name'));
 
-            $partyName = $party->name ?? ($party->company_name ?? 'Payee');
+            $partyName = $party->name ?? ($party->company_name ?? __('common.payee'));
 
             $receiptNo = $receipt->receipt_no ?? 'EXP-' . $receipt->id;
 
@@ -541,14 +541,14 @@
                     </div>
                 </div>
                 <div class="receipt-heading">
-                    <h1>EXPENSE RECEIPT</h1>
+                    <h1>{{ __('common.expense_receipt_upper') }}</h1>
                     <div class="receipt-number">{{ $receiptNo }}</div>
-                    <div class="muted">Date: {{ $receiptDate }}</div>
+                    <div class="muted">{{ __('common.date_colon') }} {{ $receiptDate }}</div>
                     <span
                         class="status
                 {{ strtolower($status) === 'draft' ? 'status-draft' : '' }}
                 {{ strtolower($status) === 'cancelled' ? 'status-cancelled' : '' }}">
-                        {{ $status }}
+                        {{ __('common.' . strtolower($status)) }}
                     </span>
                 </div>
             </div>
@@ -556,37 +556,37 @@
             <table class="details-table">
                 <tr>
                     <td>
-                        <div class="details-label">Paid To / Payee</div>
+                        <div class="details-label">{{ __('common.paid_to_payee') }}</div>
                         <div class="party-name">{{ $partyName }}</div>
                         @if ($party && $party->address)
-                            <div>Address: {{ $party->address }}</div>
+                            <div>{{ __('common.address_colon') }} {{ $party->address }}</div>
                         @endif
                         @if ($partyPhone)
-                            <div>Phone: {{ $partyPhone }}</div>
+                            <div>{{ __('common.phone_colon') }} {{ $partyPhone }}</div>
                         @endif
                         @if ($party && $party->email)
-                            <div>Email: {{ $party->email }}</div>
+                            <div>{{ __('common.email_colon') }} {{ $party->email }}</div>
                         @endif
                     </td>
 
                     <td>
-                        <div class="details-label">Receipt Information</div>
+                        <div class="details-label">{{ __('common.receipt_information') }}</div>
                         <div>
-                            <span class="muted">Receipt No:</span>
+                            <span class="muted">{{ __('common.receipt_no_colon') }}</span>
                             <strong>{{ $receiptNo }}</strong>
                         </div>
                         <div>
-                            <span class="muted">Expense Date:</span>
+                            <span class="muted">{{ __('common.expense_date_colon') }}</span>
                             <strong>{{ $receiptDate }}</strong>
                         </div>
 
                         <div>
-                            <span class="muted">Branch:</span>
+                            <span class="muted">{{ __('common.branch_colon') }}</span>
                             <strong>{{ $branch->name ?? '—' }}</strong>
                         </div>
 
                         <div>
-                            <span class="muted">Prepared By:</span>
+                            <span class="muted">{{ __('common.prepared_by') }}</span>
                             <strong>{{ $receipt->creator->name ?? '—' }}</strong>
                         </div>
                     </td>
@@ -596,41 +596,41 @@
             <table class="meta-table">
                 <tr>
                     <td>
-                        <span class="meta-label">Expense Category</span>
+                        <span class="meta-label">{{ __('common.expense_category') }}</span>
                         <div class="meta-value">
                             @if ($items->isNotEmpty())
-                                {{ $items->first()->category->name ?? ($items->first()->accountHead->name ?? 'General Expense') }}
+                                {{ $items->first()->category->name ?? ($items->first()->accountHead->name ?? __('common.general_expense')) }}
                             @else
-                                General Expense
+                                {{ __('common.general_expense') }}
                             @endif
                         </div>
                     </td>
 
                     <td>
-                        <span class="meta-label">Payment Status</span>
+                        <span class="meta-label">{{ __('common.payment_status') }}</span>
                         <div class="meta-value">
-                            {{ $receipt->payment_status ?? ($dueAmount <= 0 ? 'Paid' : 'Pending') }}
+                            {{ __('common.' . strtolower($receipt->payment_status ?? ($dueAmount <= 0 ? 'Paid' : 'Pending'))) }}
                         </div>
                     </td>
 
                     <td>
-                        <span class="meta-label">Total Lines</span>
+                        <span class="meta-label">{{ __('common.total_lines') }}</span>
                         <div class="meta-value">{{ $items->count() }}</div>
                     </td>
                 </tr>
             </table>
 
             <section class="section">
-                <h3 class="section-title">Expense Details</h3>
+                <h3 class="section-title">{{ __('common.expense_details') }}</h3>
 
                 <table class="items-table">
                     <thead>
                         <tr>
-                            <th style="width: 6%;">SN</th>
-                            <th style="width: 39%;">Description</th>
-                            <th style="width: 21%;">Category / Head</th>
-                            <th class="number" style="width: 11%;">Qty</th>
-                            <th class="number" style="width: 23%;">Amount</th>
+                            <th style="width: 6%;">{{ __('common.sn') }}</th>
+                            <th style="width: 39%;">{{ __('common.description') }}</th>
+                            <th style="width: 21%;">{{ __('common.category_head') }}</th>
+                            <th class="number" style="width: 11%;">{{ __('common.qty') }}</th>
+                            <th class="number" style="width: 23%;">{{ __('common.amount') }}</th>
                         </tr>
                     </thead>
 
@@ -656,7 +656,7 @@
                         @empty
                             <tr>
                                 <td colspan="5" style="text-align:center;">
-                                    No expense items found.
+                                    {{ __('common.no_expense_items_found') }}
                                 </td>
                             </tr>
                         @endforelse
@@ -670,13 +670,13 @@
                 <div class="totals">
                     <table class="totals-table">
                         <tr>
-                            <td>Subtotal</td>
+                            <td>{{ __('common.subtotal') }}</td>
                             <td class="number">{{ $money($subtotal) }}</td>
                         </tr>
 
                         @if ($discount > 0)
                             <tr>
-                                <td>Discount</td>
+                                <td>{{ __('common.discount') }}</td>
                                 <td class="number">- {{ $money($discount) }}</td>
                             </tr>
                         @endif
@@ -689,17 +689,17 @@
                         @endif
 
                         <tr class="grand-total">
-                            <td>Total Expense</td>
+                            <td>{{ __('common.total_expense') }}</td>
                             <td class="number">{{ $money($grandTotal) }}</td>
                         </tr>
 
                         <tr class="paid">
-                            <td>Paid Amount</td>
+                            <td>{{ __('common.paid_amount') }}</td>
                             <td class="number">{{ $money($paidAmount) }}</td>
                         </tr>
 
                         <tr class="due">
-                            <td>Due Amount</td>
+                            <td>{{ __('common.due_amount') }}</td>
                             <td class="number">{{ $money($dueAmount) }}</td>
                         </tr>
                     </table>
@@ -708,16 +708,16 @@
 
             @if ($payments->isNotEmpty())
                 <section class="section">
-                    <h3 class="section-title">Payment History</h3>
+                    <h3 class="section-title">{{ __('common.payment_history') }}</h3>
 
                     <table class="payments-table">
                         <thead>
                             <tr>
-                                <th>Date</th>
-                                <th>Payment Method</th>
-                                <th>Account</th>
-                                <th>Processed By</th>
-                                <th class="number">Amount</th>
+                                <th>{{ __('common.date') }}</th>
+                                <th>{{ __('common.payment_method') }}</th>
+                                <th>{{ __('common.account') }}</th>
+                                <th>{{ __('common.processed_by') }}</th>
+                                <th class="number">{{ __('common.amount') }}</th>
                             </tr>
                         </thead>
 
@@ -748,34 +748,34 @@
 
             @if (!empty($receipt->remarks))
                 <div class="remarks">
-                    <div class="remarks-title">Remarks / Expense Purpose</div>
+                    <div class="remarks-title">{{ __('common.expense_purpose') }}</div>
                     {{ $receipt->remarks }}
                 </div>
             @endif
 
             <div class="approval-note">
-                <strong>Approval / Verification</strong>
+                <strong>{{ __('common.approval_verification') }}</strong>
                 <p>
-                    This receipt documents the expense transaction listed above.
-                    Please retain it for accounting, verification and audit purposes.
+                    {{ __('common.receipt_expense_statement') }}
+                    {{ __('common.retain_for_accounting_verification_audit') }}
                 </p>
             </div>
 
             <table class="signature-grid">
                 <tr>
                     <td>
-                        Prepared By
+                        {{ __('common.prepared_by_label') }}
                         <small>{{ $receipt->creator->name ?? 'Name & Signature' }}</small>
                     </td>
 
                     <td>
-                        Checked / Approved By
-                        <small>Name, Signature &amp; Date</small>
+                        {{ __('common.checked_approved_by') }}
+                        <small>{{ __('common.name_signature_date') }}</small>
                     </td>
 
                     <td>
-                        Received By
-                        <small>Name, Signature &amp; Date</small>
+                        {{ __('common.received_by') }}
+                        <small>{{ __('common.name_signature_date') }}</small>
                     </td>
                 </tr>
             </table>

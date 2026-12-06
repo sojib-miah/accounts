@@ -1,15 +1,15 @@
 @extends('BackEnd.Layouts.layout')
 
-@section('title', 'Product Details')
+@section('title', __('common.product_details'))
 
 @section('content')
     <div class="p-5">
         <div class="d-flex justify-content-between align-items-center mb-4">
-            <h3 class="fw-bold">Product Details</h3>
+            <h3 class="fw-bold">{{ __('common.product_details') }}</h3>
             <div>
                 <a href="{{ route('product.index') }}" class="btn btn-secondary">
                     <i class="fa-solid fa-arrow-left me-2"></i>
-                    Back
+                    {{ __('common.back') }}
                 </a>
             </div>
         </div>
@@ -21,9 +21,9 @@
                         <h3>{{ $product->name }}</h3>
                         <p>{{ $product->product_code }}</p>
                         @if ($product->status == 'Active')
-                            <span class="badge bg-success">Active</span>
+                            <span class="badge bg-success">{{ __('common.active') }}</span>
                         @else
-                            <span class="badge bg-danger">Inactive</span>
+                            <span class="badge bg-danger">{{ __('common.inactive') }}</span>
                         @endif
                     </div>
                 </div>
@@ -31,56 +31,56 @@
             <div class="col-lg-8">
                 <div class="card shadow">
                     <div class="card-header">
-                        <h5>Product Information</h5>
+                        <h5>{{ __('common.product_information') }}</h5>
                     </div>
                     <div class="card-body">
                         <table class="table table-bordered">
                             <tr>
-                                <th width="200">Product Code</th>
+                                <th width="200">{{ __('product.product_code') }}</th>
                                 <td>{{ $product->product_code }}</td>
                             </tr>
                             <tr>
-                                <th>Product Name</th>
+                                <th>{{ __('product.product_name') }}</th>
                                 <td>{{ $product->name }}</td>
                             </tr>
                             <tr>
-                                <th>Brand Name</th>
+                                <th>{{ __('common.brand_name') }}</th>
                                 <td>{{ $product->brand->name ?? '-' }}</td>
                             </tr>
                             <tr>
-                                <th>Category</th>
+                                <th>{{ __('common.category') }}</th>
                                 <td>{{ $product->category->name ?? '-' }}</td>
                             </tr>
                             <tr>
-                                <th>Model Number</th>
+                                <th>{{ __('common.model_number') }}</th>
                                 <td>{{ $product->model_no ?: '-' }}</td>
                             </tr>
                             <tr>
-                                <th>Barcode</th>
+                                <th>{{ __('common.barcode') }}</th>
                                 <td>{{ $product->barcode ?: '-' }}</td>
                             </tr>
                             <tr>
-                                <th>SKU</th>
+                                <th>{{ __('common.sku') }}</th>
                                 <td>{{ $product->sku ?: '-' }}</td>
                             </tr>
                             <tr>
-                                <th>Unit</th>
+                                <th>{{ __('common.unit') }}</th>
                                 <td>{{ $product->unit }}</td>
                             </tr>
                             <tr>
-                                <th>Purchase Price</th>
+                                <th>{{ __('product.purchase_price') }}</th>
                                 <td>{{ number_format($product->purchase_price, 2) }}</td>
                             </tr>
                             <tr>
-                                <th>Sale Price</th>
+                                <th>{{ __('product.sale_price') }}</th>
                                 <td>{{ number_format($product->sale_price, 2) }}</td>
                             </tr>
                             <tr>
-                                <th>Minimum Stock</th>
+                                <th>{{ __('product.minimum_stock') }}</th>
                                 <td>{{ number_format($product->minimum_stock) }}</td>
                             </tr>
                             <tr>
-                                <th>Current Stock</th>
+                                <th>{{ __('product.current_stock') }}</th>
                                 <td>
                                     @if ($product->current_stock <= $product->minimum_stock)
                                         <span class="badge bg-danger">{{ number_format($product->current_stock) }}</span>
@@ -90,15 +90,15 @@
                                 </td>
                             </tr>
                             <tr>
-                                <th>Created By</th>
+                                <th>{{ __('common.created_by') }}</th>
                                 <td>{{ $product->creator->name ?? '-' }}</td>
                             </tr>
                             <tr>
-                                <th>Created At</th>
+                                <th>{{ __('common.created_at') }}</th>
                                 <td>{{ $product->created_at->format('d M Y h:i A') }}</td>
                             </tr>
                             <tr>
-                                <th>Description</th>
+                                <th>{{ __('product.description') }}</th>
                                 <td>{{ $product->description ?: '-' }}</td>
                             </tr>
                         </table>

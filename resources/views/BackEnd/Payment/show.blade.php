@@ -1,18 +1,18 @@
 @extends('BackEnd.Layouts.layout')
 
-@section('title', 'Payment Details')
+@section('title', __('common.payment_details'))
 
 @section('content')
     <div class="mt-5">
         <div class="p-5">
             <div class="d-flex justify-content-between align-items-center mb-3">
                 <div>
-                    <h4 class="mb-1">Payment Details</h4>
+                    <h4 class="mb-1">{{ __('common.payment_details') }}</h4>
                     <p class="text-muted mb-0">Transaction #{{ $payment->id }}</p>
                 </div>
                 <a href="{{ route('admin.payment.index') }}" class="btn btn-secondary">
                     <i class="fas fa-arrow-left me-1"></i>
-                    Back
+                    {{ __('common.back') }}
                 </a>
             </div>
             <div class="row">
@@ -20,65 +20,65 @@
                 <div class="col-md-6">
                     <div class="card shadow-sm mb-3">
                         <div class="card-header">
-                            <strong>Payment Information</strong>
+                            <strong>{{ __('common.payment_information') }}</strong>
                         </div>
                         <div class="card-body">
                             <table class="table table-bordered">
                                 <tr>
-                                    <th width="40%">Payment ID</th>
+                                    <th width="40%">{{ __('common.payment_id') }}</th>
                                     <td>{{ $payment->id }}</td>
                                 </tr>
                                 <tr>
-                                    <th>Transaction ID</th>
+                                    <th>{{ __('common.transaction_id') }}</th>
                                     <td>{{ $payment->tran_id }}</td>
                                 </tr>
                                 <tr>
-                                    <th>Validation ID</th>
+                                    <th>{{ __('common.validation_id') }}</th>
                                     <td>{{ $payment->val_id ?? '-' }}</td>
                                 </tr>
                                 <tr>
-                                    <th>Amount</th>
+                                    <th>{{ __('common.amount') }}</th>
                                     <td>
                                         {{ number_format($payment->amount, 2) }}
                                         {{ $payment->currency }}
                                     </td>
                                 </tr>
                                 <tr>
-                                    <th>Status</th>
+                                    <th>{{ __('common.status_label') }}</th>
                                     <td>
                                         @if ($payment->status === 'Paid')
                                             <span class="badge bg-success">
-                                                Paid
+                                                {{ __('common.paid') }}
                                             </span>
                                         @elseif($payment->status === 'Pending')
                                             <span class="badge bg-warning text-dark">
-                                                Pending
+                                                {{ __('common.pending') }}
                                             </span>
                                         @elseif($payment->status === 'Failed')
                                             <span class="badge bg-danger">
-                                                Failed
+                                                {{ __('common.failed') }}
                                             </span>
                                         @else
                                             <span class="badge bg-secondary">
-                                                Cancelled
+                                                {{ __('common.cancelled') }}
                                             </span>
                                         @endif
                                     </td>
                                 </tr>
                                 <tr>
-                                    <th>Payment Method</th>
+                                    <th>{{ __('common.payment_method') }}</th>
                                     <td>
                                         {{ $payment->payment_method ?? '-' }}
                                     </td>
                                 </tr>
                                 <tr>
-                                    <th>Paid At</th>
+                                    <th>{{ __('common.paid_at') }}</th>
                                     <td>
                                         {{ $payment->paid_at?->format('d M Y h:i A') ?? '-' }}
                                     </td>
                                 </tr>
                                 <tr>
-                                    <th>Created At</th>
+                                    <th>{{ __('common.created_at') }}</th>
                                     <td>
                                         {{ $payment->created_at->format('d M Y h:i A') }}
                                     </td>
@@ -91,28 +91,28 @@
                 <div class="col-md-6">
                     <div class="card shadow-sm mb-3">
                         <div class="card-header">
-                            <strong>Customer & Package</strong>
+                            <strong>{{ __('common.customer_and_package') }}</strong>
                         </div>
                         <div class="card-body">
                             <table class="table table-bordered">
                                 <tr>
-                                    <th width="40%">User</th>
+                                    <th width="40%">{{ __('common.user') }}</th>
                                     <td>{{ $payment->user?->name ?? '-' }}</td>
                                 </tr>
                                 <tr>
-                                    <th>Email</th>
+                                    <th>{{ __('common.email') }}</th>
                                     <td>{{ $payment->user?->email ?? '-' }}</td>
                                 </tr>
                                 <tr>
-                                    <th>Company</th>
-                                    <td>{{ $payment->company?->name ?? 'No Company' }}</td>
+                                    <th>{{ __('common.company') }}</th>
+                                    <td>{{ $payment->company?->name ?? __('common.no_company') }}</td>
                                 </tr>
                                 <tr>
-                                    <th>Package</th>
+                                    <th>{{ __('common.package') }}</th>
                                     <td>{{ $payment->package?->name ?? '-' }}</td>
                                 </tr>
                                 <tr>
-                                    <th>Package Price</th>
+                                    <th>{{ __('common.package_price') }}</th>
                                     <td>
                                         {{ number_format($payment->package?->price ?? 0, 2) }}
                                         BDT
@@ -125,7 +125,7 @@
                     @if ($payment->gateway_response)
                         <div class="card shadow-sm">
                             <div class="card-header">
-                                <strong>Gateway Response</strong>
+                                <strong>{{ __('common.gateway_response') }}</strong>
                             </div>
                             <div class="card-body">
                                 <pre class="bg-light p-3" style="max-height:400px; overflow:auto;">{{ json_encode(json_decode($payment->gateway_response), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) }}</pre>

@@ -69,7 +69,7 @@
                                     <td>{{ $user->name }}</td>
                                     <td>{{ $user->phone ?? '-' }}</td>
                                     <td>{{ $user->email }}</td>
-                                    <td>{{ $user->creator->name ?? 'Self Created' }}</td>
+                                    <td>{{ $user->creator->name ?? __('common.self_created') }}</td>
                                     <td class="text-center">
                                         @if (!$user->hasRole('Super-Admin'))
                                             <div class="dropdown">
@@ -93,7 +93,7 @@
                                                                 @method('DELETE')
                                                                 <button type="submit" class="dropdown-item text-danger"
                                                                     type="submit"
-                                                                    onclick="return confirm('Are you sure you want to delete this user?')">
+                                                                    onclick="return confirm(@json(__('messages.are_you_sure_delete_user')))">
                                                                     <i class="fa fa-trash"></i> {{ __('common.delete') }}
                                                                 </button>
                                                             </form>
@@ -337,7 +337,7 @@
                                 <!-- Password -->
                                 {{-- <div class="col-md-6 mb-3">
                                 <label class="form-label">
-                                    Password <span class="text-danger">*</span>
+                                    {{ __('company.password') }} <span class="text-danger">*</span>
                                 </label>
                                 <input type="password" name="password" id="edit_password" class="form-control" required>
                             </div>

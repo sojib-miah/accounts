@@ -1,35 +1,35 @@
 @extends('BackEnd.Layouts.layout')
 
-@section('title', 'Permission Manegment')
+@section('title', __('common.permission_management'))
 
 @section('content')
     <div class="p-5">
         <div class="container-p-y">
             <div class="card">
                 <div class="card-header d-flex justify-content-between align-items-center mb-4">
-                    <h4 class="mb-0"><i class="fa-solid fa-list-ul me-2"></i> Permissions List</h4>
+                    <h4 class="mb-0"><i class="fa-solid fa-list-ul me-2"></i> {{ __('common.permissions_list') }}</h4>
                     <div class="d-flex align-items-center gap-2">
                         <form action="{{ route('permissions.index') }}" method="GET"
                             class="d-flex justify-content-center align-items-center gap-2">
 
                             <input type="search" name="search" value="{{ request('search') }}" class="form-control"
-                                placeholder="Search Permission...">
+                                placeholder="{{ __('common.search_permission') }}">
 
                             <button type="submit" class="btn btn-primary">
                                 <i class="fa fa-search me-1"></i>
-                                Search
+                                {{ __('common.search') }}
                             </button>
 
                             @if (request('search'))
                                 <a href="{{ route('permissions.index') }}" class="btn btn-secondary">
-                                    <i class="fa-solid fa-rotate-left me-1"></i> Reset
+                                    <i class="fa-solid fa-rotate-left me-1"></i> {{ __('common.reset') }}
                                 </a>
                             @endif
 
                         </form>
                         @can('permission-create')
                             <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addPermissionModal">
-                                <i class="fa fa-plus me-2"></i> Add Permission
+                                <i class="fa fa-plus me-2"></i> {{ __('common.create_permission') }}
                             </button>
                         @endcan
                     </div>
@@ -39,11 +39,11 @@
                         <table class="table table-bordered">
                             <thead>
                                 <tr>
-                                    <th>SN</th>
-                                    <th>Name</th>
-                                    <th>Assigned Roles</th>
-                                    <th>Created Date</th>
-                                    <th width="180">Actions</th>
+                                    <th>{{ __('common.sn') }}</th>
+                                    <th>{{ __('common.name') }}</th>
+                                    <th>{{ __('common.assigned_roles') }}</th>
+                                    <th>{{ __('common.created_date') }}</th>
+                                    <th width="180">{{ __('common.actions') }}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -73,7 +73,7 @@
                                                         @can('permission-edit')
                                                             <button class="dropdown-item" data-bs-toggle="modal"
                                                                 data-bs-target="#editPermissionModal{{ $permission->id }}">
-                                                                <i class="fa fa-edit"></i> Edit
+                                                                <i class="fa fa-edit"></i> {{ __('common.edit') }}
                                                             </button>
                                                         @endcan
                                                     </li>
@@ -84,8 +84,8 @@
                                                                 @csrf
                                                                 @method('DELETE')
                                                                 <button type="submit" class="dropdown-item text-danger"
-                                                                    onclick="return confirm('Are you sure you want to delete this permission?')">
-                                                                    <i class="fa fa-trash"></i> Delete
+                                                                    onclick="return confirm(@json(__('messages.delete_permission')))">
+                                                                    <i class="fa fa-trash"></i> {{ __('common.delete') }}
                                                                 </button>
                                                             </form>
                                                         @endcan
@@ -97,7 +97,7 @@
                                 @empty
                                     <tr>
                                         <td colspan="5" class="text-center">
-                                            No Permission Found
+                                            {{ __('common.no_permission_found') }}
                                         </td>
                                     </tr>
                                 @endforelse
@@ -119,60 +119,60 @@
                             <button type="button" class="btn-close btn-pinned" data-bs-dismiss="modal">
                             </button>
                             <div class="text-center mb-4">
-                                <h3><i class="fa fa-plus me-2"></i> Add New Permission</h3>
+                                <h3><i class="fa fa-plus me-2"></i> {{ __('common.add_new_permission') }}</h3>
                                 <p class="text-body-secondary">
-                                    Permissions you may use and assign to your users.
+                                    {{ __('common.permissions_you_may_use') }}
                                 </p>
                             </div>
                             <form action="{{ route('permissions.store') }}" method="POST">
                                 @csrf
                                 <div class="mb-4">
-                                    <label class="form-label">Permission Name <span class="text-danger">*</span></label>
+                                    <label class="form-label">{{ __('common.permission_name') }} <span class="text-danger">*</span></label>
                                     <input type="text" name="name"
                                         class="form-control @error('name', 'add') is-invalid @enderror"
-                                        placeholder="Permission Name..." value="{{ old('name') }}" required>
+                                        placeholder="{{ __('common.permission_name_placeholder') }}" value="{{ old('name') }}" required>
                                     @error('name', 'add')
                                         <small class="text-danger">{{ $message }}</small>
                                     @enderror
                                     <div class="my-2">
                                         <label>
                                             <input type="checkbox" id="checkAll">
-                                            Select All
+                                            {{ __('common.select_all') }}
                                         </label>
                                     </div>
                                     <div class="row mt-3">
                                         <div class="col-3">
                                             <label>
                                                 <input type="checkbox" name="actions[]" value="list">
-                                                List
+                                                {{ __('common.list_label') }}
                                             </label>
                                         </div>
                                         <div class="col-3">
                                             <label>
                                                 <input type="checkbox" name="actions[]" value="create">
-                                                Create
+                                                {{ __('common.create') }}
                                             </label>
                                         </div>
                                         <div class="col-3">
                                             <label>
                                                 <input type="checkbox" name="actions[]" value="edit">
-                                                Edit
+                                                {{ __('common.edit') }}
                                             </label>
                                         </div>
                                         <div class="col-3">
                                             <label>
                                                 <input type="checkbox" name="actions[]" value="delete">
-                                                Delete
+                                                {{ __('common.delete') }}
                                             </label>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="text-center pt-5">
                                     <button type="button" class="btn btn-secondary me-2" data-bs-dismiss="modal">
-                                        <i class="fa-solid fa-xmark me-1"></i> Cancel
+                                        <i class="fa-solid fa-xmark me-1"></i> {{ __('common.cancel') }}
                                     </button>
                                     <button type="submit" class="btn btn-primary">
-                                        <i class="fa fa-save me-1"></i> Create Permission
+                                        <i class="fa fa-save me-1"></i> {{ __('common.create_permission') }}
                                     </button>
                                 </div>
                             </form>
@@ -191,17 +191,17 @@
                                 <button type="button" class="btn-close btn-pinned" data-bs-dismiss="modal">
                                 </button>
                                 <div class="text-center mb-4">
-                                    <h3><i class="fa fa-edit me-2"></i> Edit Permission</h3>
+                                    <h3><i class="fa fa-edit me-2"></i> {{ __('common.edit_permission') }}</h3>
                                     <p class="text-body-secondary">
-                                        Edit permission as per your requirements.
+                                        {{ __('common.edit_permission_description') }}
                                     </p>
                                 </div>
                                 <div class="alert alert-warning">
                                     <h6 class="alert-heading">
-                                        Warning
+                                        {{ __('common.permission_name_warning') }}
                                     </h6>
                                     <p class="mb-0">
-                                        Changing permission names may affect system authorization.
+                                        {{ __('common.permission_change_warning') }}
                                     </p>
                                 </div>
                                 <form action="{{ route('permissions.update', $permission->id) }}" method="POST">
@@ -209,7 +209,7 @@
                                     @method('PUT')
                                     <div class="mb-4">
                                         <label class="form-label">
-                                            Permission Name
+                                            {{ __('common.permission_name') }}
                                         </label>
                                         <input type="text" name="name" value="{{ $permission->name }}"
                                             class="form-control">
@@ -219,10 +219,10 @@
                                     </div>
                                     <div class="text-center pt-5">
                                         <button type="button" class="btn btn-secondary me-2" data-bs-dismiss="modal">
-                                            <i class="fa-solid fa-xmark me-1"></i> Close
+                                            <i class="fa-solid fa-xmark me-1"></i> {{ __('common.close') }}
                                         </button>
                                         <button type="submit" class="btn btn-primary">
-                                            <i class="fa fa-save me-1"></i> Update Permission
+                                            <i class="fa fa-save me-1"></i> {{ __('common.update_permission') }}
                                         </button>
                                     </div>
                                 </form>

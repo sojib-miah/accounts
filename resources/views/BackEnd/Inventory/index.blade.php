@@ -1,19 +1,19 @@
 @extends('BackEnd.Layouts.layout')
 
-@section('title', 'Inventory')
+@section('title', __('common.inventory'))
 
 @section('content')
     <div class="p-5">
         <div class="card shadow-sm mt-5">
             <div class="card-header">
                 <div class="d-flex justify-content-between align-items-center">
-                    <h4 class="mb-0"><i class="fa fa-boxes me-2"></i> Inventory List</h4>
+                    <h4 class="mb-0"><i class="fa fa-boxes me-2"></i> {{ __('common.inventory_list') }}</h4>
                     <div>
                         <span class="badge bg-primary me-2">
-                            Products: {{ number_format($totalProducts) }}
+                            {{ __('common.products') }}: {{ number_format($totalProducts) }}
                         </span>
                         <span class="badge bg-success">
-                            Qty: {{ number_format($totalQty) }}
+                            {{ __('common.qty_colon') }} {{ number_format($totalQty) }}
                         </span>
                     </div>
                 </div>
@@ -23,7 +23,7 @@
                     <div class="row">
                         <div class="col-md-3">
                             <select name="company_id" class="form-select select2 form-control">
-                                <option value="">Select Company</option>
+                                <option value="">{{ __('common.select_company') }}</option>
                                 @foreach ($companies as $company)
                                     <option value="{{ $company->id }}"
                                         {{ request('company_id') == $company->id ? 'selected' : '' }}>
@@ -34,17 +34,17 @@
                         </div>
                         <div class="col-md-5">
                             <input type="text" name="search" class="form-control"
-                                placeholder="Search Product / SKU / Code..." value="{{ request('search') }}">
+                                placeholder="{{ __('common.search_product_sku_code') }}" value="{{ request('search') }}">
                         </div>
                         <div class="col-md-2">
                             <button type="submit" class="btn btn-primary">
                                 <i class="fa fa-search me-1"></i>
-                                Search
+                                {{ __('common.search') }}
                             </button>
                             @if (request('search') || request('company_id'))
                                 <a href="{{ route('inventory.index') }}" class="btn btn-secondary">
                                     <i class="fa-solid fa-rotate-left me-1"></i>
-                                    Clear
+                                    {{ __('common.clear') }}
                                 </a>
                             @endif
                         </div>
@@ -54,7 +54,7 @@
                     <div class="col-md-4">
                         <div class="card border-primary shadow-sm">
                             <div class="card-body">
-                                <small class="text-muted">Total Products</small>
+                                <small class="text-muted">{{ __('common.total_products') }}</small>
                                 <h4 class="mb-0">{{ number_format($totalProducts) }}</h4>
                             </div>
                         </div>
@@ -62,7 +62,7 @@
                     <div class="col-md-4">
                         <div class="card border-success shadow-sm">
                             <div class="card-body">
-                                <small class="text-muted">Total Received Qty</small>
+                                <small class="text-muted">{{ __('common.total_received_qty') }}</small>
                                 <h4 class="mb-0">{{ number_format($totalQty) }}</h4>
                             </div>
                         </div>
@@ -70,7 +70,7 @@
                     <div class="col-md-4">
                         <div class="card border-info shadow-sm">
                             <div class="card-body">
-                                <small class="text-muted">Total Purchase Value</small>
+                                <small class="text-muted">{{ __('common.total_purchase_value') }}</small>
                                 <h4 class="mb-0">{{ number_format($totalValue, 2) }}</h4>
                             </div>
                         </div>
@@ -80,20 +80,20 @@
                     <table class="table table-bordered table-hover align-middle">
                         <thead>
                             <tr>
-                                <th>SN</th>
-                                <th>Company Name</th>
-                                <th>Product Code</th>
-                                <th>Part No</th>
-                                <th>Category</th>
-                                <th>Brand</th>
-                                <th>Product Name</th>
-                                <th>Model No</th>
-                                <th>Description</th>
-                                <th>UOM</th>
-                                <th class="text-end">Total Stock</th>
-                                <th class="text-end">Avg. Purchase Price</th>
-                                <th class="text-end">Total Price</th>
-                                <th class="text-center">Action</th>
+                                <th>{{ __('common.sn') }}</th>
+                                <th>{{ __('common.company_name') }}</th>
+                                <th>{{ __('common.product_code') }}</th>
+                                <th>{{ __('common.part_no') }}</th>
+                                <th>{{ __('common.category') }}</th>
+                                <th>{{ __('common.brand') }}</th>
+                                <th>{{ __('common.product_name') }}</th>
+                                <th>{{ __('common.model_no_label') }}</th>
+                                <th>{{ __('common.description') }}</th>
+                                <th>{{ __('common.uom') }}</th>
+                                <th class="text-end">{{ __('common.total_stock') }}</th>
+                                <th class="text-end">{{ __('common.avg_purchase_price') }}</th>
+                                <th class="text-end">{{ __('common.total_price') }}</th>
+                                <th class="text-center">{{ __('common.action') }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -127,9 +127,9 @@
                                             <ul class="dropdown-menu dropdown-menu-end shadow">
                                                 <li class="mb-2">
                                                     <a href="{{ route('inventory.product.show', $product) }}"
-                                                        class="dropdown-item" title="View Product Details">
+                                                        class="dropdown-item" title="{{ __('common.view_product_details') }}">
                                                         <i class="fa fa-eye me-1"></i>
-                                                        View
+                                                        {{ __('common.view') }}
                                                     </a>
                                                 </li>
                                             </ul>
@@ -141,7 +141,7 @@
                                     <td colspan="14" class="text-center py-5">
                                         <i class="fa fa-box-open fa-2x text-muted"></i>
                                         <br>
-                                        <span class="text-muted">No Inventory Found</span>
+                                        <span class="text-muted">{{ __('common.no_inventory_found') }}</span>
                                     </td>
                                 </tr>
                             @endforelse

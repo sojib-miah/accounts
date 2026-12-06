@@ -50,8 +50,6 @@
         {{-- <link rel="stylesheet" href="{{ asset('/assets/vendor/libs/bootstrap-select/bootstrap-select.css') }}" /> --}}
         {{-- <link rel="stylesheet" href="{{ asset('/assets/vendor/libs/typeahead-js/typeahead.css') }}" /> --}}
 
-        @stack('styles')
-
         <style>
             .select2-container--default .select2-results__option--selected {
                 background-color: #393C64 !important;
@@ -84,7 +82,316 @@
             .menu-sub {
                 padding-left: 10px;
             }
+
+            .content-wrapper,
+            .content-wrapper .card,
+            .content-wrapper .card-body,
+            .content-wrapper .card-header {
+                min-width: 0;
+            }
+
+            .content-wrapper .table-responsive {
+                min-width: 0;
+                width: 100%;
+                max-width: 100%;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .content-wrapper .card-datatable {
+                min-width: 0;
+                max-width: 100%;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .content-wrapper .select2-container {
+                max-width: 100% !important;
+            }
+
+            @media (max-width: 1399.98px) {
+                .content-wrapper .card-body form > .d-flex {
+                    align-items: flex-end !important;
+                    flex-wrap: wrap;
+                    justify-content: flex-start !important;
+                }
+
+                .content-wrapper .card-body form > .d-flex > div {
+                    flex: 1 1 180px;
+                    min-width: min(100%, 180px);
+                    width: auto !important;
+                }
+
+                .content-wrapper .card-body form > .d-flex > div.mt-5 {
+                    display: flex;
+                    flex: 1 1 100%;
+                    flex-wrap: wrap;
+                    gap: .5rem;
+                    margin-top: 0 !important;
+                }
+
+                .content-wrapper .card-body form > .d-flex .form-control,
+                .content-wrapper .card-body form > .d-flex .form-select,
+                .content-wrapper .card-body form > .d-flex .select2-container {
+                    max-width: 100%;
+                    min-width: 0;
+                    width: 100% !important;
+                }
+
+                .content-wrapper .card-body form .row.g-3 > [class*="col-"] {
+                    flex: 1 1 180px;
+                    max-width: 100%;
+                    min-width: 0;
+                }
+
+                .content-wrapper .card-body form .row.g-3 > [class*="col-"] .btn {
+                    max-width: 100%;
+                    white-space: normal;
+                }
+
+                .content-wrapper .nav-tabs {
+                    flex-wrap: wrap;
+                }
+
+                .content-wrapper .nav-tabs .nav-link {
+                    white-space: normal;
+                }
+
+                .content-wrapper .sales-order-actions > .btn {
+                    flex: 1 1 100%;
+                    min-width: 0;
+                    width: 100%;
+                }
+
+                .content-wrapper form .d-flex.gap-3 > .btn.w-100 {
+                    flex: 1 1 100%;
+                    min-width: 0;
+                    width: 100%;
+                }
+            }
+
+            @media (max-width: 767.98px) {
+                .content-wrapper .p-5 {
+                    padding: 1rem !important;
+                }
+
+                .content-wrapper .card-header.d-flex,
+                .content-wrapper .card-header > .d-flex {
+                    align-items: flex-start !important;
+                    flex-wrap: wrap;
+                }
+
+                .content-wrapper .card-header > form,
+                .content-wrapper .card-header form.d-flex {
+                    display: flex;
+                    flex: 1 1 100%;
+                    flex-wrap: wrap;
+                    justify-content: flex-start !important;
+                    min-width: 0;
+                }
+
+                .content-wrapper .card-header form.d-flex > div {
+                    flex: 1 1 140px;
+                    min-width: min(100%, 140px) !important;
+                    width: auto !important;
+                }
+
+                .content-wrapper .card-body form > .d-flex {
+                    align-items: flex-end !important;
+                    flex-wrap: wrap;
+                    justify-content: flex-start !important;
+                }
+
+                .content-wrapper .card-body form > .d-flex > div {
+                    flex: 1 1 140px;
+                    min-width: min(100%, 140px);
+                }
+
+                .content-wrapper .card-body form > .d-flex > div.mt-5 {
+                    display: flex;
+                    flex: 1 1 100%;
+                    flex-wrap: wrap;
+                    gap: .5rem;
+                    margin-top: 0 !important;
+                }
+
+                .content-wrapper .container-p-y > .d-flex {
+                    align-items: flex-start !important;
+                    flex-wrap: wrap;
+                }
+
+                .content-wrapper .p-5 > .d-flex.justify-content-between,
+                .content-wrapper .p-5 > .mt-3 > .d-flex.justify-content-between {
+                    align-items: flex-start !important;
+                    flex-wrap: wrap;
+                }
+
+                .content-wrapper .p-5 > .d-flex.justify-content-between > div,
+                .content-wrapper .p-5 > .mt-3 > .d-flex.justify-content-between > div {
+                    flex: 1 1 100%;
+                    min-width: 0;
+                }
+
+                .content-wrapper .p-5 > .d-flex.justify-content-between > div.d-flex,
+                .content-wrapper .p-5 > .mt-3 > .d-flex.justify-content-between > div.d-flex {
+                    flex-wrap: wrap;
+                }
+
+                .content-wrapper .p-5 > .d-flex.justify-content-between form.d-flex,
+                .content-wrapper .p-5 > .mt-3 > .d-flex.justify-content-between form.d-flex {
+                    display: flex;
+                    flex: 1 1 100%;
+                    flex-wrap: wrap;
+                    min-width: 0;
+                }
+
+                .content-wrapper .p-5 > .d-flex.justify-content-between form.d-flex > div,
+                .content-wrapper .p-5 > .mt-3 > .d-flex.justify-content-between form.d-flex > div {
+                    flex: 1 1 140px;
+                    min-width: min(100%, 140px) !important;
+                    width: auto !important;
+                }
+
+                .content-wrapper .p-5 > .d-flex.justify-content-between form.d-flex > input,
+                .content-wrapper .p-5 > .mt-3 > .d-flex.justify-content-between form.d-flex > input {
+                    flex: 1 1 100%;
+                    min-width: 0;
+                    width: 100%;
+                }
+
+                .content-wrapper .p-5 > .d-flex.justify-content-between form.d-flex > .btn,
+                .content-wrapper .p-5 > .mt-3 > .d-flex.justify-content-between form.d-flex > .btn,
+                .content-wrapper .p-5 > .d-flex.justify-content-between > div > .btn,
+                .content-wrapper .p-5 > .mt-3 > .d-flex.justify-content-between > div > .btn {
+                    flex: 1 1 100%;
+                    max-width: 100%;
+                    margin: 0;
+                    white-space: normal;
+                }
+
+                .content-wrapper .container-p-y > .d-flex > form.d-flex {
+                    flex: 1 1 100%;
+                    flex-wrap: wrap;
+                    justify-content: flex-start !important;
+                    min-width: 0;
+                }
+
+                .content-wrapper .container-p-y > .d-flex > div.d-flex {
+                    flex: 1 1 100%;
+                    flex-wrap: wrap;
+                    min-width: 0;
+                }
+
+                .content-wrapper .container-p-y form.d-flex {
+                    flex-wrap: wrap;
+                    justify-content: flex-start !important;
+                    min-width: 0;
+                }
+
+                .content-wrapper .container-p-y > .d-flex > div.d-flex > .btn {
+                    flex: 1 1 100%;
+                    max-width: 100%;
+                    white-space: normal;
+                }
+
+                .content-wrapper .container-p-y > .d-flex form.d-flex > div {
+                    flex: 1 1 140px;
+                    min-width: min(100%, 140px) !important;
+                    width: auto !important;
+                }
+
+                .content-wrapper .container-p-y > .d-flex form.d-flex > .btn {
+                    flex: 1 1 100%;
+                    max-width: 100%;
+                    margin: 0;
+                    white-space: normal;
+                }
+
+                .content-wrapper .card-body form > .d-flex .form-control,
+                .content-wrapper .card-body form > .d-flex .form-select,
+                .content-wrapper .card-header form .form-control,
+                .content-wrapper .card-header form .form-select,
+                .content-wrapper .card-header form .select2-container {
+                    max-width: 100%;
+                    min-width: 0;
+                    width: 100% !important;
+                }
+
+                .content-wrapper .nav-tabs {
+                    flex-wrap: wrap;
+                }
+
+                .content-wrapper .nav-tabs .nav-link {
+                    white-space: normal;
+                }
+
+                .content-wrapper .row > * {
+                    min-width: 0;
+                }
+
+                .content-wrapper img,
+                .content-wrapper canvas,
+                .content-wrapper video {
+                    max-width: 100%;
+                }
+
+                .content-wrapper .modal-dialog {
+                    max-width: calc(100% - 1.5rem);
+                    margin: .75rem auto;
+                }
+
+                .content-wrapper .modal-content,
+                .content-wrapper .modal-body {
+                    min-width: 0;
+                }
+            }
+
+            @media (max-width: 575.98px) {
+                .content-wrapper .card-header h1,
+                .content-wrapper .card-header h2,
+                .content-wrapper .card-header h3,
+                .content-wrapper .card-header h4 {
+                    font-size: 1.05rem;
+                    line-height: 1.4;
+                }
+
+                .content-wrapper .card-header .btn {
+                    white-space: normal;
+                }
+
+                #layout-navbar {
+                    margin-left: .75rem !important;
+                    margin-right: .75rem !important;
+                    padding-inline: .75rem;
+                }
+
+                #navbar-collapse {
+                    justify-content: space-between !important;
+                    min-width: 0;
+                    width: 100%;
+                }
+
+                #navbar-collapse > .navbar-nav:first-child,
+                #navbar-collapse > .navbar-nav:first-child .nav-item,
+                #navbar-collapse > .navbar-nav:first-child .nav-link {
+                    min-width: 0;
+                    max-width: 100%;
+                }
+
+                #navbar-collapse > .navbar-nav:first-child .nav-link {
+                    display: block !important;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    white-space: nowrap;
+                }
+
+                #navbar-collapse > .navbar-nav:last-child {
+                    flex: 0 0 auto;
+                    margin-left: .25rem !important;
+                }
+            }
         </style>
+        @stack('styles')
     </head>
 
     <body>

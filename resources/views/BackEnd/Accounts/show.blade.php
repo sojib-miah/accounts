@@ -1,6 +1,6 @@
 @extends('BackEnd.Layouts.layout')
 
-@section('title', 'Account Details')
+@section('title', __('common.account_details'))
 
 @section('content')
     <div class="container-p-y mx-5">
@@ -14,19 +14,19 @@
             <div>
                 <a href="{{ route('accounts.index') }}" class="btn btn-secondary">
                     <i class="fa fa-arrow-left me-1"></i>
-                    Back
+                    {{ __('common.back') }}
                 </a>
                 {{-- <a href="{{ route('account.print', $account->id) }}" target="_blank" class="btn btn-warning">
                     <i class="fa fa-print me-1"></i>
-                    Print
+                    {{ __('common.print') }}
                 </a>
                 <a href="{{ route('account.pdf', $account->id) }}" target="_blank" class="btn btn-danger">
                     <i class="fa fa-file-pdf me-1"></i>
-                    PDF
+                    {{ __('dashboard.pdf') }}
                 </a>
                 <a href="{{ route('account.excel', $account->id) }}" class="btn btn-success">
                     <i class="fa fa-file-excel me-1"></i>
-                    Excel
+                    {{ __('common.excel') }}
                 </a> --}}
             </div>
         </div>
@@ -34,36 +34,36 @@
         <div class="card shadow mb-4">
             <div class="card-header bg-primary text-white">
                 <h5 class="mb-0">
-                    Account Information
+                    {{ __('common.account_information') }}
                 </h5>
             </div>
             <div class="card-body mt-5">
                 <div class="row">
                     <div class="col-md-3">
-                        <strong>Payment Type</strong>
+                        <strong>{{ __('account.payment_type') }}</strong>
                         <br>
                         {{ $account->paymentType->name ?? '' }}
                     </div>
                     <div class="col-md-3">
-                        <strong>Account Holder</strong>
+                        <strong>{{ __('common.account_holder') }}</strong>
                         <br>
                         {{ $account->account_holder_name }}
                     </div>
                     <div class="col-md-3">
-                        <strong>Account Number</strong>
+                        <strong>{{ __('common.account_number') }}</strong>
                         <br>
                         {{ $account->account_number }}
                     </div>
                     <div class="col-md-3">
-                        <strong>Status</strong>
+                        <strong>{{ __('common.status_label') }}</strong>
                         <br>
                         @if ($account->status == 'Active')
                             <span class="badge bg-success">
-                                Active
+                                {{ __('common.active') }}
                             </span>
                         @else
                             <span class="badge bg-danger">
-                                Inactive
+                                {{ __('common.inactive') }}
                             </span>
                         @endif
                     </div>
@@ -76,7 +76,7 @@
                 <div class="card border-0 shadow bg-primary text-white">
                     <div class="card-body">
                         <h6>
-                            Opening Balance
+                            {{ __('common.opening_balance') }}
                         </h6>
                         <h3>
                             {{ number_format($openingBalance, 2) }}
@@ -88,7 +88,7 @@
                 <div class="card border-0 shadow bg-success text-white">
                     <div class="card-body">
                         <h6>
-                            Total Credit
+                            {{ __('common.total_credit') }}
                         </h6>
                         <h3>
                             {{ number_format($totalCredit, 2) }}
@@ -100,7 +100,7 @@
                 <div class="card border-0 shadow bg-danger text-white">
                     <div class="card-body">
                         <h6>
-                            Total Debit
+                            {{ __('common.total_debit') }}
                         </h6>
                         <h3>
                             {{ number_format($totalDebit, 2) }}
@@ -112,7 +112,7 @@
                 <div class="card border-0 shadow bg-dark text-white">
                     <div class="card-body">
                         <h6>
-                            Current Balance
+                            {{ __('common.current_balance') }}
                         </h6>
                         <h3>
                             {{ number_format($currentBalance, 2) }}
@@ -128,23 +128,23 @@
                     <div class="row">
                         <div class="col-md-3">
                             <label>
-                                From Date
+                                {{ __('common.from_date') }}
                             </label>
                             <input type="date" name="from_date" value="{{ request('from_date') }}" class="form-control">
                         </div>
                         <div class="col-md-3">
                             <label>
-                                To Date
+                                {{ __('common.to_date') }}
                             </label>
                             <input type="date" name="to_date" value="{{ request('to_date') }}" class="form-control">
                         </div>
                         <div class="col-md-3 d-flex align-items-end">
                             <button class="btn btn-primary me-2">
                                 <i class="fa fa-search"></i>
-                                Search
+                                {{ __('common.search') }}
                             </button>
                             <a href="{{ route('accounts.show', $account->id) }}" class="btn btn-danger">
-                                Reset
+                                {{ __('common.reset') }}
                             </a>
                         </div>
                     </div>
@@ -155,10 +155,10 @@
         <div class="card shadow">
             <div class="card-header d-flex justify-content-between">
                 <h5 class="mb-0">
-                    Transaction History
+                    {{ __('common.transaction_history') }}
                 </h5>
                 <div>
-                    <input type="text" id="ledgerSearch" class="form-control" placeholder="Search Voucher, Purpose...">
+                    <input type="text" id="ledgerSearch" class="form-control" placeholder="{{ __('common.search_voucher_purpose') }}">
                 </div>
             </div>
             <div class="card-body">
@@ -170,28 +170,28 @@
                                     #
                                 </th>
                                 <th>
-                                    Date
+                                    {{ __('common.date') }}
                                 </th>
                                 <th>
-                                    Voucher
+                                    {{ __('common.voucher') }}
                                 </th>
                                 <th>
-                                    Type
+                                    {{ __('common.type') }}
                                 </th>
                                 <th>
-                                    Purpose
+                                    {{ __('common.purpose') }}
                                 </th>
                                 <th class="text-end">
-                                    Credit
+                                    {{ __('common.credit') }}
                                 </th>
                                 <th class="text-end">
-                                    Debit
+                                    {{ __('common.debit') }}
                                 </th>
                                 <th class="text-end">
-                                    Balance
+                                    {{ __('common.balance') }}
                                 </th>
                                 <th>
-                                    Created By
+                                    {{ __('common.created_by') }}
                                 </th>
                             </tr>
                         </thead>
@@ -225,25 +225,25 @@
                                         @switch($transaction->transaction_type)
                                             @case('Income')
                                                 <span class="badge bg-success">
-                                                    Income
+                                                    {{ __('common.income') }}
                                                 </span>
                                             @break
 
                                             @case('Expense')
                                                 <span class="badge bg-danger">
-                                                    Expense
+                                                    {{ __('common.expense') }}
                                                 </span>
                                             @break
 
                                             @case('Transfer')
                                                 <span class="badge bg-primary">
-                                                    Transfer
+                                                    {{ __('common.transfer') }}
                                                 </span>
                                             @break
 
                                             @case('Opening Balance')
                                                 <span class="badge bg-dark">
-                                                    Opening
+                                                    {{ __('common.opening') }}
                                                 </span>
                                             @break
 
@@ -284,7 +284,7 @@
                                         <td colspan="9" class="text-center py-5">
                                             <i class="fa fa-folder-open fa-4x text-secondary mb-3"></i>
                                             <br>
-                                            No Transaction Found
+                                            {{ __('common.no_transaction_found') }}
                                         </td>
                                     </tr>
                                 @endforelse
@@ -292,7 +292,7 @@
                             <tfoot>
                                 <tr class="table-primary">
                                     <th colspan="5" class="text-end">
-                                        Grand Total
+                                        {{ __('common.grand_total') }}
                                     </th>
                                     <th class="text-end text-success">
                                         {{ number_format($totalCredit, 2) }}
@@ -314,13 +314,7 @@
                 <div class="row align-items-center">
                     <div class="col-md-6">
                         <small class="text-muted">
-                            Showing
-                            {{ $transactions->firstItem() ?? 0 }}
-                            to
-                            {{ $transactions->lastItem() ?? 0 }}
-                            of
-                            {{ $transactions->total() }}
-                            transactions
+                            {{ __('common.showing_transactions', ['first' => $transactions->firstItem() ?? 0, 'last' => $transactions->lastItem() ?? 0, 'total' => $transactions->total()]) }}
                         </small>
                     </div>
                     <div class="col-md-6 text-end">

@@ -1,18 +1,18 @@
 @extends('BackEnd.Layouts.layout')
 
-@section('title', 'Product Category')
+@section('title', __('product.product_category'))
 
 @section('content')
     <div class="p-5">
         <div class="card mt-3">
             <div class="card-header d-flex justify-content-between">
-                <h4><i class="fa-solid fa-list-ul me-2"></i> Product Category</h4>
+                <h4><i class="fa-solid fa-list-ul me-2"></i> {{ __('product.product_category') }}</h4>
                 <div class="d-flex justify-content-center align-items-center gap-2">
                     <form action="{{ route('product-category.index') }}" method="GET"
                         class="d-flex justify-content-center align-items-center gap-2">
                         <div style="width: 200px;">
                             <select name="company_id" class="form-select select2 w-100">
-                                <option value="">Select Company</option>
+                                <option value="">{{ __('common.select_company') }}</option>
                                 @foreach ($companies as $company)
                                     <option value="{{ $company->id }}"
                                         {{ request('company_id') == $company->id ? 'selected' : '' }}>
@@ -23,34 +23,35 @@
                         </div>
                         <div>
                             <input type="search" name="search" value="{{ request('search') }}" class="form-control"
-                                placeholder="Search Product Category...">
+                                placeholder="{{ __('common.search_product_category') }}">
                         </div>
                         <button type="submit" class="btn btn-primary">
                             <i class="fa fa-search me-1"></i>
-                            Search
+                            {{ __('common.search') }}
                         </button>
                         @if (request('search') || request('company_id'))
                             <a href="{{ route('product-category.index') }}" class="btn btn-secondary">
-                                <i class="fa-solid fa-rotate-left me-1"></i> Reset
+                                <i class="fa-solid fa-rotate-left me-1"></i> {{ __('common.reset') }}
                             </a>
                         @endif
                     </form>
 
                     <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createModal">
                         <i class="fa fa-plus me-2"></i>
-                        Add Category
+                        {{ __('common.add_category') }}
                     </button>
                 </div>
             </div>
             <div class="card-body">
-                <table class="table table-bordered table-hover">
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-hover">
                     <thead>
                         <tr>
-                            <th>SN</th>
-                            <th>Company Name</th>
-                            <th>Category</th>
-                            <th>Status</th>
-                            <th>Action</th>
+                            <th>{{ __('common.sn') }}</th>
+                            <th>{{ __('common.company_name') }}</th>
+                            <th>{{ __('common.category') }}</th>
+                            <th>{{ __('common.status_label') }}</th>
+                            <th>{{ __('common.action') }}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -62,11 +63,11 @@
                                 <td>
                                     @if ($category->status == 'Active')
                                         <span class="badge bg-success">
-                                            Active
+                                            {{ __('common.active') }}
                                         </span>
                                     @else
                                         <span class="badge bg-danger">
-                                            Inactive
+                                            {{ __('common.inactive') }}
                                         </span>
                                     @endif
                                 </td>
@@ -79,7 +80,7 @@
                                             <li class="mb-2">
                                                 <button type="button" class="dropdown-item" data-bs-toggle="modal"
                                                     data-bs-target="#editModal{{ $category->id }}">
-                                                    <i class="fa fa-edit"></i> Edit
+                                                    <i class="fa fa-edit"></i> {{ __('common.edit') }}
                                                 </button>
                                             </li>
                                             <li>
@@ -88,8 +89,8 @@
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="submit" class="dropdown-item text-danger" type="submit"
-                                                        onclick="return confirm('Are you sure you want to delete this category?')">
-                                                        <i class="fa fa-trash"></i> Delete
+                                                        onclick="return confirm(@json(__('messages.delete_category')))">
+                                                        <i class="fa fa-trash"></i> {{ __('common.delete') }}
                                                     </button>
                                                 </form>
                                             </li>
@@ -99,11 +100,12 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="5" class="text-center">No categories found.</td>
+                                <td colspan="5" class="text-center">{{ __('common.no_categories_found') }}</td>
                             </tr>
                         @endforelse
                     </tbody>
-                </table>
+                        </table>
+                    </div>
                 <div class="p-3">
                     {{ $categories->links() }}
                 </div>
@@ -118,27 +120,27 @@
                 <form action="{{ route('product-category.store') }}" method="POST">
                     @csrf
                     <div class="modal-header">
-                        <h5><i class="fa fa-plus me-2"></i> Add Category</h5>
+                        <h5><i class="fa fa-plus me-2"></i> {{ __('common.add_category') }}</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
                     <div class="modal-body">
                         <div class="mb-3">
-                            <label>Category Name <span class="text-danger">*</span></label>
+                            <label>{{ __('common.category_name') }} <span class="text-danger">*</span></label>
                             <input type="text" name="name" value="{{ old('name') }}"
                                 class="form-control @error('name', 'add') is-invalid @enderror"
-                                placeholder="Enter Category Name..." required>
+                                placeholder="{{ __('common.enter_category_name') }}" required>
                             @error('name', 'add')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>
                         <div class="mb-3">
-                            <label>Status <span class="text-danger">*</span></label>
+                            <label>{{ __('common.status_label') }} <span class="text-danger">*</span></label>
                             <select name="status" class="form-select select2 @error('status', 'add') is-invalid @enderror"
                                 required>
-                                <option value="Active" {{ old('status', 'Active') == 'Active' ? 'selected' : '' }}>Active
+                                <option value="Active" {{ old('status', 'Active') == 'Active' ? 'selected' : '' }}>{{ __('common.active') }}
                                 </option>
                                 <option value="Inactive" {{ old('status', 'Active') == 'Inactive' ? 'selected' : '' }}>
-                                    Inactive</option>
+                                    {{ __('common.inactive') }}</option>
                             </select>
                             @error('status', 'add')
                                 <div class="text-danger">{{ $message }}</div>
@@ -147,10 +149,10 @@
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-                            <i class="fa-solid fa-xmark me-1"></i> Close
+                            <i class="fa-solid fa-xmark me-1"></i> {{ __('common.close') }}
                         </button>
                         <button type="submit" class="btn btn-success">
-                            <i class="fa fa-save me-1"></i> Save
+                            <i class="fa fa-save me-1"></i> {{ __('common.save') }}
                         </button>
                     </div>
                 </form>
@@ -167,29 +169,29 @@
                         @csrf
                         @method('PUT')
                         <div class="modal-header">
-                            <h5><i class="fa fa-edit me-2"></i> Edit Category</h5>
+                            <h5><i class="fa fa-edit me-2"></i> {{ __('common.edit_category') }}</h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                         </div>
                         <div class="modal-body">
                             <div class="mb-3">
-                                <label>Category Name <span class="text-danger">*</span></label>
+                                <label>{{ __('common.category_name') }} <span class="text-danger">*</span></label>
                                 <input type="text" name="name"
                                     value="{{ session('edit_category_id') == $category->id && $errors->getBag('edit')->any() ? old('name', $category->name) : $category->name }}"
                                     class="form-control @error('name', 'edit') is-invalid @enderror"
-                                    placeholder="Enter Category Name..." required>
+                                    placeholder="{{ __('common.enter_category_name') }}" required>
                                 @error('name', 'edit')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
                             </div>
                             <div class="mb-3">
-                                <label>Status <span class="text-danger">*</span></label>
+                                <label>{{ __('common.status_label') }} <span class="text-danger">*</span></label>
                                 <select name="status"
                                     class="form-select select2  @error('status', 'edit') is-invalid @enderror" required>
                                     <option value="Active"
-                                        {{ old('status', $category->status) == 'Active' ? 'selected' : '' }}>Active
+                                        {{ old('status', $category->status) == 'Active' ? 'selected' : '' }}>{{ __('common.active') }}
                                     </option>
                                     <option value="Inactive"
-                                        {{ old('status', $category->status) == 'Inactive' ? 'selected' : '' }}>Inactive
+                                        {{ old('status', $category->status) == 'Inactive' ? 'selected' : '' }}>{{ __('common.inactive') }}
                                     </option>
                                 </select>
                                 @error('status', 'edit')
@@ -199,10 +201,10 @@
                         </div>
                         <div class="modal-footer">
                             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-                                <i class="fa-solid fa-xmark me-1"></i> Close
+                                <i class="fa-solid fa-xmark me-1"></i> {{ __('common.close') }}
                             </button>
                             <button type="submit" class="btn btn-primary">
-                                <i class="fa fa-save me-1"></i> Update
+                                <i class="fa fa-save me-1"></i> {{ __('common.update') }}
                             </button>
                         </div>
                     </form>

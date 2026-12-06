@@ -6,7 +6,7 @@
                 <script>
                     document.write(new Date().getFullYear());
                 </script>
-                , Made by <a href="https://comitsbd.com" target="_blank" class="footer-link">Comits Soft</a>
+                , {{ __('common.made_by') }} <a href="https://comitsbd.com" target="_blank" class="footer-link">{{ __('home.comits_soft') }}</a>
             </div>
         </div>
     </div>

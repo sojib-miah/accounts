@@ -91,7 +91,7 @@
                                                             class="d-inline">
                                                             @csrf
                                                             @method('DELETE')
-                                                            <button onclick="return confirm('Delete Branch?')"
+                                                            <button onclick="return confirm(@json(__('messages.delete_branch')))"
                                                                 class="dropdown-item text-danger" type="submit">
                                                                 <i class="fa fa-trash"></i> {{ __('common.delete') }}
                                                             </button>

@@ -30,7 +30,7 @@ class PurchasePaymentController extends Controller
         ])
             ->where('type', 'Purchase-Order')
             ->where('status', 'Completed')->when(
-                !$user->hasRole('Super-Admin'),
+                ! $user->hasRole('Super-Admin'),
                 function ($query) use ($user) {
                     $query->where('company_id', $user->company_id)
                         ->where('created_by', $user->id);
@@ -55,7 +55,7 @@ class PurchasePaymentController extends Controller
             })->latest()->paginate(10)->withQueryString();
 
         $companies = Company::orderBy('name')
-            ->when(!$user->hasRole('Super-Admin'), function ($query) use ($user) {
+            ->when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
                 $query->where(function ($q) use ($user) {
                     $q->where('id', $user->company_id)->orWhere('created_by', $user->id);
                 });
@@ -63,7 +63,6 @@ class PurchasePaymentController extends Controller
 
         return view('BackEnd.PurchasePayment.index', compact('purchases', 'companies'));
     }
-
 
     /**
      * Show Payment Details
@@ -73,7 +72,7 @@ class PurchasePaymentController extends Controller
         $user = Auth::user();
 
         // Security
-        if (!$user->hasRole('Super-Admin')) {
+        if (! $user->hasRole('Super-Admin')) {
 
             if (
                 $receipt->company_id != $user->company_id ||
@@ -102,7 +101,7 @@ class PurchasePaymentController extends Controller
 
         $paymentTypes = PaymentType::where('status', 'Active')
             ->when(
-                !$user->hasRole('Super-Admin'),
+                ! $user->hasRole('Super-Admin'),
                 function ($query) use ($user) {
                     $query->where('created_by', $user->id);
                 }
@@ -113,14 +112,13 @@ class PurchasePaymentController extends Controller
         return view('BackEnd.PurchasePayment.show', compact('receipt', 'paymentTypes'));
     }
 
-
     /**
      * Store Purchase Payment
      */
     public function store(Request $request, Receipt $receipt)
     {
         $user = Auth::user();
-        if (!$user->hasRole('Super-Admin')) {
+        if (! $user->hasRole('Super-Admin')) {
             if (
                 $receipt->company_id != $user->company_id ||
                 $receipt->created_by != $user->id
@@ -132,7 +130,7 @@ class PurchasePaymentController extends Controller
         if (
             $receipt->type !== 'Purchase-Order' || $receipt->status !== 'Completed'
         ) {
-            return back()->with('error', 'This purchase is not available for payment.');
+            return back()->with('error', __('messages.this_purchase_is_not_available_for_payment'));
         }
         $request->validate([
             'payment_type_id' => ['required', 'exists:payment_types,id'],
@@ -165,24 +163,24 @@ class PurchasePaymentController extends Controller
 
             if ($paymentAmount > $dueAmount) {
                 throw new \Exception(
-                    'Payment amount cannot be greater than due amount. ' . 'Due: ' . number_format($dueAmount, 2)
+                    'Payment amount cannot be greater than due amount. '.'Due: '.number_format($dueAmount, 2)
                 );
             }
             $paymentType = PaymentType::where('id', $request->payment_type_id)->where('status', 'Active')->first();
-            if (!$paymentType) {
+            if (! $paymentType) {
                 throw new \Exception(
                     'Selected payment type is not active.'
                 );
             }
             $account = Account::where('id', $request->account_id)->where('status', 'Active')->lockForUpdate()->first();
-            if (!$account) {
+            if (! $account) {
                 throw new \Exception(
                     'Selected account is not active or does not exist.'
                 );
             }
 
             if (
-                !$user->hasRole('Super-Admin') &&
+                ! $user->hasRole('Super-Admin') &&
                 (int) $account->company_id !== (int) $user->company_id
             ) {
                 throw new \Exception(
@@ -205,7 +203,7 @@ class PurchasePaymentController extends Controller
             );
             if ($accountBalance < $paymentAmount) {
                 throw new \Exception(
-                    'Insufficient account balance. ' . 'Available: ' . number_format($accountBalance, 2) . ', Required: ' . number_format($paymentAmount, 2)
+                    'Insufficient account balance. '.'Available: '.number_format($accountBalance, 2).', Required: '.number_format($paymentAmount, 2)
                 );
             }
             ReceiptPayment::create([
@@ -247,7 +245,7 @@ class PurchasePaymentController extends Controller
                 'transaction_date' => $request->payment_date,
                 'voucher_no' => $receipt->po_no ?? $receipt->receipt_no,
                 'transaction_type' => 'Purchase-Order',
-                'purpose' => 'Purchase Payment - ' . ($receipt->po_no ?? $receipt->receipt_no),
+                'purpose' => 'Purchase Payment - '.($receipt->po_no ?? $receipt->receipt_no),
                 'credit' => 0,
                 'debit' => $paymentAmount,
                 'balance' => $newTransactionBalance,
@@ -282,9 +280,11 @@ class PurchasePaymentController extends Controller
                 'updated_by' => $user->id,
             ]);
             DB::commit();
-            return redirect()->route('purchase.payment.show', $receipt->id)->with('success', 'Payment completed successfully.');
+
+            return redirect()->route('purchase.payment.show', $receipt->id)->with('success', __('messages.payment_completed_successfully'));
         } catch (\Exception $e) {
             DB::rollBack();
+
             return back()->withInput()->with('error', $e->getMessage());
         }
     }
@@ -296,7 +296,7 @@ class PurchasePaymentController extends Controller
         $accounts = Account::where('payment_type_id', $paymentType->id)
             ->where('status', 'Active')
             ->when(
-                !$user->hasRole('Super-Admin'),
+                ! $user->hasRole('Super-Admin'),
                 function ($query) use ($user) {
                     $query->where('company_id', $user->company_id);
                 }

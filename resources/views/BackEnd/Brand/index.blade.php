@@ -1,18 +1,18 @@
 @extends('BackEnd.Layouts.layout')
 
-@section('title', 'Brand List')
+@section('title', __('common.brand_list'))
 
 @section('content')
     <div class="p-5">
         <div class="card shadow-sm mt-3">
             <div class="card-header d-flex justify-content-between align-items-center mb-4">
-                <h4 class="mb-0"><i class="fa fa-tags me-2"></i>Brand List</h4>
+                <h4 class="mb-0"><i class="fa fa-tags me-2"></i>{{ __('common.brand_list') }}</h4>
                 <div class="d-flex justify-content-center align-items-center gap-2">
                     <form action="{{ route('brand.index') }}" method="GET"
                         class="d-flex justify-content-center align-items-center gap-2">
                         <div style="width: 200px;">
                             <select name="company_id" class="form-select select2 w-100">
-                                <option value="">Select Company</option>
+                                <option value="">{{ __('common.select_company') }}</option>
                                 @foreach ($companies as $company)
                                     <option value="{{ $company->id }}"
                                         {{ request('company_id') == $company->id ? 'selected' : '' }}>
@@ -22,16 +22,16 @@
                             </select>
                         </div>
                         <div>
-                            <input type="text" name="search" class="form-control" placeholder="Search Brand..."
+                            <input type="text" name="search" class="form-control" placeholder="{{ __('common.search_brand') }}"
                                 value="{{ request('search') }}">
                         </div>
                         <button type="submit" class="btn btn-success">
                             <i class="fa fa-search me-2"></i>
-                            Search
+                            {{ __('common.search') }}
                         </button>
                         @if (request('search') || request('company_id'))
                             <a href="{{ route('brand.index') }}" class="btn btn-secondary">
-                                <i class="fa-solid fa-rotate-left me-1"></i> Reset
+                                <i class="fa-solid fa-rotate-left me-1"></i> {{ __('common.reset') }}
                             </a>
                         @endif
                     </form>
@@ -39,7 +39,7 @@
                     <button type="button" class="btn ms-3 btn-primary" data-bs-toggle="modal"
                         data-bs-target="#addBrandModal">
                         <i class="fa fa-plus me-2"></i>
-                        Add Brand
+                        {{ __('common.add_brand') }}
                     </button>
                 </div>
             </div>
@@ -48,12 +48,12 @@
                     <table class="table table-bordered table-hover align-middle">
                         <thead>
                             <tr>
-                                <th>SN</th>
-                                <th>Company Name</th>
-                                <th>Brand Name</th>
-                                <th>Description</th>
-                                <th>Status</th>
-                                <th>Action</th>
+                                <th>{{ __('common.sn') }}</th>
+                                <th>{{ __('common.company_name') }}</th>
+                                <th>{{ __('common.brand_name') }}</th>
+                                <th>{{ __('product.description') }}</th>
+                                <th>{{ __('common.status_label') }}</th>
+                                <th>{{ __('common.action') }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -65,9 +65,9 @@
                                     <td>{{ $brand->description ?? '-' }}</td>
                                     <td>
                                         @if ($brand->status == 'Active')
-                                            <span class="badge bg-success">Active</span>
+                                            <span class="badge bg-success">{{ __('common.active') }}</span>
                                         @else
-                                            <span class="badge bg-danger">Inactive</span>
+                                            <span class="badge bg-danger">{{ __('common.inactive') }}</span>
                                         @endif
                                     </td>
                                     <td class="text-center">
@@ -79,7 +79,7 @@
                                                 <li class="mb-2">
                                                     <button type="button" class="dropdown-item" data-bs-toggle="modal"
                                                         data-bs-target="#editBrandModal{{ $brand->id }}">
-                                                        <i class="fa fa-edit"></i> Edit
+                                                        <i class="fa fa-edit"></i> {{ __('common.edit') }}
                                                     </button>
                                                 </li>
                                                 <li>
@@ -87,8 +87,8 @@
                                                         @csrf
                                                         @method('DELETE')
                                                         <button type="submit" class="dropdown-item text-danger"
-                                                            onclick="return confirm('Are you sure you want to delete this brand?')">
-                                                            <i class="fa fa-trash"></i> Delete
+                                                            onclick="return confirm(@json(__('messages.delete_brand_confirm')))">
+                                                            <i class="fa fa-trash"></i> {{ __('common.delete') }}
                                                         </button>
                                                     </form>
                                                 </li>
@@ -98,7 +98,7 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="6" class="text-center text-danger">No Brand Found</td>
+                                    <td colspan="6" class="text-center text-danger">{{ __('common.no_brand_found') }}</td>
                                 </tr>
                             @endforelse
                         </tbody>

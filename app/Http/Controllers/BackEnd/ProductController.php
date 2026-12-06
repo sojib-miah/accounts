@@ -17,11 +17,12 @@ class ProductController extends Controller
     private function generateProductCode()
     {
         $last = Product::latest()->first();
-        if (!$last) {
+        if (! $last) {
             return 'PRD-10001';
         }
         $number = (int) substr($last->product_code, 4);
-        return 'PRD-' . ($number + 1);
+
+        return 'PRD-'.($number + 1);
     }
 
     /**
@@ -33,7 +34,7 @@ class ProductController extends Controller
 
         $query = Product::with('category');
 
-        if (!Auth::user()->hasRole('Super-Admin')) {
+        if (! Auth::user()->hasRole('Super-Admin')) {
             $query->where(function ($q) {
                 $q->where('company_id', Auth::user()->company_id)
                     ->where('created_by', Auth::id());
@@ -65,18 +66,18 @@ class ProductController extends Controller
 
         $categories = Category::where('type', 'Product')
             ->where('status', 'Active')
-            ->when(!Auth::user()->hasRole('Super-Admin'), function ($q) {
+            ->when(! Auth::user()->hasRole('Super-Admin'), function ($q) {
                 $q->where('created_by', Auth::id());
             })->orderBy('name')->get();
 
         $brands = Brand::where('status', 'Active')
-            ->when(!Auth::user()->hasRole('Super-Admin'), function ($q) {
+            ->when(! Auth::user()->hasRole('Super-Admin'), function ($q) {
                 $q->where('created_by', Auth::id());
             })->orderBy('name')->get();
 
         $statisticsQuery = Product::query();
 
-        if (!Auth::user()->hasRole('Super-Admin')) {
+        if (! Auth::user()->hasRole('Super-Admin')) {
             $statisticsQuery->where(function ($q) {
                 $q->where('company_id', Auth::user()->company_id)
                     ->where('created_by', Auth::id());
@@ -93,7 +94,7 @@ class ProductController extends Controller
         ];
 
         $companies = Company::orderBy('name')
-            ->when(!$user->hasRole('Super-Admin'), function ($query) use ($user) {
+            ->when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
                 $query->where(function ($q) use ($user) {
                     $q->where('id', $user->company_id)->orWhere('created_by', $user->id);
                 });
@@ -122,7 +123,7 @@ class ProductController extends Controller
         ]);
 
         // package limit check
-        if (!Auth::user()->hasRole('Super-Admin')) {
+        if (! Auth::user()->hasRole('Super-Admin')) {
             $totalCompany = Company::where(function ($q) {
                 $q->where('created_by', Auth::id())
                     ->orWhere('id', Auth::user()->company_id);
@@ -146,10 +147,10 @@ class ProductController extends Controller
             'unit' => $request->unit,
             'description' => $request->description,
             'status' => $request->status,
-            'created_by' => Auth::id()
+            'created_by' => Auth::id(),
         ]);
 
-        return redirect()->route('product.index')->with('success', 'Product Created Successfully.');
+        return redirect()->route('product.index')->with('success', __('messages.product_created_successfully'));
     }
 
     /**
@@ -168,14 +169,14 @@ class ProductController extends Controller
     public function update(Request $request, Product $product)
     {
         $validator = Validator::make($request->all(), [
-            'product_code' => 'required|unique:products,product_code,' . $product->id,
+            'product_code' => 'required|unique:products,product_code,'.$product->id,
             'category_id' => 'required|exists:categories,id',
             'brand_id' => 'required|exists:brands,id',
             'name' => 'required|max:255',
-            'model_no' => 'required|max:255|unique:products,model_no,' . $product->id,
+            'model_no' => 'required|max:255|unique:products,model_no,'.$product->id,
             'minimum_stock' => 'required|numeric|min:0',
             'unit' => 'required',
-            'sku' => 'required|max:255|unique:products,sku,' . $product->id,
+            'sku' => 'required|max:255|unique:products,sku,'.$product->id,
             'barcode' => 'nullable',
             'status' => 'required',
             'description' => 'nullable',
@@ -203,7 +204,7 @@ class ProductController extends Controller
             'description' => $request->description,
         ]);
 
-        return redirect()->route('product.index')->with('success', 'Product Updated Successfully.');
+        return redirect()->route('product.index')->with('success', __('messages.product_updated_successfully'));
     }
 
     /**
@@ -212,9 +213,10 @@ class ProductController extends Controller
     public function destroy(Product $product)
     {
         if ($product->receiptItems()->exists()) {
-            return back()->with('error', 'This product is already used in transactions and cannot be deleted.');
+            return back()->with('error', __('messages.this_product_is_already_used_in_transactions_and_cannot_be_deleted'));
         }
         $product->delete();
-        return redirect()->route('product.index')->with('success', 'Product Deleted Successfully.');
+
+        return redirect()->route('product.index')->with('success', __('messages.product_deleted_successfully'));
     }
 }

@@ -36,14 +36,14 @@ class BranchController extends Controller
                         });
                 });
             })
-            ->when(!$user->hasRole('Super-Admin'), function ($query) use ($user) {
+            ->when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
                 $query->where(function ($q) use ($user) {
                     $q->where('company_id', $user->company_id)->orWhere('created_by', $user->id);
                 });
             })->latest()->paginate(10)->withQueryString();
 
         $companies = Company::orderBy('name')
-            ->when(!$user->hasRole('Super-Admin'), function ($query) use ($user) {
+            ->when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
                 $query->where(function ($q) use ($user) {
                     $q->where('id', $user->company_id)->orWhere('created_by', $user->id);
                 });
@@ -66,11 +66,11 @@ class BranchController extends Controller
             'phone_one' => 'required|max:30',
             'phone_two' => 'nullable|max:30',
             'email' => 'nullable|email',
-            'address' => 'nullable'
+            'address' => 'nullable',
         ]);
 
         // package limit check
-        if (!Auth::user()->hasRole('Super-Admin')) {
+        if (! Auth::user()->hasRole('Super-Admin')) {
             $totalCompany = Company::where(function ($q) {
                 $q->where('created_by', Auth::id())
                     ->orWhere('id', Auth::user()->company_id);
@@ -104,7 +104,7 @@ class BranchController extends Controller
             ]);
         }
 
-        return redirect()->route('branch.index')->with('success', 'Branch Created Successfully');
+        return redirect()->route('branch.index')->with('success', __('messages.branch_created_successfully'));
     }
 
     public function update(Request $request, Branch $branch)
@@ -122,7 +122,7 @@ class BranchController extends Controller
             'phone_one' => 'required|max:30',
             'phone_two' => 'nullable|max:30',
             'email' => 'nullable|email',
-            'address' => 'nullable'
+            'address' => 'nullable',
         ]);
 
         if ($validator->fails()) {
@@ -142,7 +142,7 @@ class BranchController extends Controller
             'address' => $request->address,
         ]);
 
-        return redirect()->route('branch.index')->with('success', 'Branch Updated Successfully');
+        return redirect()->route('branch.index')->with('success', __('messages.branch_updated_successfully'));
     }
 
     public function destroy(Branch $branch)
@@ -155,6 +155,7 @@ class BranchController extends Controller
             );
         }
         $branch->delete();
-        return redirect()->route('branch.index')->with('success', 'Branch Deleted Successfully');
+
+        return redirect()->route('branch.index')->with('success', __('messages.branch_deleted_successfully'));
     }
 }

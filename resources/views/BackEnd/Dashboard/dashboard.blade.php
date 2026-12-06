@@ -7,7 +7,7 @@
     {{-- PACKAGE RESTRICTION MODAL --}}
     @if (session('package_restricted'))
         @php
-            $packageStatus = session('package_status', 'No Package');
+            $packageStatus = session('package_status', __('common.no_package'));
         @endphp
         <div class="modal fade" id="packageRestrictionModal" tabindex="-1" aria-labelledby="packageRestrictionModalLabel"
             aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
@@ -113,7 +113,7 @@
                     </div>
                     <div>
                         <strong class="d-block mb-1">
-                            Package Expiration Notice
+                            {{ __('common.package_expiration_notice') }}
                         </strong>
                         <span>
                             @if ($packageExpiryDays === 0)
@@ -126,14 +126,14 @@
                         </span>
                         <div class="mt-2">
                             <strong class="text-primary">
-                                Upgrade Package
+                                {{ __('common.upgrade_package') }}
                                 <i class="fas fa-arrow-right ms-1"></i>
                             </strong>
                         </div>
                     </div>
                 </div>
             </a>
-            <button type="button" class="btn-close expiry-close" id="closePackageExpiryAlert" aria-label="Close"></button>
+            <button type="button" class="btn-close expiry-close" id="closePackageExpiryAlert" aria-label="{{ __('common.close') }}"></button>
         </div>
     @endif
 
@@ -166,15 +166,15 @@
                                             {{ __('dashboard.package') }}
                                         </small>
                                         <strong>
-                                            {{ $package?->package?->name ?? 'No Package' }}
+                                            {{ $package?->package?->name ?? __('common.no_package') }}
                                         </strong>
                                     </div>
                                     <div>
-                                        <strong class="d-block">Start:</strong>
+                                        <strong class="d-block">{{ __('common.start_colon') }}</strong>
                                         {{ $package?->start_date?->format('d M Y') ?? '-' }}
                                     </div>
                                     <div>
-                                        <strong class="d-block">Expire:</strong>
+                                        <strong class="d-block">{{ __('common.expire_colon') }}</strong>
                                         {{ $package?->expire_date?->format('d M Y') ?? '-' }}
                                     </div>
                                     @if ($package?->status === 'Active')

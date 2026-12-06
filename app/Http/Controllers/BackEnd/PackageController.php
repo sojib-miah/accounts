@@ -12,7 +12,7 @@ class PackageController extends Controller
     {
         $packages = Package::query()
             ->when($request->filled('search'), function ($query) use ($request) {
-                $query->where('name', 'like', '%' . $request->search . '%');
+                $query->where('name', 'like', '%'.$request->search.'%');
             })->latest()->paginate(15)->withQueryString();
 
         return view('BackEnd.Package.index', compact('packages'));
@@ -56,7 +56,8 @@ class PackageController extends Controller
             'remarks' => $request->remarks,
             'is_active' => $request->boolean('is_active'),
         ]);
-        return redirect()->route('package.index')->with('success', 'Package created successfully.');
+
+        return redirect()->route('package.index')->with('success', __('messages.package_created_successfully'));
     }
 
     public function show(Package $package)
@@ -72,7 +73,7 @@ class PackageController extends Controller
     public function update(Request $request, Package $package)
     {
         $request->validateWithBag('edit', [
-            'name' => 'required|string|max:100|unique:packages,name,' . $package->id,
+            'name' => 'required|string|max:100|unique:packages,name,'.$package->id,
             'price' => 'required|numeric|min:0',
             'company_limit' => 'required',
             'branch_limit' => 'required',
@@ -102,12 +103,14 @@ class PackageController extends Controller
             'remarks' => $request->remarks,
             'is_active' => $request->boolean('is_active'),
         ]);
-        return redirect()->route('package.index')->with('success', 'Package updated successfully.');
+
+        return redirect()->route('package.index')->with('success', __('messages.package_updated_successfully'));
     }
 
     public function destroy(Package $package)
     {
         $package->delete();
-        return redirect()->route('package.index')->with('success', 'Package deleted successfully.');
+
+        return redirect()->route('package.index')->with('success', __('messages.package_deleted_successfully'));
     }
 }

@@ -16,11 +16,12 @@ class SupplierController extends Controller
     private function generateSupplierId()
     {
         $last = Party::whereIn('type', ['Supplier', 'Both'])->latest('id')->first();
-        if (!$last) {
+        if (! $last) {
             return 'SUP-10001';
         }
         $number = (int) substr($last->party_id, 4);
-        return 'SUP-' . ($number + 1);
+
+        return 'SUP-'.($number + 1);
     }
 
     /**
@@ -33,7 +34,7 @@ class SupplierController extends Controller
         $suppliers = Party::with([
             'creator',
             'updater',
-            'customerCompany'
+            'customerCompany',
         ])
             ->when($request->filled('company_id'), function ($query) use ($request) {
                 $query->where('company_id', $request->company_id);
@@ -54,19 +55,19 @@ class SupplierController extends Controller
                 });
             })
             ->whereIn('type', ['Supplier', 'Both'])
-            ->when(!Auth::user()->hasRole('Super-Admin'), function ($query) {
+            ->when(! Auth::user()->hasRole('Super-Admin'), function ($query) {
                 $query->where('created_by', Auth::id());
             })->latest()->paginate(10)->withQueryString();
 
         $customerCompanies = CustomerCompany::when(
-            !Auth::user()->hasRole('Super-Admin'),
+            ! Auth::user()->hasRole('Super-Admin'),
             function ($query) {
                 $query->where('created_by', Auth::id());
             }
         )->where('status', 'Supplier')->orderBy('name')->get();
 
         $companies = Company::orderBy('name')
-            ->when(!$user->hasRole('Super-Admin'), function ($query) use ($user) {
+            ->when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
                 $query->where(function ($q) use ($user) {
                     $q->where('id', $user->company_id)->orWhere('created_by', $user->id);
                 });
@@ -103,7 +104,7 @@ class SupplierController extends Controller
             'created_by' => Auth::id(),
         ]);
 
-        return redirect()->route('supplier.index')->with('success', 'Supplier created successfully.');
+        return redirect()->route('supplier.index')->with('success', __('messages.supplier_created_successfully'));
     }
 
     /**
@@ -139,7 +140,7 @@ class SupplierController extends Controller
             'updated_by' => Auth::id(),
         ]);
 
-        return redirect()->route('supplier.index')->with('success', 'Supplier updated successfully.');
+        return redirect()->route('supplier.index')->with('success', __('messages.supplier_updated_successfully'));
     }
 
     /**
@@ -148,13 +149,14 @@ class SupplierController extends Controller
     public function destroy(Party $supplier)
     {
         if ($supplier->receipts()->exists()) {
-            return redirect()->route('supplier.index')->with('error', 'This supplier is already used in transactions. You cannot delete it.');
+            return redirect()->route('supplier.index')->with('error', __('messages.this_supplier_is_already_used_in_transactions_you_cannot_delete_it'));
         }
         try {
             $supplier->delete();
-            return redirect()->route('supplier.index')->with('success', 'Supplier deleted successfully.');
+
+            return redirect()->route('supplier.index')->with('success', __('messages.supplier_deleted_successfully'));
         } catch (QueryException $e) {
-            return redirect()->route('supplier.index')->with('error', 'This supplier is already used in other records. You cannot delete it.');
+            return redirect()->route('supplier.index')->with('error', __('messages.this_supplier_is_already_used_in_other_records_you_cannot_delete_it'));
         }
     }
 }

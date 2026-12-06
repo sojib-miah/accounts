@@ -6,12 +6,12 @@
             let paymentTypeId = $(this).val();
             let accountSelect = $('#account_id');
             let accountBalance = $('#account_balance');
-            accountSelect.empty().append('<option value="">Loading accounts...</option>').prop(
+            accountSelect.empty().append('<option value="">{{ __('common.loading_accounts') }}</option>').prop(
                 'disabled', true).prop('required', true);
             accountBalance.html('');
             accountSelect.trigger('change.select2');
             if (!paymentTypeId) {
-                accountSelect.empty().append('<option value="">Select Payment Type First</option>')
+                accountSelect.empty().append('<option value="">{{ __('common.select_payment_type_first') }}</option>')
                     .prop('disabled', true).prop('required', true);
                 accountBalance.html('');
                 accountSelect.trigger('change.select2');
@@ -25,7 +25,7 @@
                     if (response.success && response.accounts && response.accounts.length >
                         0) {
                         accountSelect.append(
-                            '<option value="">Select Account</option>'
+                            '<option value="">{{ __('common.select_account') }}</option>'
                         );
                         $.each(
                             response.accounts,
@@ -44,12 +44,12 @@
                         accountSelect.prop('disabled', false).prop('required', true);
                         accountBalance.html('');
                     } else {
-                        accountSelect.append('<option value="">No Account Found</option>');
+                        accountSelect.append('<option value="">{{ __('common.no_account_found') }}</option>');
                         accountSelect.prop('disabled', true).prop('required', true);
                         accountBalance.html(`
                             <div class="alert alert-warning py-2 mb-0">
                                 <i class="fa fa-exclamation-triangle me-1"></i>
-                                No active account found for this payment type.
+                                {{ __('common.no_active_account_for_payment_type') }}
                             </div>
                         `);
                     }
@@ -57,19 +57,19 @@
                 },
                 error: function() {
                     accountSelect.empty().append(
-                        '<option value="">Unable to load accounts</option>').prop(
+                        '<option value="">{{ __('common.unable_load_accounts') }}</option>').prop(
                         'disabled', true).prop('required', true);
                     accountBalance.html(`
                         <div class="alert alert-danger py-2 mb-0">
                             <i class="fa fa-times-circle me-1"></i>
-                            Unable to load payment accounts.
+                            {{ __('common.unable_to_load_payment_accounts') }}
                         </div>
                     `);
                     accountSelect.trigger('change.select2');
                     Swal.fire({
                         icon: 'error',
-                        title: 'Error',
-                        text: 'Unable to load accounts.'
+                        title: @json(__('messages.error')),
+                        text: @json(__('messages.unable_to_load_accounts'))
                     });
                 }
             });
@@ -100,8 +100,8 @@
                 e.preventDefault();
                 Swal.fire({
                     icon: 'warning',
-                    title: 'Payment Type Required',
-                    text: 'Please select a payment type.'
+                    title: @json(__('messages.payment_type_required')),
+                    text: @json(__('messages.please_select_payment_type'))
                 });
                 return false;
             }
@@ -110,8 +110,9 @@
                 e.preventDefault();
                 Swal.fire({
                     icon: 'warning',
-                    title: 'Account Required',
-                    text: 'Please select an account for ' + paymentTypeName + ' payment.'
+                    title: @json(__('messages.account_required')),
+                    text: @json(__('messages.please_select_account_for_payment_type', ['payment_type' => ':payment_type']))
+                        .replace(':payment_type', paymentTypeName)
                 });
                 return false;
             }
@@ -120,8 +121,8 @@
                 e.preventDefault();
                 Swal.fire({
                     icon: 'warning',
-                    title: 'Invalid Amount',
-                    text: 'Payment amount must be greater than zero.'
+                    title: @json(__('messages.invalid_amount')),
+                    text: @json(__('messages.payment_amount_must_be_greater_than_zero'))
                 });
                 return false;
             }
@@ -130,23 +131,23 @@
                 e.preventDefault();
                 Swal.fire({
                     icon: 'error',
-                    title: 'Amount Exceeds Due',
-                    text: 'Maximum payment allowed is ৳ ' + due.toFixed(2)
+                    title: @json(__('messages.amount_exceeds_due')),
+                    text: @json(__('messages.maximum_payment_allowed')) + due.toFixed(2)
                 });
                 return false;
             }
             // Confirmation
             e.preventDefault();
             Swal.fire({
-                title: 'Confirm Payment',
-                html: 'Payment Type: <strong>' + paymentTypeName + '</strong><br>' +
-                    'Account: <strong>' + account.text().trim() + '</strong><br>' +
-                    'Payment Amount: <strong>৳ ' + amount.toFixed(2) + '</strong><br><br>' +
-                    'Are you sure you want to receive this payment?',
+                title: @json(__('common.confirm_payment')),
+                html: @json(__('common.payment_type_colon')) + ' <strong>' + paymentTypeName + '</strong><br>' +
+                    @json(__('common.account_colon')) + ' <strong>' + account.text().trim() + '</strong><br>' +
+                    @json(__('common.payment_amount_colon')) + ' <strong>৳ ' + amount.toFixed(2) + '</strong><br><br>' +
+                    @json(__('common.are_you_sure_receive_payment')),
                 icon: 'question',
                 showCancelButton: true,
-                confirmButtonText: 'Yes, Receive Payment',
-                cancelButtonText: 'Cancel',
+                confirmButtonText: @json(__('messages.yes_receive_payment')),
+                cancelButtonText: @json(__('messages.cancel_button')),
                 reverseButtons: true
             }).then(function(result) {
                 if (result.isConfirmed) {
@@ -154,7 +155,7 @@
                         .prop('disabled', true)
                         .html(
                             '<i class="fa fa-spinner fa-spin me-1"></i>' +
-                            ' Processing...'
+                            ' ' + @json(__('common.processing'))
                         );
                     $('#paymentForm')[0].submit();
                 }

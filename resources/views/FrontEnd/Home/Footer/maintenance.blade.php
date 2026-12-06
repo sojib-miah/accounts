@@ -33,7 +33,7 @@
             </div>
 
             <!-- Close Button -->
-            <button id="closeMaintenance" type="button" aria-label="Close modal"
+            <button id="closeMaintenance" type="button" aria-label="{{ __('common.close_modal') }}"
                 class="absolute right-4 top-4 z-10 flex h-9 w-9
                        items-center justify-center rounded-full
                        bg-white/20 text-white transition

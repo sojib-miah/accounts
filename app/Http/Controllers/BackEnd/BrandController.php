@@ -33,14 +33,14 @@ class BrandController extends Controller
                 });
             })
             ->when(
-                !Auth::user()->hasRole('Super-Admin'),
+                ! Auth::user()->hasRole('Super-Admin'),
                 function ($query) {
                     $query->where('created_by', Auth::id());
                 }
             )->latest()->paginate(10)->withQueryString();
 
         $companies = Company::orderBy('name')
-            ->when(!$user->hasRole('Super-Admin'), function ($query) use ($user) {
+            ->when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
                 $query->where(function ($q) use ($user) {
                     $q->where('id', $user->company_id)->orWhere('created_by', $user->id);
                 });
@@ -74,7 +74,7 @@ class BrandController extends Controller
             'created_by' => Auth::id(),
         ]);
 
-        return redirect()->route('brand.index')->with('success', 'Brand created successfully.');
+        return redirect()->route('brand.index')->with('success', __('messages.brand_created_successfully'));
     }
 
     /**
@@ -110,7 +110,7 @@ class BrandController extends Controller
             'updated_by' => Auth::id(),
         ]);
 
-        return redirect()->route('brand.index')->with('success', 'Brand updated successfully.');
+        return redirect()->route('brand.index')->with('success', __('messages.brand_updated_successfully'));
     }
 
     /**
@@ -119,11 +119,11 @@ class BrandController extends Controller
     public function destroy(Brand $brand)
     {
         if ($brand->products()->count() > 0) {
-            return redirect()->route('brand.index')->with('error', 'This brand is already used by products.');
+            return redirect()->route('brand.index')->with('error', __('messages.this_brand_is_already_used_by_products'));
         }
 
         $brand->delete();
 
-        return redirect()->route('brand.index')->with('success', 'Brand deleted successfully.');
+        return redirect()->route('brand.index')->with('success', __('messages.brand_deleted_successfully'));
     }
 }

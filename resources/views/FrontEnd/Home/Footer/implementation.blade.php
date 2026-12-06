@@ -13,7 +13,7 @@
             <div class="absolute -right-12 -top-16 h-48 w-48 rounded-full border-[25px] border-white/10"></div>
             <div class="absolute -bottom-16 right-24 h-36 w-36 rounded-full bg-white/10"></div>
             <!-- Close Button -->
-            <button id="closeImplementation" type="button" aria-label="Close modal"
+            <button id="closeImplementation" type="button" aria-label="{{ __('common.close_modal') }}"
                 class="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white/20 text-white transition hover:bg-white/30 hover:rotate-90">
                 <i class="fa-solid fa-xmark text-lg"></i>
             </button>

@@ -16,12 +16,12 @@
                 <form onsubmit="event.preventDefault();" class="mt-4">
                     <div
                         class="flex items-center rounded-lg border border-slate-300 overflow-hidden bg-white focus-within:border-cyan-600 focus-within:ring-1 focus-within:ring-cyan-600 shadow-sm transition">
-                        <input type="email" placeholder="Email Address"
+                        <input type="email" placeholder="{{ __('common.email_address') }}"
                             class="w-full py-3 px-4 text-sm text-slate-800 focus:outline-none placeholder:text-slate-400"
                             required />
                         <button type="submit"
                             class="bg-cyan-600 hover:bg-cyan-700 text-white px-5 py-3.5 transition-colors flex items-center justify-center"
-                            aria-label="Subscribe">
+                            aria-label="{{ __('common.subscribe') }}">
                             <i class="fa-solid fa-paper-plane text-sm"></i>
                         </button>
                     </div>
@@ -218,6 +218,6 @@
     </a>
 </div>
 
-<button id="backToTop" type="button" aria-label="Back to top" title="Back to top">
+<button id="backToTop" type="button" aria-label="{{ __('common.back_to_top') }}" title="{{ __('common.back_to_top') }}">
     <i class="fa-solid fa-arrow-up text-lg"></i>
 </button>

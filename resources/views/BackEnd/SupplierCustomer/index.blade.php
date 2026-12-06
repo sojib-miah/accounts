@@ -3,7 +3,7 @@
 @section('title', __('party.supplier_companies'))
 
 @section('content')
-    <div class="p-5">
+    <div class="p-5 supplier-customer-index-page">
         <div class="mt-3">
             {{-- HEADER --}}
             <div class="d-flex justify-content-between align-items-center mb-3">
@@ -73,7 +73,7 @@
                                         <td>{{ $company->phone ?: '-' }}</td>
                                         <td>{{ $company->address ?: '-' }}</td>
                                         <td>
-                                            <span class="badge bg-success">{{ $company->status ?: '-' }}</span>
+                                            <span class="badge bg-success">{{ $company->status ? __('common.' . strtolower($company->status)) : '-' }}</span>
                                         </td>
                                         <td class="text-center">
                                             <div class="dropdown">
@@ -94,7 +94,7 @@
                                                             @csrf
                                                             @method('DELETE')
                                                             <button type="submit" class="dropdown-item text-danger"
-                                                                onclick="return confirm('Are you sure you want to delete this company?')">
+                                                                onclick="return confirm(@json(__('messages.are_you_sure_delete_company')))">
                                                                 <i class="fa fa-trash"></i> {{ __('common.delete') }}
                                                             </button>
                                                         </form>
@@ -291,4 +291,21 @@
             });
         </script>
     @endif
+@endpush
+
+@push('styles')
+    <style>
+        @media (max-width: 767.98px) {
+            .supplier-customer-index-page { padding: 1rem !important; }
+            .supplier-customer-index-page .mt-3 > .d-flex { align-items: stretch !important; flex-direction: column; gap: 1rem; }
+            .supplier-customer-index-page .mt-3 > .d-flex > div:last-child,
+            .supplier-customer-index-page .mt-3 > .d-flex > div:last-child > form,
+            .supplier-customer-index-page .mt-3 > .d-flex > div:last-child > button { width: 100%; }
+            .supplier-customer-index-page .mt-3 > .d-flex > div:last-child { align-items: stretch !important; flex-direction: column; }
+            .supplier-customer-index-page .mt-3 > .d-flex form { flex-wrap: wrap; }
+            .supplier-customer-index-page .mt-3 > .d-flex form > div,
+            .supplier-customer-index-page .mt-3 > .d-flex form > button,
+            .supplier-customer-index-page .mt-3 > .d-flex form > a { flex: 1 1 100%; width: 100% !important; min-width: 0; }
+        }
+    </style>
 @endpush

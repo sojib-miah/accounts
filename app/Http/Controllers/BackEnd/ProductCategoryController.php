@@ -31,12 +31,12 @@ class ProductCategoryController extends Controller
                         });
                 });
             })
-            ->when(!auth()->user()->hasRole('Super-Admin'), function ($query) {
+            ->when(! auth()->user()->hasRole('Super-Admin'), function ($query) {
                 $query->where('created_by', auth()->id());
             })->latest()->paginate(10)->withQueryString();
 
         $companies = Company::orderBy('name')
-            ->when(!$user->hasRole('Super-Admin'), function ($query) use ($user) {
+            ->when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
                 $query->where(function ($q) use ($user) {
                     $q->where('id', $user->company_id)->orWhere('created_by', $user->id);
                 });
@@ -54,7 +54,7 @@ class ProductCategoryController extends Controller
 
         $request->validateWithBag('add', [
             'name' => ['required', 'string', 'max:100'],
-            'status' => 'required'
+            'status' => 'required',
         ]);
 
         Category::create([
@@ -65,7 +65,7 @@ class ProductCategoryController extends Controller
             'created_by' => Auth::id(),
         ]);
 
-        return redirect()->route('product-category.index')->with('success', 'Category created successfully.');
+        return redirect()->route('product-category.index')->with('success', __('messages.category_created_successfully'));
     }
 
     /**
@@ -75,7 +75,7 @@ class ProductCategoryController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'name' => ['required', 'string', 'max:100'],
-            'status' => 'required'
+            'status' => 'required',
         ]);
 
         if ($validator->fails()) {
@@ -92,7 +92,7 @@ class ProductCategoryController extends Controller
             'updated_by' => Auth::id(),
         ]);
 
-        return redirect()->route('product-category.index')->with('success', 'Category updated successfully.');
+        return redirect()->route('product-category.index')->with('success', __('messages.category_updated_successfully'));
     }
 
     /**
@@ -101,11 +101,11 @@ class ProductCategoryController extends Controller
     public function destroy(Category $product_category)
     {
         if ($product_category->products()->exists()) {
-            return redirect()->route('product-category.index')->with('error', 'This category cannot be deleted because it is already used in one or more products.');
+            return redirect()->route('product-category.index')->with('error', __('messages.this_category_cannot_be_deleted_because_it_is_already_used_in_one_or_more_products'));
         }
 
         $product_category->delete();
 
-        return redirect()->route('product-category.index')->with('success', 'Category deleted successfully.');
+        return redirect()->route('product-category.index')->with('success', __('messages.category_deleted_successfully'));
     }
 }

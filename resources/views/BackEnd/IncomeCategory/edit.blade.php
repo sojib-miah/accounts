@@ -8,7 +8,7 @@
                 @method('PUT')
                 <div class="modal-header">
                     <h5 class="modal-title">
-                        Edit Category
+                        {{ __('common.edit_category') }}
                     </h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
@@ -17,7 +17,7 @@
                         <!-- Category Name -->
                         <div class="col-md-12 mb-3">
                             <label class="form-label">
-                                Category Name <span class="text-danger">*</span>
+                                {{ __('common.category_name') }} <span class="text-danger">*</span>
                             </label>
                             <input type="text" name="name" id="edit_name" class="form-control" required>
                             @error('name', 'edit')
@@ -27,11 +27,11 @@
                         <!-- Status -->
                         <div class="col-md-12 mb-3">
                             <label class="form-label">
-                                Status
+                                {{ __('common.status_label') }}
                             </label>
                             <select name="status" id="edit_status" class="form-select select2">
-                                <option value="Active">Active</option>
-                                <option value="Inactive">Inactive</option>
+                                <option value="Active">{{ __('common.active') }}</option>
+                                <option value="Inactive">{{ __('common.inactive') }}</option>
                             </select>
                             @error('status', 'edit')
                                 <small class="text-danger">{{ $message }}</small>
@@ -41,11 +41,11 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-                        Close
+                        {{ __('common.close') }}
                     </button>
                     <button type="submit" class="btn btn-success">
                         <i class="fa fa-save me-1"></i>
-                        Update Category
+                        {{ __('common.update_category') }}
                     </button>
                 </div>
             </form>

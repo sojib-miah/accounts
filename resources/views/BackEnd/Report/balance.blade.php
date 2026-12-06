@@ -1,17 +1,17 @@
 @extends('BackEnd.Layouts.layout')
 
-@section('title', 'Balance & Stock Report')
+@section('title', __('common.balance_stock_report'))
 
 @section('content')
 
     <div class="p-5 mt-3">
         <div class="d-flex justify-content-between align-items-center mb-4">
             <div>
-                <h4 class="mb-1">Balance & Stock Report</h4>
-                <p class="text-muted mb-0">Current account balance and inventory details</p>
+                <h4 class="mb-1">{{ __('common.balance_stock_report') }}</h4>
+                <p class="text-muted mb-0">{{ __('common.current_account_balance_inventory_details') }}</p>
             </div>
             <button onclick="window.print()" class="btn btn-primary">
-                <i class="fa fa-print me-1"></i> Print Report
+                <i class="fa fa-print me-1"></i> {{ __('common.print_report') }}
             </button>
         </div>
 
@@ -21,11 +21,11 @@
             <div class="col-md-3">
                 <div class="card border-0 shadow-sm">
                     <div class="card-body">
-                        <div class="text-muted">Total Opening Balance</div>
+                        <div class="text-muted">{{ __('common.total_opening_balance') }}</div>
                         <h4 class="mb-0 text-primary">
                             {{ number_format($totalOpeningBalance, 2) }}
                         </h4>
-                        <small class="text-muted">BDT</small>
+                        <small class="text-muted">{{ __('common.bdt') }}</small>
                     </div>
                 </div>
             </div>
@@ -33,11 +33,11 @@
             <div class="col-md-3">
                 <div class="card border-0 shadow-sm">
                     <div class="card-body">
-                        <div class="text-muted">Total Current Balance</div>
+                        <div class="text-muted">{{ __('common.total_current_balance') }}</div>
                         <h4 class="mb-0 text-success">
                             {{ number_format($totalCurrentBalance, 2) }}
                         </h4>
-                        <small class="text-muted">BDT</small>
+                        <small class="text-muted">{{ __('common.bdt') }}</small>
                     </div>
                 </div>
             </div>
@@ -45,11 +45,11 @@
             <div class="col-md-3">
                 <div class="card border-0 shadow-sm">
                     <div class="card-body">
-                        <div class="text-muted">Total Products</div>
+                        <div class="text-muted">{{ __('common.total_products') }}</div>
                         <h4 class="mb-0 text-info">
                             {{ number_format($totalProducts) }}
                         </h4>
-                        <small class="text-muted">Products</small>
+                        <small class="text-muted">{{ __('common.products') }}</small>
                     </div>
                 </div>
             </div>
@@ -57,11 +57,11 @@
             <div class="col-md-3">
                 <div class="card border-0 shadow-sm">
                     <div class="card-body">
-                        <div class="text-muted">Total Stock Value</div>
+                        <div class="text-muted">{{ __('common.total_stock_value') }}</div>
                         <h4 class="mb-0 text-warning">
                             {{ number_format($totalStockValue, 2) }}
                         </h4>
-                        <small class="text-muted">BDT</small>
+                        <small class="text-muted">{{ __('common.bdt') }}</small>
                     </div>
                 </div>
             </div>
@@ -75,9 +75,9 @@
                     <div class="row g-3">
 
                         <div class="col-md-3">
-                            <label class="form-label">Company</label>
+                            <label class="form-label">{{ __('common.company') }}</label>
                             <select name="company_id" class="form-select select2">
-                                <option value="">All Companies</option>
+                                <option value="">{{ __('common.all_companies') }}</option>
                                 @foreach ($companies as $company)
                                     <option value="{{ $company->id }}" {{ $companyId == $company->id ? 'selected' : '' }}>
                                         {{ $company->name }}
@@ -87,9 +87,9 @@
                         </div>
 
                         <div class="col-md-3">
-                            <label class="form-label">Branch</label>
+                            <label class="form-label">{{ __('common.branch') }}</label>
                             <select name="branch_id" class="form-select select2">
-                                <option value="">All Branches</option>
+                                <option value="">{{ __('common.all_branches') }}</option>
                                 @foreach ($branches as $branch)
                                     <option value="{{ $branch->id }}" {{ $branchId == $branch->id ? 'selected' : '' }}>
                                         {{ $branch->name }}
@@ -99,17 +99,17 @@
                         </div>
 
                         <div class="col-md-4">
-                            <label class="form-label">Search</label>
+                            <label class="form-label">{{ __('common.search') }}</label>
                             <input type="text" name="search" class="form-control" value="{{ $search }}"
-                                placeholder="Account name, product name, code...">
+                                placeholder="{{ __('common.search_account_product_code') }}">
                         </div>
 
                         <div class="col-md-2 d-flex align-items-end gap-2">
                             <button type="submit" class="btn btn-primary w-100">
-                                <i class="fa fa-search me-1"></i> Filter
+                                <i class="fa fa-search me-1"></i> {{ __('common.filter') }}
                             </button>
                             <a href="{{ route('report.balance') }}" class="btn btn-secondary">
-                                <i class="fa fa-refresh me-1"></i> Reset
+                                <i class="fa fa-refresh me-1"></i> {{ __('common.reset') }}
                             </a>
                         </div>
                     </div>
@@ -126,28 +126,28 @@
                         <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#accountBalance"
                             type="button">
                             <i class="fa fa-university me-1"></i>
-                            Current Balance Details
+                            {{ __('common.current_account_balance_details') }}
                         </button>
                     </li>
 
                     <li class="nav-item">
                         <button class="nav-link" data-bs-toggle="tab" data-bs-target="#stockDetails" type="button">
                             <i class="fa fa-cubes me-1"></i>
-                            Stock Details
+                            {{ __('common.stock_details') }}
                         </button>
                     </li>
 
                     <li class="nav-item">
                         <button class="nav-link" data-bs-toggle="tab" data-bs-target="#stockTransactions" type="button">
                             <i class="fa fa-exchange me-1"></i>
-                            Stock Transactions
+                            {{ __('common.stock_transactions') }}
                         </button>
                     </li>
 
                     <li class="nav-item">
                         <button class="nav-link" data-bs-toggle="tab" data-bs-target="#accountTransactions" type="button">
                             <i class="fa fa-exchange me-1"></i>
-                            Account Transactions
+                            {{ __('common.account_transactions') }}
                         </button>
                     </li>
 
@@ -157,13 +157,13 @@
             <div class="card-body">
                 <div class="tab-content">
 
-                    {{-- Current Balance Details --}}
+                    {{-- {{ __('common.current_account_balance_details') }} --}}
                     <div class="tab-pane fade show active" id="accountBalance">
 
                         <div class="d-flex justify-content-between mb-3">
-                            <h5>Current Account Balance Details</h5>
+                            <h5>{{ __('common.current_account_balance_details') }}</h5>
                             <span class="badge bg-success">
-                                {{ $accounts->total() }} Accounts
+                                {{ __('common.accounts_count', ['count' => $accounts->total()]) }}
                             </span>
                         </div>
 
@@ -171,16 +171,16 @@
                             <table class="table table-bordered table-hover align-middle">
                                 <thead>
                                     <tr>
-                                        <th width="50">SL</th>
-                                        <th>Account Name</th>
-                                        <th>Account Number</th>
-                                        <th>Account Holder</th>
-                                        <th>Company</th>
-                                        <th>Branch</th>
-                                        <th>Payment Type</th>
-                                        <th class="text-end">Opening Balance</th>
-                                        <th class="text-end">Current Balance</th>
-                                        <th>Status</th>
+                                        <th width="50">{{ __('common.sl') }}</th>
+                                        <th>{{ __('common.account_name') }}</th>
+                                        <th>{{ __('common.account_number') }}</th>
+                                        <th>{{ __('common.account_holder') }}</th>
+                                        <th>{{ __('common.company') }}</th>
+                                        <th>{{ __('common.branch') }}</th>
+                                        <th>{{ __('common.payment_type') }}</th>
+                                        <th class="text-end">{{ __('common.opening_balance') }}</th>
+                                        <th class="text-end">{{ __('common.current_balance') }}</th>
+                                        <th>{{ __('common.status_label') }}</th>
                                     </tr>
                                 </thead>
 
@@ -193,9 +193,9 @@
                                             </td>
                                             <td>{{ $account->account_number }}</td>
                                             <td>{{ $account->account_holder_name }}</td>
-                                            <td>{{ $account->company->name ?? 'N/A' }}</td>
-                                            <td>{{ $account->branch->name ?? 'N/A' }}</td>
-                                            <td>{{ $account->paymentType->name ?? 'N/A' }}</td>
+                                            <td>{{ $account->company->name ?? __('common.not_available') }}</td>
+                                            <td>{{ $account->branch->name ?? __('common.not_available') }}</td>
+                                            <td>{{ $account->paymentType->name ?? __('common.not_available') }}</td>
                                             <td class="text-end">
                                                 {{ number_format($account->opening_balance, 2) }}
                                             </td>
@@ -205,14 +205,14 @@
                                             <td>
                                                 <span
                                                     class="badge {{ $account->status == 'Active' ? 'bg-success' : 'bg-secondary' }}">
-                                                    {{ $account->status }}
+                                                    {{ __('common.' . strtolower($account->status)) }}
                                                 </span>
                                             </td>
                                         </tr>
                                     @empty
                                         <tr>
                                             <td colspan="10" class="text-center text-muted py-4">
-                                                No account balance found.
+                                                {{ __('common.no_account_balance_found') }}
                                             </td>
                                         </tr>
                                     @endforelse
@@ -224,18 +224,18 @@
 
                     </div>
 
-                    {{-- Stock Details --}}
+                    {{-- {{ __('common.stock_details') }} --}}
                     <div class="tab-pane fade" id="stockDetails">
 
                         <div class="d-flex justify-content-between mb-3">
                             <div>
-                                <h5>Product Stock Details</h5>
+                                <h5>{{ __('common.product_stock_details') }}</h5>
                                 <small class="text-muted">
-                                    Total Stock: {{ number_format($totalStock, 2) }}
+                                    {{ __('common.total_stock') }}: {{ number_format($totalStock, 2) }}
                                 </small>
                             </div>
                             <span class="badge bg-info">
-                                {{ $products->total() }} Products
+                                {{ __('common.products_count', ['count' => $products->total()]) }}
                             </span>
                         </div>
 
@@ -243,19 +243,19 @@
                             <table class="table table-bordered table-hover align-middle">
                                 <thead>
                                     <tr>
-                                        <th>SL</th>
-                                        <th>Product Code</th>
-                                        <th>Product Name</th>
-                                        <th>Model</th>
-                                        <th>Category</th>
-                                        <th>Brand</th>
-                                        <th class="text-end">Purchase Price</th>
-                                        <th class="text-end">Sale Price</th>
-                                        <th class="text-end">Current Stock</th>
-                                        <th>Unit</th>
-                                        <th class="text-end">Stock Value</th>
-                                        <th class="text-end">Minimum Stock</th>
-                                        <th>Status</th>
+                                        <th>{{ __('common.sl') }}</th>
+                                        <th>{{ __('common.product_code') }}</th>
+                                        <th>{{ __('common.product_name') }}</th>
+                                        <th>{{ __('common.model') }}</th>
+                                        <th>{{ __('common.category') }}</th>
+                                        <th>{{ __('common.brand') }}</th>
+                                        <th class="text-end">{{ __('common.purchase_price') }}</th>
+                                        <th class="text-end">{{ __('common.sale_price') }}</th>
+                                        <th class="text-end">{{ __('common.current_stock') }}</th>
+                                        <th>{{ __('common.unit') }}</th>
+                                        <th class="text-end">{{ __('common.stock_value') }}</th>
+                                        <th class="text-end">{{ __('common.minimum_stock') }}</th>
+                                        <th>{{ __('common.status_label') }}</th>
                                     </tr>
                                 </thead>
 
@@ -267,9 +267,9 @@
                                             <td>
                                                 <strong>{{ $product->name }}</strong>
                                             </td>
-                                            <td>{{ $product->model_no ?? 'N/A' }}</td>
-                                            <td>{{ $product->category->name ?? 'N/A' }}</td>
-                                            <td>{{ $product->brand->name ?? 'N/A' }}</td>
+                                            <td>{{ $product->model_no ?? __('common.not_available') }}</td>
+                                            <td>{{ $product->category->name ?? __('common.not_available') }}</td>
+                                            <td>{{ $product->brand->name ?? __('common.not_available') }}</td>
                                             <td class="text-end">
                                                 {{ number_format($product->purchase_price, 2) }}
                                             </td>
@@ -289,18 +289,18 @@
                                             </td>
                                             <td>
                                                 @if ($product->current_stock <= 0)
-                                                    <span class="badge bg-danger">Out of Stock</span>
+                                                    <span class="badge bg-danger">{{ __('common.out_of_stock') }}</span>
                                                 @elseif($product->current_stock <= $product->minimum_stock)
-                                                    <span class="badge bg-warning text-dark">Low Stock</span>
+                                                    <span class="badge bg-warning text-dark">{{ __('common.low_stock') }}</span>
                                                 @else
-                                                    <span class="badge bg-success">Available</span>
+                                                    <span class="badge bg-success">{{ __('common.available') }}</span>
                                                 @endif
                                             </td>
                                         </tr>
                                     @empty
                                         <tr>
                                             <td colspan="13" class="text-center text-muted py-4">
-                                                No product stock found.
+                                                {{ __('common.no_product_stock_found') }}
                                             </td>
                                         </tr>
                                     @endforelse
@@ -312,27 +312,27 @@
 
                     </div>
 
-                    {{-- Stock Transactions --}}
+                    {{-- {{ __('common.stock_transactions') }} --}}
                     <div class="tab-pane fade" id="stockTransactions">
 
-                        <h5 class="mb-3">Stock Transaction History</h5>
+                        <h5 class="mb-3">{{ __('common.stock_transaction_history') }}</h5>
 
                         <div class="table-responsive">
                             <table class="table table-bordered table-hover align-middle">
                                 <thead>
                                     <tr>
-                                        <th>SL</th>
-                                        <th>Date</th>
-                                        <th>Product</th>
-                                        <th>Product Code</th>
-                                        <th>Branch</th>
-                                        <th>Voucher No</th>
-                                        <th>Transaction Type</th>
-                                        <th class="text-end">Stock In</th>
-                                        <th class="text-end">Stock Out</th>
-                                        <th class="text-end">Balance</th>
-                                        <th>Remarks</th>
-                                        <th>Created By</th>
+                                        <th>{{ __('common.sl') }}</th>
+                                        <th>{{ __('common.date') }}</th>
+                                        <th>{{ __('common.product') }}</th>
+                                        <th>{{ __('common.product_code') }}</th>
+                                        <th>{{ __('common.branch') }}</th>
+                                        <th>{{ __('common.voucher_no') }}</th>
+                                        <th>{{ __('common.transaction_type') }}</th>
+                                        <th class="text-end">{{ __('common.stock_in') }}</th>
+                                        <th class="text-end">{{ __('common.stock_out') }}</th>
+                                        <th class="text-end">{{ __('common.balance') }}</th>
+                                        <th>{{ __('common.remarks') }}</th>
+                                        <th>{{ __('common.created_by') }}</th>
                                     </tr>
                                 </thead>
 
@@ -343,11 +343,11 @@
                                             <td>
                                                 {{ \Carbon\Carbon::parse($transaction->transaction_date)->format('d M Y') }}
                                             </td>
-                                            <td>{{ $transaction->product->name ?? 'N/A' }}</td>
-                                            <td>{{ $transaction->product->product_code ?? 'N/A' }}</td>
-                                            <td>{{ $transaction->branch->name ?? 'N/A' }}</td>
+                                            <td>{{ $transaction->product->name ?? __('common.not_available') }}</td>
+                                            <td>{{ $transaction->product->product_code ?? __('common.not_available') }}</td>
+                                            <td>{{ $transaction->branch->name ?? __('common.not_available') }}</td>
                                             <td>
-                                                {{ $transaction->receipt->receipt_no ?? 'N/A' }}
+                                                {{ $transaction->receipt->receipt_no ?? __('common.not_available') }}
                                             </td>
                                             <td>
                                                 <span class="badge bg-primary">
@@ -363,13 +363,13 @@
                                             <td class="text-end fw-bold">
                                                 {{ number_format($transaction->balance, 2) }}
                                             </td>
-                                            <td>{{ $transaction->remarks ?? 'N/A' }}</td>
-                                            <td>{{ $transaction->creator->name ?? 'N/A' }}</td>
+                                            <td>{{ $transaction->remarks ?? __('common.not_available') }}</td>
+                                            <td>{{ $transaction->creator->name ?? __('common.not_available') }}</td>
                                         </tr>
                                     @empty
                                         <tr>
                                             <td colspan="12" class="text-center text-muted py-4">
-                                                No stock transactions found.
+                                                {{ __('common.no_stock_transactions_found') }}
                                             </td>
                                         </tr>
                                     @endforelse
@@ -381,27 +381,27 @@
 
                     </div>
 
-                    {{-- Account Transactions --}}
+                    {{-- {{ __('common.account_transactions') }} --}}
                     <div class="tab-pane fade" id="accountTransactions">
 
-                        <h5 class="mb-3">Account Transaction History</h5>
+                        <h5 class="mb-3">{{ __('common.account_transaction_history') }}</h5>
 
                         <div class="table-responsive">
                             <table class="table table-bordered table-hover align-middle">
                                 <thead>
                                     <tr>
-                                        <th>SL</th>
-                                        <th>Date</th>
-                                        <th>Account Name</th>
-                                        <th>Account Number</th>
-                                        <th>Company</th>
-                                        <th>Branch</th>
-                                        <th>Transaction Type</th>
-                                        <th class="text-end">Debit (BDT)</th>
-                                        <th class="text-end">Credit (BDT)</th>
-                                        <th class="text-end">Balance (BDT)</th>
-                                        <th>Remarks</th>
-                                        <th>Created By</th>
+                                        <th>{{ __('common.sl') }}</th>
+                                        <th>{{ __('common.date') }}</th>
+                                        <th>{{ __('common.account_name') }}</th>
+                                        <th>{{ __('common.account_number') }}</th>
+                                        <th>{{ __('common.company') }}</th>
+                                        <th>{{ __('common.branch') }}</th>
+                                        <th>{{ __('common.transaction_type') }}</th>
+                                        <th class="text-end">{{ __('common.debit_bdt') }}</th>
+                                        <th class="text-end">{{ __('common.credit_bdt') }}</th>
+                                        <th class="text-end">{{ __('common.balance_bdt') }}</th>
+                                        <th>{{ __('common.remarks') }}</th>
+                                        <th>{{ __('common.created_by') }}</th>
                                     </tr>
                                 </thead>
 
@@ -412,10 +412,10 @@
                                             <td>
                                                 {{ \Carbon\Carbon::parse($transaction->transaction_date)->format('d M Y') }}
                                             </td>
-                                            <td>{{ $transaction->account->account_name ?? 'N/A' }}</td>
-                                            <td>{{ $transaction->account->account_number ?? 'N/A' }}</td>
-                                            <td>{{ $transaction->account->company->name ?? 'N/A' }}</td>
-                                            <td>{{ $transaction->account->branch->name ?? 'N/A' }}</td>
+                                            <td>{{ $transaction->account->account_name ?? __('common.not_available') }}</td>
+                                            <td>{{ $transaction->account->account_number ?? __('common.not_available') }}</td>
+                                            <td>{{ $transaction->account->company->name ?? __('common.not_available') }}</td>
+                                            <td>{{ $transaction->account->branch->name ?? __('common.not_available') }}</td>
                                             <td>
                                                 <span class="badge bg-primary">
                                                     {{ $transaction->transaction_type }}
@@ -430,13 +430,13 @@
                                             <td class="text-end fw-bold">
                                                 {{ number_format($transaction->balance, 2) }}
                                             </td>
-                                            <td>{{ $transaction->remarks ?? 'N/A' }}</td>
-                                            <td>{{ $transaction->creator->name ?? 'N/A' }}</td>
+                                            <td>{{ $transaction->remarks ?? __('common.not_available') }}</td>
+                                            <td>{{ $transaction->creator->name ?? __('common.not_available') }}</td>
                                         </tr>
                                     @empty
                                         <tr>
                                             <td colspan="12" class="text-center text-muted py-4">
-                                                No stock transactions found.
+                                                {{ __('common.no_stock_transactions_found') }}
                                             </td>
                                         </tr>
                                     @endforelse

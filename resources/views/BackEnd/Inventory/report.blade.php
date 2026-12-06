@@ -1,6 +1,6 @@
 @extends('BackEnd.Layouts.layout')
 
-@section('title', 'Stock Report')
+@section('title', __('common.stock_report'))
 
 @section('content')
     <div class="p-5">
@@ -11,17 +11,17 @@
                     <div class="col-md-6">
                         <h4 class="mb-0">
                             <i class="fa fa-chart-column me-2"></i>
-                            Stock Report
+                            {{ __('common.stock_report') }}
                         </h4>
                     </div>
                     <div class="col-md-6 text-md-end mt-2 mt-md-0">
                         <a href="{{ route('inventory.print', request()->query()) }}" target="_blank" class="btn btn-success">
                             <i class="fa fa-print me-1"></i>
-                            Print
+                            {{ __('common.print') }}
                         </a>
                         <a href="{{ route('inventory.pdf', request()->query()) }}" target="_blank" class="btn btn-danger">
                             <i class="fa fa-file-pdf me-1"></i>
-                            PDF
+                            {{ __('dashboard.pdf') }}
                         </a>
                     </div>
                 </div>
@@ -31,7 +31,7 @@
                     <div class="row g-2 align-items-end">
                         <div class="col-md-3">
                             <select name="company_id" class="form-select select2 form-control">
-                                <option value="">Select Company</option>
+                                <option value="">{{ __('common.select_company') }}</option>
                                 @foreach ($companies as $company)
                                     <option value="{{ $company->id }}"
                                         {{ request('company_id') == $company->id ? 'selected' : '' }}>
@@ -41,24 +41,24 @@
                             </select>
                         </div>
                         <div class="col-md-3">
-                            <label class="form-label">From Date</label>
+                            <label class="form-label">{{ __('common.from_date') }}</label>
                             <input type="date" name="from_date" class="form-control" value="{{ request('from_date') }}">
                         </div>
                         <div class="col-md-3">
-                            <label class="form-label">To Date</label>
+                            <label class="form-label">{{ __('common.to_date') }}</label>
                             <input type="date" name="to_date" class="form-control" value="{{ request('to_date') }}">
                         </div>
                         <div class="col-md-1">
                             <button type="submit" class="btn btn-primary w-100">
                                 <i class="fa fa-search me-1"></i>
-                                Search
+                                {{ __('common.search') }}
                             </button>
                         </div>
                         <div class="col-md-1">
                             @if (request()->hasAny(['from_date', 'to_date', 'company_id']))
                                 <a href="{{ route('inventory.report') }}" class="btn btn-secondary w-100">
                                     <i class="fa fa-refresh me-1"></i>
-                                    Reset
+                                    {{ __('common.reset') }}
                                 </a>
                             @endif
                             </a>
@@ -72,7 +72,7 @@
                             <div class="card-body">
                                 <div class="d-flex justify-content-between">
                                     <div>
-                                        <small class="text-muted">Total Products</small>
+                                        <small class="text-muted">{{ __('common.total_products') }}</small>
                                         <h4 class="mb-0 text-primary">{{ number_format($totalProducts) }}</h4>
                                     </div>
                                     <i class="fa fa-boxes fa-2x text-primary"></i>
@@ -86,7 +86,7 @@
                             <div class="card-body">
                                 <div class="d-flex justify-content-between">
                                     <div>
-                                        <small class="text-muted">Received Qty</small>
+                                        <small class="text-muted">{{ __('common.received_qty') }}</small>
                                         <h4 class="mb-0 text-info">{{ number_format($totalReceivedQty) }}</h4>
                                     </div>
                                     <i class="fa fa-arrow-down fa-2x text-info"></i>
@@ -100,7 +100,7 @@
                             <div class="card-body">
                                 <div class="d-flex justify-content-between">
                                     <div>
-                                        <small class="text-muted">Current Stock</small>
+                                        <small class="text-muted">{{ __('common.current_stock') }}</small>
                                         <h4 class="mb-0 text-warning">{{ number_format($totalCurrentStock) }}</h4>
                                     </div>
                                     <i class="fa fa-cubes fa-2x text-warning"></i>
@@ -114,7 +114,7 @@
                             <div class="card-body">
                                 <div class="d-flex justify-content-between">
                                     <div>
-                                        <small class="text-muted">Current Stock Value</small>
+                                        <small class="text-muted">{{ __('common.current_stock_value') }}</small>
                                         <h4 class="mb-0 text-success">{{ number_format($totalStockValue, 2) }}</h4>
                                     </div>
                                     <i class="fa fa-money-bill-wave fa-2x text-success"></i>
@@ -127,19 +127,19 @@
                     <table class="table table-bordered table-hover align-middle">
                         <thead>
                             <tr>
-                                <th width="50">SN</th>
-                                <th>Company Name</th>
-                                <th>Product Code</th>
-                                <th>Part No</th>
-                                <th>Category</th>
-                                <th>Brand</th>
-                                <th>Product</th>
-                                <th>Unit</th>
-                                <th class="text-end">Received Qty</th>
-                                <th class="text-end">Purchase Price</th>
-                                <th class="text-end">Sale Price</th>
-                                <th class="text-end">Current Stock</th>
-                                <th class="text-end">Stock Value</th>
+                                <th width="50">{{ __('common.sn') }}</th>
+                                <th>{{ __('common.company_name') }}</th>
+                                <th>{{ __('common.product_code') }}</th>
+                                <th>{{ __('common.part_no') }}</th>
+                                <th>{{ __('common.category') }}</th>
+                                <th>{{ __('common.brand') }}</th>
+                                <th>{{ __('common.product') }}</th>
+                                <th>{{ __('common.unit') }}</th>
+                                <th class="text-end">{{ __('common.received_qty') }}</th>
+                                <th class="text-end">{{ __('common.purchase_price') }}</th>
+                                <th class="text-end">{{ __('common.sale_price') }}</th>
+                                <th class="text-end">{{ __('common.current_stock') }}</th>
+                                <th class="text-end">{{ __('common.stock_value') }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -178,7 +178,7 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="13" class="text-center py-5">No Stock Data Found.</td>
+                                    <td colspan="13" class="text-center py-5">{{ __('common.no_stock_data_found') }}</td>
                                 </tr>
                             @endforelse
                         </tbody>
@@ -186,7 +186,7 @@
                         @if ($products->count())
                             <tfoot>
                                 <tr>
-                                    <th colspan="8" class="text-end">Page Total</th>
+                                    <th colspan="8" class="text-end">{{ __('common.page_total') }}</th>
                                     <th class="text-end">
                                         {{ number_format(
                                             $products->sum(function ($product) {

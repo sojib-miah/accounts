@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ app()->getLocale() }}">
 
     <head>
         <meta charset="UTF-8">
-        <title>Stock Report</title>
+        <title>{{ __('common.stock_report') }}</title>
         <style>
             @page {
                 size: A4 landscape;
@@ -107,19 +107,19 @@
         {{-- HEADER --}}
         <div class="header">
             <h2>
-                STOCK REPORT
+                {{ __('common.stock_report_upper') }}
             </h2>
             <p>
-                Inventory Stock Statement
+                {{ __('common.inventory_stock_statement') }}
             </p>
             <div class="period">
                 @if (request('from_date') || request('to_date'))
-                    Period:
-                    {{ request('from_date') ? \Carbon\Carbon::parse(request('from_date'))->format('d-M-Y') : 'Beginning' }}
+                    {{ __('common.period_colon') }}
+                    {{ request('from_date') ? \Carbon\Carbon::parse(request('from_date'))->format('d-M-Y') : __('common.beginning') }}
                     -
-                    {{ request('to_date') ? \Carbon\Carbon::parse(request('to_date'))->format('d-M-Y') : 'Present' }}
+                    {{ request('to_date') ? \Carbon\Carbon::parse(request('to_date'))->format('d-M-Y') : __('common.present') }}
                 @else
-                    All Received Stock
+                    {{ __('common.all_received_stock') }}
                 @endif
             </div>
         </div>
@@ -128,7 +128,7 @@
             <tr>
                 <td>
                     <div class="summary-title">
-                        Total Products
+                        {{ __('common.total_products') }}
                     </div>
                     <div class="summary-value">
                         {{ number_format($totalProducts) }}
@@ -136,7 +136,7 @@
                 </td>
                 <td>
                     <div class="summary-title">
-                        Received Qty
+                        {{ __('common.received_qty') }}
                     </div>
                     <div class="summary-value">
                         {{ number_format($totalReceivedQty, 2) }}
@@ -144,7 +144,7 @@
                 </td>
                 <td>
                     <div class="summary-title">
-                        Current Stock
+                        {{ __('common.current_stock') }}
                     </div>
                     <div class="summary-value">
                         {{ number_format($totalCurrentStock, 2) }}
@@ -152,7 +152,7 @@
                 </td>
                 <td>
                     <div class="summary-title">
-                        Stock Value
+                        {{ __('common.stock_value') }}
                     </div>
                     <div class="summary-value">
                         {{ number_format($totalStockValue, 2) }}
@@ -168,34 +168,34 @@
                         SL
                     </th>
                     <th style="width:10%;">
-                        Product Code
+                        {{ __('common.product_code') }}
                     </th>
                     <th style="width:20%;">
-                        Product
+                        {{ __('common.product') }}
                     </th>
                     <th style="width:11%;">
-                        Category
+                        {{ __('common.category') }}
                     </th>
                     <th style="width:10%;">
-                        Brand
+                        {{ __('common.brand') }}
                     </th>
                     <th style="width:6%;">
-                        Unit
+                        {{ __('common.unit') }}
                     </th>
                     <th style="width:8%;">
-                        Received Qty
+                        {{ __('common.received_qty') }}
                     </th>
                     <th style="width:9%;">
-                        Purchase
+                        {{ __('common.purchase') }}
                     </th>
                     <th style="width:9%;">
-                        Sale Price
+                        {{ __('common.sale_price') }}
                     </th>
                     <th style="width:8%;">
-                        Current Stock
+                        {{ __('common.current_stock') }}
                     </th>
                     <th style="width:10%;">
-                        Stock Value
+                        {{ __('common.stock_value') }}
                     </th>
                 </tr>
             </thead>
@@ -251,7 +251,7 @@
             <tfoot>
                 <tr>
                     <th colspan="6" class="text-end">
-                        Total
+                        {{ __('common.total') }}
                     </th>
                     <th class="text-end">
                         {{ number_format(
@@ -281,7 +281,7 @@
             </tfoot>
         </table>
         <div class="footer">
-            Generated:
+            {{ __('common.generated_colon') }}
             {{ now()->format('d-M-Y h:i A') }}
         </div>
     </body>

@@ -1,18 +1,18 @@
 @extends('BackEnd.Layouts.layout')
 
-@section('title', 'Expense List Management')
+@section('title', __('common.expense_list_management'))
 
 @section('content')
     <div class="p-5">
         <div class="container-p-y">
             <div class="d-flex justify-content-between align-items-center mb-4">
-                <h4 class="mb-0"><i class="fa-solid fa-list-ul me-2"></i> Expense Description List (Item Creation)</h4>
+                <h4 class="mb-0"><i class="fa-solid fa-list-ul me-2"></i> {{ __('common.expense_description_item_creation') }}</h4>
                 <div class="d-flex align-items-center gap-2">
                     <form action="{{ route('account-head.index') }}" method="GET"
                         class="d-flex justify-content-center align-items-center gap-2">
                         <div style="width: 200px;">
                             <select name="company_id" class="form-select select2 w-100">
-                                <option value="">Select Company</option>
+                                <option value="">{{ __('account.select_company') }}</option>
                                 @foreach ($companies as $company)
                                     <option value="{{ $company->id }}"
                                         {{ request('company_id') == $company->id ? 'selected' : '' }}>
@@ -23,15 +23,15 @@
                         </div>
                         <div>
                             <input type="search" name="search" value="{{ request('search') }}" class="form-control"
-                                placeholder="Search Expense List...">
+                                placeholder="{{ __('common.search_expense_list') }}">
                         </div>
                         <button type="submit" class="btn btn-primary">
                             <i class="fa fa-search me-1"></i>
-                            Search
+                            {{ __('common.search') }}
                         </button>
                         @if (request('search') || request('company_id'))
                             <a href="{{ route('account-head.index') }}" class="btn btn-secondary">
-                                <i class="fa-solid fa-rotate-left me-1"></i> Reset
+                                <i class="fa-solid fa-rotate-left me-1"></i> {{ __('common.reset') }}
                             </a>
                         @endif
 
@@ -39,7 +39,7 @@
                     @can('expense-list-create')
                         <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addAccountHeadModal">
                             <i class="fa fa-plus me-1"></i>
-                            Add Expense
+                            {{ __('common.add_expense') }}
                         </button>
                     @endcan
                 </div>
@@ -51,15 +51,15 @@
                         <table class="table table-bordered table-hover align-middle">
                             <thead>
                                 <tr>
-                                    <th width="60">SN</th>
-                                    <th>Company Name</th>
-                                    <th>Category</th>
-                                    <th>Description</th>
-                                    <th>Type</th>
-                                    <th>Status</th>
-                                    <th>Created By</th>
-                                    <th>Created At</th>
-                                    <th width="150">Action</th>
+                                    <th width="60">{{ __('common.sn') }}</th>
+                                    <th>{{ __('account.company_name') }}</th>
+                                    <th>{{ __('common.category') }}</th>
+                                    <th>{{ __('common.description') }}</th>
+                                    <th>{{ __('common.type') }}</th>
+                                    <th>{{ __('common.status_label') }}</th>
+                                    <th>{{ __('common.created_by') }}</th>
+                                    <th>{{ __('common.created_at') }}</th>
+                                    <th width="150">{{ __('common.action') }}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -71,16 +71,16 @@
                                         <td>{{ $head->name ?? '-' }}</td>
                                         <td>
                                             @if ($head->type == 'Income')
-                                                <span class="badge bg-success">Income</span>
+                                                <span class="badge bg-success">{{ __('common.income') }}</span>
                                             @else
-                                                <span class="badge bg-danger">Expense</span>
+                                                <span class="badge bg-danger">{{ __('common.expense') }}</span>
                                             @endif
                                         </td>
                                         <td>
                                             @if ($head->status == 'Active')
-                                                <span class="badge bg-success">Active</span>
+                                                <span class="badge bg-success">{{ __('common.active') }}</span>
                                             @else
-                                                <span class="badge bg-secondary">Inactive</span>
+                                                <span class="badge bg-secondary">{{ __('common.inactive') }}</span>
                                             @endif
                                         </td>
                                         <td>{{ $head->creator->name ?? '-' }}</td>
@@ -95,7 +95,7 @@
                                                         @can('expense-list-edit')
                                                             <button type="button" class="dropdown-item" data-bs-toggle="modal"
                                                                 data-bs-target="#editAccountHeadModal{{ $head->id }}">
-                                                                <i class="fa fa-edit"></i> Edit
+                                                                <i class="fa fa-edit"></i> {{ __('common.edit') }}
                                                             </button>
                                                         @endcan
                                                     </li>
@@ -106,8 +106,8 @@
                                                                 @csrf
                                                                 @method('DELETE')
                                                                 <button class="dropdown-item text-danger" type="submit"
-                                                                    onclick="return confirm('Delete this Expense Description?')">
-                                                                    <i class="fa fa-trash"></i> Delete
+                                                                    onclick="return confirm('{{ __('common.delete_expense_description_confirm') }}')">
+                                                                    <i class="fa fa-trash"></i> {{ __('common.delete') }}
                                                                 </button>
                                                             </form>
                                                         @endcan
@@ -119,7 +119,7 @@
                                 @empty
                                     <tr>
                                         <td colspan="10" class="text-center">
-                                            No Expense Description Found.
+                                            {{ __('common.no_expense_description_found') }}
                                         </td>
                                     </tr>
                                 @endforelse

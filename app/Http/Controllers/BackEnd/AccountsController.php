@@ -24,7 +24,7 @@ class AccountsController extends Controller
             'branch',
             'paymentType',
             'creator',
-            'updater'
+            'updater',
         ])->when($request->filled('company_id'), function ($query) use ($request) {
             $query->where('company_id', $request->company_id);
         })
@@ -39,19 +39,19 @@ class AccountsController extends Controller
                         ->orWhere('status', 'like', "%{$search}%");
                 });
             })
-            ->when(!Auth::user()->hasRole('Super-Admin'), function ($query) {
+            ->when(! Auth::user()->hasRole('Super-Admin'), function ($query) {
                 $query->where('created_by', Auth::id());
             })->latest()->paginate(10)->withQueryString();
 
         $companies = Company::when(
-            !$user->hasRole('Super-Admin'),
+            ! $user->hasRole('Super-Admin'),
             function ($query) use ($user) {
                 $query->where('id', $user->company_id);
             }
         )->orderBy('name')->get();
 
         $branches = Branch::when(
-            !$user->hasRole('Super-Admin'),
+            ! $user->hasRole('Super-Admin'),
             function ($query) use ($user) {
                 $query->where(function ($q) use ($user) {
                     $q->where('created_by', $user->id)
@@ -62,7 +62,7 @@ class AccountsController extends Controller
 
         $paymentTypes = PaymentType::where('status', 'Active')
             ->when(
-                !$user->hasRole('Super-Admin'),
+                ! $user->hasRole('Super-Admin'),
                 function ($query) use ($user) {
                     $query->where('created_by', $user->id);
                 }
@@ -76,26 +76,26 @@ class AccountsController extends Controller
         $companyId = Auth::user()->company_id;
 
         $request->validateWithBag('add', [
-            'company_id'          => 'required|exists:companies,id',
-            'branch_id'           => 'required|exists:branches,id',
-            'account_name'        =>  [
+            'company_id' => 'required|exists:companies,id',
+            'branch_id' => 'required|exists:branches,id',
+            'account_name' => [
                 'required',
                 'string',
                 'max:100',
                 Rule::unique('accounts', 'account_name')
                     ->where('company_id', $companyId),
             ],
-            'address'             => 'required|string|max:255',
+            'address' => 'required|string|max:255',
             'account_holder_name' => 'required|string|max:255',
-            'account_number'      => 'required|string|max:255|unique:accounts,account_number',
-            'opening_balance'     => 'required|numeric|min:0',
-            'payment_type_id'     => 'required|exists:payment_types,id',
-            'status'              => 'required|in:Active,Inactive',
-            'is_default'              => 'required',
+            'account_number' => 'required|string|max:255|unique:accounts,account_number',
+            'opening_balance' => 'required|numeric|min:0',
+            'payment_type_id' => 'required|exists:payment_types,id',
+            'status' => 'required|in:Active,Inactive',
+            'is_default' => 'required',
         ]);
 
         // package limit check
-        if (!Auth::user()->hasRole('Super-Admin')) {
+        if (! Auth::user()->hasRole('Super-Admin')) {
             $totalCompany = Company::where(function ($q) {
                 $q->where('created_by', Auth::id())
                     ->orWhere('id', Auth::user()->company_id);
@@ -109,23 +109,25 @@ class AccountsController extends Controller
         DB::beginTransaction();
         try {
             Account::create([
-                'company_id'          => $request->company_id,
-                'branch_id'           => $request->branch_id,
-                'account_name'        => $request->account_name,
-                'address'             => $request->address,
+                'company_id' => $request->company_id,
+                'branch_id' => $request->branch_id,
+                'account_name' => $request->account_name,
+                'address' => $request->address,
                 'account_holder_name' => $request->account_holder_name,
-                'account_number'      => $request->account_number,
-                'opening_balance'     => $request->opening_balance,
-                'current_balance'     => $request->opening_balance,
-                'payment_type_id'     => $request->payment_type_id,
-                'status'              => $request->status,
-                'is_default'              => $request->is_default,
-                'created_by'          => auth()->id(),
+                'account_number' => $request->account_number,
+                'opening_balance' => $request->opening_balance,
+                'current_balance' => $request->opening_balance,
+                'payment_type_id' => $request->payment_type_id,
+                'status' => $request->status,
+                'is_default' => $request->is_default,
+                'created_by' => auth()->id(),
             ]);
             DB::commit();
-            return redirect()->route('accounts.index')->with('success', 'Account Created Successfully.');
+
+            return redirect()->route('accounts.index')->with('success', __('messages.account_created_successfully'));
         } catch (\Exception $e) {
             DB::rollBack();
+
             return back()->withInput()->with('error', $e->getMessage());
         }
     }
@@ -133,18 +135,19 @@ class AccountsController extends Controller
     public function show(Account $account)
     {
         $account->load([
-            'paymentType'
+            'paymentType',
         ]);
 
         $transactions = $account->transactions()
             ->with([
                 'receipt',
-                'user'
+                'user',
             ])->orderBy('transaction_date')->orderBy('id')->paginate(20);
         $totalCredit = $account->transactions()->sum('credit');
         $totalDebit = $account->transactions()->sum('debit');
         $currentBalance = $account->current_balance;
         $openingBalance = $account->opening_balance;
+
         return view(
             'BackEnd.Accounts.show',
             compact(
@@ -163,9 +166,9 @@ class AccountsController extends Controller
         $companyId = Auth::user()->company_id;
 
         $validator = Validator::make($request->all(), [
-            'company_id'          => 'required|exists:companies,id',
-            'branch_id'           => 'required|exists:branches,id',
-            'account_name'        => [
+            'company_id' => 'required|exists:companies,id',
+            'branch_id' => 'required|exists:branches,id',
+            'account_name' => [
                 'required',
                 'string',
                 'max:100',
@@ -173,13 +176,13 @@ class AccountsController extends Controller
                     ->where('company_id', $companyId)
                     ->ignore($account->id),
             ],
-            'address'             => 'required|string|max:255',
+            'address' => 'required|string|max:255',
             'account_holder_name' => 'required|max:255',
-            'account_number'      => 'required|max:255|unique:accounts,account_number,' . $account->id,
-            'opening_balance'     => 'required|numeric|min:0',
-            'payment_type_id'     => 'required|exists:payment_types,id',
-            'status'              => 'required|in:Active,Inactive',
-            'is_default'              => 'required',
+            'account_number' => 'required|max:255|unique:accounts,account_number,'.$account->id,
+            'opening_balance' => 'required|numeric|min:0',
+            'payment_type_id' => 'required|exists:payment_types,id',
+            'status' => 'required|in:Active,Inactive',
+            'is_default' => 'required',
         ]);
 
         if ($validator->fails()) {
@@ -196,23 +199,25 @@ class AccountsController extends Controller
             $difference = $request->opening_balance - $account->opening_balance;
             $currentBalance = $account->current_balance + $difference;
             $account->update([
-                'company_id'          => $request->company_id,
-                'branch_id'           => $request->branch_id,
-                'payment_type_id'     => $request->payment_type_id,
-                'account_name'        => $request->account_name,
-                'address'             => $request->address,
+                'company_id' => $request->company_id,
+                'branch_id' => $request->branch_id,
+                'payment_type_id' => $request->payment_type_id,
+                'account_name' => $request->account_name,
+                'address' => $request->address,
                 'account_holder_name' => $request->account_holder_name,
-                'account_number'      => $request->account_number,
-                'opening_balance'     => $request->opening_balance,
-                'current_balance'     => $currentBalance,
-                'status'              => $request->status,
-                'is_default'              => $request->is_default,
-                'updated_by'          => auth()->id(),
+                'account_number' => $request->account_number,
+                'opening_balance' => $request->opening_balance,
+                'current_balance' => $currentBalance,
+                'status' => $request->status,
+                'is_default' => $request->is_default,
+                'updated_by' => auth()->id(),
             ]);
             DB::commit();
-            return redirect()->route('accounts.index')->with('success', 'Account Updated Successfully.');
+
+            return redirect()->route('accounts.index')->with('success', __('messages.account_updated_successfully'));
         } catch (\Exception $e) {
             DB::rollBack();
+
             return back()->withInput()->with('error', $e->getMessage());
         }
     }
@@ -220,9 +225,10 @@ class AccountsController extends Controller
     public function destroy(Account $account)
     {
         if ($account->transactions()->exists()) {
-            return redirect()->route('accounts.index')->with('error', 'This account has transaction history. It cannot be deleted.');
+            return redirect()->route('accounts.index')->with('error', __('messages.this_account_has_transaction_history_it_cannot_be_deleted'));
         }
         $account->delete();
-        return redirect()->route('accounts.index')->with('success', 'Account Deleted Successfully.');
+
+        return redirect()->route('accounts.index')->with('success', __('messages.account_deleted_successfully'));
     }
 }

@@ -1,6 +1,6 @@
 @extends('BackEnd.Layouts.layout')
 
-@section('title', 'Contact List')
+@section('title', __('common.contact_list'))
 
 @section('content')
     <div class="mt-5">
@@ -8,14 +8,14 @@
             {{-- Page Header --}}
             <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
                 <div>
-                    <h4 class="mb-1"><i class="fa-solid fa-list-ul me-2"></i> Contact Requests List</h4>
+                    <h4 class="mb-1"><i class="fa-solid fa-list-ul me-2"></i> {{ __('common.contact_requests_list') }}</h4>
                     <p class="text-muted mb-0">
-                        Manage all contact and demo requests.
+                        {{ __('common.manage_contact_demo_requests') }}
                     </p>
                 </div>
                 <div>
                     <span class="badge bg-primary fs-6">
-                        {{ $contacts->count() }} Contacts
+                        {{ $contacts->count() }} {{ __('common.contacts') }}
                     </span>
                 </div>
             </div>
@@ -25,10 +25,10 @@
                 <div class="card-header py-3">
                     <div class="d-flex justify-content-between align-items-center">
                         <h5 class="mb-0">
-                            Contact Requests
+                            {{ __('common.contact_requests') }}
                         </h5>
                         <span class="text-muted small">
-                            Latest requests first
+                            {{ __('common.latest_requests_first') }}
                         </span>
                     </div>
                 </div>
@@ -38,12 +38,12 @@
                             <table class="table table-hover align-middle mb-0">
                                 <thead>
                                     <tr>
-                                        <th class="px-4">SN</th>
-                                        <th>Name</th>
-                                        <th>Email</th>
-                                        <th>Phone</th>
-                                        <th>Submitted</th>
-                                        <th class="text-end px-4">Action</th>
+                                        <th class="px-4">{{ __('common.sn') }}</th>
+                                        <th>{{ __('common.name') }}</th>
+                                        <th>{{ __('common.email') }}</th>
+                                        <th>{{ __('common.phone') }}</th>
+                                        <th>{{ __('common.submitted') }}</th>
+                                        <th class="text-end px-4">{{ __('common.action') }}</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -68,7 +68,7 @@
                                                             {{ $contact->name }}
                                                         </div>
                                                         <small class="text-muted">
-                                                            Contact Request
+                                                            {{ __('common.contact_request') }}
                                                         </small>
                                                     </div>
                                                 </div>
@@ -87,7 +87,7 @@
                                                     </a>
                                                 @else
                                                     <span class="text-muted">
-                                                        N/A
+                                                        {{ __('common.not_available') }}
                                                     </span>
                                                 @endif
                                             </td>
@@ -110,14 +110,14 @@
                                                             <button type="button" class="dropdown-item"
                                                                 data-bs-toggle="modal"
                                                                 data-bs-target="#contactModal{{ $contact->id }}">
-                                                                <i class="fa fa-eye me-1"></i> View Details
+                                                                <i class="fa fa-eye me-1"></i> {{ __('common.view_details') }}
                                                             </button>
                                                         </li>
                                                         <li>
                                                             <button type="button" class="dropdown-item text-danger"
                                                                 data-bs-toggle="modal"
                                                                 data-bs-target="#deleteModal{{ $contact->id }}">
-                                                                <i class="fa fa-trash me-1"></i> Delete Contact
+                                                                <i class="fa fa-trash me-1"></i> {{ __('common.delete_contact') }}
                                                             </button>
                                                         </li>
                                                     </ul>
@@ -135,14 +135,14 @@
                                                         <div>
                                                             <h5 class="modal-title"
                                                                 id="contactModalLabel{{ $contact->id }}">
-                                                                Contact Details
+                                                                {{ __('common.contact_details') }}
                                                             </h5>
                                                             <small class="text-muted">
                                                                 Request #{{ $contact->id }}
                                                             </small>
                                                         </div>
                                                         <button type="button" class="btn-close" data-bs-dismiss="modal"
-                                                            aria-label="Close"></button>
+                                                            aria-label="{{ __('common.close') }}"></button>
                                                     </div>
                                                     {{-- Modal Body --}}
                                                     <div class="modal-body">
@@ -156,7 +156,7 @@
                                                                 {{ $contact->name }}
                                                             </h4>
                                                             <p class="text-muted mb-0">
-                                                                Contact Request
+                                                                {{ __('common.contact_request') }}
                                                             </p>
                                                         </div>
                                                         {{-- Details --}}
@@ -165,7 +165,7 @@
                                                             <div class="col-md-6">
                                                                 <div class="border rounded p-3 h-100">
                                                                     <small class="text-muted d-block mb-1">
-                                                                        Name
+                                                                        {{ __('common.name') }}
                                                                     </small>
                                                                     <div class="fw-semibold">
                                                                         {{ $contact->name }}
@@ -176,7 +176,7 @@
                                                             <div class="col-md-6">
                                                                 <div class="border rounded p-3 h-100">
                                                                     <small class="text-muted d-block mb-1">
-                                                                        Email
+                                                                        {{ __('common.email') }}
                                                                     </small>
                                                                     <a href="mailto:{{ $contact->email }}"
                                                                         class="fw-semibold text-decoration-none">
@@ -188,7 +188,7 @@
                                                             <div class="col-md-6">
                                                                 <div class="border rounded p-3 h-100">
                                                                     <small class="text-muted d-block mb-1">
-                                                                        Phone
+                                                                        {{ __('common.phone') }}
                                                                     </small>
                                                                     @if ($contact->phone)
                                                                         <a href="tel:{{ $contact->phone }}"
@@ -197,7 +197,7 @@
                                                                         </a>
                                                                     @else
                                                                         <span class="text-muted">
-                                                                            Not provided
+                                                                            {{ __('common.not_provided') }}
                                                                         </span>
                                                                     @endif
                                                                 </div>
@@ -206,7 +206,7 @@
                                                             <div class="col-md-6">
                                                                 <div class="border rounded p-3 h-100">
                                                                     <small class="text-muted d-block mb-1">
-                                                                        Submitted At
+                                                                        {{ __('common.submitted_at') }}
                                                                     </small>
                                                                     <div class="fw-semibold">
                                                                         {{ $contact->created_at->format('d M Y, h:i A') }}
@@ -217,7 +217,7 @@
                                                             <div class="col-12">
                                                                 <div class="border rounded p-3">
                                                                     <small class="text-muted d-block mb-2">
-                                                                        Message
+                                                                        {{ __('common.message') }}
                                                                     </small>
                                                                     @if ($contact->message)
                                                                         <div class="bg-light rounded p-3"
@@ -226,7 +226,7 @@
                                                                         </div>
                                                                     @else
                                                                         <span class="text-muted">
-                                                                            No message provided.
+                                                                            {{ __('common.no_message_provided') }}
                                                                         </span>
                                                                     @endif
                                                                 </div>
@@ -238,14 +238,14 @@
                                                     <div class="modal-footer">
                                                         <button type="button" class="btn btn-secondary"
                                                             data-bs-dismiss="modal">
-                                                            <i class="fa-solid fa-xmark me-1"></i> Close
+                                                            <i class="fa-solid fa-xmark me-1"></i> {{ __('common.close') }}
                                                         </button>
                                                         <button type="button" class="btn btn-danger"
                                                             data-bs-toggle="modal"
                                                             data-bs-target="#deleteModal{{ $contact->id }}"
                                                             data-bs-dismiss="modal">
                                                             <i class="fa fa-trash me-1"></i>
-                                                            Delete Contact
+                                                            {{ __('common.delete_contact') }}
                                                         </button>
                                                     </div>
                                                 </div>
@@ -259,10 +259,10 @@
                                                 <div class="modal-content">
                                                     <div class="modal-header">
                                                         <h5 class="modal-title" id="deleteModalLabel{{ $contact->id }}">
-                                                            Delete Contact
+                                                            {{ __('common.delete_contact') }}
                                                         </h5>
                                                         <button type="button" class="btn-close" data-bs-dismiss="modal"
-                                                            aria-label="Close"></button>
+                                                            aria-label="{{ __('common.close') }}"></button>
                                                     </div>
                                                     <div class="modal-body text-center py-4">
                                                         <div class="bg-danger-subtle text-danger rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3"
@@ -270,23 +270,23 @@
                                                             <i class="fa fa-trash fs-4"></i>
                                                         </div>
                                                         <h5>
-                                                            Are you sure?
+                                                            {{ __('common.are_you_sure') }}
                                                         </h5>
                                                         <p class="text-muted mb-0">
-                                                            You are about to delete
+                                                            {{ __('common.are_you_about_delete_contact') }}
                                                             <strong>
                                                                 {{ $contact->name }}
                                                             </strong>
-                                                            from your contacts.
+                                                            {{ __('common.from_your_contacts') }}
                                                         </p>
                                                         <p class="text-danger small mt-2 mb-0">
-                                                            This action cannot be undone.
+                                                            {{ __('common.action_cannot_be_undone') }}
                                                         </p>
                                                     </div>
                                                     <div class="modal-footer">
                                                         <button type="button" class="btn btn-secondary"
                                                             data-bs-dismiss="modal">
-                                                            <i class="fa-solid fa-xmark me-1"></i> Cancel
+                                                            <i class="fa-solid fa-xmark me-1"></i> {{ __('common.cancel') }}
                                                         </button>
                                                         {{-- Delete Form --}}
                                                         <form action="{{ route('contact.destroy', $contact->id) }}"
@@ -295,7 +295,7 @@
                                                             @method('DELETE')
                                                             <button type="submit" class="btn btn-danger">
                                                                 <i class="fa fa-trash me-1"></i>
-                                                                Yes, Delete
+                                                                {{ __('common.yes_delete_label') }}
                                                             </button>
                                                         </form>
                                                     </div>
@@ -317,10 +317,10 @@
                                 <i class="fa-solid fa-envelope-open-text fs-2"></i>
                             </div>
                             <h5 class="mb-2">
-                                No Contact Requests
+                                {{ __('common.no_contact_requests') }}
                             </h5>
                             <p class="text-muted mb-0">
-                                Contact requests will appear here when someone submits the form.
+                                {{ __('common.contact_requests_empty_state') }}
                             </p>
                         </div>
                     @endif
