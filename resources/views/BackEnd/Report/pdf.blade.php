@@ -6,12 +6,12 @@
         <title>{{ __('common.dashboard_report') }}</title>
         <style>
             @page {
-                margin: 15mm;
+                margin: 20mm 12mm 24mm;
                 size: A4 portrait;
             }
 
             body {
-                font-family: DejaVu Sans, sans-serif;
+                font-family: "Noto Sans Bengali", sans-serif;
                 font-size: 12px;
                 color: #333;
             }

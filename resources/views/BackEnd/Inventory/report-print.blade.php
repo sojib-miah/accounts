@@ -7,7 +7,7 @@
         <style>
             @page {
                 size: A4 landscape;
-                margin: 10mm;
+                margin: 20mm 12mm 24mm;
             }
 
             * {
@@ -18,7 +18,7 @@
                 font-family: Arial, Helvetica, sans-serif;
                 font-size: 11px;
                 color: #000;
-                width: 1000px;
+                width: 100%;
                 margin: 20px auto;
                 padding: 0;
             }
@@ -97,6 +97,7 @@
             }
 
             @media print {
+                @page { margin: 20mm 12mm 24mm; }
                 .no-print {
                     display: none !important;
                 }

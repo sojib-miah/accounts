@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers\BackEnd;
 
+use App\Exports\ReceiptListExport;
 use App\Http\Controllers\Controller;
 use App\Models\Company;
 use App\Models\Receipt;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Maatwebsite\Excel\Facades\Excel;
 
 class PaymentDetailesController extends Controller
 {
@@ -20,9 +22,9 @@ class PaymentDetailesController extends Controller
             'items.accountHead',
             'payments.paymentType',
             'creator',
-            'company'
+            'company',
         ])->where('type', 'Expense')
-            ->when(!$user->hasRole('Super-Admin'), function ($query) use ($user) {
+            ->when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
                 $query->where('created_by', $user->id);
             });
 
@@ -53,11 +55,17 @@ class PaymentDetailesController extends Controller
         if ($request->filled('company_id')) {
             $query->where('company_id', $request->company_id);
         }
+        if ($request->filled('export')) {
+            $format = strtolower($request->string('export')->value());
+            abort_unless(in_array($format, ['xlsx', 'csv'], true), 422);
+
+            return Excel::download(new ReceiptListExport(clone $query), 'expense-details.'.$format, $format === 'csv' ? \Maatwebsite\Excel\Excel::CSV : null);
+        }
         $receipts = $query->latest()->paginate(10)->withQueryString();
 
         // Summary Query
         $summary = Receipt::where('type', 'Expense')
-            ->when(!$user->hasRole('Super-Admin'), function ($query) use ($user) {
+            ->when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
                 $query->where('created_by', $user->id);
             });
         $todayExpense = (clone $summary)->whereDate('receipt_date', today())->sum('total_amount');
@@ -69,7 +77,7 @@ class PaymentDetailesController extends Controller
         $totalDue = (clone $summary)->sum('due_amount');
 
         $companies = Company::orderBy('name')
-            ->when(!$user->hasRole('Super-Admin'), function ($query) use ($user) {
+            ->when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
                 $query->where(function ($q) use ($user) {
                     $q->where('id', $user->company_id)->orWhere('created_by', $user->id);
                 });
@@ -96,7 +104,7 @@ class PaymentDetailesController extends Controller
         $baseQuery = Receipt::where('type', 'Sales-Order')
             ->where('is_invoice', true)
             ->when(
-                !$user->hasRole('Super-Admin'),
+                ! $user->hasRole('Super-Admin'),
                 function ($query) use ($user) {
                     $query->where('created_by', $user->id);
                 }
@@ -139,6 +147,12 @@ class PaymentDetailesController extends Controller
         if ($request->filled('company_id')) {
             $query->where('company_id', $request->company_id);
         }
+        if ($request->filled('export')) {
+            $format = strtolower($request->string('export')->value());
+            abort_unless(in_array($format, ['xlsx', 'csv'], true), 422);
+
+            return Excel::download(new ReceiptListExport(clone $query), 'income-invoices.'.$format, $format === 'csv' ? \Maatwebsite\Excel\Excel::CSV : null);
+        }
         $receipts = $query->latest('receipt_date')->latest('id')->paginate(10)->withQueryString();
         $summary = clone $baseQuery;
         $todayIncome = (clone $summary)->whereDate('receipt_date', today())->sum('total_amount');
@@ -153,7 +167,7 @@ class PaymentDetailesController extends Controller
         $pendingInvoice = (clone $summary)->where('payment_status', 'Pending')->count();
 
         $companies = Company::orderBy('name')
-            ->when(!$user->hasRole('Super-Admin'), function ($query) use ($user) {
+            ->when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
                 $query->where(function ($q) use ($user) {
                     $q->where('id', $user->company_id)->orWhere('created_by', $user->id);
                 });

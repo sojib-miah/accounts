@@ -12,11 +12,15 @@
             {{-- Card --}}
             <div class="card border-0 shadow-sm">
                 <div class="card-body">
+                    <div class="d-flex flex-wrap justify-content-end gap-2 mb-3">
+                        <a class="btn btn-outline-success btn-sm" href="{{ route('receipt.expense.index', array_merge(request()->query(), ['export' => 'xlsx'])) }}">{{ __('common.export_excel') }}</a>
+                        <a class="btn btn-outline-secondary btn-sm" href="{{ route('receipt.expense.index', array_merge(request()->query(), ['export' => 'csv'])) }}">{{ __('common.export_csv') }}</a>
+                    </div>
                     {{-- Top Filter --}}
                     <form method="GET" action="{{ route('receipt.expense.index') }}">
-                        <div class="row mb-3">
-                            <div class="d-flex justify-content-end align-items-center gap-2">
-                                <div style="width: 200px;">
+                        <div class="mb-3">
+                            <div class="row g-2 align-items-end expense-filter-row">
+                                <div class="col-12 col-sm-6 col-xl-3">
                                     <select name="company_id" class="form-select select2 w-100">
                                         <option value="">{{ __('common.select_company') }}</option>
                                         @foreach ($companies as $company)
@@ -27,11 +31,11 @@
                                         @endforeach
                                     </select>
                                 </div>
-                                <div>
+                                <div class="col-12 col-sm-6 col-xl-3">
                                     <input type="text" name="search" class="form-control"
                                         placeholder="{{ __('common.search_receipt_party') }}..." value="{{ request('search') }}">
                                 </div>
-                                <div style="width: 120px;">
+                                <div class="col-6 col-sm-4 col-xl-2">
                                     <select name="per_page" class="form-select select2 w-100">
                                         <option value="10" {{ request('per_page') == 10 ? 'selected' : '' }}>10
                                         </option>
@@ -43,7 +47,7 @@
                                         </option>
                                     </select>
                                 </div>
-                                <div style="width: 200px;">
+                                <div class="col-6 col-sm-4 col-xl-2">
                                     <select name="status" class="form-select select2 w-100">
                                         <option value="">{{ __('common.all_status') }}</option>
                                         <option value="Pending" {{ request('status') == 'Pending' ? 'selected' : '' }}>
@@ -60,6 +64,7 @@
                                         </option>
                                     </select>
                                 </div>
+                                <div class="col-12 d-flex flex-wrap gap-2">
                                 <button class="btn btn-primary">
                                     <i class="fa fa-search me-2"></i>
                                     {{ __('common.search') }}
@@ -75,6 +80,7 @@
                                         {{ __('common.add_expense') }}
                                     </a>
                                 @endcan
+                                </div>
                             </div>
                         </div>
                     </form>
@@ -245,19 +251,13 @@
 @push('styles')
     <style>
         @media (max-width: 767.98px) {
-            .expense-receipt-index-page .card-body form > .row > .d-flex {
-                display: grid !important;
-                grid-template-columns: minmax(0, 1fr);
-                align-items: stretch !important;
-                gap: .75rem !important;
-            }
-
-            .expense-receipt-index-page .card-body form > .row > .d-flex > div,
-            .expense-receipt-index-page .card-body form > .row > .d-flex > a,
-            .expense-receipt-index-page .card-body form > .row > .d-flex > button {
+            .expense-receipt-index-page { padding: 1rem !important; }
+            .expense-receipt-index-page .expense-filter-row > div {
                 width: 100% !important;
                 min-width: 0 !important;
-                margin: 0;
+            }
+            .expense-receipt-index-page .expense-filter-row .select2-container {
+                width: 100% !important;
             }
         }
     </style>

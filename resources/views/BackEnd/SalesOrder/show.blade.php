@@ -3,6 +3,19 @@
 @section('title', __('common.sales_order_details'))
 
 @section('content')
+    @php
+        $printDesign = request('design', 'modern');
+    @endphp
+    <div class="d-flex flex-wrap justify-content-end gap-2 px-3 pt-3">
+        <label class="align-self-center" for="sales-print-design">{{ __('common.invoice_design') }}</label>
+        <select id="sales-print-design" class="form-select w-auto" onchange="const d=this.value;document.querySelectorAll('.sales-print-link').forEach(a=>a.href=a.dataset.base+'?design='+d)">
+            @foreach (['modern', 'classic', 'compact'] as $design)
+                <option value="{{ $design }}" @selected($printDesign === $design)>{{ __('common.' . $design) }}</option>
+            @endforeach
+        </select>
+        <a class="btn btn-outline-primary sales-print-link" data-base="{{ route('sales.order.print', $receipt) }}" href="{{ route('sales.order.print', ['receipt' => $receipt->id, 'design' => $printDesign]) }}" target="_blank">{{ __('common.print_invoice') }}</a>
+        <a class="btn btn-outline-danger sales-print-link" data-base="{{ route('sales.order.pdf', $receipt) }}" href="{{ route('sales.order.pdf', ['receipt' => $receipt->id, 'design' => $printDesign]) }}" target="_blank">{{ __('common.download_pdf') }}</a>
+    </div>
     <div class="p-5">
         <div class="row mt-3">
             <!-- LEFT SIDE -->

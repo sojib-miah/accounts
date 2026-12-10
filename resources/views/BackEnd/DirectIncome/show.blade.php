@@ -3,6 +3,24 @@
 @section('title', __('common.direct_income_details'))
 
 @section('content')
+    @php
+        $printDesign = request('design', 'modern');
+    @endphp
+    <div class="d-flex flex-wrap justify-content-end gap-2 px-3 pt-3">
+        <label class="align-self-center" for="direct-print-design">{{ __('common.invoice_design') }}</label>
+        <select id="direct-print-design" class="form-select w-auto"
+            onchange="const d=this.value;document.querySelectorAll('.direct-print-link').forEach(a=>a.href=a.dataset.base+'?design='+d)">
+            @foreach (['modern', 'classic', 'compact'] as $design)
+                <option value="{{ $design }}" @selected($printDesign === $design)>{{ __('common.' . $design) }}</option>
+            @endforeach
+        </select>
+        <a class="btn btn-outline-primary direct-print-link" data-base="{{ route('direct.income.print', $receipt) }}"
+            href="{{ route('direct.income.print', ['receipt' => $receipt->id, 'design' => $printDesign]) }}"
+            target="_blank">{{ __('common.print_invoice') }}</a>
+        <a class="btn btn-outline-danger direct-print-link" data-base="{{ route('direct.income.pdf', $receipt) }}"
+            href="{{ route('direct.income.pdf', ['receipt' => $receipt->id, 'design' => $printDesign]) }}"
+            target="_blank">{{ __('common.download_pdf') }}</a>
+    </div>
     <div class="p-5">
         <div class="row mt-3">
             <!-- LEFT SIDE -->
@@ -57,7 +75,8 @@
                                 <input type="text" class="form-control" readonly
                                     value="{{ $receipt->company->name ?? '' }}">
                                 <div class="mt-3">
-                                    <p class="mb-1"><b>{{ __('common.company_name_space_colon') }}</b> {{ $receipt->company->name ?? '' }}</p>
+                                    <p class="mb-1"><b>{{ __('common.company_name_space_colon') }}</b>
+                                        {{ $receipt->company->name ?? '' }}</p>
                                 </div>
                             </div>
                             <!-- Branch -->
@@ -69,7 +88,8 @@
                                 <input type="text" class="form-control" readonly
                                     value="{{ $receipt->branch->name ?? '' }}">
                                 <div class="mt-3">
-                                    <p class="mb-1"><b>{{ __('common.company_name_space_colon') }}</b> {{ $receipt->branch->company->name ?? '' }}</p>
+                                    <p class="mb-1"><b>{{ __('common.company_name_space_colon') }}</b>
+                                        {{ $receipt->branch->company->name ?? '' }}</p>
                                     <p class="mb-1">
                                         <b>{{ __('common.branch_name_colon') }}</b>
                                         {{ $receipt->branch->name ?? '' }}
@@ -419,7 +439,8 @@
         data-bs-backdrop="static" data-bs-keyboard="false">
         <div class="modal-dialog modal-lg modal-dialog-centered">
             <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
-                <form action="{{ route('direct.income.payment.store', $receipt->id) }}" method="POST" id="paymentForm">
+                <form action="{{ route('direct.income.payment.store', $receipt->id) }}" method="POST"
+                    id="paymentForm">
                     @csrf
                     <!-- Header -->
                     <div class="modal-header border-0 px-4 py-3">
@@ -566,7 +587,8 @@
                                         <label class="form-label fw-semibold">
                                             {{ __('common.payment_note') }}
                                         </label>
-                                        <textarea name="note" rows="3" class="form-control" placeholder="{{ __('common.write_a_payment_note') }}"></textarea>
+                                        <textarea name="note" rows="3" class="form-control"
+                                            placeholder="{{ __('common.write_a_payment_note') }}"></textarea>
                                     </div>
                                 </div>
                             </div>

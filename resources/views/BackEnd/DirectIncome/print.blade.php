@@ -10,6 +10,7 @@
         <link rel="icon" type="image/x-icon"
             href="{{ optional(setting())->favaicon ? public_path('uploads/settings/' . setting()->favaicon) : asset('default-favicon.ico') }}" />
         <style>
+            @page { size: A4; margin: 20mm 12mm 24mm; }
             * {
                 box-sizing: border-box;
             }
@@ -18,7 +19,7 @@
                 margin: 0;
                 padding: 20px;
                 background: #f2f2f2;
-                font-family: Arial, Helvetica, sans-serif;
+                font-family: "Noto Sans Bengali", "Nirmala UI", sans-serif;
                 color: #000;
                 font-size: 13px;
             }
@@ -263,21 +264,12 @@
                     background: #fff;
                 }
 
-                .print-container {
-                    width: 100%;
-                    min-height: auto;
-                    padding: 10mm;
-                    margin: 0;
-                }
+                .print-container { width: 100%; min-height: auto; padding: 0 12mm; margin: 0; }
 
                 .no-print {
                     display: none !important;
                 }
 
-                @page {
-                    size: A4;
-                    margin: 8mm;
-                }
             }
 
             @media screen {
@@ -295,13 +287,28 @@
                 }
             }
         </style>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
     </head>
 
     <body>
-        <button type="button" class="print-button no-print" onclick="window.print()">
-            🖨 Print
-        </button>
-        <div class="print-container">
+        <div class="print-toolbar no-print" style="position:fixed;top:12px;left:12px;z-index:10;display:flex;gap:8px;align-items:center;background:#fff;padding:8px;border:1px solid #ddd;border-radius:8px">
+            <label for="print-design">{{ __('common.invoice_design') }}</label>
+            <select id="print-design" data-pdf-base="{{ route('direct.income.pdf', ['receipt' => $receipt->id]) }}" onchange="const selector=this;const layout=selector.value;document.querySelector('.print-container').className='print-container design-'+layout;document.getElementById('direct-pdf-link').href=selector.dataset.pdfBase+'?design='+encodeURIComponent(layout)">
+                @foreach (['modern', 'classic', 'compact'] as $layout)
+                    <option value="{{ $layout }}" @selected($design === $layout)>{{ __('common.' . $layout) }}</option>
+                @endforeach
+            </select>
+            <button type="button" class="print-button" onclick="window.print()">{{ __('common.print_invoice') }}</button>
+            <a id="direct-pdf-link" href="{{ route('direct.income.pdf', ['receipt' => $receipt->id, 'design' => $design]) }}">{{ __('common.download_pdf') }}</a>
+        </div>
+        <div class="print-container design-{{ $design }}">
+            <style>
+                .design-classic .header { border-bottom: 3px double #222; }
+                .design-compact { font-size: 10px; }
+                .design-compact .items-table th, .design-compact .items-table td { padding: 4px; }
+            </style>
             <div class="header">
                 <div class="company-info">
                     @if (optional(setting())->logo)
@@ -563,10 +570,10 @@
                     </tr>
                     <tr>
                         <td>
-                            VAT ({{ number_format($receipt->vat, 2) }}%)
+                            VAT ({{ number_format($receipt->vat ?? 0, 2) }}%)
                         </td>
                         <td>
-                            {{ number_format($receipt->vat_amount, 2) }}
+                            {{ number_format($receipt->vat_amount ?? 0, 2) }}
                         </td>
                     </tr>
                     <tr class="grand-total">

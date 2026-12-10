@@ -4,15 +4,17 @@
 
 @section('content')
 
-    <div class="p-5 mt-3">
+    <div class="p-5 mt-3 report-balance-page">
         <div class="d-flex justify-content-between align-items-center mb-4">
             <div>
                 <h4 class="mb-1">{{ __('common.balance_stock_report') }}</h4>
                 <p class="text-muted mb-0">{{ __('common.current_account_balance_inventory_details') }}</p>
             </div>
+            <div class="d-flex flex-wrap gap-2">
             <button onclick="window.print()" class="btn btn-primary">
                 <i class="fa fa-print me-1"></i> {{ __('common.print_report') }}
             </button>
+            </div>
         </div>
 
         {{-- Summary Cards --}}
@@ -162,6 +164,10 @@
 
                         <div class="d-flex justify-content-between mb-3">
                             <h5>{{ __('common.current_account_balance_details') }}</h5>
+                            <div class="d-flex flex-wrap gap-2">
+                                <a class="btn btn-sm btn-outline-success" href="{{ route('report.balance', array_merge(request()->query(), ['export' => 'xlsx', 'dataset' => 'accounts'])) }}">{{ __('common.export_excel') }}</a>
+                                <a class="btn btn-sm btn-outline-secondary" href="{{ route('report.balance', array_merge(request()->query(), ['export' => 'csv', 'dataset' => 'accounts'])) }}">{{ __('common.export_csv') }}</a>
+                            </div>
                             <span class="badge bg-success">
                                 {{ __('common.accounts_count', ['count' => $accounts->total()]) }}
                             </span>
@@ -233,6 +239,10 @@
                                 <small class="text-muted">
                                     {{ __('common.total_stock') }}: {{ number_format($totalStock, 2) }}
                                 </small>
+                            </div>
+                            <div class="d-flex flex-wrap gap-2">
+                                <a class="btn btn-sm btn-outline-success" href="{{ route('report.balance', array_merge(request()->query(), ['export' => 'xlsx', 'dataset' => 'products'])) }}">{{ __('common.export_excel') }}</a>
+                                <a class="btn btn-sm btn-outline-secondary" href="{{ route('report.balance', array_merge(request()->query(), ['export' => 'csv', 'dataset' => 'products'])) }}">{{ __('common.export_csv') }}</a>
                             </div>
                             <span class="badge bg-info">
                                 {{ __('common.products_count', ['count' => $products->total()]) }}
@@ -315,7 +325,7 @@
                     {{-- {{ __('common.stock_transactions') }} --}}
                     <div class="tab-pane fade" id="stockTransactions">
 
-                        <h5 class="mb-3">{{ __('common.stock_transaction_history') }}</h5>
+                        <div class="d-flex justify-content-between align-items-center mb-3"><h5 class="mb-0">{{ __('common.stock_transaction_history') }}</h5><div class="d-flex flex-wrap gap-2"><a class="btn btn-sm btn-outline-success" href="{{ route('report.balance', array_merge(request()->query(), ['export' => 'xlsx', 'dataset' => 'stock'])) }}">{{ __('common.export_excel') }}</a><a class="btn btn-sm btn-outline-secondary" href="{{ route('report.balance', array_merge(request()->query(), ['export' => 'csv', 'dataset' => 'stock'])) }}">{{ __('common.export_csv') }}</a></div></div>
 
                         <div class="table-responsive">
                             <table class="table table-bordered table-hover align-middle">
@@ -384,7 +394,7 @@
                     {{-- {{ __('common.account_transactions') }} --}}
                     <div class="tab-pane fade" id="accountTransactions">
 
-                        <h5 class="mb-3">{{ __('common.account_transaction_history') }}</h5>
+                        <div class="d-flex justify-content-between align-items-center mb-3"><h5 class="mb-0">{{ __('common.account_transaction_history') }}</h5><div class="d-flex flex-wrap gap-2"><a class="btn btn-sm btn-outline-success" href="{{ route('report.balance', array_merge(request()->query(), ['export' => 'xlsx', 'dataset' => 'transactions'])) }}">{{ __('common.export_excel') }}</a><a class="btn btn-sm btn-outline-secondary" href="{{ route('report.balance', array_merge(request()->query(), ['export' => 'csv', 'dataset' => 'transactions'])) }}">{{ __('common.export_csv') }}</a></div></div>
 
                         <div class="table-responsive">
                             <table class="table table-bordered table-hover align-middle">
@@ -455,3 +465,13 @@
     </div>
 
 @endsection
+
+@push('styles')
+    <style>
+        @media print { @page { margin: 20mm 12mm 24mm; } }
+        @media (max-width: 767.98px) {
+            .report-balance-page { padding: 1rem !important; }
+            .report-balance-page .table-responsive { overflow-x: auto; }
+        }
+    </style>
+@endpush

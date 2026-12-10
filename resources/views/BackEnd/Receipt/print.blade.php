@@ -5,6 +5,9 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>{{ __('common.expense_receipt_title', ['number' => $receipt->receipt_no]) }}</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
 
         <style>
             :root {
@@ -27,7 +30,7 @@
                 padding: 24px;
                 background: #edf1f6;
                 color: var(--text);
-                font-family: Arial, Helvetica, sans-serif;
+                font-family: "Noto Sans Bengali", "Nirmala UI", sans-serif;
                 font-size: 13px;
                 line-height: 1.55;
             }
@@ -538,6 +541,7 @@
             }
 
             @media print {
+                @page { size: A4 portrait; margin: 20mm 12mm 24mm; }
                 body {
                     margin: 0;
                     padding: 0;

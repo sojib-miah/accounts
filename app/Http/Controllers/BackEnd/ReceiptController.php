@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\BackEnd;
 
+use App\Exports\ReceiptListExport;
 use App\Http\Controllers\Controller;
 use App\Models\Account;
 use App\Models\AccountHead;
@@ -19,6 +20,7 @@ use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Maatwebsite\Excel\Facades\Excel;
 
 class ReceiptController extends Controller
 {
@@ -53,6 +55,13 @@ class ReceiptController extends Controller
         }
         if ($request->filled('company_id')) {
             $query->where('company_id', $request->company_id);
+        }
+
+        if ($request->filled('export')) {
+            $format = $request->string('export')->lower()->value();
+            abort_unless(in_array($format, ['xlsx', 'csv'], true), 422);
+
+            return Excel::download(new ReceiptListExport(clone $query), 'expenses.'.$format, $format === 'csv' ? \Maatwebsite\Excel\Excel::CSV : null);
         }
 
         $perPage = $request->per_page ?? 24;
@@ -252,6 +261,7 @@ class ReceiptController extends Controller
             'payments.paymentType',
             'payments.user',
         ]);
+        $totalQty = (float) ($receipt->total_qty ?? $receipt->items->sum('qty'));
         $paymentTypes = PaymentType::where('status', 'Active')
             ->when(
                 ! $user->hasRole('Super-Admin'),
@@ -271,7 +281,7 @@ class ReceiptController extends Controller
             ->orderBy('account_name')
             ->get();
 
-        return view('BackEnd.Receipt.show', compact('receipt', 'paymentTypes', 'accounts'));
+        return view('BackEnd.Receipt.show', compact('receipt', 'paymentTypes', 'accounts', 'totalQty'));
     }
 
     public function edit(Receipt $receipt)
@@ -645,6 +655,7 @@ class ReceiptController extends Controller
         ]);
 
         $pdf->setPaper('a4', 'portrait');
+        $this->configureBengaliPdfFont($pdf);
 
         return $pdf->stream(
             ($receipt->receipt_no ?? 'expense-receipt-'.$receipt->id).'.pdf'

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\BackEnd;
 
+use App\Exports\ReceiptListExport;
 use App\Http\Controllers\Controller;
 use App\Models\Company;
 use App\Models\Party;
@@ -12,6 +13,7 @@ use App\Models\SerialNumber;
 use App\Models\StockTransaction;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Maatwebsite\Excel\Facades\Excel;
 
 class WarehouseController extends Controller
 {
@@ -71,6 +73,12 @@ class WarehouseController extends Controller
                 $query->where('status', $status);
             })->latest();
         $pendingCount = (clone $purchaseQuery)->where('status', 'Draft')->count();
+        if ($request->filled('export')) {
+            $format = strtolower($request->string('export')->value());
+            abort_unless(in_array($format, ['xlsx', 'csv'], true), 422);
+
+            return Excel::download(new ReceiptListExport(clone $purchaseQuery), 'warehouse-received-list.'.$format, $format === 'csv' ? \Maatwebsite\Excel\Excel::CSV : null);
+        }
         $purchases = $purchaseQuery->paginate(10)->withQueryString();
 
         $companies = Company::orderBy('name')

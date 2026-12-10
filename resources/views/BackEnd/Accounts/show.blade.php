@@ -369,7 +369,7 @@
 
                 @page {
                     size: A4 portrait;
-                    margin: 10mm;
+                    margin: 20mm 12mm 24mm;
 
                 }
             }

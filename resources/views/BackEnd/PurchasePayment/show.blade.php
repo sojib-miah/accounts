@@ -71,8 +71,12 @@
             </div>
             {{-- Products --}}
             <div class="card shadow-sm mb-4">
-                <div class="card-header">
+                <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
                     <h5 class="mb-0"><i class="fa-solid fa-tag me-2"></i> {{ __('common.purchase_items') }}</h5>
+                    <div class="d-flex gap-2">
+                        <a class="btn btn-sm btn-outline-success" href="{{ route('purchase.payment.show', array_merge(['receipt' => $receipt->id], request()->query(), ['export' => 'xlsx', 'dataset' => 'items'])) }}">{{ __('common.export_excel') }}</a>
+                        <a class="btn btn-sm btn-outline-secondary" href="{{ route('purchase.payment.show', array_merge(['receipt' => $receipt->id], request()->query(), ['export' => 'csv', 'dataset' => 'items'])) }}">{{ __('common.export_csv') }}</a>
+                    </div>
                 </div>
                 <div class="card-body">
                     <div class="table-responsive">
@@ -186,8 +190,12 @@
             @endif
             {{-- Payment History --}}
             <div class="card shadow-sm">
-                <div class="card-header">
+                <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
                     <h5 class="mb-0"><i class="fa-solid fa-clock-rotate-left me-2"></i> {{ __('common.payment_history') }}</h5>
+                    <div class="d-flex gap-2">
+                        <a class="btn btn-sm btn-outline-success" href="{{ route('purchase.payment.show', array_merge(['receipt' => $receipt->id], request()->query(), ['export' => 'xlsx', 'dataset' => 'payments'])) }}">{{ __('common.export_excel') }}</a>
+                        <a class="btn btn-sm btn-outline-secondary" href="{{ route('purchase.payment.show', array_merge(['receipt' => $receipt->id], request()->query(), ['export' => 'csv', 'dataset' => 'payments'])) }}">{{ __('common.export_csv') }}</a>
+                    </div>
                 </div>
                 <div class="card-body">
                     <div class="table-responsive">

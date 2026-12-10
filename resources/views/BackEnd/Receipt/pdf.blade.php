@@ -8,7 +8,7 @@
         <style>
             @page {
                 size: A4 portrait;
-                margin: 28px 30px;
+                margin: 20mm 12mm 24mm;
             }
 
             * {
@@ -17,7 +17,7 @@
 
             body {
                 margin: 0;
-                font-family: DejaVu Sans, sans-serif;
+                font-family: "Noto Sans Bengali", sans-serif;
                 font-size: 10px;
                 line-height: 1.55;
                 color: #273244;
@@ -473,7 +473,7 @@
         </style>
     </head>
 
-    <body>
+    <body class="design-{{ $design }}">
 
         @php
             $company = $receipt->company;

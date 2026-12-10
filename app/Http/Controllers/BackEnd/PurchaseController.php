@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\BackEnd;
 
+use App\Exports\ReceiptListExport;
 use App\Http\Controllers\Controller;
 use App\Models\Account;
 use App\Models\AccountTransaction;
@@ -14,10 +15,12 @@ use App\Models\ReceiptItem;
 use App\Models\ReceiptPayment;
 use App\Models\SerialNumber;
 use App\Models\StockTransaction;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Maatwebsite\Excel\Facades\Excel;
 
 class PurchaseController extends Controller
 {
@@ -72,6 +75,13 @@ class PurchaseController extends Controller
         }
         if ($request->filled('company_id')) {
             $query->where('company_id', $request->company_id);
+        }
+
+        if ($request->filled('export')) {
+            $format = $request->string('export')->lower()->value();
+            abort_unless(in_array($format, ['xlsx', 'csv'], true), 422);
+
+            return Excel::download(new ReceiptListExport(clone $query), 'purchase-orders.'.$format, $format === 'csv' ? \Maatwebsite\Excel\Excel::CSV : null);
         }
 
         $purchases = $query->latest()->paginate(10)->withQueryString();
@@ -284,6 +294,25 @@ class PurchaseController extends Controller
         ]);
 
         return view('BackEnd.Purchase.show', compact('purchase'));
+    }
+
+    public function print(Request $request, Receipt $purchase)
+    {
+        $purchase->load(['supplier', 'company', 'branch', 'items.product', 'items.serialNumbers', 'customerCompany']);
+
+        $design = $request->validate(['design' => 'nullable|in:modern,classic,compact'])['design'] ?? 'modern';
+
+        return view('BackEnd.Purchase.print', compact('purchase', 'design'));
+    }
+
+    public function pdf(Request $request, Receipt $purchase)
+    {
+        $design = $request->validate(['design' => 'nullable|in:modern,classic,compact'])['design'] ?? 'modern';
+        $purchase->load(['supplier', 'company', 'branch', 'items.product', 'items.serialNumbers', 'customerCompany']);
+        $pdf = Pdf::loadView('BackEnd.Purchase.pdf', compact('purchase', 'design'))->setPaper('A4', 'portrait');
+        $this->configureBengaliPdfFont($pdf);
+
+        return $pdf->stream('Purchase-'.$purchase->receipt_no.'.pdf');
     }
 
     /**

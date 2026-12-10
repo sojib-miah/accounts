@@ -172,6 +172,7 @@ class IncomeReceiptController extends Controller
             'payments.paymentType',
             'payments.user',
         ]);
+        $totalQty = (float) ($receipt->total_qty ?? $receipt->items->sum('qty'));
         $paymentTypes = PaymentType::where('status', 'Active')
             ->when(
                 ! $user->hasRole('Super-Admin'),
@@ -190,7 +191,7 @@ class IncomeReceiptController extends Controller
             ->orderBy('account_name')
             ->get();
 
-        return view('BackEnd.IncomeReceipt.show', compact('receipt', 'paymentTypes', 'accounts'));
+        return view('BackEnd.IncomeReceipt.show', compact('receipt', 'paymentTypes', 'accounts', 'totalQty'));
     }
 
     public function edit(Receipt $receipt)
