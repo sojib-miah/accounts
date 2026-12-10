@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\BackEnd;
 
+use App\Exports\TableExport;
 use App\Http\Controllers\Controller;
 use App\Models\Company;
 use App\Models\Product;
@@ -11,6 +12,7 @@ use App\Models\SerialNumber;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Maatwebsite\Excel\Facades\Excel;
 
 class InventoryController extends Controller
 {
@@ -18,7 +20,7 @@ class InventoryController extends Controller
     {
         $user = auth()->user();
         $query = ReceiptItem::query()
-            ->select(['receipt_items.product_id',])
+            ->select(['receipt_items.product_id'])
             ->selectRaw('SUM(receipt_items.qty) as total_qty')
             ->selectRaw('SUM(receipt_items.amount) as total_value')
             ->selectRaw(
@@ -30,12 +32,12 @@ class InventoryController extends Controller
             ->whereHas('receipt', function ($q) use ($user) {
                 $q->where('type', 'Purchase-Order')
                     ->where('is_receive', true);
-                if (!$user->hasRole('Super-Admin')) {
+                if (! $user->hasRole('Super-Admin')) {
                     $q->where('company_id', $user->company_id)
                         ->where('created_by', $user->id);
                 }
             })
-            ->with(['product.category', 'product.brand',]);
+            ->with(['product.category', 'product.brand']);
         if ($request->filled('search')) {
             $search = trim($request->search);
             $query->whereHas(
@@ -54,12 +56,35 @@ class InventoryController extends Controller
             });
         }
         $query->groupBy('receipt_items.product_id');
+        if ($request->filled('export')) {
+            $format = strtolower($request->string('export')->value());
+            abort_unless(in_array($format, ['xlsx', 'csv'], true), 422);
+            $rows = (clone $query)->orderByDesc('total_qty')->get()->map(fn ($item) => [
+                $item->product?->name,
+                $item->product?->sku,
+                $item->product?->product_code,
+                $item->product?->category?->name,
+                $item->product?->brand?->name,
+                $item->total_qty,
+                $item->average_rate,
+                $item->total_value,
+            ])->all();
+
+            return Excel::download(
+                new TableExport([
+                    __('common.product_name'), __('common.sku'), __('common.product_code'), __('common.category'),
+                    __('common.brand'), __('common.total_qty'), __('common.average_rate'), __('common.total_value'),
+                ], $rows),
+                'inventory.'.$format,
+                $format === 'csv' ? \Maatwebsite\Excel\Excel::CSV : null
+            );
+        }
         $products = $query->orderByDesc('total_qty')->paginate(20)->withQueryString();
         $totalQuery = ReceiptItem::query()
             ->whereHas('receipt', function ($q) use ($user) {
                 $q->where('type', 'Purchase-Order')
                     ->where('is_receive', true);
-                if (!$user->hasRole('Super-Admin')) {
+                if (! $user->hasRole('Super-Admin')) {
                     $q->where('company_id', $user->company_id)
                         ->where('created_by', $user->id);
                 }
@@ -68,11 +93,12 @@ class InventoryController extends Controller
         $totalQty = (clone $totalQuery)->sum('qty');
         $totalValue = (clone $totalQuery)->sum('amount');
         $companies = Company::orderBy('name')
-            ->when(!$user->hasRole('Super-Admin'), function ($query) use ($user) {
+            ->when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
                 $query->where(function ($q) use ($user) {
                     $q->where('id', $user->company_id)->orWhere('created_by', $user->id);
                 });
             })->get();
+
         return view(
             'BackEnd.Inventory.index',
             compact(
@@ -88,13 +114,13 @@ class InventoryController extends Controller
     public function productShow(Request $request, Product $product)
     {
         $user = auth()->user();
-        $product->load(['category', 'brand',]);
-        $query = ReceiptItem::with(['receipt.supplier', 'receipt.customerCompany', 'receipt.branch', 'serialNumbers',])
+        $product->load(['category', 'brand']);
+        $query = ReceiptItem::with(['receipt.supplier', 'receipt.customerCompany', 'receipt.branch', 'serialNumbers'])
             ->where('product_id', $product->id)
             ->whereHas('receipt', function ($q) use ($user) {
                 $q->where('type', 'Purchase-Order')
                     ->where('is_receive', true);
-                if (!$user->hasRole('Super-Admin')) {
+                if (! $user->hasRole('Super-Admin')) {
                     $q->where('company_id', $user->company_id)
                         ->where('created_by', $user->id);
                 }
@@ -121,7 +147,7 @@ class InventoryController extends Controller
             ->whereHas('receipt', function ($q) use ($user) {
                 $q->where('type', 'Purchase-Order')
                     ->where('is_receive', true);
-                if (!$user->hasRole('Super-Admin')) {
+                if (! $user->hasRole('Super-Admin')) {
                     $q->where('company_id', $user->company_id)
                         ->where('created_by', $user->id);
                 }
@@ -130,7 +156,7 @@ class InventoryController extends Controller
             ->whereHas('receipt', function ($q) use ($user) {
                 $q->where('type', 'Purchase-Order')
                     ->where('is_receive', true);
-                if (!$user->hasRole('Super-Admin')) {
+                if (! $user->hasRole('Super-Admin')) {
                     $q->where('company_id', $user->company_id)
                         ->where('created_by', $user->id);
                 }
@@ -140,11 +166,12 @@ class InventoryController extends Controller
             ->whereHas('receipt', function ($q) use ($user) {
                 $q->where('type', 'Purchase-Order')
                     ->where('is_receive', true);
-                if (!$user->hasRole('Super-Admin')) {
+                if (! $user->hasRole('Super-Admin')) {
                     $q->where('company_id', $user->company_id)
                         ->where('created_by', $user->id);
                 }
             })->count();
+
         return view(
             'BackEnd.Inventory.show',
             compact(
@@ -162,13 +189,13 @@ class InventoryController extends Controller
     {
         $user = Auth::user();
         $baseQuery = Product::query()
-            ->with(['category', 'brand',])
+            ->with(['category', 'brand'])
             ->whereHas('receiptItems.receipt', function ($query) {
                 $query->where('is_receive', true)
                     ->where('type', 'Purchase-Order');
             });
 
-        if (!$user->hasRole('Super-Admin')) {
+        if (! $user->hasRole('Super-Admin')) {
             $baseQuery->where('company_id', $user->company_id)->where('created_by', $user->id);
         }
 
@@ -212,7 +239,7 @@ class InventoryController extends Controller
         $totalCurrentStock = (clone $baseQuery)->sum('current_stock');
 
         $companies = Company::orderBy('name')
-            ->when(!$user->hasRole('Super-Admin'), function ($query) use ($user) {
+            ->when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
                 $query->where(function ($q) use ($user) {
                     $q->where('id', $user->company_id)->orWhere('created_by', $user->id);
                 });
@@ -237,7 +264,7 @@ class InventoryController extends Controller
     {
         $user = Auth::user();
 
-        $query = Product::with(['category', 'brand', 'receiptItems.receipt.supplier',])
+        $query = Product::with(['category', 'brand', 'receiptItems.receipt.supplier'])
             ->where('status', 'Active')
             ->whereHas('receiptItems.receipt', function ($q) use ($request) {
                 $q->where('type', 'Purchase-Order')->where('is_receive', true);
@@ -252,7 +279,7 @@ class InventoryController extends Controller
                 }
             });
 
-        if (!$user->hasRole('Super-Admin')) {
+        if (! $user->hasRole('Super-Admin')) {
             $query->where('company_id', $user->company_id)->where('created_by', $user->id);
         }
 
@@ -266,6 +293,33 @@ class InventoryController extends Controller
     {
         $user = Auth::user();
 
+        if ($request->filled('export')) {
+            $format = strtolower($request->string('export')->value());
+            abort_unless(in_array($format, ['xlsx', 'csv'], true), 422);
+            $rows = $this->stockReportQuery($request)->orderBy('name')->get()->map(fn ($product) => [
+                $product->name,
+                $product->sku,
+                $product->product_code,
+                $product->category?->name,
+                $product->brand?->name,
+                $product->current_stock,
+                $product->purchase_price,
+                $product->current_stock * $product->purchase_price,
+                $product->sale_price,
+                $product->current_stock * $product->sale_price,
+            ])->all();
+
+            return Excel::download(
+                new TableExport([
+                    __('common.product_name'), __('common.sku'), __('common.product_code'), __('common.category'),
+                    __('common.brand'), __('common.current_stock'), __('common.purchase_price'), __('common.stock_value'),
+                    __('common.sale_price'), __('common.sale_value'),
+                ], $rows),
+                'stock-report.'.$format,
+                $format === 'csv' ? \Maatwebsite\Excel\Excel::CSV : null
+            );
+        }
+
         $products = $this->stockReportQuery($request)->orderBy('name')->paginate(20)->withQueryString();
         $summaryQuery = $this->stockReportQuery($request);
         $totalProducts = (clone $summaryQuery)->count();
@@ -273,7 +327,7 @@ class InventoryController extends Controller
         $totalStockValue = (clone $summaryQuery)->selectRaw('COALESCE(SUM(current_stock * purchase_price), 0) as total')->value('total');
         $totalSaleValue = (clone $summaryQuery)->selectRaw('COALESCE(SUM(current_stock * sale_price), 0) as total')->value('total');
         $receivedQuery = Receipt::query()->where('type', 'Purchase-Order')->where('is_receive', true);
-        if (!$request->user()->hasRole('Super-Admin')) {
+        if (! $request->user()->hasRole('Super-Admin')) {
             $receivedQuery
                 ->where('company_id', $request->user()->company_id)
                 ->where('created_by', $request->user()->id);
@@ -290,7 +344,7 @@ class InventoryController extends Controller
             $receivedQuery->where('company_id', $request->company_id);
         }
         $companies = Company::orderBy('name')
-            ->when(!$user->hasRole('Super-Admin'), function ($query) use ($user) {
+            ->when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
                 $query->where(function ($q) use ($user) {
                     $q->where('id', $user->company_id)->orWhere('created_by', $user->id);
                 });
@@ -402,6 +456,8 @@ class InventoryController extends Controller
         );
 
         $pdf->setPaper('A4', 'landscape');
+        $this->configureBengaliPdfFont($pdf);
+
         return $pdf->stream('Stock_Report.pdf');
     }
 }

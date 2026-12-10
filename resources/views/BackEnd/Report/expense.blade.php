@@ -13,9 +13,13 @@
                 <p class="text-muted mb-0">{{ __('common.expense_performance_payment_details') }}</p>
             </div>
 
+            <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-outline-success" href="{{ route('report.expense', array_merge(request()->query(), ['export' => 'xlsx'])) }}">{{ __('common.export_excel') }}</a>
+            <a class="btn btn-outline-secondary" href="{{ route('report.expense', array_merge(request()->query(), ['export' => 'csv'])) }}">{{ __('common.export_csv') }}</a>
             <button type="button" onclick="window.print()" class="btn btn-primary">
                 <i class="fa fa-print me-1"></i> {{ __('common.print_report') }}
             </button>
+            </div>
         </div>
 
         {{-- Filters --}}
@@ -362,6 +366,7 @@
 @push('styles')
     <style>
         @media print {
+            @page { margin: 20mm 12mm 24mm; }
             body {
                 background: #fff !important;
             }

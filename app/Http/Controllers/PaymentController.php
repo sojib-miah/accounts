@@ -2,12 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Exports\TableExport;
 use App\Models\CompanyPackage;
 use App\Models\Payment;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Maatwebsite\Excel\Facades\Excel;
 
 class PaymentController extends Controller
 {
@@ -54,6 +56,28 @@ class PaymentController extends Controller
         if ($request->filled('date_to')) {
             $query->whereDate('created_at', '<=', $request->date_to);
         }
+        if ($request->filled('export')) {
+            $format = strtolower($request->string('export')->value());
+            abort_unless(in_array($format, ['xlsx', 'csv'], true), 422);
+            $rows = (clone $query)->latest('id')->get()->map(fn ($payment) => [
+                $payment->id,
+                $payment->user?->name,
+                $payment->user?->email,
+                $payment->package?->name,
+                $payment->company?->name,
+                $payment->tran_id,
+                $payment->amount,
+                $payment->payment_method,
+                $payment->status,
+                $payment->paid_at,
+            ])->all();
+
+            return Excel::download(new TableExport([
+                __('common.id'), __('common.user'), __('common.email'), __('common.package'), __('common.company'),
+                __('common.transaction_id'), __('common.amount'), __('common.payment_method'), __('common.status_label'), __('common.paid_at'),
+            ], $rows), 'payments.'.$format, $format === 'csv' ? \Maatwebsite\Excel\Excel::CSV : null);
+        }
+
         $payments = $query->latest('id')->paginate(15)->withQueryString();
 
         return view('BackEnd.Payment.index', compact('payments'));

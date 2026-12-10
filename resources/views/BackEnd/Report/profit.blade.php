@@ -13,9 +13,13 @@
                 <p class="text-muted mb-0">{{ __('common.sales_revenue_analysis') }}</p>
             </div>
 
+            <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-outline-success" href="{{ route('report.profit', array_merge(request()->query(), ['export' => 'xlsx'])) }}">{{ __('common.export_excel') }}</a>
+            <a class="btn btn-outline-secondary" href="{{ route('report.profit', array_merge(request()->query(), ['export' => 'csv'])) }}">{{ __('common.export_csv') }}</a>
             <button type="button" onclick="window.print()" class="btn btn-primary">
                 <i class="fa fa-print me-1"></i> {{ __('common.print_report') }}
             </button>
+            </div>
         </div>
 
         {{-- Filters --}}
@@ -326,9 +330,9 @@
                     <div class="tab-pane fade" id="productProfit">
                         <div class="d-flex justify-content-between align-items-center mb-3">
                             <h5 class="mb-0">{{ __('common.product_wise_profit_details') }}</h5>
-                            <span class="badge bg-primary">
+                            <div class="d-flex align-items-center gap-2"><a class="btn btn-sm btn-outline-success" href="{{ route('report.profit', array_merge(request()->query(), ['export' => 'xlsx', 'dataset' => 'products'])) }}">{{ __('common.export_excel') }}</a><a class="btn btn-sm btn-outline-secondary" href="{{ route('report.profit', array_merge(request()->query(), ['export' => 'csv', 'dataset' => 'products'])) }}">{{ __('common.export_csv') }}</a><span class="badge bg-primary">
                                 {{ __('common.products_count', ['count' => number_format($productProfits->total())]) }}
-                            </span>
+                            </span></div>
                         </div>
                         <div class="table-responsive">
                             <table class="table table-bordered table-hover align-middle">
@@ -468,6 +472,7 @@
 @push('styles')
     <style>
         @media print {
+            @page { margin: 20mm 12mm 24mm; }
 
             .sidebar,
             .main-sidebar,

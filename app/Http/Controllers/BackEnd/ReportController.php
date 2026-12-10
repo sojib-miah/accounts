@@ -3,22 +3,24 @@
 namespace App\Http\Controllers\BackEnd;
 
 use App\Exports\DashboardExport;
+use App\Exports\ReceiptListExport;
+use App\Exports\TableExport;
 use App\Http\Controllers\Controller;
-use App\Models\Receipt;
-use Barryvdh\DomPDF\Facade\Pdf;
-use Carbon\Carbon;
-use Illuminate\Http\Request;
-use Maatwebsite\Excel\Facades\Excel;
 use App\Models\Account;
 use App\Models\AccountTransaction;
 use App\Models\Branch;
 use App\Models\Company;
 use App\Models\Party;
 use App\Models\Product;
+use App\Models\Receipt;
 use App\Models\ReceiptPayment;
 use App\Models\StockTransaction;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Carbon\Carbon;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Maatwebsite\Excel\Facades\Excel;
 
 class ReportController extends Controller
 {
@@ -62,8 +64,10 @@ class ReportController extends Controller
             )
         );
         $pdf->setPaper('A4', 'portrait');
+        $this->configureBengaliPdfFont($pdf);
+
         return $pdf->stream(
-            'Report_' . date('Ymd_His') . '.pdf'
+            'Report_'.date('Ymd_His').'.pdf'
         );
     }
 
@@ -71,8 +75,28 @@ class ReportController extends Controller
     {
         return Excel::download(
             new DashboardExport,
-            'Report_' . date('Ymd_His') . '.xlsx'
+            'Report_'.date('Ymd_His').'.xlsx'
         );
+    }
+
+    private function exportFormat(Request $request): string
+    {
+        $format = $request->string('export')->lower()->value();
+        abort_unless(in_array($format, ['xlsx', 'csv'], true), 422);
+
+        return $format;
+    }
+
+    private function downloadTable(string $format, string $filename, array $headings, array $rows)
+    {
+        return Excel::download(new TableExport($headings, $rows), $filename.'.'.$format, $format === 'csv' ? \Maatwebsite\Excel\Excel::CSV : null);
+    }
+
+    private function downloadReceiptReport(Request $request, $query, string $filename)
+    {
+        $format = $this->exportFormat($request);
+
+        return Excel::download(new ReceiptListExport(clone $query), $filename.'.'.$format, $format === 'csv' ? \Maatwebsite\Excel\Excel::CSV : null);
     }
 
     // Current Balance Details	Stock Details
@@ -85,7 +109,7 @@ class ReportController extends Controller
         $branchId = $isSuperAdmin ? $request->branch_id : $user->branch_id;
         $search = $request->search;
 
-        $companies = Company::when(!$isSuperAdmin, function ($query) use ($user) {
+        $companies = Company::when(! $isSuperAdmin, function ($query) use ($user) {
             $query->where(function ($q) use ($user) {
                 $q->where('id', $user->company_id)
                     ->orWhere('created_by', $user->id);
@@ -94,7 +118,7 @@ class ReportController extends Controller
             ->orderBy('name')
             ->get();
 
-        $branches = Branch::when(!$isSuperAdmin, function ($query) use ($user) {
+        $branches = Branch::when(! $isSuperAdmin, function ($query) use ($user) {
             $query->where('company_id', $user->company_id)
                 ->where('id', $user->branch_id);
         })
@@ -109,7 +133,7 @@ class ReportController extends Controller
             'branch',
             'paymentType',
         ])
-            ->when(!$isSuperAdmin, function ($query) use ($user) {
+            ->when(! $isSuperAdmin, function ($query) use ($user) {
                 $query->where('created_by', $user->id)
                     ->where('company_id', $user->company_id)
                     ->where('branch_id', $user->branch_id);
@@ -141,7 +165,7 @@ class ReportController extends Controller
             'category',
             'brand',
         ])
-            ->when(!$isSuperAdmin, function ($query) use ($user) {
+            ->when(! $isSuperAdmin, function ($query) use ($user) {
                 $query->where('created_by', $user->id)
                     ->where('company_id', $user->company_id);
             })
@@ -177,7 +201,7 @@ class ReportController extends Controller
             'creator',
             'receipt',
         ])
-            ->when(!$isSuperAdmin, function ($query) use ($user) {
+            ->when(! $isSuperAdmin, function ($query) use ($user) {
                 $query->where('created_by', $user->id)
                     ->where('company_id', $user->company_id)
                     ->where('branch_id', $user->branch_id);
@@ -202,8 +226,39 @@ class ReportController extends Controller
             ->paginate(15, ['*'], 'stock_page')
             ->withQueryString();
 
+        if ($request->filled('export')) {
+            $format = $this->exportFormat($request);
+            $dataset = $request->get('dataset', 'accounts');
+            if ($dataset === 'products') {
+                $rows = (clone $productQuery)->get()->map(fn ($product) => [$product->product_code, $product->name, $product->category?->name, $product->brand?->name, $product->current_stock, $product->purchase_price, $product->current_stock * $product->purchase_price])->all();
+
+                return $this->downloadTable($format, 'stock-products', [__('common.product_code'), __('common.product_name'), __('common.category'), __('common.brand'), __('common.current_stock'), __('common.purchase_price'), __('common.stock_value')], $rows);
+            }
+            if ($dataset === 'stock') {
+                $rows = (clone $stockTransactionQuery)->get()->map(fn ($transaction) => [$transaction->transaction_date, $transaction->product?->name, $transaction->transaction_type, $transaction->stock_in, $transaction->stock_out, $transaction->balance, $transaction->branch?->name, $transaction->receipt?->receipt_no, $transaction->remarks, $transaction->creator?->name])->all();
+
+                return $this->downloadTable($format, 'stock-transactions', [__('common.date'), __('common.product_name'), __('common.transaction_type'), __('common.stock_in'), __('common.stock_out'), __('common.balance'), __('common.branch'), __('common.receipt_no'), __('common.remarks'), __('common.created_by')], $rows);
+            }
+            if ($dataset === 'transactions') {
+                $rows = AccountTransaction::with(['account', 'creator'])
+                    ->when(! $isSuperAdmin, fn ($query) => $query->where('created_by', $user->id)->where('company_id', $user->company_id))
+                    ->when($isSuperAdmin && $companyId, fn ($query) => $query->where('company_id', $companyId))
+                    ->latest('transaction_date')->get()
+                    ->map(fn ($transaction) => [$transaction->transaction_date, $transaction->account?->account_name, $transaction->account?->account_number, $transaction->account?->company?->name, $transaction->account?->branch?->name, $transaction->transaction_type, $transaction->debit, $transaction->credit, $transaction->balance, $transaction->purpose, $transaction->creator?->name])->all();
+
+                return $this->downloadTable($format, 'account-transactions', [__('common.date'), __('common.account_name'), __('common.account_number'), __('common.company'), __('common.branch'), __('common.transaction_type'), __('common.debit_bdt'), __('common.credit_bdt'), __('common.balance_bdt'), __('common.remarks'), __('common.created_by')], $rows);
+            }
+            $rows = (clone $accountQuery)->get()->map(fn ($account) => [
+                $account->account_name, $account->account_number, $account->account_holder_name,
+                $account->company?->name, $account->branch?->name, $account->paymentType?->name,
+                $account->opening_balance, $account->current_balance, $account->status,
+            ])->all();
+
+            return $this->downloadTable($format, 'balance-report', [__('common.account_name'), __('common.account_number'), __('common.account_holder'), __('common.company'), __('common.branch'), __('common.payment_type'), __('common.opening_balance'), __('common.current_balance'), __('common.status_label')], $rows);
+        }
+
         $transactions = AccountTransaction::with(['account', 'creator'])
-            ->when(!$isSuperAdmin, function ($query) use ($user) {
+            ->when(! $isSuperAdmin, function ($query) use ($user) {
                 $query->where('created_by', $user->id)
                     ->where('company_id', $user->company_id);
             })
@@ -231,7 +286,7 @@ class ReportController extends Controller
         ));
     }
 
-    // sales 
+    // sales
     public function sales(Request $request)
     {
         $user = Auth::user();
@@ -244,7 +299,7 @@ class ReportController extends Controller
         $paymentStatus = $request->payment_status;
         $status = $request->status;
 
-        $companies = Company::when(!$isSuperAdmin, function ($query) use ($user) {
+        $companies = Company::when(! $isSuperAdmin, function ($query) use ($user) {
             $query->where(function ($q) use ($user) {
                 $q->where('id', $user->company_id)
                     ->orWhere('created_by', $user->id);
@@ -260,7 +315,7 @@ class ReportController extends Controller
             'creator',
         ])
             ->whereIn('type', ['Sales-Order', 'Direct-Income'])
-            ->when(!$isSuperAdmin, function ($query) use ($user) {
+            ->when(! $isSuperAdmin, function ($query) use ($user) {
                 $query->where('created_by', $user->id);
             })
             ->when($companyId, function ($query) use ($companyId) {
@@ -389,6 +444,10 @@ class ReportController extends Controller
             ->paginate(20)
             ->withQueryString();
 
+        if ($request->filled('export')) {
+            return $this->downloadReceiptReport($request, $salesQuery, 'sales-report');
+        }
+
         return view('BackEnd.Report.sales', compact(
             'companies',
             'sales',
@@ -402,7 +461,7 @@ class ReportController extends Controller
         ));
     }
 
-    // purchase 
+    // purchase
     public function purchase(Request $request)
     {
         $user = Auth::user();
@@ -415,7 +474,7 @@ class ReportController extends Controller
         $paymentStatus = $request->payment_status;
         $status = $request->status;
 
-        $companies = Company::when(!$isSuperAdmin, function ($query) use ($user) {
+        $companies = Company::when(! $isSuperAdmin, function ($query) use ($user) {
             $query->where(function ($q) use ($user) {
                 $q->where('id', $user->company_id)
                     ->orWhere('created_by', $user->id);
@@ -431,7 +490,7 @@ class ReportController extends Controller
             'creator',
         ])
             ->where('type', 'Purchase-Order')
-            ->when(!$isSuperAdmin, function ($query) use ($user) {
+            ->when(! $isSuperAdmin, function ($query) use ($user) {
                 $query->where('created_by', $user->id);
             })
             ->when($companyId, function ($query) use ($companyId) {
@@ -560,6 +619,10 @@ class ReportController extends Controller
             ->paginate(20)
             ->withQueryString();
 
+        if ($request->filled('export')) {
+            return $this->downloadReceiptReport($request, $salesQuery, 'purchase-report');
+        }
+
         return view('BackEnd.Report.purchase', compact(
             'companies',
             'sales',
@@ -573,7 +636,7 @@ class ReportController extends Controller
         ));
     }
 
-    // expense 
+    // expense
     public function expense(Request $request)
     {
         $user = Auth::user();
@@ -586,7 +649,7 @@ class ReportController extends Controller
         $paymentStatus = $request->payment_status;
         $status = $request->status;
 
-        $companies = Company::when(!$isSuperAdmin, function ($query) use ($user) {
+        $companies = Company::when(! $isSuperAdmin, function ($query) use ($user) {
             $query->where(function ($q) use ($user) {
                 $q->where('id', $user->company_id)
                     ->orWhere('created_by', $user->id);
@@ -602,7 +665,7 @@ class ReportController extends Controller
             'creator',
         ])
             ->where('type', 'Expense')
-            ->when(!$isSuperAdmin, function ($query) use ($user) {
+            ->when(! $isSuperAdmin, function ($query) use ($user) {
                 $query->where('created_by', $user->id);
             })
             ->when($companyId, function ($query) use ($companyId) {
@@ -731,6 +794,10 @@ class ReportController extends Controller
             ->paginate(20)
             ->withQueryString();
 
+        if ($request->filled('export')) {
+            return $this->downloadReceiptReport($request, $salesQuery, 'expense-report');
+        }
+
         return view('BackEnd.Report.expense', compact(
             'companies',
             'sales',
@@ -744,7 +811,7 @@ class ReportController extends Controller
         ));
     }
 
-    // profit 
+    // profit
     public function profit(Request $request)
     {
         $user = Auth::user();
@@ -757,7 +824,7 @@ class ReportController extends Controller
 
         $today = Carbon::today();
 
-        $companies = Company::when(!$isSuperAdmin, function ($query) use ($user) {
+        $companies = Company::when(! $isSuperAdmin, function ($query) use ($user) {
             $query->where(function ($q) use ($user) {
                 $q->where('id', $user->company_id)
                     ->orWhere('created_by', $user->id);
@@ -783,7 +850,7 @@ class ReportController extends Controller
             ])
             ->where('receipts.type', 'Sales-Order')
             ->where('receipts.status', 'Completed')
-            ->when(!$isSuperAdmin, function ($query) use ($user) {
+            ->when(! $isSuperAdmin, function ($query) use ($user) {
                 $query->where('receipts.created_by', $user->id);
             })
             ->when($companyId, function ($query) use ($companyId) {
@@ -929,12 +996,22 @@ class ReportController extends Controller
             ->paginate(20, ['*'], 'sales_page')
             ->withQueryString();
 
+        if ($request->filled('export') && $request->get('dataset') !== 'products') {
+            $format = $this->exportFormat($request);
+            $rows = (clone $profitQuery)
+                ->select(['receipts.receipt_no', 'receipts.receipt_date', 'receipts.customer_name', 'receipts.total_amount'])
+                ->selectRaw('COALESCE(item_costs.total_cost, 0) as total_cost, receipts.total_amount - COALESCE(item_costs.total_cost, 0) as gross_profit')
+                ->get()->map(fn ($row) => [$row->receipt_no, $row->receipt_date, $row->customer_name, $row->total_amount, $row->total_cost, $row->gross_profit])->all();
+
+            return $this->downloadTable($format, 'profit-report', [__('common.receipt_no'), __('common.date'), __('common.customer'), __('common.total_sales'), __('common.total_cost_cogs'), __('common.gross_profit')], $rows);
+        }
+
         $productProfitQuery = DB::table('receipt_items')
             ->join('receipts', 'receipts.id', '=', 'receipt_items.receipt_id')
             ->leftJoin('products', 'products.id', '=', 'receipt_items.product_id')
             ->where('receipts.type', 'Sales-Order')
             ->where('receipts.status', 'Completed')
-            ->when(!$isSuperAdmin, function ($query) use ($user) {
+            ->when(! $isSuperAdmin, function ($query) use ($user) {
                 $query->where('receipts.created_by', $user->id);
             })
             ->when($companyId, function ($query) use ($companyId) {
@@ -1062,6 +1139,20 @@ class ReportController extends Controller
             ->paginate(15, ['*'], 'products_page')
             ->withQueryString();
 
+        if ($request->filled('export')) {
+            $format = $this->exportFormat($request);
+            $rows = (clone $productProfitQuery)
+                ->select(['products.product_code', 'products.name as product_name'])
+                ->selectRaw('SUM(receipt_items.qty) as total_qty, SUM(receipt_items.amount) as total_sales, SUM(receipt_items.qty * receipt_items.cost_price) as total_cost, SUM(receipt_items.amount) - SUM(receipt_items.qty * receipt_items.cost_price) as gross_profit')
+                ->groupBy('receipt_items.product_id', 'products.name', 'products.product_code')
+                ->orderByDesc('gross_profit')
+                ->get()
+                ->map(fn ($row) => [$row->product_code, $row->product_name, $row->total_qty, $row->total_sales, $row->total_cost, $row->gross_profit])
+                ->all();
+
+            return $this->downloadTable($format, 'product-profit-report', [__('common.product_code'), __('common.product_name'), __('common.total_qty'), __('common.total_sales'), __('common.total_cost_cogs'), __('common.gross_profit')], $rows);
+        }
+
         return view('BackEnd.Report.profit', compact(
             'companies',
             'sales',
@@ -1092,7 +1183,7 @@ class ReportController extends Controller
 
         $today = Carbon::today();
 
-        $companies = Company::when(!$isSuperAdmin, function ($query) use ($user) {
+        $companies = Company::when(! $isSuperAdmin, function ($query) use ($user) {
             $query->where(function ($q) use ($user) {
                 $q->where('id', $user->company_id)
                     ->orWhere('created_by', $user->id);
@@ -1112,7 +1203,7 @@ class ReportController extends Controller
             ->whereIn('type', ['Sales-Order', 'Direct-Income'])
             ->where('status', 'Completed')
             ->where('due_amount', '>', 0)
-            ->when(!$isSuperAdmin, function ($query) use ($user) {
+            ->when(! $isSuperAdmin, function ($query) use ($user) {
                 $query->where('created_by', $user->id);
             })
             ->when($companyId, function ($query) use ($companyId) {
@@ -1240,7 +1331,7 @@ class ReportController extends Controller
 
         $aging = (clone $receivableQuery)
             ->reorder()
-            ->selectRaw("
+            ->selectRaw('
             COALESCE(SUM(CASE
                 WHEN DATEDIFF(CURDATE(), receipt_date) BETWEEN 0 AND 30
                 THEN due_amount ELSE 0 END), 0) as days_0_30,
@@ -1256,7 +1347,7 @@ class ReportController extends Controller
             COALESCE(SUM(CASE
                 WHEN DATEDIFF(CURDATE(), receipt_date) > 90
                 THEN due_amount ELSE 0 END), 0) as days_over_90
-        ")
+        ')
             ->first();
 
         $receivables = (clone $receivableQuery)
@@ -1266,6 +1357,10 @@ class ReportController extends Controller
             ->orderBy('id')
             ->paginate(20, ['*'], 'receivables_page')
             ->withQueryString();
+
+        if ($request->filled('export')) {
+            return $this->downloadReceiptReport($request, (clone $receivableQuery)->select('receipts.*'), 'receivable-report');
+        }
 
         $customerReceivables = (clone $receivableQuery)
             ->reorder()
@@ -1311,7 +1406,7 @@ class ReportController extends Controller
         $paymentStatus = $request->payment_status;
         $search = trim($request->search ?? '');
 
-        $companies = Company::when(!$isSuperAdmin, function ($query) use ($user) {
+        $companies = Company::when(! $isSuperAdmin, function ($query) use ($user) {
             $query->where(function ($q) use ($user) {
                 $q->where('id', $user->company_id)
                     ->orWhere('created_by', $user->id);
@@ -1320,7 +1415,7 @@ class ReportController extends Controller
             ->orderBy('name')
             ->get();
 
-        $suppliers = Party::when(!$isSuperAdmin, function ($query) use ($user) {
+        $suppliers = Party::when(! $isSuperAdmin, function ($query) use ($user) {
             $query->where('created_by', $user->id);
         })
             ->orderBy('name')
@@ -1338,7 +1433,7 @@ class ReportController extends Controller
             ->where('receipts.status', 'Completed')
             ->where('receipts.due_amount', '>', 0);
 
-        if (!$isSuperAdmin) {
+        if (! $isSuperAdmin) {
             $payableQuery->where('receipts.created_by', $user->id);
         }
 
@@ -1447,7 +1542,7 @@ class ReportController extends Controller
 
         $aging = (clone $payableQuery)
             ->reorder()
-            ->selectRaw("
+            ->selectRaw('
             COALESCE(SUM(CASE
                 WHEN DATEDIFF(CURDATE(), receipts.receipt_date) BETWEEN 0 AND 30
                 THEN receipts.due_amount ELSE 0 END), 0) as days_0_30,
@@ -1463,7 +1558,7 @@ class ReportController extends Controller
             COALESCE(SUM(CASE
                 WHEN DATEDIFF(CURDATE(), receipts.receipt_date) > 90
                 THEN receipts.due_amount ELSE 0 END), 0) as days_over_90
-        ")
+        ')
             ->first();
 
         $invoices = (clone $payableQuery)
@@ -1473,6 +1568,10 @@ class ReportController extends Controller
             ->latest('receipts.id')
             ->paginate(15, ['*'], 'invoice_page')
             ->withQueryString();
+
+        if ($request->filled('export')) {
+            return $this->downloadReceiptReport($request, (clone $payableQuery)->select('receipts.*'), 'payable-report');
+        }
 
         $supplierQuery = (clone $payableQuery)
             ->reorder()
@@ -1528,7 +1627,7 @@ class ReportController extends Controller
         ));
     }
 
-    // received report 
+    // received report
     public function received(Request $request)
     {
         $user = Auth::user();
@@ -1541,7 +1640,7 @@ class ReportController extends Controller
         $accountId = $request->account_id;
         $search = trim($request->search ?? '');
 
-        $companies = Company::when(!$isSuperAdmin, function ($query) use ($user) {
+        $companies = Company::when(! $isSuperAdmin, function ($query) use ($user) {
             $query->where(function ($q) use ($user) {
                 $q->where('id', $user->company_id)
                     ->orWhere('created_by', $user->id);
@@ -1550,20 +1649,20 @@ class ReportController extends Controller
             ->orderBy('name')
             ->get();
 
-        $customers = Party::when(!$isSuperAdmin, function ($query) use ($user) {
+        $customers = Party::when(! $isSuperAdmin, function ($query) use ($user) {
             $query->where('created_by', $user->id);
         })
             ->orderBy('name')
             ->get();
 
         $paymentTypes = DB::table('payment_types')
-            ->when(!$isSuperAdmin, function ($query) use ($user) {
+            ->when(! $isSuperAdmin, function ($query) use ($user) {
                 $query->where('created_by', $user->id);
             })
             ->orderBy('name')
             ->get();
 
-        $accounts = Account::when(!$isSuperAdmin, function ($query) use ($user) {
+        $accounts = Account::when(! $isSuperAdmin, function ($query) use ($user) {
             $query->where('created_by', $user->id)
                 ->where('company_id', $user->company_id);
         })
@@ -1581,7 +1680,7 @@ class ReportController extends Controller
             ->where('r.type', 'Sales-Order')
             ->where('r.status', 'Completed');
 
-        if (!$isSuperAdmin) {
+        if (! $isSuperAdmin) {
             $receivedQuery->where('rp.created_by', $user->id);
         }
 
@@ -1749,6 +1848,53 @@ class ReportController extends Controller
             ->paginate(15, ['*'], 'transaction_page')
             ->withQueryString();
 
+        if ($request->filled('export')) {
+            $format = $this->exportFormat($request);
+            $dataset = $request->get('dataset', 'transactions');
+            if ($dataset === 'payment_types' || $dataset === 'accounts') {
+                $groupColumn = $dataset === 'payment_types' ? 'rp.payment_type_id' : 'rp.account_id';
+                $labelColumn = $dataset === 'payment_types' ? 'pt.name as name' : 'a.account_name as name';
+                $rows = (clone $receivedQuery)->reorder()->select([$groupColumn, $labelColumn])
+                    ->selectRaw('COUNT(rp.id) as total_transactions, COALESCE(SUM(rp.amount), 0) as total_received')
+                    ->groupBy($groupColumn, $dataset === 'payment_types' ? 'pt.name' : 'a.account_name')
+                    ->orderByDesc('total_received')->get()
+                    ->map(fn ($row) => [$row->name, $row->total_transactions, $row->total_received])->all();
+
+                return $this->downloadTable($format, 'received-'.$dataset, [__('common.name'), __('common.transactions'), __('common.total_received')], $rows);
+            }
+            if ($dataset === 'invoices') {
+                $rows = (clone $receivedQuery)->reorder()->select([
+                    'r.receipt_no', 'r.inv_no', 'r.so_no', 'r.receipt_date',
+                    DB::raw('COALESCE(p.name, r.customer_name) as customer'), 'c.name as company_name',
+                    'r.total_amount', 'r.paid_amount', 'r.due_amount',
+                ])->selectRaw('COUNT(rp.id) as total_transactions, COALESCE(SUM(rp.amount), 0) as total_received_in_period')
+                    ->groupBy('r.id', 'r.receipt_no', 'r.inv_no', 'r.so_no', 'r.receipt_date', 'p.name', 'r.customer_name', 'c.name', 'r.total_amount', 'r.paid_amount', 'r.due_amount')
+                    ->orderByDesc('total_received_in_period')->get()
+                    ->map(fn ($row) => [$row->receipt_no, $row->inv_no, $row->so_no, $row->receipt_date, $row->customer, $row->company_name, $row->total_amount, $row->paid_amount, $row->due_amount, $row->total_transactions, $row->total_received_in_period])->all();
+
+                return $this->downloadTable($format, 'received-invoices', [__('common.receipt_no'), __('common.invoice_label'), __('common.sales_order'), __('common.date'), __('common.customer'), __('common.company_name'), __('common.total_amount'), __('common.paid'), __('common.due'), __('common.transactions'), __('common.total_received')], $rows);
+            }
+            if ($dataset === 'customers') {
+                $rows = (clone $receivedQuery)->reorder()->select([
+                    'r.party_id', DB::raw('COALESCE(p.name, r.customer_name) as customer'),
+                    DB::raw('COALESCE(p.phone, r.customer_phone) as phone'),
+                ])->selectRaw('COUNT(DISTINCT r.id) as total_invoices, COUNT(rp.id) as total_transactions, COALESCE(SUM(rp.amount), 0) as total_received')
+                    ->groupBy('r.party_id', 'p.name', 'r.customer_name', 'p.phone', 'r.customer_phone')
+                    ->orderByDesc('total_received')->get()
+                    ->map(fn ($row) => [$row->customer, $row->phone, $row->total_invoices, $row->total_transactions, $row->total_received])->all();
+
+                return $this->downloadTable($format, 'received-customers', [__('common.customer'), __('common.phone'), __('common.invoices'), __('common.transactions'), __('common.total_received')], $rows);
+            }
+            abort_unless($dataset === 'transactions', 422);
+            $rows = (clone $receivedQuery)->select([
+                'rp.payment_date', 'r.receipt_no', 'r.inv_no', 'r.so_no',
+                DB::raw('COALESCE(p.name, r.customer_name) as customer'), 'c.name as company_name',
+                'b.name as branch_name', 'pt.name as payment_type_name', 'a.account_name', 'rp.amount', 'rp.note',
+            ])->orderByDesc('rp.payment_date')->get()->map(fn ($row) => [$row->payment_date, $row->receipt_no, $row->inv_no, $row->so_no, $row->customer, $row->company_name, $row->branch_name, $row->payment_type_name, $row->account_name, $row->amount, $row->note])->all();
+
+            return $this->downloadTable($format, 'received-report', [__('common.date'), __('common.receipt_no'), __('common.invoice_label'), __('common.sales_order'), __('common.customer'), __('common.company_name'), __('common.branch'), __('common.payment_type'), __('common.account'), __('common.amount'), __('common.note')], $rows);
+        }
+
         $invoiceWise = (clone $receivedQuery)
             ->reorder()
             ->select([
@@ -1832,7 +1978,7 @@ class ReportController extends Controller
         ));
     }
 
-    // paid report 
+    // paid report
     public function paid(Request $request)
     {
         $user = Auth::user();
@@ -1843,7 +1989,7 @@ class ReportController extends Controller
         $partyId = $request->party_id;
         $search = trim($request->search ?? '');
 
-        $companies = Company::when(!$isSuperAdmin, function ($query) use ($user) {
+        $companies = Company::when(! $isSuperAdmin, function ($query) use ($user) {
             $query->where(function ($q) use ($user) {
                 $q->where('id', $user->company_id)
                     ->orWhere('created_by', $user->id);
@@ -1920,7 +2066,7 @@ class ReportController extends Controller
             $startDate,
             $endDate
         ) {
-            if (!$isSuperAdmin) {
+            if (! $isSuperAdmin) {
                 $query->where('receipts.created_by', $user->id);
             }
 
@@ -2019,6 +2165,12 @@ class ReportController extends Controller
             ->latest('receipts.id')
             ->paginate(15, ['*'], 'supplier_invoice_page')
             ->withQueryString();
+
+        if ($request->filled('export')) {
+            $dataset = $request->get('dataset', 'customers') === 'suppliers' ? $supplierPaidQuery : $customerPaidQuery;
+
+            return $this->downloadReceiptReport($request, (clone $dataset)->select('receipts.*'), 'paid-'.$request->get('dataset', 'customers').'-report');
+        }
 
         $customerWise = (clone $customerPaidQuery)
             ->reorder()

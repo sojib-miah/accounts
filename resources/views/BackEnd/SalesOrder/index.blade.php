@@ -12,6 +12,10 @@
             {{-- Card --}}
             <div class="card border-0 shadow-sm">
                 <div class="card-body">
+                    <div class="d-flex flex-wrap justify-content-end gap-2 mb-3">
+                        <a class="btn btn-outline-success btn-sm" href="{{ route('sales.order.index', array_merge(request()->query(), ['export' => 'xlsx'])) }}">{{ __('common.export_excel') }}</a>
+                        <a class="btn btn-outline-secondary btn-sm" href="{{ route('sales.order.index', array_merge(request()->query(), ['export' => 'csv'])) }}">{{ __('common.export_csv') }}</a>
+                    </div>
                     {{-- Top Filter --}}
                     <form method="GET" action="{{ route('sales.order.index') }}">
                         <div class="mb-3">

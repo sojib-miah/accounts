@@ -8,6 +8,8 @@
             <div class="card-header d-flex justify-content-between">
                 <h4>{{ __('common.purchase_details') }}</h4>
                 <div>
+                    <a href="{{ route('purchase.print', $purchase) }}" class="btn btn-outline-primary" target="_blank">{{ __('common.print_receipt') }}</a>
+                    <a href="{{ route('purchase.pdf', $purchase) }}" class="btn btn-outline-danger" target="_blank">{{ __('common.download_pdf') }}</a>
                     <a href="{{ route('purchase.index') }}" class="btn btn-secondary">
                         <i class="fa-solid fa-arrow-left me-2"></i>
                         {{ __('common.back') }}

@@ -169,9 +169,10 @@ class ChallanController extends Controller
             'payments.paymentType',
             'payments.user',
         ]);
+        $totalQty = (float) ($receipt->total_qty ?? $receipt->items->sum('qty'));
         $paymentTypes = PaymentType::where('status', 'Active')->get();
 
-        return view('BackEnd.Challan.show', compact('receipt', 'paymentTypes'));
+        return view('BackEnd.Challan.show', compact('receipt', 'paymentTypes', 'totalQty'));
     }
 
     public function edit(Receipt $receipt)
@@ -285,7 +286,7 @@ class ChallanController extends Controller
         }
     }
 
-    public function print(Receipt $receipt)
+    public function print(Request $request, Receipt $receipt)
     {
         $receipt->load([
             'company',
@@ -300,10 +301,12 @@ class ChallanController extends Controller
             'payments.user',
         ]);
 
-        return view('BackEnd.Challan.print', compact('receipt'));
+        $design = $request->validate(['design' => 'nullable|in:modern,classic,compact,delivery'])['design'] ?? 'modern';
+
+        return view('BackEnd.Challan.print', compact('receipt', 'design'));
     }
 
-    public function pdf(Receipt $receipt)
+    public function pdf(Request $request, Receipt $receipt)
     {
         $receipt->load([
             'company',
@@ -318,11 +321,7 @@ class ChallanController extends Controller
             'payments.user',
         ]);
 
-        $design = request()->query('design', 'modern');
-
-        if (! in_array($design, ['modern', 'classic', 'compact', 'delivery'], true)) {
-            $design = 'modern';
-        }
+        $design = $request->validate(['design' => 'nullable|in:modern,classic,compact,delivery'])['design'] ?? 'modern';
 
         $pdf = Pdf::loadView('BackEnd.Challan.pdf', [
             'receipt' => $receipt,
@@ -330,6 +329,7 @@ class ChallanController extends Controller
         ]);
 
         $pdf->setPaper('a4', 'portrait');
+        $this->configureBengaliPdfFont($pdf);
 
         return $pdf->stream(
             ($receipt->receipt_no ?? 'challan-'.$receipt->id).'.pdf'

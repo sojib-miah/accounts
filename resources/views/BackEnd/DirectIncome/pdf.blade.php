@@ -11,7 +11,7 @@
         <style>
             @page {
                 size: A4 portrait;
-                margin: 12mm;
+                margin: 20mm 12mm 24mm;
             }
 
             * {
@@ -21,7 +21,7 @@
             body {
                 margin: 0;
                 padding: 0;
-                font-family: DejaVu Sans, Arial, Helvetica, sans-serif;
+                font-family: "Noto Sans Bengali", sans-serif;
                 color: #000;
                 font-size: 11px;
             }
@@ -262,10 +262,15 @@
                 color: #555;
                 margin-top: 20px;
             }
+
+            .design-classic .header { border-bottom: 3px double #222; }
+            .design-compact { font-size: 9px; }
+            .design-compact .items-table th,
+            .design-compact .items-table td { padding: 4px; }
         </style>
     </head>
 
-    <body>
+    <body class="design-{{ $design }}">
         <div class="header">
             <table class="header-table">
                 <tr>
@@ -529,10 +534,10 @@
                 </tr>
                 <tr>
                     <td>
-                        VAT ({{ number_format($receipt->vat, 2) }}%)
+                        VAT ({{ number_format($receipt->vat ?? 0, 2) }}%)
                     </td>
                     <td>
-                        {{ number_format($receipt->vat_amount, 2) }}
+                        {{ number_format($receipt->vat_amount ?? 0, 2) }}
                     </td>
                 </tr>
                 <tr class="grand-total">

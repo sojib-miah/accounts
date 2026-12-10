@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\BackEnd;
 
+use App\Exports\ReceiptListExport;
 use App\Http\Controllers\Controller;
 use App\Models\Account;
 use App\Models\AccountTransaction;
@@ -20,6 +21,7 @@ use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Maatwebsite\Excel\Facades\Excel;
 use PackageHelper;
 
 class SalesOrderController extends Controller
@@ -53,6 +55,13 @@ class SalesOrderController extends Controller
         if ($request->filled('company_id')) {
             $query->where('company_id', $request->company_id);
         }
+        if ($request->filled('export')) {
+            $format = $request->string('export')->lower()->value();
+            abort_unless(in_array($format, ['xlsx', 'csv'], true), 422);
+
+            return Excel::download(new ReceiptListExport(clone $query), 'sales-orders.'.$format, $format === 'csv' ? \Maatwebsite\Excel\Excel::CSV : null);
+        }
+
         $perPage = $request->per_page ?? 24;
         $receipts = $query->latest()->paginate($perPage)->withQueryString();
         $companies = Company::orderBy('name')
@@ -349,6 +358,7 @@ class SalesOrderController extends Controller
             'payments.paymentType',
             'payments.user',
         ]);
+        $totalQty = (float) ($receipt->total_qty ?? $receipt->items->sum('qty'));
         $paymentTypes = PaymentType::where('status', 'Active')
             ->when(
                 ! $user->hasRole('Super-Admin'),
@@ -366,7 +376,7 @@ class SalesOrderController extends Controller
             ->orderBy('account_name')
             ->get();
 
-        return view('BackEnd.SalesOrder.show', compact('receipt', 'paymentTypes', 'accounts'));
+        return view('BackEnd.SalesOrder.show', compact('receipt', 'paymentTypes', 'accounts', 'totalQty'));
     }
 
     public function edit(Receipt $receipt)
@@ -985,7 +995,7 @@ class SalesOrderController extends Controller
         return back()->with('success', __('messages.converted_to_invoice_successfully'));
     }
 
-    public function print(Receipt $receipt)
+    public function print(Request $request, Receipt $receipt)
     {
         $receipt->load([
             'company',
@@ -1000,7 +1010,9 @@ class SalesOrderController extends Controller
             'payments.user',
         ]);
 
-        return view('BackEnd.SalesOrder.print', compact('receipt'));
+        $design = $request->validate(['design' => 'nullable|in:modern,classic,compact,thermal'])['design'] ?? 'modern';
+
+        return view('BackEnd.SalesOrder.print', compact('receipt', 'design'));
     }
 
     public function pdf(Request $request, Receipt $receipt)
@@ -1030,6 +1042,7 @@ class SalesOrderController extends Controller
         ]);
 
         $pdf->setPaper('a4', 'portrait');
+        $this->configureBengaliPdfFont($pdf);
 
         return $pdf->stream(
             ($receipt->receipt_no ?? 'invoice-'.$receipt->id).'.pdf'

@@ -239,6 +239,8 @@ Route::middleware(['auth', 'hasrole'])->prefix('admin')->group(function () {
         Route::get('/ajax/payment-type/{paymentType}/accounts', [PurchasePaymentController::class, 'paymentTypeAccounts'])->name('ajax.payment-type.accounts');
 
         // purchase route
+        Route::get('purchase/{purchase}/print', [PurchaseController::class, 'print'])->name('purchase.print');
+        Route::get('purchase/{purchase}/pdf', [PurchaseController::class, 'pdf'])->name('purchase.pdf');
         Route::resource('purchase', PurchaseController::class);
         Route::patch('purchase/{purchase}/cancel', [PurchaseController::class, 'cancel'])->name('purchase.cancel');
         Route::delete('purchase/{purchase}/delete', [PurchaseController::class, 'destroy'])->name('purchase.delete');

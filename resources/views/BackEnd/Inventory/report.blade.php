@@ -15,6 +15,12 @@
                         </h4>
                     </div>
                     <div class="col-md-6 text-md-end mt-2 mt-md-0">
+                        <a href="{{ route('inventory.report', array_merge(request()->query(), ['export' => 'xlsx'])) }}" class="btn btn-outline-success">
+                            {{ __('common.export_excel') }}
+                        </a>
+                        <a href="{{ route('inventory.report', array_merge(request()->query(), ['export' => 'csv'])) }}" class="btn btn-outline-secondary">
+                            {{ __('common.export_csv') }}
+                        </a>
                         <a href="{{ route('inventory.print', request()->query()) }}" target="_blank" class="btn btn-success">
                             <i class="fa fa-print me-1"></i>
                             {{ __('common.print') }}

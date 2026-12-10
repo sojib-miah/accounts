@@ -5,6 +5,9 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>{{ __('common.sales_invoice_title', ['number' => $receipt->inv_no ?? $receipt->so_no]) }}</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
 
         <style>
             :root {
@@ -27,7 +30,7 @@
                 padding: 24px;
                 background: #edf1f6;
                 color: var(--text);
-                font-family: Arial, Helvetica, sans-serif;
+                font-family: "Noto Sans Bengali", "Nirmala UI", sans-serif;
                 font-size: 13px;
                 line-height: 1.5;
             }
@@ -124,8 +127,10 @@
             }
 
             .company-logo {
-                max-width: 100px;
-                max-height: 76px;
+                width: auto !important;
+                height: auto !important;
+                max-width: 72px !important;
+                max-height: 56px !important;
                 object-fit: contain;
             }
 
@@ -588,7 +593,7 @@
 
             @page {
                 size: A4;
-                margin: 12mm;
+                margin: 20mm 12mm 24mm;
             }
 
             @media print {
@@ -734,6 +739,7 @@
             $money = function ($amount) use ($currency) {
                 return $currency . ' ' . number_format((float) $amount, 2);
             };
+            $companyAddress = $company->address ?? null;
             $branchAddress = $branch->address ?? null;
             $customerAddress = $party->address ?? null;
             $customerPhone = $party->phone ?? ($party->phone_one ?? null);
@@ -745,11 +751,12 @@
             <div class="toolbar-left">
                 <label for="invoiceTemplate">{{ __('common.invoice_design') }}</label>
                 <select id="invoiceTemplate" onchange="changeTemplate(this.value)">
-                    <option value="modern">{{ __('common.modern_professional') }}</option>
-                    <option value="classic">{{ __('common.classic_business') }}</option>
-                    <option value="compact">{{ __('common.compact_a4') }}</option>
-                    <option value="thermal">{{ __('common.thermal_receipt_80mm') }}</option>
+                    <option value="modern" @selected($design === 'modern')>{{ __('common.modern_professional') }}</option>
+                    <option value="classic" @selected($design === 'classic')>{{ __('common.classic_business') }}</option>
+                    <option value="compact" @selected($design === 'compact')>{{ __('common.compact_a4') }}</option>
+                    <option value="thermal" @selected($design === 'thermal')>{{ __('common.thermal_receipt_80mm') }}</option>
                 </select>
+                <a href="{{ route('sales.order.pdf', ['receipt' => $receipt->id, 'design' => 'modern']) }}" id="sales-pdf-link">{{ __('common.download_pdf') }}</a>
             </div>
 
             <div class="toolbar-right">
@@ -1036,6 +1043,10 @@
                 );
 
                 invoice.classList.add('template-' + template);
+                const pdfLink = document.getElementById('sales-pdf-link');
+                if (pdfLink) {
+                    pdfLink.href = @json(route('sales.order.pdf', ['receipt' => $receipt->id])) + '?design=' + encodeURIComponent(template === 'thermal' ? 'compact' : template);
+                }
 
                 if (template === 'thermal') {
                     document.body.classList.add('thermal-print');
@@ -1043,6 +1054,8 @@
                     document.body.classList.remove('thermal-print');
                 }
             }
+
+            changeTemplate(@json($design));
         </script>
 
     </body>

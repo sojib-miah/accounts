@@ -330,7 +330,7 @@
         <!-- expense -->
         @can('menu-expense-list')
             <li
-                class="menu-item {{ request()->routeIs('party.*') || request()->routeIs('category.*') || request()->routeIs('account-head.*') || request()->routeIs('receipt.*') || request()->routeIs('expense.*') || request()->routeIs('customer-expense.*') ? 'active open' : '' }}">
+                class="menu-item {{ request()->routeIs('category.index') || request()->routeIs('account-head.index') || request()->routeIs('receipt.expense.index') || request()->routeIs('expense.details') ? 'active open' : '' }}">
                 <a href="javascript:void(0);" class="menu-link menu-toggle">
                     <i class="fa-solid fa-briefcase me-3"></i>
                     {{ __('common.expense') }}

@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers\BackEnd;
 
+use App\Exports\ReceiptListExport;
+use App\Exports\TableExport;
 use App\Http\Controllers\Controller;
 use App\Models\Account;
 use App\Models\AccountTransaction;
@@ -12,6 +14,7 @@ use App\Models\ReceiptPayment;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Maatwebsite\Excel\Facades\Excel;
 
 class PurchasePaymentController extends Controller
 {
@@ -52,7 +55,14 @@ class PurchasePaymentController extends Controller
                             $company->where('name', 'like', "%{$search}%");
                         });
                 });
-            })->latest()->paginate(10)->withQueryString();
+            });
+        if ($request->filled('export')) {
+            $format = strtolower($request->string('export')->value());
+            abort_unless(in_array($format, ['xlsx', 'csv'], true), 422);
+
+            return Excel::download(new ReceiptListExport(clone $purchases), 'purchase-payments.'.$format, $format === 'csv' ? \Maatwebsite\Excel\Excel::CSV : null);
+        }
+        $purchases = $purchases->latest()->paginate(10)->withQueryString();
 
         $companies = Company::orderBy('name')
             ->when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
@@ -67,7 +77,7 @@ class PurchasePaymentController extends Controller
     /**
      * Show Payment Details
      */
-    public function show(Receipt $receipt)
+    public function show(Request $request, Receipt $receipt)
     {
         $user = Auth::user();
 
@@ -98,6 +108,33 @@ class PurchasePaymentController extends Controller
             'payments.paymentType',
             'payments.account',
         ]);
+
+        if ($request->filled('export')) {
+            $format = strtolower($request->string('export')->value());
+            abort_unless(in_array($format, ['xlsx', 'csv'], true), 422);
+            $dataset = $request->get('dataset');
+            if ($dataset === 'items') {
+                $rows = $receipt->items->map(fn ($item) => [
+                    $receipt->po_no ?? $receipt->receipt_no,
+                    $item->product?->name,
+                    $item->qty,
+                    $item->rate,
+                    $item->amount,
+                ])->all();
+
+                return Excel::download(new TableExport([__('common.po_no'), __('common.product'), __('common.qty'), __('common.rate'), __('common.amount')], $rows), 'purchase-items-'.$receipt->receipt_no.'.'.$format, $format === 'csv' ? \Maatwebsite\Excel\Excel::CSV : null);
+            }
+            abort_unless($dataset === 'payments', 422);
+            $rows = $receipt->payments->map(fn ($payment) => [
+                $payment->payment_date?->format('Y-m-d'),
+                $payment->paymentType?->name,
+                $payment->account?->account_name,
+                $payment->amount,
+                $payment->note,
+            ])->all();
+
+            return Excel::download(new TableExport([__('common.date'), __('common.payment_type'), __('common.account'), __('common.amount'), __('common.note')], $rows), 'purchase-payment-history-'.$receipt->receipt_no.'.'.$format, $format === 'csv' ? \Maatwebsite\Excel\Excel::CSV : null);
+        }
 
         $paymentTypes = PaymentType::where('status', 'Active')
             ->when(

@@ -11,9 +11,15 @@
                 </small>
             </div>
 
+            <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-outline-success" href="{{ route('report.paid', array_merge(request()->query(), ['export' => 'xlsx', 'dataset' => 'customers'])) }}">{{ __('common.export_excel') }} / {{ __('common.customer') }}</a>
+            <a class="btn btn-outline-secondary" href="{{ route('report.paid', array_merge(request()->query(), ['export' => 'csv', 'dataset' => 'customers'])) }}">{{ __('common.export_csv') }} / {{ __('common.customer') }}</a>
+            <a class="btn btn-outline-success" href="{{ route('report.paid', array_merge(request()->query(), ['export' => 'xlsx', 'dataset' => 'suppliers'])) }}">{{ __('common.export_excel') }} / {{ __('common.supplier') }}</a>
+            <a class="btn btn-outline-secondary" href="{{ route('report.paid', array_merge(request()->query(), ['export' => 'csv', 'dataset' => 'suppliers'])) }}">{{ __('common.export_csv') }} / {{ __('common.supplier') }}</a>
             <button type="button" onclick="window.print()" class="btn btn-primary">
                 <i class="fa fa-print"></i> {{ __('common.print_report') }}
             </button>
+            </div>
         </div>
 
         {{-- Filters --}}
@@ -775,6 +781,7 @@
     {{-- Print Style --}}
     <style>
         @media print {
+            @page { margin: 20mm 12mm 24mm; }
             body {
                 background: #fff !important;
             }

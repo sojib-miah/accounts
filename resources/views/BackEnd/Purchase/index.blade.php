@@ -18,8 +18,8 @@
             <div class="card mb-3">
                 <div class="card-body">
                     <form method="GET">
-                        <div class="d-flex justify-around-between align-items-center gap-3">
-                            <div style="width: 200px;">
+                        <div class="row g-3 align-items-end purchase-filter-grid">
+                            <div class="col-12 col-sm-6 col-xl-2">
                                 <label>{{ __('common.select_company') }}</label>
                                 <select name="company_id" class="form-select select2 w-100">
                                     <option value="">{{ __('common.select_company') }}</option>
@@ -31,12 +31,12 @@
                                     @endforeach
                                 </select>
                             </div>
-                            <div>
+                            <div class="col-12 col-sm-6 col-xl-2">
                                 <label>{{ __('common.po_no') }}</label>
                                 <input type="text" name="search" class="form-control" value="{{ request('search') }}"
                                     placeholder="{{ __('common.po_no') }}">
                             </div>
-                            <div style="min-width: 200px;">
+                            <div class="col-12 col-sm-6 col-xl-2">
                                 <label>{{ __('common.supplier') }}</label>
                                 <select name="supplier" class="form-select select2 w-100">
                                     <option value="">{{ __('common.all_supplier') }}</option>
@@ -48,16 +48,16 @@
                                     @endforeach
                                 </select>
                             </div>
-                            <div>
+                            <div class="col-12 col-sm-6 col-xl-2">
                                 <label>{{ __('common.from_date') }}</label>
                                 <input type="date" name="from_date" class="form-control"
                                     value="{{ request('from_date') }}">
                             </div>
-                            <div>
+                            <div class="col-12 col-sm-6 col-xl-2">
                                 <label>{{ __('common.to_date') }}</label>
                                 <input type="date" name="to_date" class="form-control" value="{{ request('to_date') }}">
                             </div>
-                            <div style="min-width: 200px;">
+                            <div class="col-12 col-sm-6 col-xl-2">
                                 <label>{{ __('common.status_label') }}</label>
                                 <select name="status" class="form-select select2 w-100">
                                     <option value="">{{ __('common.all') }}</option>
@@ -72,7 +72,7 @@
                                     </option>
                                 </select>
                             </div>
-                            <div class="mt-5">
+                            <div class="col-12 d-flex flex-wrap gap-2">
                                 <button class="btn btn-primary">
                                     <i class="fa fa-search me-1"></i>
                                     {{ __('common.search') }}
@@ -93,6 +93,10 @@
                 </div>
             </div>
             <div class="card-body">
+                <div class="d-flex flex-wrap justify-content-end gap-2 mb-3">
+                    <a class="btn btn-outline-success btn-sm" href="{{ route('purchase.index', array_merge(request()->query(), ['export' => 'xlsx'])) }}">{{ __('common.export_excel') }}</a>
+                    <a class="btn btn-outline-secondary btn-sm" href="{{ route('purchase.index', array_merge(request()->query(), ['export' => 'csv'])) }}">{{ __('common.export_csv') }}</a>
+                </div>
                 <div class="table-responsive">
                     <table class="table table-bordered table-hover align-middle">
                         <thead>
@@ -287,22 +291,19 @@
                 width: 100%;
             }
 
-            .purchase-index-page .card-body form > .d-flex {
+            .purchase-index-page .purchase-filter-grid {
                 align-items: stretch !important;
-                flex-direction: column;
-                gap: .75rem !important;
+                row-gap: .75rem !important;
             }
 
-            .purchase-index-page .card-body form > .d-flex > div,
-            .purchase-index-page .card-body form > .d-flex > button {
+            .purchase-index-page .purchase-filter-grid > div {
                 width: 100% !important;
                 min-width: 0 !important;
                 max-width: 100%;
             }
 
-            .purchase-index-page .card-body form > .d-flex > div {
-                flex: 0 0 auto !important;
-                height: auto;
+            .purchase-index-page .purchase-filter-grid .select2-container {
+                width: 100% !important;
             }
 
             .purchase-index-page .table-responsive {

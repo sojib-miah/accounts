@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\BackEnd;
 
+use App\Exports\ReceiptListExport;
 use App\Http\Controllers\Controller;
 use App\Models\Branch;
 use App\Models\Company;
@@ -13,6 +14,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
+use Maatwebsite\Excel\Facades\Excel;
 
 class ReturnController extends Controller
 {
@@ -30,7 +32,7 @@ class ReturnController extends Controller
             'items.product',
         ])
             ->whereIn('type', ['Sales-Return', 'Purchase-Return'])
-            ->when(!$isSuperAdmin, function ($query) use ($user) {
+            ->when(! $isSuperAdmin, function ($query) use ($user) {
                 $query->where('created_by', $user->id);
             });
 
@@ -118,9 +120,16 @@ class ReturnController extends Controller
 
         $totalReturnQty = (clone $summaryQuery)->sum('total_qty');
 
+        if ($request->filled('export')) {
+            $format = strtolower($request->string('export')->value());
+            abort_unless(in_array($format, ['xlsx', 'csv'], true), 422);
+
+            return Excel::download(new ReceiptListExport(clone $summaryQuery), 'return-report.'.$format, $format === 'csv' ? \Maatwebsite\Excel\Excel::CSV : null);
+        }
+
         $perPage = (int) $request->per_page;
 
-        if (!in_array($perPage, [15, 24, 50, 100])) {
+        if (! in_array($perPage, [15, 24, 50, 100])) {
             $perPage = 24;
         }
 
@@ -129,7 +138,7 @@ class ReturnController extends Controller
             ->withQueryString();
 
         $companies = Company::orderBy('name')
-            ->when(!$isSuperAdmin, function ($query) use ($user) {
+            ->when(! $isSuperAdmin, function ($query) use ($user) {
                 $query->where(function ($q) use ($user) {
                     $q->where('id', $user->company_id)
                         ->orWhere('created_by', $user->id);
@@ -137,7 +146,7 @@ class ReturnController extends Controller
             })
             ->get();
 
-        $branches = Branch::when(!$isSuperAdmin, function ($query) use ($user) {
+        $branches = Branch::when(! $isSuperAdmin, function ($query) use ($user) {
             $query->where('company_id', $user->company_id);
         })
             ->when($request->filled('company_id'), function ($query) use ($request) {
@@ -172,7 +181,7 @@ class ReturnController extends Controller
 
                 $originalReceipt = Receipt::with('items')
                     ->where('id', $request->original_receipt_id)
-                    ->when(!$user->hasRole('Super-Admin'), function ($query) use ($user) {
+                    ->when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
                         $query->where('created_by', $user->id);
                     })
                     ->lockForUpdate()
@@ -184,7 +193,7 @@ class ReturnController extends Controller
                     ]);
                 }
 
-                if (!in_array($originalReceipt->type, ['Sales-Order', 'Purchase-Order'])) {
+                if (! in_array($originalReceipt->type, ['Sales-Order', 'Purchase-Order'])) {
                     throw ValidationException::withMessages([
                         'receipt' => 'Invalid invoice type.',
                     ]);
@@ -220,7 +229,7 @@ class ReturnController extends Controller
                         ->lockForUpdate()
                         ->firstOrFail();
 
-                    if (!$isSalesReturn) {
+                    if (! $isSalesReturn) {
 
                         $availableStock = (float) StockTransaction::where('company_id', $originalReceipt->company_id)
                             ->where('branch_id', $originalReceipt->branch_id)
@@ -258,7 +267,7 @@ class ReturnController extends Controller
                 }
 
                 $returnReceipt = Receipt::create([
-                    'receipt_no' => 'RET-' . now()->format('YmdHis') . '-' . strtoupper(Str::random(4)),
+                    'receipt_no' => 'RET-'.now()->format('YmdHis').'-'.strtoupper(Str::random(4)),
 
                     'type' => $returnType,
                     'original_receipt_id' => $originalReceipt->id,
@@ -273,7 +282,7 @@ class ReturnController extends Controller
                     'customer_name' => $originalReceipt->customer_name,
                     'customer_phone' => $originalReceipt->customer_phone,
 
-                    'remarks' => 'Return against ' . $originalReceipt->receipt_no,
+                    'remarks' => 'Return against '.$originalReceipt->receipt_no,
 
                     'total_qty' => $totalQty,
                     'sub_total' => $subTotal,
@@ -305,7 +314,7 @@ class ReturnController extends Controller
                         'rate' => $row['rate'],
                         'cost_price' => $row['cost_price'],
                         'amount' => $row['amount'],
-                        'details' => 'Return against ' . $originalReceipt->receipt_no,
+                        'details' => 'Return against '.$originalReceipt->receipt_no,
                     ]);
 
                     if ($isSalesReturn) {
@@ -344,7 +353,7 @@ class ReturnController extends Controller
                         'stock_out' => $stockOut,
                         'balance' => $balance,
                         'transaction_date' => now()->toDateString(),
-                        'remarks' => 'Return against ' . $originalReceipt->receipt_no,
+                        'remarks' => 'Return against '.$originalReceipt->receipt_no,
                         'created_by' => $user->id,
                     ]);
                 }
@@ -354,7 +363,7 @@ class ReturnController extends Controller
 
             return redirect()->back()->with(
                 'success',
-                'Return completed successfully. Return No: ' . $returnReceipt->receipt_no
+                'Return completed successfully. Return No: '.$returnReceipt->receipt_no
             );
         } catch (ValidationException $e) {
             throw $e;

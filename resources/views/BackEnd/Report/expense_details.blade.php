@@ -16,7 +16,9 @@
                         {{ __('common.daily_monthly_yearly_expense_summary') }}
                     </small>
                 </div>
-                <div>
+                <div class="d-flex flex-wrap gap-2">
+                    <a class="btn btn-outline-success" href="{{ route('expense.details', array_merge(request()->query(), ['export' => 'xlsx'])) }}">{{ __('common.export_excel') }}</a>
+                    <a class="btn btn-outline-secondary" href="{{ route('expense.details', array_merge(request()->query(), ['export' => 'csv'])) }}">{{ __('common.export_csv') }}</a>
                     <a href="{{ route('receipt.expense.create') }}" class="btn btn-primary">
                         <i class="fas fa-plus-circle me-2"></i>
                         {{ __('dashboard.new_expense') }}

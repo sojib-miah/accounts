@@ -7,7 +7,7 @@
         <style>
             @page {
                 size: A4 landscape;
-                margin: 8mm;
+                margin: 20mm 12mm 24mm;
             }
 
             * {
@@ -15,7 +15,7 @@
             }
 
             body {
-                font-family: DejaVu Sans, sans-serif;
+                font-family: "Noto Sans Bengali", sans-serif;
                 font-size: 9px;
                 color: #111;
                 margin: 0;

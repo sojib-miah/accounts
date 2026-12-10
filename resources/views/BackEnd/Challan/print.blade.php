@@ -5,6 +5,9 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>{{ __('common.delivery_challan_title', ['number' => $receipt->dm_no]) }}</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
 
         <style>
             :root {
@@ -25,7 +28,7 @@
                 padding: 25px;
                 background: #edf1f6;
                 color: var(--text);
-                font-family: Arial, Helvetica, sans-serif;
+                font-family: "Noto Sans Bengali", "Nirmala UI", sans-serif;
                 font-size: 13px;
                 line-height: 1.5;
             }
@@ -109,8 +112,19 @@
             }
 
             .company-logo {
-                max-width: 95px;
-                max-height: 75px;
+                width: 72px;
+                height: 56px;
+                max-width: 72px !important;
+                max-height: 56px !important;
+                object-fit: contain;
+            }
+
+            .company-logo img {
+                display: block;
+                width: 100% !important;
+                height: 100% !important;
+                max-width: 72px !important;
+                max-height: 56px !important;
                 object-fit: contain;
             }
 
@@ -476,7 +490,7 @@
 
             @page {
                 size: A4 portrait;
-                margin: 12mm;
+                margin: 20mm 12mm 24mm;
             }
 
             @media print {
@@ -497,7 +511,7 @@
                     max-width: none;
                     min-height: 0;
                     margin: 0;
-                    padding: 0;
+                    padding: 0 12mm;
                     box-shadow: none;
                 }
 
@@ -556,7 +570,7 @@
         </style>
     </head>
 
-    <body>
+    <body class="design-{{ $design }}">
 
         @php
             $company = $receipt->company;
@@ -605,6 +619,7 @@
                         {{ __('common.delivery_challan') }}
                     </option>
                 </select>
+                <a id="challan-pdf-link" href="{{ route('challan.pdf', ['receipt' => $receipt->id, 'design' => $design]) }}">{{ __('common.download_pdf') }}</a>
             </div>
 
             <div class="toolbar-group">
@@ -814,6 +829,10 @@
 
                 const url = new URL(window.location.href);
                 url.searchParams.set('design', design);
+                const pdfLink = document.getElementById('challan-pdf-link');
+                if (pdfLink) {
+                    pdfLink.href = @json(route('challan.pdf', ['receipt' => $receipt->id])) + '?design=' + encodeURIComponent(design);
+                }
 
                 window.location.href = url.toString();
             }
