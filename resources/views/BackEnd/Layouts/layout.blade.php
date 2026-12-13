@@ -1,8 +1,7 @@
 <!doctype html>
-
-<html lang="{{ app()->getLocale() }}" class=" layout-navbar-fixed layout-menu-fixed layout-compact " dir="ltr"
-    data-skin="default" data-bs-theme="light" data-assets-path="{{ asset('assets/') }}/"
-    data-template="vertical-menu-template">
+{{-- layout-navbar-fixed layout-menu-fixed layout-compact  --}}
+<html lang="{{ app()->getLocale() }}" class="layout-menu-collapsed" dir="ltr" data-skin="default" data-bs-theme="light"
+    data-assets-path="{{ asset('assets/') }}/" data-template="vertical-menu-template">
 
     <head>
         <meta charset="utf-8" />
@@ -110,19 +109,19 @@
             }
 
             @media (max-width: 1399.98px) {
-                .content-wrapper .card-body form > .d-flex {
+                .content-wrapper .card-body form>.d-flex {
                     align-items: flex-end !important;
                     flex-wrap: wrap;
                     justify-content: flex-start !important;
                 }
 
-                .content-wrapper .card-body form > .d-flex > div {
+                .content-wrapper .card-body form>.d-flex>div {
                     flex: 1 1 180px;
                     min-width: min(100%, 180px);
                     width: auto !important;
                 }
 
-                .content-wrapper .card-body form > .d-flex > div.mt-5 {
+                .content-wrapper .card-body form>.d-flex>div.mt-5 {
                     display: flex;
                     flex: 1 1 100%;
                     flex-wrap: wrap;
@@ -130,21 +129,21 @@
                     margin-top: 0 !important;
                 }
 
-                .content-wrapper .card-body form > .d-flex .form-control,
-                .content-wrapper .card-body form > .d-flex .form-select,
-                .content-wrapper .card-body form > .d-flex .select2-container {
+                .content-wrapper .card-body form>.d-flex .form-control,
+                .content-wrapper .card-body form>.d-flex .form-select,
+                .content-wrapper .card-body form>.d-flex .select2-container {
                     max-width: 100%;
                     min-width: 0;
                     width: 100% !important;
                 }
 
-                .content-wrapper .card-body form .row.g-3 > [class*="col-"] {
+                .content-wrapper .card-body form .row.g-3>[class*="col-"] {
                     flex: 1 1 180px;
                     max-width: 100%;
                     min-width: 0;
                 }
 
-                .content-wrapper .card-body form .row.g-3 > [class*="col-"] .btn {
+                .content-wrapper .card-body form .row.g-3>[class*="col-"] .btn {
                     max-width: 100%;
                     white-space: normal;
                 }
@@ -157,13 +156,7 @@
                     white-space: normal;
                 }
 
-                .content-wrapper .sales-order-actions > .btn {
-                    flex: 1 1 100%;
-                    min-width: 0;
-                    width: 100%;
-                }
-
-                .content-wrapper form .d-flex.gap-3 > .btn.w-100 {
+                .content-wrapper form .d-flex.gap-3>.btn.w-100 {
                     flex: 1 1 100%;
                     min-width: 0;
                     width: 100%;
@@ -176,12 +169,12 @@
                 }
 
                 .content-wrapper .card-header.d-flex,
-                .content-wrapper .card-header > .d-flex {
+                .content-wrapper .card-header>.d-flex {
                     align-items: flex-start !important;
                     flex-wrap: wrap;
                 }
 
-                .content-wrapper .card-header > form,
+                .content-wrapper .card-header>form,
                 .content-wrapper .card-header form.d-flex {
                     display: flex;
                     flex: 1 1 100%;
@@ -190,24 +183,24 @@
                     min-width: 0;
                 }
 
-                .content-wrapper .card-header form.d-flex > div {
+                .content-wrapper .card-header form.d-flex>div {
                     flex: 1 1 140px;
                     min-width: min(100%, 140px) !important;
                     width: auto !important;
                 }
 
-                .content-wrapper .card-body form > .d-flex {
+                .content-wrapper .card-body form>.d-flex {
                     align-items: flex-end !important;
                     flex-wrap: wrap;
                     justify-content: flex-start !important;
                 }
 
-                .content-wrapper .card-body form > .d-flex > div {
+                .content-wrapper .card-body form>.d-flex>div {
                     flex: 1 1 140px;
                     min-width: min(100%, 140px);
                 }
 
-                .content-wrapper .card-body form > .d-flex > div.mt-5 {
+                .content-wrapper .card-body form>.d-flex>div.mt-5 {
                     display: flex;
                     flex: 1 1 100%;
                     flex-wrap: wrap;
@@ -215,68 +208,68 @@
                     margin-top: 0 !important;
                 }
 
-                .content-wrapper .container-p-y > .d-flex {
+                .content-wrapper .container-p-y>.d-flex {
                     align-items: flex-start !important;
                     flex-wrap: wrap;
                 }
 
-                .content-wrapper .p-5 > .d-flex.justify-content-between,
-                .content-wrapper .p-5 > .mt-3 > .d-flex.justify-content-between {
+                .content-wrapper .p-5>.d-flex.justify-content-between,
+                .content-wrapper .p-5>.mt-3>.d-flex.justify-content-between {
                     align-items: flex-start !important;
                     flex-wrap: wrap;
                 }
 
-                .content-wrapper .p-5 > .d-flex.justify-content-between > div,
-                .content-wrapper .p-5 > .mt-3 > .d-flex.justify-content-between > div {
+                .content-wrapper .p-5>.d-flex.justify-content-between>div,
+                .content-wrapper .p-5>.mt-3>.d-flex.justify-content-between>div {
                     flex: 1 1 100%;
                     min-width: 0;
                 }
 
-                .content-wrapper .p-5 > .d-flex.justify-content-between > div.d-flex,
-                .content-wrapper .p-5 > .mt-3 > .d-flex.justify-content-between > div.d-flex {
+                .content-wrapper .p-5>.d-flex.justify-content-between>div.d-flex,
+                .content-wrapper .p-5>.mt-3>.d-flex.justify-content-between>div.d-flex {
                     flex-wrap: wrap;
                 }
 
-                .content-wrapper .p-5 > .d-flex.justify-content-between form.d-flex,
-                .content-wrapper .p-5 > .mt-3 > .d-flex.justify-content-between form.d-flex {
+                .content-wrapper .p-5>.d-flex.justify-content-between form.d-flex,
+                .content-wrapper .p-5>.mt-3>.d-flex.justify-content-between form.d-flex {
                     display: flex;
                     flex: 1 1 100%;
                     flex-wrap: wrap;
                     min-width: 0;
                 }
 
-                .content-wrapper .p-5 > .d-flex.justify-content-between form.d-flex > div,
-                .content-wrapper .p-5 > .mt-3 > .d-flex.justify-content-between form.d-flex > div {
+                .content-wrapper .p-5>.d-flex.justify-content-between form.d-flex>div,
+                .content-wrapper .p-5>.mt-3>.d-flex.justify-content-between form.d-flex>div {
                     flex: 1 1 140px;
                     min-width: min(100%, 140px) !important;
                     width: auto !important;
                 }
 
-                .content-wrapper .p-5 > .d-flex.justify-content-between form.d-flex > input,
-                .content-wrapper .p-5 > .mt-3 > .d-flex.justify-content-between form.d-flex > input {
+                .content-wrapper .p-5>.d-flex.justify-content-between form.d-flex>input,
+                .content-wrapper .p-5>.mt-3>.d-flex.justify-content-between form.d-flex>input {
                     flex: 1 1 100%;
                     min-width: 0;
                     width: 100%;
                 }
 
-                .content-wrapper .p-5 > .d-flex.justify-content-between form.d-flex > .btn,
-                .content-wrapper .p-5 > .mt-3 > .d-flex.justify-content-between form.d-flex > .btn,
-                .content-wrapper .p-5 > .d-flex.justify-content-between > div > .btn,
-                .content-wrapper .p-5 > .mt-3 > .d-flex.justify-content-between > div > .btn {
+                .content-wrapper .p-5>.d-flex.justify-content-between form.d-flex>.btn,
+                .content-wrapper .p-5>.mt-3>.d-flex.justify-content-between form.d-flex>.btn,
+                .content-wrapper .p-5>.d-flex.justify-content-between>div>.btn,
+                .content-wrapper .p-5>.mt-3>.d-flex.justify-content-between>div>.btn {
                     flex: 1 1 100%;
                     max-width: 100%;
                     margin: 0;
                     white-space: normal;
                 }
 
-                .content-wrapper .container-p-y > .d-flex > form.d-flex {
+                .content-wrapper .container-p-y>.d-flex>form.d-flex {
                     flex: 1 1 100%;
                     flex-wrap: wrap;
                     justify-content: flex-start !important;
                     min-width: 0;
                 }
 
-                .content-wrapper .container-p-y > .d-flex > div.d-flex {
+                .content-wrapper .container-p-y>.d-flex>div.d-flex {
                     flex: 1 1 100%;
                     flex-wrap: wrap;
                     min-width: 0;
@@ -288,27 +281,27 @@
                     min-width: 0;
                 }
 
-                .content-wrapper .container-p-y > .d-flex > div.d-flex > .btn {
+                .content-wrapper .container-p-y>.d-flex>div.d-flex>.btn {
                     flex: 1 1 100%;
                     max-width: 100%;
                     white-space: normal;
                 }
 
-                .content-wrapper .container-p-y > .d-flex form.d-flex > div {
+                .content-wrapper .container-p-y>.d-flex form.d-flex>div {
                     flex: 1 1 140px;
                     min-width: min(100%, 140px) !important;
                     width: auto !important;
                 }
 
-                .content-wrapper .container-p-y > .d-flex form.d-flex > .btn {
+                .content-wrapper .container-p-y>.d-flex form.d-flex>.btn {
                     flex: 1 1 100%;
                     max-width: 100%;
                     margin: 0;
                     white-space: normal;
                 }
 
-                .content-wrapper .card-body form > .d-flex .form-control,
-                .content-wrapper .card-body form > .d-flex .form-select,
+                .content-wrapper .card-body form>.d-flex .form-control,
+                .content-wrapper .card-body form>.d-flex .form-select,
                 .content-wrapper .card-header form .form-control,
                 .content-wrapper .card-header form .form-select,
                 .content-wrapper .card-header form .select2-container {
@@ -325,7 +318,7 @@
                     white-space: normal;
                 }
 
-                .content-wrapper .row > * {
+                .content-wrapper .row>* {
                     min-width: 0;
                 }
 
@@ -347,6 +340,7 @@
             }
 
             @media (max-width: 575.98px) {
+
                 .content-wrapper .card-header h1,
                 .content-wrapper .card-header h2,
                 .content-wrapper .card-header h3,
@@ -371,21 +365,21 @@
                     width: 100%;
                 }
 
-                #navbar-collapse > .navbar-nav:first-child,
-                #navbar-collapse > .navbar-nav:first-child .nav-item,
-                #navbar-collapse > .navbar-nav:first-child .nav-link {
+                #navbar-collapse>.navbar-nav:first-child,
+                #navbar-collapse>.navbar-nav:first-child .nav-item,
+                #navbar-collapse>.navbar-nav:first-child .nav-link {
                     min-width: 0;
                     max-width: 100%;
                 }
 
-                #navbar-collapse > .navbar-nav:first-child .nav-link {
+                #navbar-collapse>.navbar-nav:first-child .nav-link {
                     display: block !important;
                     overflow: hidden;
                     text-overflow: ellipsis;
                     white-space: nowrap;
                 }
 
-                #navbar-collapse > .navbar-nav:last-child {
+                #navbar-collapse>.navbar-nav:last-child {
                     flex: 0 0 auto;
                     margin-left: .25rem !important;
                 }

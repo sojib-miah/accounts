@@ -1,0 +1,10 @@
+ALTER TABLE products
+ADD COLUMN start_warranty TIMESTAMP NULL AFTER description,
+ADD COLUMN end_warranty TIMESTAMP NULL AFTER start_warranty;
+
+ALTER TABLE receipt_items
+ADD COLUMN po_value DECIMAL(15,2) NOT NULL DEFAULT 0 AFTER qty,
+ADD COLUMN vat_percent DECIMAL(8,2) NOT NULL DEFAULT 0 AFTER po_value,
+ADD COLUMN base_price DECIMAL(15,2) NOT NULL DEFAULT 0 AFTER vat_percent,
+ADD COLUMN vat_amount DECIMAL(15,2) NOT NULL DEFAULT 0 AFTER base_price,
+ADD COLUMN unit_price DECIMAL(15,2) NOT NULL DEFAULT 0 AFTER vat_amount;

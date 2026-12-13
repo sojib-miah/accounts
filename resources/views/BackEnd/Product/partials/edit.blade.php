@@ -15,7 +15,8 @@
                         <div class="row">
                             {{-- Product Code --}}
                             <div class="col-md-6 mb-3">
-                                <label class="form-label">{{ __('product.product_code') }} <span class="text-danger">*</span></label>
+                                <label class="form-label">{{ __('product.product_code') }} <span
+                                        class="text-danger">*</span></label>
                                 <input type="text"
                                     class="form-control @error('product_code', 'edit') is-invalid @enderror"
                                     name="product_code"
@@ -27,7 +28,8 @@
                             </div>
                             {{-- Category --}}
                             <div class="col-md-6 mb-3">
-                                <label class="form-label">{{ __('product.product_category') }} <span class="text-danger">*</span></label>
+                                <label class="form-label">{{ __('product.product_category') }} <span
+                                        class="text-danger">*</span></label>
                                 <select name="category_id"
                                     class="form-select select2 @error('category_id', 'edit') is-invalid @enderror"
                                     required>
@@ -44,7 +46,8 @@
                             </div>
                             {{-- Brand --}}
                             <div class="col-md-6 mb-3">
-                                <label class="form-label">{{ __('common.product_brand') }} <span class="text-danger">*</span></label>
+                                <label class="form-label">{{ __('common.product_brand') }} <span
+                                        class="text-danger">*</span></label>
                                 <select name="brand_id"
                                     class="form-select select2 @error('brand_id', 'edit') is-invalid @enderror"
                                     required>
@@ -111,15 +114,19 @@
                                 <select name="unit"
                                     class="form-select select2 @error('unit', 'edit') is-invalid @enderror" required>
                                     <option value="PCS"
-                                        {{ old('unit', $product->unit) == 'PCS' ? 'selected' : '' }}>{{ __('common.pcs') }}</option>
+                                        {{ old('unit', $product->unit) == 'PCS' ? 'selected' : '' }}>
+                                        {{ __('common.pcs') }}</option>
                                     <option value="KG" {{ old('unit', $product->unit) == 'KG' ? 'selected' : '' }}>
                                         {{ __('common.kg') }}</option>
                                     <option value="LTR"
-                                        {{ old('unit', $product->unit) == 'LTR' ? 'selected' : '' }}>{{ __('common.ltr') }}</option>
+                                        {{ old('unit', $product->unit) == 'LTR' ? 'selected' : '' }}>
+                                        {{ __('common.ltr') }}</option>
                                     <option value="BOX"
-                                        {{ old('unit', $product->unit) == 'BOX' ? 'selected' : '' }}>{{ __('common.box') }}</option>
+                                        {{ old('unit', $product->unit) == 'BOX' ? 'selected' : '' }}>
+                                        {{ __('common.box') }}</option>
                                     <option value="PACK"
-                                        {{ old('unit', $product->unit) == 'PACK' ? 'selected' : '' }}>{{ __('common.pack') }}</option>
+                                        {{ old('unit', $product->unit) == 'PACK' ? 'selected' : '' }}>
+                                        {{ __('common.pack') }}</option>
                                 </select>
                                 @error('unit', 'edit')
                                     <div class="text-danger">{{ $message }}</div>
@@ -136,16 +143,49 @@
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
                             </div>
+                            {{-- start_warranty --}}
+                            <div class="col-md-6 mb-3">
+                                <label>{{ __('product.start_warranty') }}</label>
+                                <input type="date"
+                                    class="form-control @error('start_warranty', 'edit') is-invalid @enderror"
+                                    name="start_warranty"
+                                    value="{{ session('edit_product_id') == $product->id && $errors->getBag('edit')->any()
+                                        ? old('start_warranty')
+                                        : ($product->start_warranty
+                                            ? \Carbon\Carbon::parse($product->start_warranty)->format('Y-m-d')
+                                            : '') }}">
+                                @error('start_warranty', 'edit')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+                            {{-- end_warranty --}}
+                            <div class="col-md-6 mb-3">
+                                <label>{{ __('product.end_warranty') }}</label>
+                                <input type="date"
+                                    class="form-control @error('end_warranty', 'edit') is-invalid @enderror"
+                                    name="end_warranty"
+                                    value="{{ session('edit_product_id') == $product->id && $errors->getBag('edit')->any()
+                                        ? old('end_warranty')
+                                        : ($product->end_warranty
+                                            ? \Carbon\Carbon::parse($product->end_warranty)->format('Y-m-d')
+                                            : '') }}">
+                                @error('end_warranty', 'edit')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
                             {{-- Status --}}
                             <div class="col-md-6 mb-3">
                                 <label>{{ __('common.status_label') }} <span class="text-danger">*</span></label>
                                 <select name="status"
-                                    class="form-select select2 @error('status', 'edit') is-invalid @enderror" required>
+                                    class="form-select select2 @error('status', 'edit') is-invalid @enderror"
+                                    required>
                                     <option value="Active"
-                                        {{ old('status', $product->status) == 'Active' ? 'selected' : '' }}>{{ __('common.active') }}
+                                        {{ old('status', $product->status) == 'Active' ? 'selected' : '' }}>
+                                        {{ __('common.active') }}
                                     </option>
                                     <option value="Inactive"
-                                        {{ old('status', $product->status) == 'Inactive' ? 'selected' : '' }}>{{ __('common.inactive') }}
+                                        {{ old('status', $product->status) == 'Inactive' ? 'selected' : '' }}>
+                                        {{ __('common.inactive') }}
                                     </option>
                                 </select>
                                 @error('status', 'edit')
@@ -169,7 +209,7 @@
                         </button>
                         <button type="submit" class="btn btn-success">
                             <i class="fa fa-save me-1"></i>
-                        {{ __('common.update_product') }}
+                            {{ __('common.update_product') }}
                         </button>
                     </div>
                 </form>

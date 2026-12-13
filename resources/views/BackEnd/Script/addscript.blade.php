@@ -7,20 +7,35 @@
 
         function addRow() {
             let html = $('#salesRowTemplate').html();
+
             $('#salesBody').append(html);
+
             let row = $('#salesBody tr:last');
+
             row.find('.product').select2({
                 width: '100%'
             });
+
             row.find('.stock').val('');
             row.find('.qty').val(1);
-            row.find('.rate').val(0);
+            row.find('.po_value').val(0);
+            row.find('.vat_percent').val(0);
+
+            row.find('.base_price').val('0.00');
+            row.find('.vat_amount').val('0.00');
+            row.find('.unit_price').val('0.00');
             row.find('.total').val('0.00');
+
             row.find('.serial_json').val('[]');
             row.find('.serialBtn').prop('disabled', true);
-            row.find('.serialCountText').html('<small class="text-muted">{{ __('common.no_serial') }}</small>');
+
+            row.find('.serialCountText').html(
+                '<small class="text-muted">{{ __('common.no_serial') }}</small>'
+            );
+
             serial();
             calculate();
+
             rowNo++;
         }
         $(function() {
@@ -51,7 +66,12 @@
             if (!productId) {
                 row.find('.stock').val('');
                 row.find('.qty').val(1);
-                row.find('.rate').val(0);
+                row.find('.po_value').val(0);
+                row.find('.vat_percent').val(0);
+                row.find('.base_price').val('0.00');
+                row.find('.vat_amount').val('0.00');
+                row.find('.unit_price').val('0.00');
+                row.find('.total').val('0.00');
                 row.find('.description').val('');
                 row.find('.serialBtn').prop('disabled', true);
                 row.find('.serial_json').val('[]');
@@ -77,7 +97,8 @@
             let stock = parseFloat(option.data('stock')) || 0;
             row.find('.stock').val(stock);
             let price = parseFloat(option.data('price')) || 0;
-            row.find('.rate').val(price);
+            row.find('.po_value').val(price);
+            row.find('.vat_percent').val(0);
             let description = option.data('description') || '';
             row.find('.description').val(description);
             row.find('.serial_json').val('[]');
@@ -105,7 +126,8 @@
                 },
                 success: function(res) {
                     if (!res.success) {
-                        row.find('.serialCountText').html('<small class="text-danger">' + @json(__('common.error')) + '</small>');
+                        row.find('.serialCountText').html('<small class="text-danger">' +
+                            @json(__('common.error')) + '</small>');
                         return;
                     }
                     let count = parseInt(res.count) || 0;
@@ -113,13 +135,15 @@
                         row.find('.serialCountText').html('<small class="text-success">' + count +
                             ' ' + @json(__('common.available')) + '</small>');
                     } else {
-                        row.find('.serialCountText').html('<small class="text-muted">' + @json(__('common.no_serial')) +
+                        row.find('.serialCountText').html('<small class="text-muted">' +
+                            @json(__('common.no_serial')) +
                             '</small>');
                     }
                 },
                 error: function(xhr) {
                     console.log(xhr.responseText);
-                    row.find('.serialCountText').html('<small class="text-danger">' + @json(__('common.unable_to_load')) +
+                    row.find('.serialCountText').html('<small class="text-danger">' +
+                        @json(__('common.unable_to_load')) +
                         '</small>');
                 }
             });
@@ -346,7 +370,8 @@
                     }
                 );
             if (selected.length !== qty) {
-                showSerialError(@json(__('messages.please_select_exactly')) + qty + ' ' + @json(__('common.serial_number_singular')) + ' ' + @json(__('common.currently_selected')) + ' ' +
+                showSerialError(@json(__('messages.please_select_exactly')) + qty + ' ' + @json(__('common.serial_number_singular')) + ' ' +
+                    @json(__('common.currently_selected')) + ' ' +
                     selected.length);
                 return;
             }
@@ -418,46 +443,77 @@
         }
 
         function calculate() {
+
             let totalQty = 0;
             let subTotal = 0;
-            $('#salesBody tr')
-                .each(
-                    function() {
-                        let row = $(this);
-                        let stock = parseFloat(row.find('.stock').val()) || 0;
-                        let qty = parseFloat(row.find('.qty').val()) || 0;
-                        let rate = parseFloat(row.find('.rate').val()) || 0;
-                        let product = row.find('.product').val();
-                        if (product && qty > stock) {
-                            qty = stock;
-                            row.find('.qty').val(stock);
-                        }
-                        if (qty < 0) {
-                            qty = 0;
-                            row.find('.qty').val(0);
-                        }
-                        let amount = qty * rate;
-                        row.find('.total').val(amount.toFixed(2));
-                        totalQty += qty;
-                        subTotal += amount;
-                    }
-                );
+            let totalVat = 0;
+            let grandTotal = 0;
+
+            $('#salesBody tr').each(function() {
+
+                let row = $(this);
+
+                let stock = parseFloat(row.find('.stock').val()) || 0;
+                let qty = parseFloat(row.find('.qty').val()) || 0;
+
+                let poValue = parseFloat(row.find('.po_value').val()) || 0;
+                let vatPercent = parseFloat(row.find('.vat_percent').val()) || 0;
+
+                let product = row.find('.product').val();
+
+                if (product && qty > stock) {
+                    qty = stock;
+                    row.find('.qty').val(stock);
+                }
+
+                if (qty < 0) {
+                    qty = 0;
+                    row.find('.qty').val(0);
+                }
+
+                let basePrice = vatPercent > 0 ?
+                    (poValue * 100) / (100 + vatPercent) :
+                    poValue;
+
+                let vatAmount = poValue - basePrice;
+
+                let unitPrice = poValue;
+                let totalPrice = qty * unitPrice;
+
+                row.find('.base_price').val(basePrice.toFixed(2));
+                row.find('.vat_amount').val(vatAmount.toFixed(2));
+                row.find('.unit_price').val(unitPrice.toFixed(2));
+                row.find('.total').val(totalPrice.toFixed(2));
+
+                totalQty += qty;
+                subTotal += basePrice * qty;
+                totalVat += vatAmount * qty;
+                grandTotal += totalPrice;
+
+            });
+
             let discount = parseFloat($('#discount').val()) || 0;
+
             if (discount > subTotal) {
                 discount = subTotal;
                 $('#discount').val(discount.toFixed(2));
             }
-            let vatPercent = parseFloat($('#vat').val()) || 0;
-            let afterDiscount = subTotal - discount;
-            let vatAmount = (afterDiscount * vatPercent) / 100;
-            let grandTotal = afterDiscount + vatAmount;
+
+            grandTotal -= discount;
+
             $('#total_qty').val(totalQty);
             $('#sub_total').val(subTotal.toFixed(2));
-            $('#grand_total').val(grandTotal.toFixed(2));
+            $('#grand_total').val(Math.max(0, grandTotal).toFixed(2));
+
+            $('#total_vat').val(totalVat.toFixed(2));
         }
-        $(document).on('keyup change', '#discount, #vat, .rate', function() {
-            calculate();
-        });
+        $(document).on(
+            'keyup change',
+            '#discount, .po_value, .vat_percent',
+            function() {
+                calculate();
+            }
+        );
         $(document).on('click', '.remove', function(e) {
             e.preventDefault();
             if ($('#salesBody tr').length <= 1) {
@@ -491,7 +547,14 @@
                 $(this).closest('tr').find('.rate').focus();
             }
         });
-        $(document).on('keydown', '.rate', function(e) {
+        $(document).on('keydown', '.po_value', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                $(this).closest('tr').find('.vat_percent').focus();
+            }
+        });
+
+        $(document).on('keydown', '.vat_percent', function(e) {
             if (e.key === 'Enter') {
                 e.preventDefault();
                 $(this).closest('tr').find('.details').focus();
@@ -504,12 +567,12 @@
                 $('#salesBody tr:last').find('.product').focus();
             }
         });
-        $(document).on('focus', '.qty,.rate,#discount,#vat', function() {
+        $(document).on('focus', '.qty,.po_value,.vat_percent,#discount', function() {
             $(this).on('wheel.disableScroll', function(e) {
                 e.preventDefault();
             });
         });
-        $(document).on('blur', '.qty,.rate,#discount,#vat', function() {
+        $(document).on('blur', '.qty,.po_value,.vat_percent,#discount', function() {
             $(this).off(
                 'wheel.disableScroll'
             );
@@ -523,8 +586,9 @@
                 );
                 let product = row.find('.product').val();
                 let qty = parseFloat(row.find('.qty').val()) || 0;
-                let rate = row.find('.rate').val();
-                if (product === '' || qty <= 0 || rate === '') {
+                let poValue = row.find('.po_value').val();
+                let vatPercent = row.find('.vat_percent').val();
+                if (product === '' || qty <= 0 || poValue === '' || vatPercent === '') {
                     valid = false;
                     row.addClass(
                         'table-danger'

@@ -12,7 +12,8 @@
                     <div class="row">
                         {{-- Product Code --}}
                         <div class="col-md-6 mb-3">
-                            <label class="form-label">{{ __('product.product_code') }} <span class="text-danger">*</span></label>
+                            <label class="form-label">{{ __('product.product_code') }} <span
+                                    class="text-danger">*</span></label>
                             <input type="text"
                                 class="form-control @error('product_code', 'add') is-invalid @enderror"
                                 name="product_code" required value="{{ old('product_code') }}"
@@ -23,7 +24,8 @@
                         </div>
                         {{-- Category --}}
                         <div class="col-md-6 mb-3">
-                            <label class="form-label">{{ __('product.product_category') }} <span class="text-danger">*</span></label>
+                            <label class="form-label">{{ __('product.product_category') }} <span
+                                    class="text-danger">*</span></label>
                             <select name="category_id"
                                 class="form-select select2 @error('category_id', 'add') is-invalid @enderror" required>
                                 <option value="">{{ __('product.select_category') }}</option>
@@ -39,7 +41,8 @@
                         </div>
                         {{-- Brand --}}
                         <div class="col-md-6 mb-3">
-                            <label class="form-label">{{ __('common.product_brand') }} <span class="text-danger">*</span></label>
+                            <label class="form-label">{{ __('common.product_brand') }} <span
+                                    class="text-danger">*</span></label>
                             <select name="brand_id"
                                 class="form-select select2 @error('brand_id', 'add') is-invalid @enderror" required>
                                 <option value="">{{ __('product.select_brand') }}</option>
@@ -57,7 +60,8 @@
                         <div class="col-md-6 mb-3">
                             <label>{{ __('product.product_name') }} <span class="text-danger">*</span></label>
                             <input type="text" class="form-control @error('name', 'add') is-invalid @enderror"
-                                name="name" required value="{{ old('name') }}" placeholder="{{ __('common.product_name_placeholder') }}">
+                                name="name" required value="{{ old('name') }}"
+                                placeholder="{{ __('common.product_name_placeholder') }}">
                             @error('name', 'add')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
@@ -66,7 +70,8 @@
                         <div class="col-md-6 mb-3">
                             <label>{{ __('common.model_number') }} <span class="text-danger">*</span></label>
                             <input type="text" class="form-control @error('model_no', 'add') is-invalid @enderror"
-                                name="model_no" value="{{ old('model_no') }}" required placeholder="{{ __('common.model_no') }}">
+                                name="model_no" value="{{ old('model_no') }}" required
+                                placeholder="{{ __('common.model_no') }}">
                             @error('model_no', 'add')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
@@ -75,7 +80,8 @@
                         <div class="col-md-6 mb-3">
                             <label>{{ __('common.barcode') }}</label>
                             <input type="text" class="form-control @error('barcode', 'add') is-invalid @enderror"
-                                name="barcode" value="{{ old('barcode') }}" placeholder="{{ __('common.barcode_placeholder') }}">
+                                name="barcode" value="{{ old('barcode') }}"
+                                placeholder="{{ __('common.barcode_placeholder') }}">
                             @error('barcode', 'add')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
@@ -84,7 +90,8 @@
                         <div class="col-md-6 mb-3">
                             <label>{{ __('common.sku') }} <span class="text-danger">*</span></label>
                             <input type="text" class="form-control @error('sku', 'add') is-invalid @enderror"
-                                name="sku" value="{{ old('sku') }}" placeholder="{{ __('common.sku_placeholder') }}" required>
+                                name="sku" value="{{ old('sku') }}"
+                                placeholder="{{ __('common.sku_placeholder') }}" required>
                             @error('sku', 'add')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
@@ -94,11 +101,16 @@
                             <label>{{ __('common.unit') }} <span class="text-danger">*</span></label>
                             <select name="unit"
                                 class="form-select select2 @error('unit', 'add') is-invalid @enderror" required>
-                                <option value="PCS" {{ old('unit', 'PCS') == 'PCS' ? 'selected' : '' }}>{{ __('common.pcs') }}</option>
-                                <option value="KG" {{ old('unit', 'PCS') == 'KG' ? 'selected' : '' }}>{{ __('common.kg') }}</option>
-                                <option value="LTR" {{ old('unit', 'PCS') == 'LTR' ? 'selected' : '' }}>{{ __('common.ltr') }}</option>
-                                <option value="BOX" {{ old('unit', 'PCS') == 'BOX' ? 'selected' : '' }}>{{ __('common.box') }}</option>
-                                <option value="PACK" {{ old('unit', 'PCS') == 'PACK' ? 'selected' : '' }}>{{ __('common.pack') }}
+                                <option value="PCS" {{ old('unit', 'PCS') == 'PCS' ? 'selected' : '' }}>
+                                    {{ __('common.pcs') }}</option>
+                                <option value="KG" {{ old('unit', 'PCS') == 'KG' ? 'selected' : '' }}>
+                                    {{ __('common.kg') }}</option>
+                                <option value="LTR" {{ old('unit', 'PCS') == 'LTR' ? 'selected' : '' }}>
+                                    {{ __('common.ltr') }}</option>
+                                <option value="BOX" {{ old('unit', 'PCS') == 'BOX' ? 'selected' : '' }}>
+                                    {{ __('common.box') }}</option>
+                                <option value="PACK" {{ old('unit', 'PCS') == 'PACK' ? 'selected' : '' }}>
+                                    {{ __('common.pack') }}
                                 </option>
                             </select>
                             @error('unit', 'add')
@@ -115,6 +127,26 @@
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>
+                        {{-- Start Warranty --}}
+                        <div class="col-md-6 mb-3">
+                            <label>{{ __('product.start_warranty') }}</label>
+                            <input type="date"
+                                class="form-control @error('start_warranty', 'add') is-invalid @enderror"
+                                name="start_warranty" value="{{ old('start_warranty') }}">
+                            @error('start_warranty', 'add')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+                        {{-- End Warranty --}}
+                        <div class="col-md-6 mb-3">
+                            <label>{{ __('product.end_warranty') }}</label>
+                            <input type="date"
+                                class="form-control @error('end_warranty', 'add') is-invalid @enderror"
+                                name="end_warranty" value="{{ old('end_warranty') }}">
+                            @error('end_warranty', 'add')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
                         {{-- Status --}}
                         <div class="col-md-6 mb-3">
                             <label>{{ __('common.status_label') }} <span class="text-danger">*</span></label>
@@ -122,7 +154,8 @@
                                 class="form-select select2 @error('status', 'add') is-invalid @enderror">
                                 <option value="Active" {{ old('status', 'Active') == 'Active' ? 'selected' : '' }}>
                                     {{ __('common.active') }}</option>
-                                <option value="Inactive" {{ old('status', 'Active') == 'Inactive' ? 'selected' : '' }}>
+                                <option value="Inactive"
+                                    {{ old('status', 'Active') == 'Inactive' ? 'selected' : '' }}>
                                     {{ __('common.inactive') }}</option>
                             </select>
                             @error('status', 'add')
