@@ -74,9 +74,11 @@
                         <div class="col-md-2">
                             <select name="status" class="form-select">
                                 <option value="">{{ __('common.all_status') }}</option>
-                                <option value="Active" {{ request('status') == 'Active' ? 'selected' : '' }}>{{ __('common.active') }}
+                                <option value="Active" {{ request('status') == 'Active' ? 'selected' : '' }}>
+                                    {{ __('common.active') }}
                                 </option>
-                                <option value="Inactive" {{ request('status') == 'Inactive' ? 'selected' : '' }}>{{ __('common.inactive') }}
+                                <option value="Inactive" {{ request('status') == 'Inactive' ? 'selected' : '' }}>
+                                    {{ __('common.inactive') }}
                                 </option>
                             </select>
                         </div>
@@ -115,6 +117,7 @@
                             <th>{{ __('common.part_no') }}</th>
                             <th>{{ __('common.category') }}</th>
                             <th>{{ __('common.item_name') }}</th>
+                            <th>{{ __('common.warranty') }}</th>
                             <th>{{ __('product.description') }}</th>
                             <th>{{ __('common.stock') }}</th>
                             <th>{{ __('common.status_label') }}</th>
@@ -130,6 +133,26 @@
                                 <td>{{ $product->sku ?? '-' }}</td>
                                 <td>{{ $product->category->name ?? '-' }}</td>
                                 <td>{{ $product->name ?? '-' }}</td>
+                                <td>
+                                    @if ($product->start_warranty && $product->end_warranty)
+                                        @php
+                                            $today = now();
+                                            $endWarranty = \Carbon\Carbon::parse($product->end_warranty);
+
+                                            $warrantyDays = (int) floor($today->diffInDays($endWarranty, false));
+                                        @endphp
+
+                                        @if ($warrantyDays > 0)
+                                            {{ $warrantyDays }} days
+                                        @elseif($warrantyDays == 0)
+                                            Last day
+                                        @else
+                                            Warranty expired
+                                        @endif
+                                    @else
+                                        -
+                                    @endif
+                                </td>
                                 <td>{{ $product->description ?? '-' }}</td>
                                 <td>
                                     @if ($product->current_stock <= $product->minimum_stock)

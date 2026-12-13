@@ -13,14 +13,16 @@
             <div class="card border-0 shadow-sm">
                 <div class="card-body">
                     <div class="d-flex flex-wrap justify-content-end gap-2 mb-3">
-                        <a class="btn btn-outline-success btn-sm" href="{{ route('direct.income.index', array_merge(request()->query(), ['export' => 'xlsx'])) }}">{{ __('common.export_excel') }}</a>
-                        <a class="btn btn-outline-secondary btn-sm" href="{{ route('direct.income.index', array_merge(request()->query(), ['export' => 'csv'])) }}">{{ __('common.export_csv') }}</a>
+                        <a class="btn btn-outline-success btn-sm"
+                            href="{{ route('direct.income.index', array_merge(request()->query(), ['export' => 'xlsx'])) }}">{{ __('common.export_excel') }}</a>
+                        <a class="btn btn-outline-secondary btn-sm"
+                            href="{{ route('direct.income.index', array_merge(request()->query(), ['export' => 'csv'])) }}">{{ __('common.export_csv') }}</a>
                     </div>
                     {{-- Top Filter --}}
                     <form method="GET" action="{{ route('direct.income.index') }}">
                         <div class="mb-3">
                             <div class="row g-2 align-items-end direct-income-filter-row">
-                                <div class="col-12 col-sm-6 col-xl-3">
+                                <div class="col-12 col-sm-6 col-xl-2">
                                     <select name="company_id" class="form-select select2 w-100">
                                         <option value="">{{ __('common.select_company') }}</option>
                                         @foreach ($companies as $company)
@@ -31,9 +33,10 @@
                                         @endforeach
                                     </select>
                                 </div>
-                                <div class="col-12 col-sm-6 col-xl-3">
+                                <div class="col-12 col-sm-6 col-xl-2">
                                     <input type="text" name="search" class="form-control"
-                                        placeholder="{{ __('common.search_receipt_party') }}" value="{{ request('search') }}">
+                                        placeholder="{{ __('common.search_receipt_party') }}"
+                                        value="{{ request('search') }}">
                                 </div>
                                 <div class="col-6 col-sm-4 col-xl-2">
                                     <select name="per_page" class="form-select select2 w-100">
@@ -64,24 +67,24 @@
                                         </option>
                                     </select>
                                 </div>
-                                <div class="col-12 d-flex flex-wrap gap-2">
-                                <button class="btn btn-primary">
-                                    <i class="fa fa-search me-1"></i>
-                                    {{ __('common.search') }}
-                                </button>
-                                @if (request('search') || request('company_id') || request('status') || request('per_page'))
-                                    <a href="{{ route('direct.income.index') }}" class="btn btn-secondary">
-                                        <i class="fa-solid fa-rotate-left me-1"></i> {{ __('common.reset') }}
-                                    </a>
-                                @endif
-                                @can('income-receipt-create')
-                                    <div>
-                                        <a href="{{ route('direct.income.create') }}" class="btn btn-success">
-                                            <i class="fa fa-plus me-2"></i>
-                                            {{ __('common.create_direct_sales') }}
+                                <div class="col-12 col-xl-4 d-flex flex-wrap justify-content-end gap-2">
+                                    <button class="btn btn-primary">
+                                        <i class="fa fa-search me-1"></i>
+                                        {{ __('common.search') }}
+                                    </button>
+                                    @if (request('search') || request('company_id') || request('status') || request('per_page'))
+                                        <a href="{{ route('direct.income.index') }}" class="btn btn-secondary">
+                                            <i class="fa-solid fa-rotate-left me-1"></i> {{ __('common.reset') }}
                                         </a>
-                                    </div>
-                                @endcan
+                                    @endif
+                                    @can('income-receipt-create')
+                                        <div>
+                                            <a href="{{ route('direct.income.create') }}" class="btn btn-success">
+                                                <i class="fa fa-plus me-2"></i>
+                                                {{ __('common.create_direct_sales') }}
+                                            </a>
+                                        </div>
+                                    @endcan
                                 </div>
                             </div>
                         </div>
@@ -94,6 +97,7 @@
                                     <th>{{ __('common.sn') }}</th>
                                     <th class="text-center">{{ __('common.company_name') }}</th>
                                     <th class="text-center">{{ __('common.order_no') }}</th>
+                                    <th class="text-center">{{ __('common.customer_name') }}</th>
                                     <th class="text-center">{{ __('common.details') }}</th>
                                     <th class="text-center">{{ __('common.quantity') }}</th>
                                     <th class="text-center">{{ __('common.total_amount') }}</th>
@@ -115,6 +119,8 @@
                                                 {{ $receipt->receipt_no ?? '-' }}
                                             </a>
                                         </td>
+                                        <td class="text-center">
+                                            {{ $receipt->party?->name ?? ($receipt->customer_name ?? '-') }}</td>
                                         <td class="text-center">
                                             {{ $receipt->items->pluck('details')->implode(', ') }}
                                         </td>
@@ -238,18 +244,24 @@
 @push('styles')
     <style>
         @media (max-width: 767.98px) {
-            .direct-income-index-page { padding: 1rem !important; }
-            .direct-income-index-page .direct-income-filter-row .select2-container { width: 100% !important; }
-            .direct-income-index-page .card-body form > .mb-3 > .d-flex {
+            .direct-income-index-page {
+                padding: 1rem !important;
+            }
+
+            .direct-income-index-page .direct-income-filter-row .select2-container {
+                width: 100% !important;
+            }
+
+            .direct-income-index-page .card-body form>.mb-3>.d-flex {
                 display: grid !important;
                 grid-template-columns: minmax(0, 1fr);
                 align-items: stretch !important;
                 gap: .75rem !important;
             }
 
-            .direct-income-index-page .card-body form > .mb-3 > .d-flex > div,
-            .direct-income-index-page .card-body form > .mb-3 > .d-flex > a,
-            .direct-income-index-page .card-body form > .mb-3 > .d-flex > button {
+            .direct-income-index-page .card-body form>.mb-3>.d-flex>div,
+            .direct-income-index-page .card-body form>.mb-3>.d-flex>a,
+            .direct-income-index-page .card-body form>.mb-3>.d-flex>button {
                 width: 100% !important;
                 min-width: 0 !important;
                 margin: 0;

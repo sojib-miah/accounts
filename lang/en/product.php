@@ -24,4 +24,6 @@ return [
     'select_brand' => 'Select Brand',
     'select_product' => 'Select Product',
     'no_products_found' => 'No products found.',
+    'start_warranty' => 'Start Warranty',
+    'end_warranty' => 'End Warranty',
 ];

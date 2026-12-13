@@ -12,8 +12,10 @@
                         <h4 class="mb-0"><i class="fa fa-warehouse me-2"></i> {{ __('common.warehouse_receive_list') }}</h4>
                     </div>
                     <div class="d-flex flex-wrap gap-2">
-                        <a class="btn btn-outline-success" href="{{ route('warehouse.index', array_merge(request()->query(), ['export' => 'xlsx'])) }}">{{ __('common.export_excel') }}</a>
-                        <a class="btn btn-outline-secondary" href="{{ route('warehouse.index', array_merge(request()->query(), ['export' => 'csv'])) }}">{{ __('common.export_csv') }}</a>
+                        <a class="btn btn-outline-success"
+                            href="{{ route('warehouse.index', array_merge(request()->query(), ['export' => 'xlsx'])) }}">{{ __('common.export_excel') }}</a>
+                        <a class="btn btn-outline-secondary"
+                            href="{{ route('warehouse.index', array_merge(request()->query(), ['export' => 'csv'])) }}">{{ __('common.export_csv') }}</a>
                     </div>
                     {{-- Filters --}}
                     <div class="">
@@ -91,6 +93,7 @@
                                 <th>{{ __('common.date') }}</th>
                                 <th>{{ __('common.po_no') }}</th>
                                 <th>{{ __('common.supplier') }}</th>
+                                <th>{{ __('common.brand') }}</th>
                                 <th>{{ __('common.part_no') }}</th>
                                 <th>{{ __('common.item_name') }}</th>
                                 <th>{{ __('common.description') }}</th>
@@ -110,6 +113,16 @@
                                     </td>
                                     <td><strong>{{ $purchase->po_no }}</strong></td>
                                     <td>{{ $purchase->supplier->name ?? '-' }}</td>
+                                    <td>
+                                        @foreach ($purchase->items as $item)
+                                            <div>
+                                                {{ $item->product->brand->name ?? '-' }}
+                                                @if (!$loop->last)
+                                                    ,
+                                                @endif
+                                            </div>
+                                        @endforeach
+                                    </td>
                                     <td>
                                         @foreach ($purchase->items as $item)
                                             <div>

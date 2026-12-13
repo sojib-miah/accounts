@@ -9,8 +9,6 @@
                 @csrf
                 @method('PUT')
                 <input type="hidden" name="type" value="{{ $receipt->type }}">
-                {{-- <input type="hidden" name="company_id" value="{{ $receipt->company_id }}"> --}}
-                {{-- <input type="hidden" name="items" id="items_json"> --}}
                 <div class="row">
                     <!-- LEFT -->
                     <div class="col-lg-12">
@@ -136,12 +134,16 @@
                                             @endforeach
                                         </select>
                                         <div class="mt-3">
-                                            <p class="mb-1"><b>{{ __('common.name_space_colon') }}</b> <span id="customer_company_name"></span></p>
-                                            <p class="mb-1"><b>{{ __('common.mobile_space_colon') }}</b> <span id="customer_company_phone"></span>
+                                            <p class="mb-1"><b>{{ __('common.name_space_colon') }}</b> <span
+                                                    id="customer_company_name"></span></p>
+                                            <p class="mb-1"><b>{{ __('common.mobile_space_colon') }}</b> <span
+                                                    id="customer_company_phone"></span>
                                             </p>
-                                            <p class="mb-1"><b>{{ __('common.email_space_colon') }}</b> <span id="customer_company_email"></span>
+                                            <p class="mb-1"><b>{{ __('common.email_space_colon') }}</b> <span
+                                                    id="customer_company_email"></span>
                                             </p>
-                                            <p class="mb-1"><b>{{ __('common.address_space_colon') }}</b> <span id="customer_company_address"></span>
+                                            <p class="mb-1"><b>{{ __('common.address_space_colon') }}</b> <span
+                                                    id="customer_company_address"></span>
                                             </p>
                                         </div>
                                     </div>
@@ -208,16 +210,20 @@
                                     <table class="table table-bordered mb-0">
                                         <thead>
                                             <tr>
-                                                <th width="50">{{ __('common.sn') }}</th>
-                                                <th width="300">{{ __('common.product') }}</th>
-                                                <th width="300">{{ __('common.description') }}</th>
+                                                <th>SN</th>
+                                                <th style="min-width:250px;">{{ __('common.product') }}</th>
+                                                <th>{{ __('common.description') }}</th>
                                                 <th>{{ __('common.serial_no') }}</th>
-                                                <th width="120">{{ __('common.stock') }}</th>
-                                                <th width="120">{{ __('common.qty') }}</th>
-                                                <th width="140">{{ __('common.sale_price') }}</th>
-                                                <th width="140">{{ __('common.amount') }}</th>
+                                                <th>{{ __('common.stock') }}</th>
+                                                <th>{{ __('common.qty') }}</th>
+                                                <th>{{ __('common.po_value') }}</th>
+                                                <th>{{ __('common.vat_percentage') }}</th>
+                                                <th>{{ __('common.base_price') }}</th>
+                                                <th>{{ __('common.vat_amount') }}</th>
+                                                <th>{{ __('common.unit_price') }}</th>
+                                                <th>{{ __('common.amount') }}</th>
                                                 <th>{{ __('common.remarks') }}</th>
-                                                <th width="60">{{ __('common.action') }}</th>
+                                                <th>{{ __('common.action') }}</th>
                                             </tr>
                                         </thead>
                                         <tbody id="salesBody"></tbody>
@@ -253,10 +259,10 @@
                                         </td>
                                     </tr>
                                     <tr>
-                                        <th>{{ __('common.vat') }} (%)</th>
+                                        <th>{{ __('common.total_vat') }}</th>
                                         <td>
-                                            <input type="number" id="vat" name="vat"
-                                                value="{{ $receipt->vat }}" class="form-control text-end">
+                                            <input type="text" id="total_vat" class="form-control text-end" readonly
+                                                disabled>
                                         </td>
                                     </tr>
                                     <tr class="table-primary">
@@ -268,7 +274,7 @@
                                     </tr>
                                 </table>
 
-                                <div class="d-flex gap-3">
+                                <div class="d-flex gap-2">
                                     <a href="{{ route('sales.order.index') }}" class="btn w-100 btn-secondary mt-3">
                                         <i class="fa-solid fa-arrow-left me-1"></i>
                                         {{ __('common.back') }}
@@ -359,52 +365,97 @@
     </div>
 
     <script type="text/template" id="salesRowTemplate">
-        <tr>
-            <td class="sl text-center"></td>
-            <td>
-                <select name="product_id[]" class="form-select product select2" required>
-                    <option value="">{{ __('common.select_product') }}</option>
-                    @foreach($products as $product)
-                        <option value="{{ $product->id }}" data-stock="{{ $product->current_stock }}" data-price="{{ $product->sale_price }}" data-unit="{{ $product->unit }}" data-code="{{ $product->product_code }}" data-description="{{ $product->description }}">
-                            {{ $product->product_code }} - {{ $product->name }} (Stock: {{ number_format($product->current_stock, 2) }})
-                        </option>
-                    @endforeach
-                </select>
-            </td>
-            <td><input type="text" name="description[]" class="form-control description" placeholder="{{ __('common.product_description') }}" readonly></td>
-            <td>
-                <div class="mt-2 d-flex align-items-center gap-2">
-                    <button type="button" class="btn btn-info btn-sm serialBtn">
-                        <i class="fa fa-barcode me-1"></i>
-                        Serial
-                        <span class="serialCount badge bg-light text-dark ms-1">0</span>
-                    </button>
-                    <input type="hidden" name="serial_json[]" class="serial_json" value="[]">
-                    <small class="text-muted serialStatus">{{ __('common.no_serial_selected') }}</small>
-                </div>
-            </td>
-            <td>
-                <input type="text" class="form-control stock text-end" readonly disabled>
-            </td>
-            <td>
-                <input type="number" min="1" name="qty[]" value="1" class="form-control qty text-end" required>
-            </td>
-            <td>
-                <input type="number" step="0.01" min="0" name="rate[]" class="form-control rate text-end" required>
-            </td>
-            <td>
-                <input type="text" class="form-control total text-end" value="0.00" readonly disabled>
-            </td>
-            <td>
-                <input type="text" name="details[]" class="form-control details">
-            </td>
-            <td class="text-center">
-                <button type="button" class="btn btn-danger remove">
-                    <i class="fa fa-trash"></i>
+    <tr>
+        <td class="sl text-center"></td>
+
+        <td>
+            <select name="product_id[]" class="form-select product select2" required>
+                <option value="">{{ __('common.select_product') }}</option>
+                @foreach($products as $product)
+                    <option value="{{ $product->id }}"
+                        data-stock="{{ $product->current_stock }}"
+                        data-price="{{ $product->sale_price }}"
+                        data-unit="{{ $product->unit }}"
+                        data-code="{{ $product->product_code }}"
+                        data-description="{{ $product->description }}">
+                        {{ $product->product_code }} - {{ $product->name }}
+                        (Stock: {{ number_format($product->current_stock, 2) }})
+                    </option>
+                @endforeach
+            </select>
+        </td>
+
+        <td>
+            <input type="text" name="description[]"
+                class="form-control description" readonly>
+        </td>
+
+        <td>
+            <div class="d-flex align-items-center gap-2">
+                <button type="button" class="btn btn-info btn-sm serialBtn">
+                    <i class="fa fa-barcode me-1"></i>
+                    Serial
+                    <span class="serialCount badge bg-light text-dark ms-1">0</span>
                 </button>
-            </td>
-        </tr>
-    </script>
+
+                <input type="hidden" name="serial_json[]" class="serial_json" value="[]">
+                <small class="text-muted serialStatus">
+                    {{ __('common.no_serial_selected') }}
+                </small>
+            </div>
+        </td>
+
+        <td>
+            <input type="text" class="form-control stock text-end" readonly disabled>
+        </td>
+
+        <td>
+            <input type="number" min="1" name="qty[]"
+                value="1" class="form-control qty text-end" required>
+        </td>
+
+        <td>
+            <input type="number" step="0.01" min="0"
+                name="po_value[]" class="form-control po_value text-end" required>
+        </td>
+
+        <td>
+            <input type="number" step="0.01" min="0" max="100"
+                name="vat_percent[]" value="0"
+                class="form-control vat_percent text-end" required>
+        </td>
+
+        <td>
+            <input type="text" class="form-control base_price text-end"
+                value="0.00" readonly disabled>
+        </td>
+
+        <td>
+            <input type="text" class="form-control vat_amount text-end"
+                value="0.00" readonly disabled>
+        </td>
+
+        <td>
+            <input type="text" class="form-control unit_price text-end"
+                value="0.00" readonly disabled>
+        </td>
+
+        <td>
+            <input type="text" class="form-control total text-end"
+                value="0.00" readonly disabled>
+        </td>
+
+        <td>
+            <input type="text" name="details[]" class="form-control details">
+        </td>
+
+        <td class="text-center">
+            <button type="button" class="btn btn-danger remove">
+                <i class="fa fa-trash"></i>
+            </button>
+        </td>
+    </tr>
+</script>
     <style>
         .select2 {
             width: 250px !important;

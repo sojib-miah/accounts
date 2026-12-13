@@ -4,8 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class extends Migration {
     /**
      * Run the migrations.
      */
@@ -27,6 +26,8 @@ return new class extends Migration
             $table->decimal('current_stock', 15, 2)->default(0);
             $table->decimal('minimum_stock', 15, 2)->default(0);
             $table->text('description')->nullable();
+            $table->timestamp('start_warranty')->nullable();
+            $table->timestamp('end_warranty')->nullable();
             $table->enum('status', ['Active', 'Inactive'])->default('Active');
             $table->foreignId('created_by')->nullable()->constrained('users')->nullOnDelete();
             $table->timestamps();

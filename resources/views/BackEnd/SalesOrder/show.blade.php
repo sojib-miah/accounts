@@ -6,17 +6,22 @@
     @php
         $printDesign = request('design', 'modern');
     @endphp
-    <div class="d-flex flex-wrap justify-content-end gap-2 px-3 pt-3">
-        <label class="align-self-center" for="sales-print-design">{{ __('common.invoice_design') }}</label>
-        <select id="sales-print-design" class="form-select w-auto" onchange="const d=this.value;document.querySelectorAll('.sales-print-link').forEach(a=>a.href=a.dataset.base+'?design='+d)">
-            @foreach (['modern', 'classic', 'compact'] as $design)
-                <option value="{{ $design }}" @selected($printDesign === $design)>{{ __('common.' . $design) }}</option>
-            @endforeach
-        </select>
-        <a class="btn btn-outline-primary sales-print-link" data-base="{{ route('sales.order.print', $receipt) }}" href="{{ route('sales.order.print', ['receipt' => $receipt->id, 'design' => $printDesign]) }}" target="_blank">{{ __('common.print_invoice') }}</a>
-        <a class="btn btn-outline-danger sales-print-link" data-base="{{ route('sales.order.pdf', $receipt) }}" href="{{ route('sales.order.pdf', ['receipt' => $receipt->id, 'design' => $printDesign]) }}" target="_blank">{{ __('common.download_pdf') }}</a>
-    </div>
     <div class="p-5">
+        <div class="d-flex flex-wrap justify-content-end gap-2 px-3 pt-3">
+            <label class="align-self-center" for="sales-print-design">{{ __('common.invoice_design') }}</label>
+            <select id="sales-print-design" class="form-select w-auto"
+                onchange="const d=this.value;document.querySelectorAll('.sales-print-link').forEach(a=>a.href=a.dataset.base+'?design='+d)">
+                @foreach (['modern', 'classic', 'compact'] as $design)
+                    <option value="{{ $design }}" @selected($printDesign === $design)>{{ __('common.' . $design) }}</option>
+                @endforeach
+            </select>
+            <a class="btn btn-outline-primary sales-print-link" data-base="{{ route('sales.order.print', $receipt) }}"
+                href="{{ route('sales.order.print', ['receipt' => $receipt->id, 'design' => $printDesign]) }}"
+                target="_blank">{{ __('common.print_invoice') }}</a>
+            <a class="btn btn-outline-danger sales-print-link" data-base="{{ route('sales.order.pdf', $receipt) }}"
+                href="{{ route('sales.order.pdf', ['receipt' => $receipt->id, 'design' => $printDesign]) }}"
+                target="_blank">{{ __('common.download_pdf') }}</a>
+        </div>
         <div class="row mt-3">
             <!-- LEFT SIDE -->
             <div class="col-lg-9">
@@ -70,7 +75,8 @@
                                 <input type="text" class="form-control" readonly
                                     value="{{ $receipt->company->name ?? '' }}">
                                 <div class="mt-3">
-                                    <p class="mb-1"><b>{{ __('common.company_name_space_colon') }}</b> {{ $receipt->company->name ?? '' }}</p>
+                                    <p class="mb-1"><b>{{ __('common.company_name_space_colon') }}</b>
+                                        {{ $receipt->company->name ?? '' }}</p>
                                 </div>
                             </div>
                             <!-- Branch -->
@@ -82,7 +88,8 @@
                                 <input type="text" class="form-control" readonly
                                     value="{{ $receipt->branch->name ?? '' }}">
                                 <div class="mt-3">
-                                    <p class="mb-1"><b>{{ __('common.company_name_space_colon') }}</b> {{ $receipt->branch->company->name ?? '' }}</p>
+                                    <p class="mb-1"><b>{{ __('common.company_name_space_colon') }}</b>
+                                        {{ $receipt->branch->company->name ?? '' }}</p>
                                     <p class="mb-1">
                                         <b>{{ __('common.branch_name_colon') }}</b>
                                         {{ $receipt->branch->name ?? '' }}
@@ -163,11 +170,15 @@
                     </div>
                 </div>
 
-                {{-- Income Receipt List --}}
+                {{-- Sales Order Product List --}}
                 <div class="card shadow-sm border-0 mt-3">
                     <div class="card-header" style="padding:8px!important;">
-                        <h3 class="mb-0 fw-bold"><i class="fa-solid fa-list-ul me-2"></i> {{ __('common.sales_order_product_list') }}</h3>
+                        <h3 class="mb-0 fw-bold">
+                            <i class="fa-solid fa-list-ul me-2"></i>
+                            {{ __('common.sales_order_product_list') }}
+                        </h3>
                     </div>
+
                     <div class="card-body p-0">
                         <div class="table-responsive">
                             <table class="table table-bordered table-hover mb-0">
@@ -180,36 +191,96 @@
                                         <th>{{ __('common.brand') }}</th>
                                         <th>{{ __('common.product_name') }}</th>
                                         <th class="text-center">{{ __('common.unit') }}</th>
-                                        <th width="90" class="text-end">{{ __('common.qty') }}</th>
-                                        <th width="120" class="text-end">{{ __('common.unit_price') }}</th>
-                                        <th width="140" class="text-end">{{ __('common.amount') }}</th>
+                                        <th class="text-end">{{ __('common.qty') }}</th>
+                                        <th class="text-end">{{ __('common.po_value') }}</th>
+                                        <th class="text-end">{{ __('common.vat_percent') }}</th>
+                                        <th class="text-end">{{ __('common.base_price') }}</th>
+                                        <th class="text-end">{{ __('common.vat_amount') }}</th>
+                                        <th class="text-end">{{ __('common.unit_price') }}</th>
+                                        <th class="text-end">{{ __('common.amount') }}</th>
                                         <th>{{ __('common.remarks') }}</th>
                                     </tr>
                                 </thead>
+
                                 <tbody>
                                     @php
                                         $totalQty = 0;
+                                        $totalVatAmount = 0;
                                     @endphp
+
                                     @forelse($receipt->items as $item)
                                         @php
-                                            $totalQty += $item->qty;
+                                            $qty = (float) $item->qty;
+                                            $poValue = (float) ($item->po_value ?? ($item->rate ?? 0));
+                                            $vatPercent = (float) ($item->vat_percent ?? 0);
+
+                                            $basePrice =
+                                                (float) ($item->base_price ??
+                                                    ($vatPercent > 0
+                                                        ? ($poValue * 100) / (100 + $vatPercent)
+                                                        : $poValue));
+
+                                            $vatAmount = (float) ($item->vat_amount ?? $poValue - $basePrice);
+
+                                            $unitPrice = (float) ($item->unit_price ?? ($item->rate ?? $poValue));
+                                            $amount = (float) ($item->amount ?? $qty * $unitPrice);
+
+                                            $totalQty += $qty;
+                                            $totalVatAmount += $vatAmount * $qty;
                                         @endphp
+
                                         <tr>
                                             <td class="text-center">{{ $loop->iteration }}</td>
+
                                             <td>{{ $item->product->product_code ?? '-' }}</td>
                                             <td>{{ $item->product->sku ?? '-' }}</td>
                                             <td>{{ $item->product->category->name ?? '-' }}</td>
                                             <td>{{ $item->product->brand->name ?? '-' }}</td>
-                                            <td><strong>{{ $item->product->name ?? '-' }}</strong></td>
-                                            <td class="text-center">{{ $item->product->unit ?? '-' }}</td>
-                                            <td class="text-end">{{ number_format($item->qty) }}</td>
-                                            <td class="text-end">{{ number_format($item->rate, 2) }}</td>
-                                            <td class="text-end fw-bold">{{ number_format($item->amount, 2) }}</td>
+
+                                            <td>
+                                                <strong>{{ $item->product->name ?? '-' }}</strong>
+                                            </td>
+
+                                            <td class="text-center">
+                                                {{ $item->product->unit ?? '-' }}
+                                            </td>
+
+                                            <td class="text-end">
+                                                {{ number_format($qty, 2) }}
+                                            </td>
+
+                                            <td class="text-end">
+                                                {{ number_format($poValue, 2) }}
+                                            </td>
+
+                                            <td class="text-end">
+                                                {{ number_format($vatPercent, 2) }}%
+                                            </td>
+
+                                            <td class="text-end">
+                                                {{ number_format($basePrice, 2) }}
+                                            </td>
+
+                                            <td class="text-end">
+                                                {{ number_format($vatAmount, 2) }}
+                                            </td>
+
+                                            <td class="text-end">
+                                                {{ number_format($unitPrice, 2) }}
+                                            </td>
+
+                                            <td class="text-end fw-bold">
+                                                {{ number_format($amount, 2) }}
+                                            </td>
+
                                             <td>{{ $item->details }}</td>
                                         </tr>
+
                                     @empty
                                         <tr>
-                                            <td colspan="10" class="text-center text-muted py-4">{{ __('common.no_product_found') }}</td>
+                                            <td colspan="15" class="text-center text-muted py-4">
+                                                {{ __('common.no_product_found') }}
+                                            </td>
                                         </tr>
                                     @endforelse
                                 </tbody>
@@ -220,35 +291,56 @@
                 {{-- Total Section --}}
                 <div class="row mt-4">
                     <div class="col-md-8"></div>
+
                     <div class="col-md-4">
                         <table class="table border">
                             <tr>
                                 <th width="180">{{ __('common.total_qty') }}</th>
-                                <td class="text-end">{{ number_format($totalQty) }}</td>
+                                <td class="text-end">
+                                    {{ number_format($totalQty, 2) }}
+                                </td>
                             </tr>
+
                             <tr>
                                 <th>{{ __('common.sub_total') }}</th>
-                                <td class="text-end">{{ number_format($receipt->sub_total, 2) }}</td>
+                                <td class="text-end">
+                                    {{ number_format($receipt->sub_total, 2) }}
+                                </td>
                             </tr>
+
+                            <tr>
+                                <th>Total VAT</th>
+                                <td class="text-end">
+                                    {{ number_format($totalVatAmount, 2) }}
+                                </td>
+                            </tr>
+
                             <tr>
                                 <th>{{ __('common.discount') }}</th>
-                                <td class="text-end text-danger">{{ number_format($receipt->discount, 2) }}</td>
+                                <td class="text-end text-danger">
+                                    {{ number_format($receipt->discount, 2) }}
+                                </td>
                             </tr>
-                            <tr>
-                                <th>{{ __('common.vat') }}</th>
-                                <td class="text-end">{{ number_format($receipt->vat, 2) }}</td>
-                            </tr>
+
                             <tr class="table-primary">
                                 <th>{{ __('common.grand_total') }}</th>
-                                <td class="text-end fw-bold">{{ number_format($receipt->total_amount, 2) }}</td>
+                                <td class="text-end fw-bold">
+                                    {{ number_format($receipt->total_amount, 2) }}
+                                </td>
                             </tr>
+
                             <tr class="table-success">
                                 <th>{{ __('common.paid_amount') }}</th>
-                                <td class="text-end fw-bold">{{ number_format($receipt->paid_amount, 2) }}</td>
+                                <td class="text-end fw-bold">
+                                    {{ number_format($receipt->paid_amount, 2) }}
+                                </td>
                             </tr>
+
                             <tr class="table-danger">
                                 <th>{{ __('common.due_amount') }}</th>
-                                <td class="text-end fw-bold">{{ number_format($receipt->due_amount, 2) }}</td>
+                                <td class="text-end fw-bold">
+                                    {{ number_format($receipt->due_amount, 2) }}
+                                </td>
                             </tr>
                         </table>
                     </div>
@@ -291,7 +383,8 @@
                         <form action="{{ route('sales.order.convert.challan', $receipt->id) }}" method="POST"
                             class="d-inline">
                             @csrf
-                            <button class="btn btn-success btn-lg w-100" onclick="return confirm(@json(__('messages.create_to_challan')))">
+                            <button class="btn btn-success btn-lg w-100"
+                                onclick="return confirm(@json(__('messages.create_to_challan')))">
                                 <i class="fa-solid fa-arrows-to-circle me-2"></i>
                                 {{ __('common.create_challan') }}
                             </button>
@@ -308,7 +401,8 @@
                         <form action="{{ route('sales.order.convert.income', $receipt->id) }}" method="POST"
                             class="d-inline">
                             @csrf
-                            <button class="btn btn-secondary btn-lg w-100" onclick="return confirm(@json(__('messages.create_to_invoice')))">
+                            <button class="btn btn-secondary btn-lg w-100"
+                                onclick="return confirm(@json(__('messages.create_to_invoice')))">
                                 <i class="fa-solid fa-arrows-to-circle me-2"></i>
                                 {{ __('common.create_invoice') }}
                             </button>
@@ -351,9 +445,9 @@
                                 @csrf
                                 @method('DELETE')
 
-                                <button class="dropdown-item text-danger" type="submit"
+                                <button class="btn btn-danger btn-lg w-100" type="submit"
                                     onclick="return confirm(@json(__('messages.delete_receipt_confirm')))">
-                                    <i class="fa fa-trash"></i> {{ __('common.delete') }}
+                                    <i class="fa fa-trash me-2"></i> {{ __('common.delete') }}
                                 </button>
                             </form>
                         @endcan
@@ -548,7 +642,8 @@
                                             @enderror
                                         </div>
                                         <small class="text-muted">
-                                            {{ __('common.maximum_payable') }} <strong>{{ number_format($receipt->due_amount, 2) }}
+                                            {{ __('common.maximum_payable') }}
+                                            <strong>{{ number_format($receipt->due_amount, 2) }}
                                                 TK</strong>
                                         </small>
                                     </div>

@@ -24,4 +24,6 @@ return [
     'select_brand' => 'ব্র্যান্ড নির্বাচন করুন',
     'select_product' => 'পণ্য নির্বাচন করুন',
     'no_products_found' => 'কোনো পণ্য পাওয়া যায়নি।',
+    'start_warranty' => 'শুরুর ওয়ারেন্টি',
+    'end_warranty' => 'শেষ ওয়ারেন্টি',
 ];

@@ -5,7 +5,7 @@
         </a>
 
         <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto">
-            <i class="icon-base ti menu-toggle-icon d-none d-xl-block"></i>
+            <i class="icon-base ti menu-toggle-icon d-none d-xl-block me-2"></i>
             <i class="icon-base ti tabler-x d-block d-xl-none"></i>
         </a>
     </div>
@@ -17,8 +17,8 @@
         @can('dashboard-view')
             <li class="menu-item {{ request()->routeIs('dashboard.index') ? 'active' : '' }}">
                 <a href="{{ route('dashboard.index') }}" class="menu-link">
-                    <i class="fa fa-home me-3"></i>
-                    <span>{{ __('common.dashboard') }}</span>
+                    <i class="fa fa-home menu-icon me-3"></i>
+                    <span class="menu-text">{{ __('common.dashboard') }}</span>
                 </a>
             </li>
         @endcan
@@ -28,8 +28,8 @@
             <li
                 class="menu-item {{ request()->routeIs('company.*') || request()->routeIs('branch.*') || request()->routeIs('user.*') ? 'active open' : '' }}">
                 <a href="javascript:void(0);" class="menu-link menu-toggle">
-                    <i class="fa-brands fa-studiovinari me-3"></i>
-                    {{ __('common.company') }}
+                    <i class="fa-brands menu-icon fa-studiovinari me-3"></i>
+                    <span class="menu-text">{{ __('common.company') }}</span>
                 </a>
                 <ul class="menu-sub">
                     @can('company-list')
@@ -61,8 +61,8 @@
         <li
             class="menu-item {{ request()->routeIs('supplier-company.index') || request()->routeIs('supplier.index') || request()->routeIs('customer-company.index') || request()->routeIs('receiver.index') ? 'active open' : '' }}">
             <a href="javascript:void(0);" class="menu-link menu-toggle">
-                <i class="fa-solid fa-champagne-glasses me-3"></i>
-                {{ __('common.party') }}
+                <i class="fa-solid fa-champagne-glasses menu-icon me-3"></i>
+                <span class="menu-text">{{ __('common.party') }}</span>
             </a>
             <ul class="menu-sub">
                 <li class="menu-item {{ request()->routeIs('supplier-company.index') ? 'active' : '' }}">
@@ -94,8 +94,8 @@
             <li
                 class="menu-item {{ request()->routeIs('accounts.*') || request()->routeIs('payment-type.*') ? 'active open' : '' }}">
                 <a href="javascript:void(0);" class="menu-link menu-toggle">
-                    <i class="fa-solid fa-person-circle-check me-3"></i>
-                    {{ __('common.accounts') }}
+                    <i class="fa-solid fa-person-circle-check menu-icon me-3"></i>
+                    <span class="menu-text">{{ __('common.accounts') }}</span>
                 </a>
                 <ul class="menu-sub">
                     @can('payment-type-list')
@@ -121,8 +121,8 @@
             <li
                 class="menu-item {{ request()->routeIs('product.*') || request()->routeIs('product-category.*') || request()->routeIs('brand.*') ? 'active open' : '' }}">
                 <a href="javascript:void(0);" class="menu-link menu-toggle">
-                    <i class="fa-brands fa-product-hunt me-3"></i>
-                    {{ __('common.products') }}
+                    <i class="fa-brands fa-product-hunt menu-icon me-3"></i>
+                    <span class="menu-text">{{ __('common.products') }}</span>
                 </a>
                 <ul class="menu-sub">
                     @can('product-category-list')
@@ -155,8 +155,8 @@
             <li
                 class="menu-item {{ request()->routeIs('purchase.*') || request()->routeIs('purchase.payment.*') ? 'active open' : '' }}">
                 <a href="javascript:void(0);" class="menu-link menu-toggle">
-                    <i class="fa-solid fa-basket-shopping me-3"></i>
-                    {{ __('common.purchase') }}
+                    <i class="fa-solid fa-basket-shopping menu-icon me-3"></i>
+                    <span class="menu-text">{{ __('common.purchase') }}</span>
                 </a>
                 <ul class="menu-sub">
                     {{-- @can('supplier-company-list')
@@ -195,8 +195,8 @@
         @can('menu-warehouse-list')
             <li class="menu-item {{ request()->routeIs('warehouse.*') ? 'active open' : '' }}">
                 <a href="javascript:void(0);" class="menu-link menu-toggle">
-                    <i class="fa fa-warehouse me-3"></i>
-                    {{ __('common.warehouse') }}
+                    <i class="fa fa-warehouse menu-icon me-3"></i>
+                    <span class="menu-text">{{ __('common.warehouse') }}</span>
                 </a>
                 <ul class="menu-sub">
                     @can('warehouse-list')
@@ -214,8 +214,8 @@
         @can('menu-inventory-list')
             <li class="menu-item {{ request()->routeIs('inventory.*') ? 'active open' : '' }}">
                 <a href="javascript:void(0);" class="menu-link menu-toggle">
-                    <i class="fa fa-boxes me-3"></i>
-                    {{ __('common.inventory') }}
+                    <i class="fa fa-boxes menu-icon me-3"></i>
+                    <span class="menu-text">{{ __('common.inventory') }}</span>
                 </a>
                 <ul class="menu-sub">
                     @can('inventory-list')
@@ -248,8 +248,8 @@
             <li
                 class="menu-item {{ request()->routeIs('income.category.*') || request()->routeIs('income.*') || request()->routeIs('income.receipt.*') || request()->routeIs('challan.*') || request()->routeIs('income.*') || request()->routeIs('sales.order.*') ? 'active open' : '' }}">
                 <a href="javascript:void(0);" class="menu-link menu-toggle">
-                    <i class="fa-solid fa-money-bill-trend-up me-3"></i>
-                    {{ __('common.sales') }}
+                    <i class="fa-solid fa-money-bill-trend-up menu-icon me-3"></i>
+                    <span class="menu-text">{{ __('common.sales') }}</span>
                 </a>
                 <ul class="menu-sub">
                     {{-- @can('receiver-company-list')
@@ -315,8 +315,8 @@
         {{-- direct income  --}}
         <li class="menu-item {{ request()->routeIs('direct.*') ? 'active open' : '' }}">
             <a href="javascript:void(0);" class="menu-link menu-toggle">
-                <i class="fa-solid fa-diamond-turn-right me-3"></i>
-                {{ __('common.direct_sales') }}
+                <i class="fa-solid fa-diamond-turn-right menu-icon me-3"></i>
+                <span class="menu-text">{{ __('common.direct_sales') }}</span>
             </a>
             <ul class="menu-sub">
                 <li class="menu-item {{ request()->routeIs('direct.income.index') ? 'active' : '' }}">
@@ -332,8 +332,8 @@
             <li
                 class="menu-item {{ request()->routeIs('category.index') || request()->routeIs('account-head.index') || request()->routeIs('receipt.expense.index') || request()->routeIs('expense.details') ? 'active open' : '' }}">
                 <a href="javascript:void(0);" class="menu-link menu-toggle">
-                    <i class="fa-solid fa-briefcase me-3"></i>
-                    {{ __('common.expense') }}
+                    <i class="fa-solid fa-briefcase menu-icon me-3"></i>
+                    <span class="menu-text">{{ __('common.expense') }}</span>
                 </a>
                 <ul class="menu-sub">
                     {{-- @can('payee-company-list')
@@ -386,8 +386,8 @@
         <li
             class="menu-item {{ request()->routeIs('report.*') || request()->routeIs('receipt.return.index') ? 'active open' : '' }}">
             <a href="javascript:void(0);" class="menu-link menu-toggle">
-                <i class="fa-solid fa-chart-simple me-3"></i>
-                {{ __('common.report') }}
+                <i class="fa-solid fa-chart-simple menu-icon me-3"></i>
+                <span class="menu-text">{{ __('common.report') }}</span>
             </a>
             <ul class="menu-sub">
                 <li class="menu-item {{ request()->routeIs('report.balance') ? 'active' : '' }}">
@@ -447,8 +447,8 @@
         @can('menu-comits-user-list')
             <li class="menu-item {{ request()->routeIs('users.*') ? 'active open' : '' }}">
                 <a href="javascript:void(0);" class="menu-link menu-toggle">
-                    <i class="menu-icon icon-base ti tabler-users"></i>
-                    <div data-i18n="Comits User">{{ __('common.bims_user') }}</div>
+                    <i class="fa-solid fa-users menu-icon me-3"></i>
+                    <span class="menu-text">{{ __('common.bims_user') }}</span>
                 </a>
                 <ul class="menu-sub">
                     @can('user-list')
@@ -474,8 +474,8 @@
             <li
                 class="menu-item {{ request()->routeIs('roles.*') || request()->routeIs('permissions.*') ? 'active open' : '' }}">
                 <a href="javascript:void(0);" class="menu-link menu-toggle">
-                    <i class="menu-icon icon-base ti tabler-settings"></i>
-                    <div data-i18n="Roles & Permissions">{{ __('common.roles_permissions') }}</div>
+                    <i class="fa-solid fa-shield-alt menu-icon me-3"></i>
+                    <span class="menu-text">{{ __('common.roles_permissions') }}</span>
                 </a>
                 <ul class="menu-sub">
                     @can('role-list')
@@ -501,8 +501,8 @@
             <li
                 class="menu-item {{ request()->routeIs('package.*') || request()->routeIs('admin.company-package.*') ? 'active open' : '' }}">
                 <a href="javascript:void(0);" class="menu-link menu-toggle">
-                    <i class="fa-solid fa-cubes me-3"></i>
-                    {{ __('common.package') }}
+                    <i class="fa-solid fa-cubes menu-icon me-3"></i>
+                    <span class="menu-text">{{ __('common.package') }}</span>
                 </a>
                 <ul class="menu-sub">
                     <li class="menu-item {{ request()->routeIs('package.index') ? 'active' : '' }}">
@@ -523,8 +523,8 @@
         @can('menu-package-list')
             <li class="menu-item {{ request()->routeIs('contact.show') ? 'active open' : '' }}">
                 <a href="javascript:void(0);" class="menu-link menu-toggle">
-                    <i class="fa-solid fa-phone me-3"></i>
-                    {{ __('common.contact') }}
+                    <i class="fa-solid fa-phone menu-icon me-3"></i>
+                    <span class="menu-text">{{ __('common.contact') }}</span>
                 </a>
                 <ul class="menu-sub">
                     <li class="menu-item {{ request()->routeIs('contact.show') ? 'active' : '' }}">
@@ -540,8 +540,8 @@
         @can('menu-package-list')
             <li class="menu-item {{ request()->routeIs('admin.payment.index') ? 'active open' : '' }}">
                 <a href="javascript:void(0);" class="menu-link menu-toggle">
-                    <i class="fa-solid fa-money-bill me-3"></i>
-                    {{ __('common.payment_list') }}
+                    <i class="fa-solid fa-money-bill menu-icon me-3"></i>
+                    <span class="menu-text">{{ __('common.payment_list') }}</span>
                 </a>
                 <ul class="menu-sub">
                     <li class="menu-item {{ request()->routeIs('admin.payment.index') ? 'active' : '' }}">
@@ -558,8 +558,8 @@
             <li
                 class="menu-item {{ request()->routeIs('settings*') || request()->routeIs('admin.login-as-user') || request()->routeIs('admin.activity-log.index') ? 'active open' : '' }}">
                 <a href="javascript:void(0);" class="menu-link menu-toggle">
-                    <i class="fa-solid fa-gear me-3"></i>
-                    {{ __('common.settings') }}
+                    <i class="fa-solid fa-gear menu-icon me-3"></i>
+                    <span class="menu-text">{{ __('common.settings') }}</span>
                 </a>
                 <ul class="menu-sub">
                     @can('general-settings-list')
@@ -590,16 +590,60 @@
         {{-- cache clear --}}
         <li class="menu-item">
             <a href="{{ route('cache.clear') }}" class="menu-link">
-                <i class="fa-solid fa-arrows-spin me-3"></i>
-                {{ __('common.cache_clear') }}
+                <i class="fa-solid fa-arrows-spin menu-icon me-3"></i>
+                <span class="menu-text">{{ __('common.cache_clear') }}</span>
             </a>
         </li>
     </ul>
 
     <div class="m-4">
         <a href="{{ route('upgrade.index') }}" class="btn btn-success btn-lg shadow">
-            <i class="fa-brands fa-web-awesome me-3"></i>
-            {{ __('common.upgrade_to_pro') }}
+            <i class="fa-brands fa-web-awesome menu-icon me-3"></i>
+            <span class="menu-text">{{ __('common.upgrade_to_pro') }}</span>
         </a>
     </div>
 </aside>
+
+<style>
+    @media (min-width: 1200px) {
+
+        /* Hide menu text when collapsed */
+        html.layout-menu-collapsed:not(.layout-menu-hover) #layout-menu .menu-text {
+            display: none !important;
+        }
+
+        /* Center menu icons */
+        html.layout-menu-collapsed:not(.layout-menu-hover) #layout-menu .menu-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+
+        /* Remove icon spacing */
+        html.layout-menu-collapsed:not(.layout-menu-hover) #layout-menu .menu-icon {
+            margin: 0 !important;
+            font-size: 1.25rem;
+            text-align: center;
+        }
+
+        /* Hide submenu when collapsed */
+        html.layout-menu-collapsed:not(.layout-menu-hover) #layout-menu .menu-sub {
+            display: none !important;
+        }
+
+        /* Center Upgrade button */
+        html.layout-menu-collapsed:not(.layout-menu-hover) #layout-menu {
+            margin-left: 0.5rem !important;
+            margin-right: 0.5rem !important;
+        }
+
+        html.layout-menu-collapsed:not(.layout-menu-hover) #layout-menu .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem !important;
+        }
+    }
+</style>
