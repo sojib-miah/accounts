@@ -101,7 +101,7 @@
                 vertical-align: top;
                 border: 1px solid #d8dee8;
                 padding: 10px 8px;
-                height: 120px;
+                height: 160px;
             }
 
             .information-card h4 {

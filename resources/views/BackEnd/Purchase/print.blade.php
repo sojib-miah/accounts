@@ -59,6 +59,34 @@
                 cursor: pointer;
             }
 
+            .payment-section {
+                margin-top: 18px;
+                page-break-inside: avoid;
+            }
+
+            .payment-table {
+                width: 100%;
+                table-layout: fixed;
+                border-collapse: collapse;
+                margin-top: 8px;
+            }
+
+            .payment-table th,
+            .payment-table td {
+                padding: 7px 6px;
+                border: 1px solid #cbd4df;
+                text-align: left;
+                font-size: 9px;
+                overflow-wrap: break-word;
+            }
+
+            .payment-table th {
+                background: #edf2fa;
+                color: #30465f;
+                font-weight: 700;
+                text-transform: uppercase;
+            }
+
             .toolbar button {
                 background: #24598b;
                 color: #fff;
@@ -158,7 +186,7 @@
                 border: 1px solid #d8dee8;
                 border-radius: 5px;
                 padding: 10px 12px;
-                min-height: 120px;
+                min-height: 160px;
             }
 
             .information-card h4 {
@@ -485,6 +513,10 @@
 
         $amountInWords = numberToWords($purchase->total_amount);
         $printedBy = data_get($purchase, 'creator.name', 'Admin');
+
+        $currency = $receipt->currency ?? 'BDT';
+        $money = fn($amount) => $currency . ' ' . number_format((float) $amount, 2);
+        $payments = $purchase->payments ?? collect();
     @endphp
 
     <body>
@@ -791,6 +823,43 @@
                 </table>
 
             </section>
+
+            @if ($payments->isNotEmpty())
+                <section class="payment-section">
+                    <h3 class="section-title">{{ __('common.payment_history') }}</h3>
+                    <table class="payment-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 7%;">SL</th>
+                                <th style="width: 16%;">{{ __('common.date') }}</th>
+                                <th style="width: 18%;">{{ __('common.payment_type') }}</th>
+                                <th style="width: 24%;">{{ __('common.account') }}</th>
+                                <th style="width: 15%;" class="number">{{ __('common.amount') }}</th>
+                                <th style="width: 20%;">{{ __('common.note') }}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($payments as $payment)
+                                <tr>
+                                    <td class="center">{{ $loop->iteration }}</td>
+                                    <td>{{ $payment->payment_date ? \Illuminate\Support\Carbon::parse($payment->payment_date)->format('d-M-Y') : '—' }}
+                                    </td>
+                                    <td>{{ $payment->paymentType->name ?? '—' }}</td>
+                                    <td>
+                                        {{ $payment->account->account_name ?? ($payment->account->name ?? '—') }}
+                                        @if ($payment->account?->account_number)
+                                            <br><small>{{ __('common.account_colon') }}
+                                                {{ $payment->account->account_number }}</small>
+                                        @endif
+                                    </td>
+                                    <td class="number">{{ $money($payment->amount) }}</td>
+                                    <td>{{ $payment->note ?? '—' }}</td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </section>
+            @endif
 
             {{-- Remarks --}}
             <div class="remarks-box">

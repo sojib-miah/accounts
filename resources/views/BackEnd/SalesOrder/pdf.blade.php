@@ -107,7 +107,7 @@
                 width: 90%;
                 border: 1px solid #d8dee8;
                 padding: 9px 8px;
-                height: 140px;
+                height: 160px;
             }
 
             .information-card h4 {
@@ -549,6 +549,7 @@
         $paymentStatus = $receipt->payment_status ?? ($dueAmount <= 0 ? 'Paid' : 'Due');
         $preparedBy = $receipt->creator->name ?? '—';
         $formatQty = fn($qty) => rtrim(rtrim(number_format((float) $qty, 2, '.', ''), '0'), '.');
+        $amountInWords = numberToWords($receipt->total_amount);
     @endphp
 
     <body>
@@ -712,12 +713,10 @@
 
             <section class="summary-grid">
                 <div class="summary-left">
-                    @if (!empty($receipt->amount_in_words))
-                        <div class="amount-words">
-                            Amount in Words:
-                            <div class="amount-words-value">{{ $receipt->amount_in_words }}</div>
-                        </div>
-                    @endif
+                    <div class="amount-words">
+                        Amount in Words:
+                        <div class="amount-words-value">{{ $amountInWords }}</div>
+                    </div>
                     <div class="payment-status"><strong>Payment Status:</strong> {{ $paymentStatus }}</div>
                 </div>
 
@@ -761,22 +760,30 @@
                     <table class="payment-table">
                         <thead>
                             <tr>
-                                <th style="width: 17%;">{{ __('common.date') }}</th>
-                                <th style="width: 20%;">{{ __('common.method') }}</th>
-                                <th style="width: 25%;">{{ __('common.account') }}</th>
-                                <th style="width: 20%;">{{ __('common.received_by') }}</th>
-                                <th style="width: 18%;" class="number">{{ __('common.amount') }}</th>
+                                <th style="width: 7%;">SL</th>
+                                <th style="width: 16%;">{{ __('common.date') }}</th>
+                                <th style="width: 18%;">{{ __('common.payment_type') }}</th>
+                                <th style="width: 24%;">{{ __('common.account') }}</th>
+                                <th style="width: 15%;" class="number">{{ __('common.amount') }}</th>
+                                <th style="width: 20%;">{{ __('common.note') }}</th>
                             </tr>
                         </thead>
                         <tbody>
                             @foreach ($payments as $payment)
                                 <tr>
-                                    <td>{{ !empty($payment->payment_date) ? \Illuminate\Support\Carbon::parse($payment->payment_date)->format('d-M-Y') : '—' }}
+                                    <td class="center">{{ $loop->iteration }}</td>
+                                    <td>{{ $payment->payment_date ? \Illuminate\Support\Carbon::parse($payment->payment_date)->format('d-M-Y') : '—' }}
                                     </td>
-                                    <td>{{ $payment->paymentType->name ?? ($payment->payment_type ?? '—') }}</td>
-                                    <td>{{ $payment->account->name ?? '—' }}</td>
-                                    <td>{{ $payment->user->name ?? '—' }}</td>
-                                    <td class="number">{{ $money($payment->amount ?? 0) }}</td>
+                                    <td>{{ $payment->paymentType->name ?? '—' }}</td>
+                                    <td>
+                                        {{ $payment->account->account_name ?? ($payment->account->name ?? '—') }}
+                                        @if ($payment->account?->account_number)
+                                            <br><small>{{ __('common.account_colon') }}
+                                                {{ $payment->account->account_number }}</small>
+                                        @endif
+                                    </td>
+                                    <td class="number">{{ $money($payment->amount) }}</td>
+                                    <td>{{ $payment->note ?? '—' }}</td>
                                 </tr>
                             @endforeach
                         </tbody>
