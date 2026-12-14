@@ -28,7 +28,7 @@ class DirectIncomeController extends Controller
         $user = auth()->user();
         $query = Receipt::with(['party', 'branch', 'creator', 'items', 'customerCompany'])
             ->where('type', 'Direct-Income')
-            ->when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
+            ->when(!$user->hasRole('Super-Admin'), function ($query) use ($user) {
                 $query->where('created_by', $user->id);
             });
 
@@ -56,13 +56,13 @@ class DirectIncomeController extends Controller
             $format = $request->string('export')->lower()->value();
             abort_unless(in_array($format, ['xlsx', 'csv'], true), 422);
 
-            return Excel::download(new ReceiptListExport(clone $query), 'direct-sales.'.$format, $format === 'csv' ? \Maatwebsite\Excel\Excel::CSV : null);
+            return Excel::download(new ReceiptListExport(clone $query), 'direct-sales.' . $format, $format === 'csv' ? \Maatwebsite\Excel\Excel::CSV : null);
         }
 
         $perPage = $request->per_page ?? 24;
         $receipts = $query->latest()->paginate($perPage)->withQueryString();
         $companies = Company::orderBy('name')
-            ->when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
+            ->when(!$user->hasRole('Super-Admin'), function ($query) use ($user) {
                 $query->where(function ($q) use ($user) {
                     $q->where('id', $user->company_id)->orWhere('created_by', $user->id);
                 });
@@ -73,17 +73,17 @@ class DirectIncomeController extends Controller
 
     public function createIncome()
     {
-        $companies = Company::when(! Auth::user()->hasRole('Super-Admin'), function ($q) {
+        $companies = Company::when(!Auth::user()->hasRole('Super-Admin'), function ($q) {
             $q->where('id', Auth::user()->company_id);
         })->get();
-        $branches = Branch::when(! Auth::user()->hasRole('Super-Admin'), function ($q) {
+        $branches = Branch::when(!Auth::user()->hasRole('Super-Admin'), function ($q) {
             $q->where('created_by', Auth::id())
                 ->orWhere('id', Auth::user()->branch_id);
         })->latest()->get();
-        $parties = Party::where('type', 'Customer')->where('status', 'Active')->when(! Auth::user()->hasRole('Super-Admin'), function ($query) {
+        $parties = Party::where('type', 'Customer')->where('status', 'Active')->when(!Auth::user()->hasRole('Super-Admin'), function ($query) {
             $query->where('created_by', Auth::id());
         })->get();
-        $customerCompanies = CustomerCompany::where('status', 'Customer')->when(! Auth::user()->hasRole('Super-Admin'), function ($query) {
+        $customerCompanies = CustomerCompany::where('status', 'Customer')->when(!Auth::user()->hasRole('Super-Admin'), function ($query) {
             $query->where('created_by', Auth::id());
         })->get();
 
@@ -93,7 +93,7 @@ class DirectIncomeController extends Controller
     private function generateReceiptNo()
     {
         do {
-            $number = 'DI-'.date('Ymd').rand(1000, 9999);
+            $number = 'DI-' . date('Ymd') . rand(1000, 9999);
         } while (Receipt::where('receipt_no', $number)->exists());
 
         return $number;
@@ -123,7 +123,7 @@ class DirectIncomeController extends Controller
         ]);
 
         // package limit check
-        if (! Auth::user()->hasRole('Super-Admin')) {
+        if (!Auth::user()->hasRole('Super-Admin')) {
             $totalCompany = Company::where(function ($q) {
                 $q->where('created_by', Auth::id())
                     ->orWhere('id', Auth::user()->company_id);
@@ -199,7 +199,7 @@ class DirectIncomeController extends Controller
             $cashAccount = null;
             if ($paidAmount > 0) {
                 $paymentType = PaymentType::where('name', 'Cash')->where('status', 'Active')->first();
-                if (! $paymentType) {
+                if (!$paymentType) {
                     throw new \Exception(
                         'Cash payment type is not available or inactive. Please create/activate the Cash payment type first.'
                     );
@@ -210,7 +210,7 @@ class DirectIncomeController extends Controller
                     ->lockForUpdate()
                     ->first();
 
-                if (! $cashAccount) {
+                if (!$cashAccount) {
                     throw new \Exception(
                         'Default Cash account not found. Please create a Cash account and set it as Default.'
                     );
@@ -281,7 +281,7 @@ class DirectIncomeController extends Controller
                     'transaction_date' => $request->receipt_date,
                     'voucher_no' => $receipt->receipt_no,
                     'transaction_type' => 'Direct-Income',
-                    'purpose' => 'Direct Income Cash Payment - '.$receipt->receipt_no,
+                    'purpose' => 'Direct Income Cash Payment - ' . $receipt->receipt_no,
                     'credit' => $paidAmount,
                     'debit' => 0,
                     'balance' => $newBalance,
@@ -330,7 +330,7 @@ class DirectIncomeController extends Controller
         $totalQty = (float) ($receipt->total_qty ?? $receipt->items->sum('qty'));
         $paymentTypes = PaymentType::where('status', 'Active')
             ->when(
-                ! $user->hasRole('Super-Admin'),
+                !$user->hasRole('Super-Admin'),
                 function ($query) use ($user) {
                     $query->where('created_by', $user->id);
                 }
@@ -338,7 +338,7 @@ class DirectIncomeController extends Controller
             ->orderBy('name')
             ->get();
         $accounts = Account::where('status', 'Active')
-            ->when(! Auth::user()->hasRole('Super-Admin'), function ($query) {
+            ->when(!Auth::user()->hasRole('Super-Admin'), function ($query) {
                 $query->where('company_id', Auth::user()->company_id)
                     ->where('branch_id', Auth::user()->branch_id);
             })
@@ -365,14 +365,14 @@ class DirectIncomeController extends Controller
         $user = Auth::user();
 
         $companies = Company::when(
-            ! $user->hasRole('Super-Admin'),
+            !$user->hasRole('Super-Admin'),
             function ($q) use ($user) {
                 $q->where('id', $user->company_id);
             }
         )->get();
 
         $branches = Branch::when(
-            ! $user->hasRole('Super-Admin'),
+            !$user->hasRole('Super-Admin'),
             function ($q) use ($user) {
                 $q->where(function ($query) use ($user) {
                     $query->where('created_by', $user->id)
@@ -384,7 +384,7 @@ class DirectIncomeController extends Controller
         $parties = Party::where('type', 'Customer')
             ->where('status', 'Active')
             ->when(
-                ! $user->hasRole('Super-Admin'),
+                !$user->hasRole('Super-Admin'),
                 function ($query) use ($user) {
                     $query->where('created_by', $user->id);
                 }
@@ -393,7 +393,7 @@ class DirectIncomeController extends Controller
 
         $customerCompanies = CustomerCompany::where('status', 'Customer')
             ->when(
-                ! $user->hasRole('Super-Admin'),
+                !$user->hasRole('Super-Admin'),
                 function ($query) use ($user) {
                     $query->where('created_by', $user->id);
                 }
@@ -462,12 +462,12 @@ class DirectIncomeController extends Controller
         try {
             $companyId = $user->hasRole('Super-Admin') ? $request->company_id : $user->company_id;
             $branchId = $user->hasRole('Super-Admin') ? $request->branch_id : $user->branch_id;
-            if (! $user->hasRole('Super-Admin')) {
+            if (!$user->hasRole('Super-Admin')) {
                 $branchExists = Branch::where('id', $branchId)
                     ->where(function ($query) use ($user) {
                         $query->where('created_by', $user->id)->orWhere('id', $user->branch_id);
                     })->exists();
-                if (! $branchExists) {
+                if (!$branchExists) {
                     throw new \Exception(
                         'You are not authorized to use this branch.'
                     );
@@ -541,7 +541,7 @@ class DirectIncomeController extends Controller
             }
             if ($paymentDifference != 0) {
                 $paymentType = PaymentType::where('name', 'Cash')->where('status', 'Active')->first();
-                if (! $paymentType) {
+                if (!$paymentType) {
                     throw new \Exception(
                         'Cash payment type is not available or inactive. Please create/activate the Cash payment type first.'
                     );
@@ -552,7 +552,7 @@ class DirectIncomeController extends Controller
                     ->lockForUpdate()
                     ->first();
 
-                if (! $cashAccount) {
+                if (!$cashAccount) {
                     throw new \Exception(
                         'Default Cash account not found. Please create a Cash account and set it as Default.'
                     );
@@ -572,14 +572,14 @@ class DirectIncomeController extends Controller
                     ->where('transaction_type', 'Direct-Income')
                     ->where('account_id', $cashAccount->id)->lockForUpdate()->first();
                 if ($newPaidAmount > 0) {
-                    if (! $accountTransaction) {
+                    if (!$accountTransaction) {
                         AccountTransaction::create([
                             'company_id' => $cashAccount->company_id,
                             'account_id' => $cashAccount->id,
                             'transaction_date' => $request->receipt_date,
                             'voucher_no' => $receipt->receipt_no,
                             'transaction_type' => 'Direct-Income',
-                            'purpose' => 'Direct Income Cash Payment - '.$receipt->receipt_no,
+                            'purpose' => 'Direct Income Cash Payment - ' . $receipt->receipt_no,
                             'credit' => $newPaidAmount,
                             'debit' => 0,
                             'balance' => $newBalance,
@@ -604,7 +604,7 @@ class DirectIncomeController extends Controller
                     ->where('payment_type_id', $paymentType->id)
                     ->where('account_id', $cashAccount->id)->lockForUpdate()->first();
                 if ($newPaidAmount > 0) {
-                    if (! $receiptPayment) {
+                    if (!$receiptPayment) {
                         ReceiptPayment::create([
                             'receipt_id' => $receipt->id,
                             'payment_type_id' => $paymentType->id,
@@ -704,17 +704,17 @@ class DirectIncomeController extends Controller
             }
             if ($amount > $dueAmount) {
                 throw new \Exception(
-                    'Payment amount cannot be greater than due amount. '.'Remaining Due: '.number_format($dueAmount, 2)
+                    'Payment amount cannot be greater than due amount. ' . 'Remaining Due: ' . number_format($dueAmount, 2)
                 );
             }
             $paymentType = PaymentType::where('id', $request->payment_type_id)->where('status', 'Active')->first();
-            if (! $paymentType) {
+            if (!$paymentType) {
                 throw new \Exception(
                     'Selected payment type is inactive or invalid.'
                 );
             }
             $account = Account::where('id', $request->account_id)->where('status', 'Active')->lockForUpdate()->first();
-            if (! $account) {
+            if (!$account) {
                 throw new \Exception(
                     'Selected account is inactive or invalid.'
                 );
@@ -724,13 +724,13 @@ class DirectIncomeController extends Controller
                     'Selected account does not belong to the selected payment type.'
                 );
             }
-            if (! $user->hasRole('Super-Admin') && (int) $account->company_id !== (int) $user->company_id) {
+            if (!$user->hasRole('Super-Admin') && (int) $account->company_id !== (int) $user->company_id) {
                 throw new \Exception(
                     'You are not allowed to use this account.'
                 );
             }
 
-            if (! $user->hasRole('Super-Admin') && (int) $account->branch_id !== (int) $user->branch_id) {
+            if (!$user->hasRole('Super-Admin') && (int) $account->branch_id !== (int) $user->branch_id) {
                 throw new \Exception(
                     'You are not allowed to use this account.'
                 );
@@ -747,7 +747,7 @@ class DirectIncomeController extends Controller
                 'transaction_date' => $request->payment_date,
                 'voucher_no' => $receipt->so_no ?? $receipt->receipt_no,
                 'transaction_type' => 'Direct-Income',
-                'purpose' => 'Direct Income Payment - '.$receipt->receipt_no,
+                'purpose' => 'Direct Income Payment - ' . $receipt->receipt_no,
                 'credit' => $amount,
                 'debit' => 0,
                 'balance' => $newBalance,
@@ -816,30 +816,32 @@ class DirectIncomeController extends Controller
         return view('BackEnd.DirectIncome.print', compact('receipt', 'design'));
     }
 
-    public function pdf(Request $request, Receipt $receipt)
+    public function pdf(Request $request, $id)
     {
-        $receipt->load([
+        $receipt = Receipt::with([
             'company',
             'branch',
             'customerCompany',
             'party',
-            'creator',
-            'items.product',
-            'items.category',
-            'items.accountHead',
-            'payments.account',
+            'items',
             'payments.paymentType',
-            'payments.user',
-        ]);
+            'payments.account',
+            'creator',
+        ])->findOrFail($id);
 
-        $design = $request->validate(['design' => 'nullable|in:modern,classic,compact'])['design'] ?? 'modern';
-        $pdf = Pdf::loadView('BackEnd.DirectIncome.pdf', compact('receipt', 'design'));
-        $this->configureBengaliPdfFont($pdf);
+        $design = $request->get('design', 'modern');
+        $header = $request->get('header', 'yes');
 
-        $pdf->setPaper('A4', 'portrait');
+        $pdf = Pdf::loadView('BackEnd.DirectIncome.pdf', compact(
+            'receipt',
+            'design',
+            'header'
+        ));
+
+        $pdf->setPaper('a4', 'portrait');
 
         return $pdf->stream(
-            'Direct-Income-'.$receipt->receipt_no.'.pdf'
+            'Direct-Sales-' . $receipt->receipt_no . '.pdf'
         );
     }
 

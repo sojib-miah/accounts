@@ -1,17 +1,18 @@
-<!DOCTYPE html>
+{{-- Direct Sales Invoice PDF View (Dompdf compatible)
+    Pass: $receipt, optional $design ('modern'|'classic'|'compact'), optional $header ('yes'|'no')
+--}}
+<!doctype html>
 <html lang="{{ app()->getLocale() }}">
 
     <head>
-        <meta charset="UTF-8">
-        <title>
-            {{ __('common.direct_income_title', ['number' => $receipt->receipt_no]) }}
-        </title>
-        <link rel="icon" type="image/x-icon"
-            href="{{ optional(setting())->favaicon ? public_path('uploads/settings/' . setting()->favaicon) : asset('default-favicon.ico') }}" />
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{{ __('common.direct_income_title', ['number' => $receipt->receipt_no]) }}</title>
+
         <style>
             @page {
                 size: A4 portrait;
-                margin: 20mm 12mm 24mm;
+                margin: 10mm;
             }
 
             * {
@@ -21,662 +22,811 @@
             body {
                 margin: 0;
                 padding: 0;
-                font-family: "Noto Sans Bengali", sans-serif;
-                color: #000;
-                font-size: 11px;
+                background: #fff;
+                color: #263445;
+                font: 11px "Noto Sans Bengali", "Nirmala UI", DejaVu Sans, sans-serif;
             }
 
-            .header {
+            .sheet {
                 width: 100%;
-                border-bottom: 2px solid #000;
+                min-height: 0;
+                margin: 0;
+                padding: 0;
+                background: #fff;
+            }
+
+            .company-header {
+                display: table;
+                width: 100%;
+                table-layout: fixed;
                 padding-bottom: 10px;
-                margin-bottom: 15px;
+                border-bottom: 3px solid #24598b;
+                margin-bottom: 12px;
             }
 
-            .header-table {
-                width: 100%;
-                border-collapse: collapse;
+            .header-hidden .company-header {
+                display: none !important;
             }
 
-            .header-table td {
-                vertical-align: top;
+            .company-logo-cell {
+                display: table-cell;
+                width: 70px;
+                vertical-align: middle;
+            }
+
+            .company-logo {
+                width: 58px;
+                height: 58px;
+                object-fit: contain;
+            }
+
+            .logo-placeholder {
+                width: 58px;
+                height: 58px;
+                border: 2px solid #24598b;
+                border-radius: 10px;
+                text-align: center;
+                line-height: 54px;
+                color: #24598b;
+                font-weight: 700;
+                font-size: 15px;
             }
 
             .company-info {
-                width: 62%;
+                display: table-cell;
+                vertical-align: middle;
             }
 
-            .document-info {
-                width: 38%;
-                text-align: right;
-            }
-
-            .logo {
-                max-width: 150px;
-                max-height: 60px;
-                margin-bottom: 5px;
-            }
-
-            .company-name {
-                font-size: 18px;
-                font-weight: bold;
-                margin-bottom: 4px;
+            .company-info h1 {
+                margin: 0 0 3px;
+                font-size: 20px;
+                color: #24598b;
+                font-weight: 700;
             }
 
             .company-info p {
                 margin: 2px 0;
+                font-size: 9px;
+                color: #465466;
+                line-height: 1.5;
             }
 
             .document-title {
-                font-size: 19px;
-                font-weight: bold;
-                margin-bottom: 8px;
+                text-align: center;
+                font-size: 21px;
+                font-weight: 700;
+                color: #24598b;
+                margin: 2px 0 12px;
+                text-transform: uppercase;
             }
 
-            .document-info table {
+            .information-grid {
+                display: table;
                 width: 100%;
+                table-layout: fixed;
                 border-collapse: collapse;
+                margin: 0 0 15px;
             }
 
-            .document-info td {
-                padding: 2px;
+            .information-cell {
+                display: table-cell;
+                width: 50%;
+                vertical-align: top;
+                padding: 0 5px;
             }
 
-            .document-info td:first-child {
-                font-weight: bold;
-                text-align: left;
+            .information-card {
+                width: 90%;
+                border: 1px solid #d8dee8;
+                border-radius: 5px;
+                padding: 10px 12px;
+                min-height: 160px;
             }
 
-            .document-info td:last-child {
-                text-align: right;
+            .information-card h4 {
+                margin: 0 0 9px;
+                color: #24598b;
+                font-size: 11px;
+                font-weight: 700;
+                text-transform: uppercase;
+            }
+
+            .information-row {
+                width: 100%;
+                margin-bottom: 5px;
+                font-size: 10px;
+                line-height: 1.5;
+            }
+
+            .information-row span,
+            .information-row strong {
+                vertical-align: top;
+            }
+
+            .information-row span:first-child {
+                display: inline-block;
+                width: 105px;
+            }
+
+            .information-row span:nth-child(2) {
+                display: inline-block;
+                width: 10px;
+            }
+
+            .information-row strong {
+                font-weight: 600;
+                word-wrap: break-word;
+            }
+
+            .meta-grid {
+                display: table;
+                width: 100%;
+                table-layout: fixed;
+                border-collapse: collapse;
+                margin: 0 0 13px;
+            }
+
+            .meta-item {
+                display: table-cell;
+                width: 33.33%;
+                padding: 8px 10px;
+                background: #f5f7fb;
+                border: 1px solid #e1e6ee;
+                vertical-align: top;
+            }
+
+            .meta-label {
+                display: block;
+                margin-bottom: 4px;
+                color: #687586;
+                font-size: 9px;
+                font-weight: 700;
+                text-transform: uppercase;
+            }
+
+            .meta-value {
+                font-weight: 700;
+                font-size: 10px;
+                word-wrap: break-word;
             }
 
             .section-title {
-                font-weight: bold;
-                font-size: 12px;
-                border-bottom: 1px solid #777;
-                padding-bottom: 4px;
-                margin-bottom: 6px;
+                margin: 3px 0 8px;
+                color: #24598b;
+                font-size: 11px;
+                font-weight: 700;
+                text-transform: uppercase;
             }
 
-            .info-table {
+            table {
                 width: 100%;
                 border-collapse: collapse;
-                margin-bottom: 15px;
             }
 
-            .info-table td {
-                width: 50%;
+            .items {
+                width: 100%;
+                max-width: 100%;
+                table-layout: fixed;
+                border-collapse: collapse;
+                margin: 2px 0 0;
+            }
+
+            .items th,
+            .items td {
+                border: 1px solid #cbd4df;
+                padding: 8px 6px;
                 vertical-align: top;
-                border: 1px solid #aaa;
-                padding: 8px;
+                word-wrap: break-word;
             }
 
-            .inner-table {
-                width: 100%;
-                border-collapse: collapse;
-            }
-
-            .inner-table td {
-                border: 0;
-                padding: 2px 0;
-                width: auto;
-            }
-
-            .inner-table td:first-child {
-                width: 85px;
-                font-weight: bold;
-            }
-
-            .items-table {
-                width: 100%;
-                border-collapse: collapse;
-                margin-top: 5px;
-            }
-
-            .items-table th,
-            .items-table td {
-                border: 1px solid #000;
-                padding: 6px;
-            }
-
-            .items-table th {
-                background-color: #eeeeee;
-                text-align: center;
-                font-weight: bold;
-            }
-
-            .text-center {
-                text-align: center;
-            }
-
-            .text-right {
-                text-align: right;
-            }
-
-            .text-left {
+            .items th {
+                background: #edf2fa;
+                color: #30465f;
+                font-size: 9px;
+                font-weight: 700;
+                text-transform: uppercase;
                 text-align: left;
             }
 
-            .totals-container {
-                width: 100%;
-                margin-top: 12px;
+            .items td {
+                font-size: 10px;
             }
 
-            .totals-table {
-                width: 310px;
-                margin-left: auto;
+            .number {
+                text-align: right !important;
+                white-space: nowrap;
+            }
+
+            .center {
+                text-align: center !important;
+            }
+
+            .quantity-box {
+                display: table;
+                width: 220px;
+                margin: 12px 0 0 auto;
+                padding: 9px 12px;
+                background: #edf2fa;
+                border: 1px solid #d7e4ff;
+            }
+
+            .quantity-box span,
+            .quantity-box strong {
+                display: table-cell;
+            }
+
+            .quantity-box strong {
+                text-align: right;
+                color: #24598b;
+            }
+
+            .summary-grid {
+                display: table;
+                width: 100%;
+                table-layout: fixed;
+                margin-top: 14px;
+            }
+
+            .summary-left,
+            .summary-right {
+                display: table-cell;
+                vertical-align: top;
+            }
+
+            .summary-left {
+                width: 48%;
+                padding-right: 12px;
+            }
+
+            .summary-right {
+                width: 52%;
+            }
+
+            .amount-words {
+                color: #24598b;
+                font-weight: 700;
+                margin-bottom: 13px;
+            }
+
+            .amount-words-value {
+                color: #465466;
+                font-weight: 400;
+                margin-top: 5px;
+                line-height: 1.6;
+            }
+
+            .totals {
+                width: 100%;
                 border-collapse: collapse;
             }
 
-            .totals-table td {
-                padding: 5px 7px;
-                border-bottom: 1px solid #ccc;
+            .totals td {
+                padding: 7px 6px;
+                border-bottom: 1px solid #e1e6ee;
+                font-size: 10px;
             }
 
-            .totals-table td:first-child {
-                font-weight: bold;
-            }
-
-            .totals-table td:last-child {
-                text-align: right;
-            }
-
-            .grand-total td {
-                border-top: 2px solid #000;
-                border-bottom: 2px solid #000;
+            .totals .grand td {
+                color: #24598b;
                 font-size: 13px;
-                font-weight: bold;
+                font-weight: 800;
+                border-bottom: 2px solid #24598b;
+                padding-top: 9px;
+                padding-bottom: 9px;
             }
 
             .payment-section {
                 margin-top: 18px;
+                page-break-inside: avoid;
             }
 
             .payment-table {
                 width: 100%;
+                table-layout: fixed;
                 border-collapse: collapse;
+                margin-top: 8px;
             }
 
             .payment-table th,
             .payment-table td {
-                border: 1px solid #000;
-                padding: 5px;
+                padding: 7px 6px;
+                border: 1px solid #cbd4df;
+                text-align: left;
+                font-size: 9px;
+                word-wrap: break-word;
             }
 
             .payment-table th {
-                background-color: #eeeeee;
-                text-align: center;
+                background: #edf2fa;
+                color: #30465f;
+                font-weight: 700;
+                text-transform: uppercase;
             }
 
             .payment-summary {
-                width: 310px;
-                margin-left: auto;
-                margin-top: 8px;
-                border-collapse: collapse;
+                width: 52%;
+                margin: 10px 0 0 auto;
             }
 
             .payment-summary td {
-                padding: 5px 7px;
-                border-bottom: 1px solid #ccc;
+                padding: 6px;
+                border-bottom: 1px solid #e1e6ee;
+                font-size: 10px;
             }
 
             .payment-summary td:first-child {
-                font-weight: bold;
+                font-weight: 700;
             }
 
             .payment-summary td:last-child {
                 text-align: right;
             }
 
-            .status {
-                font-weight: bold;
+            .payment-summary .due td {
+                color: #b42318;
+                font-weight: 700;
             }
 
-            .footer {
+            .remarks-box {
+                border: 1px solid #d8dee8;
+                padding: 10px;
+                margin-top: 18px;
+                min-height: 42px;
+                font-size: 10px;
+                line-height: 1.6;
+                word-wrap: break-word;
+            }
+
+            .remarks-box strong {
+                color: #24598b;
+            }
+
+            .signature-section {
+                display: table;
                 width: 100%;
+                table-layout: fixed;
                 margin-top: 55px;
+                page-break-inside: avoid;
             }
 
-            .signature-table {
-                width: 100%;
-                border-collapse: collapse;
-            }
-
-            .signature-table td {
+            .signature {
+                display: table-cell;
                 width: 33.33%;
                 text-align: center;
-                vertical-align: bottom;
-                padding: 0 15px;
+                padding: 7px 18px 0;
+                font-size: 10px;
             }
 
             .signature-line {
-                border-top: 1px solid #000;
-                padding-top: 5px;
+                border-top: 1px solid #687586;
+                padding-top: 6px;
+                margin-top: 42px;
+            }
+
+            .document-footer {
+                border-top: 1px solid #cbd4df;
+                margin-top: 25px;
+                padding-top: 8px;
+                display: table;
+                width: 100%;
+                table-layout: fixed;
+                font-size: 8px;
+                color: #687586;
+                line-height: 1.5;
+            }
+
+            .footer-left,
+            .footer-right {
+                display: table-cell;
+                vertical-align: top;
+            }
+
+            .footer-left {
+                width: 65%;
+            }
+
+            .footer-right {
+                width: 35%;
+                text-align: right;
+            }
+
+            .status {
+                display: inline-block;
+                padding: 2px 7px;
+                border-radius: 10px;
+                background: #e7f7ee;
+                color: #16804a;
+                font-size: 9px;
+                font-weight: 700;
+                text-transform: uppercase;
+            }
+
+            .status.draft {
+                background: #fff0cf;
+                color: #946200;
+            }
+
+            .status.cancelled {
+                background: #fde8e7;
+                color: #b42318;
+            }
+
+            .design-classic .company-header {
+                border-bottom: 4px double #222;
+            }
+
+            .design-classic .company-info h1,
+            .design-classic .document-title,
+            .design-classic .information-card h4,
+            .design-classic .section-title,
+            .design-classic .remarks-box strong {
+                color: #222;
+            }
+
+            .design-classic .items th {
+                background: #eee;
+                color: #111;
+            }
+
+            .design-classic .information-card {
+                border-color: #999;
+                border-radius: 0;
+            }
+
+            .design-classic .meta-item {
+                background: #fff;
+                border-color: #bbb;
+            }
+
+            .design-classic .totals .grand td {
+                color: #222;
+                border-color: #222;
+            }
+
+            .design-compact {
+                font-size: 9px;
+            }
+
+            .design-compact .items th,
+            .design-compact .items td {
+                padding: 4px;
+            }
+
+            .design-compact .information-card {
+                min-height: 95px;
+                padding: 7px;
+            }
+
+            .design-compact .document-title {
+                font-size: 17px;
+            }
+
+            .design-compact .signature-section {
                 margin-top: 35px;
             }
-
-            .printed {
-                text-align: center;
-                font-size: 8px;
-                color: #555;
-                margin-top: 20px;
-            }
-
-            .design-classic .header { border-bottom: 3px double #222; }
-            .design-compact { font-size: 9px; }
-            .design-compact .items-table th,
-            .design-compact .items-table td { padding: 4px; }
         </style>
     </head>
 
-    <body class="design-{{ $design }}">
-        <div class="header">
-            <table class="header-table">
-                <tr>
-                    <td class="company-info">
-                        @if (optional(setting())->logo)
-                            <img class="logo" src="{{ public_path('uploads/settings/' . setting()->logo) }}"
-                                alt="Logo">
-                        @endif
-                        <div class="company-name">
-                            {{ $receipt->company->name ?? '' }}
-                        </div>
-                        @if ($receipt->branch)
-                            <p>
-                                <strong>{{ __('common.branch_colon') }}</strong>
-                                {{ $receipt->branch->name }}
-                            </p>
-                            @if ($receipt->branch->address)
-                                <p>
-                                    <strong>{{ __('common.address_colon') }}</strong>
-                                    {{ $receipt->branch->address }}
-                                </p>
-                            @endif
-                            @if ($receipt->branch->phone_one)
-                                <p>
-                                    <strong>{{ __('common.phone_colon') }}</strong>
-                                    {{ $receipt->branch->phone_one }}
-                                </p>
-                            @endif
-                            @if ($receipt->branch->email)
-                                <p>
-                                    <strong>{{ __('common.email_colon') }}</strong>
-                                    {{ $receipt->branch->email }}
-                                </p>
-                            @endif
-                        @endif
-                    </td>
-                    <td class="document-info">
-                        <div class="document-title">
-                            {{ __('common.direct_sales_upper') }}
-                        </div>
-                        <table>
-                            <tr>
-                                <td>{{ __('common.receipt_no_colon') }}</td>
-                                <td>
-                                    {{ $receipt->receipt_no }}
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>{{ __('common.date_colon') }}</td>
-                                <td>
-                                    {{ $receipt->receipt_date ? \Carbon\Carbon::parse($receipt->receipt_date)->format('d-m-Y') : '' }}
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>{{ __('common.status_colon') }}</td>
-                                <td>
-                                    {{ __('common.' . strtolower($receipt->status)) }}
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>{{ __('common.payment_colon') }}</td>
-                                <td class="status">
-                                    {{ __('common.' . strtolower($receipt->payment_status)) }}
-                                </td>
-                            </tr>
-                        </table>
-                    </td>
-                </tr>
-            </table>
-        </div>
-        <div class="section-title">
-            {{ __('common.customer_information') }}
-        </div>
-        <table class="info-table">
-            <tr>
-                <td>
-                    <table class="inner-table">
-                        <tr>
-                            <td>{{ __('common.name_colon') }}</td>
-                            <td>
-                                @if ($receipt->customer_name)
-                                    {{ $receipt->customer_name ?? '' }}
-                                @elseif ($receipt->customerCompany->name)
-                                    {{ $receipt->customerCompany->name ?? '' }}
-                                @else
-                                    {{ $receipt->customer_name ?? '' }} | {{ $receipt->customerCompany->name ?? '' }}
-                                @endif
-                            </td>
-                        </tr>
-                        @if ($receipt->customerCompany)
-                            @if ($receipt->customerCompany->phone)
-                                <tr>
-                                    <td>{{ __('common.mobile_colon') }}</td>
-                                    <td>
-                                        {{ $receipt->customerCompany->phone }}
-                                    </td>
-                                </tr>
-                            @endif
-                            @if ($receipt->customerCompany->email)
-                                <tr>
-                                    <td>{{ __('common.email_colon') }}</td>
-                                    <td>
-                                        {{ $receipt->customerCompany->email }}
-                                    </td>
-                                </tr>
-                            @endif
-                            @if ($receipt->customerCompany->address)
-                                <tr>
-                                    <td>{{ __('common.address_colon') }}</td>
-                                    <td>
-                                        {{ $receipt->customerCompany->address }}
-                                    </td>
-                                </tr>
-                            @endif
-                        @endif
-                    </table>
-                </td>
-                <td>
-                    <table class="inner-table">
-                        @if ($receipt->customer_phone)
-                            <tr>
-                                <td>{{ __('common.phone_colon') }}</td>
-                                <td>
-                                    {{ $receipt->customer_phone ?? '' }}
-                                </td>
-                            </tr>
-                        @elseif ($receipt->party->name)
-                            <tr>
-                                <td>{{ __('common.name_colon') }}</td>
-                                <td>
-                                    {{ $receipt->party->name ?? '' }}
-                                </td>
-                            </tr>
-                        @else
-                            <tr>
-                                <td>{{ __('common.phone_colon') }}</td>
-                                <td>
-                                    {{ $receipt->customer_phone ?? '' }}
-                                </td>
-                                <td>{{ __('common.name_colon') }}</td>
-                                <td>
-                                    {{ $receipt->party->name ?? '' }}
-                                </td>
-                            </tr>
-                        @endif
+    @php
+        $design = $design ?? request('design', 'modern');
+        $design = in_array($design, ['modern', 'classic', 'compact'], true) ? $design : 'modern';
 
-                        @if ($receipt->party)
-                            @if ($receipt->party->designation)
-                                <tr>
-                                    <td>{{ __('common.designation_colon') }}</td>
-                                    <td>
-                                        {{ $receipt->party->designation ?? '' }}
-                                    </td>
-                                </tr>
+        $header = $header ?? request('header', 'yes');
+        $header = $header === 'no' ? 'no' : 'yes';
+
+        $company = $receipt->company;
+        $branch = $receipt->branch;
+        $customerCompany = $receipt->customerCompany;
+        $party = $receipt->party;
+        $items = $receipt->items ?? collect();
+        $payments = $receipt->payments ?? collect();
+
+        $companyName = $company->name ?? config('app.name');
+        $customerName = $receipt->customer_name ?: $customerCompany->name ?? 'Walk-in Customer';
+        $contactName = $party->name ?? '';
+        $contactPhone = $receipt->customer_phone ?: $party->phone ?? '';
+        $receiptDate = $receipt->receipt_date
+            ? \Illuminate\Support\Carbon::parse($receipt->receipt_date)->format('d-M-Y')
+            : '—';
+
+        $subtotal = (float) ($receipt->sub_total ?? 0);
+        $discount = (float) ($receipt->discount ?? 0);
+        $vatPercent = (float) ($receipt->vat ?? 0);
+        $vatAmount = (float) ($receipt->vat_amount ?? 0);
+        $grandTotal = (float) ($receipt->total_amount ?? 0);
+        $paidAmount = (float) ($receipt->paid_amount ?? 0);
+        $dueAmount = (float) ($receipt->due_amount ?? max(0, $grandTotal - $paidAmount));
+        $paymentStatus = $receipt->payment_status ?? ($dueAmount <= 0 ? 'Paid' : 'Due');
+        $status = $receipt->status ?? 'Completed';
+        $formatQty = fn($qty) => number_format((float) $qty, 2);
+        $money = fn($amount) => number_format((float) $amount, 2);
+        $totalQty = (float) $items->sum('qty');
+        $companyAddress = $branch->address ?? ($company->address ?? '');
+        $companyPhone = $branch->phone_one ?? ($company->phone ?? '');
+        $companyEmail = $branch->email ?? ($company->email ?? '');
+        $companyWebsite = $company->website ?? '';
+        $preparedBy = $receipt->creator->name ?? '—';
+    @endphp
+
+    <body>
+        <main class="sheet design-{{ $design }} {{ $header === 'no' ? 'header-hidden' : '' }}">
+            <header class="company-header">
+                <div class="company-logo-cell">
+                    @if (optional(setting())->logo)
+                        <img class="company-logo" src="{{ public_path('uploads/settings/' . setting()->logo) }}"
+                            alt="Company Logo">
+                    @else
+                        <div class="logo-placeholder">BIMS</div>
+                    @endif
+                </div>
+                <div class="company-info">
+                    <h1>{{ $companyName }}</h1>
+                    @if ($branch)
+                        <p><strong>{{ __('common.branch_colon') }}</strong> {{ $branch->name }}</p>
+                    @endif
+                    @if ($companyAddress)
+                        <p><strong>{{ __('common.address_colon') }}</strong> {{ $companyAddress }}</p>
+                    @endif
+                    @if ($companyPhone || $companyEmail || $companyWebsite)
+                        <p>
+                            @if ($companyPhone)
+                                <strong>{{ __('common.phone_colon') }}</strong> {{ $companyPhone }}
                             @endif
-                            @if ($receipt->party->phone)
-                                <tr>
-                                    <td>{{ __('common.mobile_colon') }}</td>
-                                    <td>
-                                        {{ $receipt->party->phone ?? '' }}
-                                    </td>
-                                </tr>
+                            @if ($companyEmail)
+                                · <strong>{{ __('common.email_colon') }}</strong> {{ $companyEmail }}
                             @endif
-                            @if ($receipt->party->email)
-                                <tr>
-                                    <td>{{ __('common.email_colon') }}</td>
-                                    <td>
-                                        {{ $receipt->party->email ?? '' }}
-                                    </td>
-                                </tr>
+                            @if ($companyWebsite)
+                                · <strong>Web:</strong> {{ $companyWebsite }}
                             @endif
-                            @if ($receipt->party->address)
-                                <tr>
-                                    <td>{{ __('common.address_colon') }}</td>
-                                    <td>
-                                        {{ $receipt->party->address ?? '' }}
-                                    </td>
-                                </tr>
-                            @endif
-                        @endif
-                    </table>
-                </td>
-            </tr>
-        </table>
-        <div class="section-title">
-            {{ __('common.income_details') }}
-        </div>
-        <table class="items-table">
-            <thead>
-                <tr>
-                    <th width="40">
-                        SL
-                    </th>
-                    <th>
-                        {{ __('common.details') }}
-                    </th>
-                    <th width="70">
-                        {{ __('common.qty') }}
-                    </th>
-                    <th width="90">
-                        {{ __('common.rate') }}
-                    </th>
-                    <th width="100">
-                        {{ __('common.amount') }}
-                    </th>
-                </tr>
-            </thead>
-            <tbody>
-                @forelse ($receipt->items as $index => $item)
-                    <tr>
-                        <td class="text-center">
-                            {{ $index + 1 }}
-                        </td>
-                        <td>
-                            {{ $item->details ?? '' }}
-                        </td>
-                        <td class="text-center">
-                            {{ number_format($item->qty, 2) }}
-                        </td>
-                        <td class="text-right">
-                            {{ number_format($item->rate, 2) }}
-                        </td>
-                        <td class="text-right">
-                            {{ number_format($item->amount, 2) }}
-                        </td>
-                    </tr>
-                @empty
-                    <tr>
-                        <td colspan="5" class="text-center">
-                            {{ __('common.no_income_items_found') }}
-                        </td>
-                    </tr>
-                @endforelse
-            </tbody>
-        </table>
-        <div class="totals-container">
-            <table class="totals-table">
-                <tr>
-                    <td>
-                        {{ __('common.total_qty') }}
-                    </td>
-                    <td>
-                        {{ number_format($receipt->items->sum('qty'), 2) }}
-                    </td>
-                </tr>
-                <tr>
-                    <td>
-                        {{ __('common.sub_total') }}
-                    </td>
-                    <td>
-                        {{ number_format($receipt->sub_total, 2) }}
-                    </td>
-                </tr>
-                <tr>
-                    <td>
-                        {{ __('common.discount') }}
-                    </td>
-                    <td>
-                        {{ number_format($receipt->discount, 2) }}
-                    </td>
-                </tr>
-                <tr>
-                    <td>
-                        VAT ({{ number_format($receipt->vat ?? 0, 2) }}%)
-                    </td>
-                    <td>
-                        {{ number_format($receipt->vat_amount ?? 0, 2) }}
-                    </td>
-                </tr>
-                <tr class="grand-total">
-                    <td>
-                        {{ __('common.grand_total') }}
-                    </td>
-                    <td>
-                        {{ number_format($receipt->total_amount, 2) }}
-                    </td>
-                </tr>
-            </table>
-        </div>
-        <div class="payment-section">
-            <div class="section-title">
-                {{ __('common.payment_history') }}
+                        </p>
+                    @endif
+                </div>
+            </header>
+
+            <div>
+                <h2 class="document-title">{{ __('common.direct_sales_upper') }}</h2>
+                <h3 style="text-align: center;">ORIGINAL</h3>
             </div>
-            @if ($receipt->payments->count())
-                <table class="payment-table">
+
+            <section class="information-grid">
+                <div class="information-cell">
+                    <div class="information-card">
+                        <h4>{{ __('common.customer_company') }}</h4>
+                        <div class="information-row">
+                            <span>{{ __('common.name_colon') }}</span><span>:</span><strong>{{ $customerName }}</strong>
+                        </div>
+                        @if ($customerCompany?->phone)
+                            <div class="information-row">
+                                <span>{{ __('common.mobile_colon') }}</span><span>:</span><strong>{{ $customerCompany->phone }}</strong>
+                            </div>
+                        @endif
+                        @if ($customerCompany?->email)
+                            <div class="information-row">
+                                <span>{{ __('common.email_colon') }}</span><span>:</span><strong>{{ $customerCompany->email }}</strong>
+                            </div>
+                        @endif
+                        @if ($customerCompany?->address)
+                            <div class="information-row">
+                                <span>{{ __('common.address_colon') }}</span><span>:</span><strong>{{ $customerCompany->address }}</strong>
+                            </div>
+                        @endif
+                    </div>
+                </div>
+                <div class="information-cell">
+                    <div class="information-card">
+                        <h4>{{ __('common.contact_person') }}</h4>
+                        @if ($contactName)
+                            <div class="information-row">
+                                <span>{{ __('common.name_colon') }}</span><span>:</span><strong>{{ $contactName }}</strong>
+                            </div>
+                        @endif
+                        @if ($contactPhone)
+                            <div class="information-row">
+                                <span>{{ __('common.phone_colon') }}</span><span>:</span><strong>{{ $contactPhone }}</strong>
+                            </div>
+                        @endif
+                        @if ($party?->designation)
+                            <div class="information-row">
+                                <span>{{ __('common.designation_colon') }}</span><span>:</span><strong>{{ $party->designation }}</strong>
+                            </div>
+                        @endif
+                        @if ($party?->email)
+                            <div class="information-row">
+                                <span>{{ __('common.email_colon') }}</span><span>:</span><strong>{{ $party->email }}</strong>
+                            </div>
+                        @endif
+                        @if ($party?->address)
+                            <div class="information-row">
+                                <span>{{ __('common.address_colon') }}</span><span>:</span><strong>{{ $party->address }}</strong>
+                            </div>
+                        @endif
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <div class="meta-grid">
+                    <div class="meta-item">
+                        <span class="meta-label">{{ __('common.receipt_no_colon') }}</span>
+                        <div class="meta-value">{{ $receipt->receipt_no }}</div>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">{{ __('common.date_colon') }}</span>
+                        <div class="meta-value">{{ $receiptDate }}</div>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">{{ __('common.status_colon') }} /
+                            {{ __('common.payment_status') }}</span>
+                        <div class="meta-value">
+                            <span
+                                class="status {{ strtolower($status) === 'draft' ? 'draft' : (strtolower($status) === 'cancelled' ? 'cancelled' : '') }}">{{ __('common.' . strtolower($status)) }}</span>
+                            &nbsp; {{ __('common.' . strtolower($paymentStatus)) }}
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h3 class="section-title">{{ __('common.income_details') }}</h3>
+                <table class="items">
                     <thead>
                         <tr>
-                            <th width="35">
-                                SL
-                            </th>
-                            <th width="75">
-                                {{ __('common.date') }}
-                            </th>
-                            <th>
-                                {{ __('common.payment_type') }}
-                            </th>
-                            <th>
-                                {{ __('common.account') }}
-                            </th>
-                            <th width="90">
-                                {{ __('common.amount') }}
-                            </th>
-                            <th>
-                                {{ __('common.note') }}
-                            </th>
+                            <th style="width: 7%;" class="center">SL</th>
+                            <th style="width: 43%;">{{ __('common.details') }}</th>
+                            <th style="width: 14%;" class="number">{{ __('common.qty') }}</th>
+                            <th style="width: 17%;" class="number">{{ __('common.rate') }}</th>
+                            <th style="width: 19%;" class="number">{{ __('common.amount') }}</th>
                         </tr>
                     </thead>
                     <tbody>
-                        @foreach ($receipt->payments as $index => $payment)
+                        @forelse ($items as $item)
                             <tr>
-                                <td class="text-center">
-                                    {{ $index + 1 }}
-                                </td>
-                                <td class="text-center">
-                                    {{ $payment->payment_date ? \Carbon\Carbon::parse($payment->payment_date)->format('d-m-Y') : '' }}
-                                </td>
-                                <td>
-                                    {{ $payment->paymentType->name ?? '' }}
-                                </td>
-                                <td>
-                                    {{ $payment->account->account_name ?? '' }}
-                                    @if ($payment->account?->account_number)
-                                        <br>
-                                        <small>
-                                            {{ __('common.account_colon') }}
-                                            {{ $payment->account->account_number }}
-                                        </small>
-                                    @endif
-                                </td>
-                                <td class="text-right">
-                                    {{ number_format($payment->amount, 2) }}
-                                </td>
-                                <td>
-                                    {{ $payment->note ?? '' }}
-                                </td>
+                                <td class="center">{{ $loop->iteration }}</td>
+                                <td>{{ $item->details ?? '—' }}</td>
+                                <td class="number">{{ $formatQty($item->qty) }}</td>
+                                <td class="number">{{ $money($item->rate) }}</td>
+                                <td class="number">{{ $money($item->amount) }}</td>
                             </tr>
-                        @endforeach
+                        @empty
+                            <tr>
+                                <td colspan="5" class="center">{{ __('common.no_income_items_found') }}</td>
+                            </tr>
+                        @endforelse
                     </tbody>
                 </table>
-            @else
-                <p>
-                    {{ __('common.no_payment_received_yet') }}
-                </p>
+
+                <div class="quantity-box">
+                    <span>{{ __('common.total_qty') }}</span>
+                    <strong>{{ $formatQty($totalQty) }}</strong>
+                </div>
+            </section>
+
+            <section class="summary-grid">
+                <div class="summary-left">
+                    @if (!empty($receipt->amount_in_words))
+                        <div class="amount-words">
+                            {{ __('common.amount_in_words') }}:
+                            <div class="amount-words-value">{{ $receipt->amount_in_words }}</div>
+                        </div>
+                    @endif
+                </div>
+                <div class="summary-right">
+                    <table class="totals">
+                        <tr>
+                            <td>{{ __('common.sub_total') }}</td>
+                            <td class="number">{{ $money($subtotal) }}</td>
+                        </tr>
+                        <tr>
+                            <td>{{ __('common.discount') }}</td>
+                            <td class="number">{{ $money($discount) }}</td>
+                        </tr>
+                        <tr>
+                            <td>VAT ({{ number_format($vatPercent, 2) }}%)</td>
+                            <td class="number">{{ $money($vatAmount) }}</td>
+                        </tr>
+                        <tr class="grand">
+                            <td>{{ __('common.grand_total') }}</td>
+                            <td class="number">{{ $money($grandTotal) }}</td>
+                        </tr>
+                    </table>
+                </div>
+            </section>
+
+            <section class="payment-section">
+                <h3 class="section-title">{{ __('common.payment_history') }}</h3>
+                @if ($payments->count())
+                    <table class="payment-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 7%;">SL</th>
+                                <th style="width: 16%;">{{ __('common.date') }}</th>
+                                <th style="width: 18%;">{{ __('common.payment_type') }}</th>
+                                <th style="width: 24%;">{{ __('common.account') }}</th>
+                                <th style="width: 15%;" class="number">{{ __('common.amount') }}</th>
+                                <th style="width: 20%;">{{ __('common.note') }}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($payments as $payment)
+                                <tr>
+                                    <td class="center">{{ $loop->iteration }}</td>
+                                    <td>{{ $payment->payment_date ? \Illuminate\Support\Carbon::parse($payment->payment_date)->format('d-M-Y') : '—' }}
+                                    </td>
+                                    <td>{{ $payment->paymentType->name ?? '—' }}</td>
+                                    <td>
+                                        {{ $payment->account->account_name ?? ($payment->account->name ?? '—') }}
+                                        @if ($payment->account?->account_number)
+                                            <br><small>{{ __('common.account_colon') }}
+                                                {{ $payment->account->account_number }}</small>
+                                        @endif
+                                    </td>
+                                    <td class="number">{{ $money($payment->amount) }}</td>
+                                    <td>{{ $payment->note ?? '—' }}</td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                @else
+                    <p>{{ __('common.no_payment_received_yet') }}</p>
+                @endif
+
+                <table class="payment-summary">
+                    <tr>
+                        <td>{{ __('common.grand_total') }}</td>
+                        <td>{{ $money($grandTotal) }}</td>
+                    </tr>
+                    <tr>
+                        <td>{{ __('common.paid_amount') }}</td>
+                        <td>{{ $money($paidAmount) }}</td>
+                    </tr>
+                    <tr class="due">
+                        <td>{{ __('common.due_amount') }}</td>
+                        <td>{{ $money($dueAmount) }}</td>
+                    </tr>
+                    <tr>
+                        <td>{{ __('common.payment_status') }}</td>
+                        <td>{{ __('common.' . strtolower($paymentStatus)) }}</td>
+                    </tr>
+                </table>
+            </section>
+
+            @if ($receipt->remarks)
+                <div class="remarks-box">
+                    <strong>{{ __('common.remarks_notes') }}:</strong> {{ $receipt->remarks }}
+                </div>
             @endif
-            {{-- Payment Summary --}}
-            <table class="payment-summary">
-                <tr>
-                    <td>
-                        {{ __('common.grand_total') }}
-                    </td>
-                    <td>
-                        {{ number_format($receipt->total_amount, 2) }}
-                    </td>
-                </tr>
-                <tr>
-                    <td>
-                        {{ __('common.paid_amount') }}
-                    </td>
-                    <td>
-                        {{ number_format($receipt->paid_amount, 2) }}
-                    </td>
-                </tr>
-                <tr>
-                    <td>
-                        {{ __('common.due_amount') }}
-                    </td>
-                    <td>
-                        {{ number_format($receipt->due_amount, 2) }}
-                    </td>
-                </tr>
-                <tr>
-                    <td>
-                        {{ __('common.payment_status') }}
-                    </td>
-                    <td class="status">
-                        {{ __('common.' . strtolower($receipt->payment_status)) }}
-                    </td>
-                </tr>
-            </table>
-        </div>
-        <div class="footer">
-            <table class="signature-table">
-                <tr>
-                    <td>
-                        <div class="signature-line">
-                            {{ __('common.prepared_by_label') }}
-                        </div>
-                        {{ $receipt->creator->name ?? '' }}
-                    </td>
-                    <td>
-                        <div class="signature-line">
-                            {{ __('common.customer_signature') }}
-                        </div>
-                    </td>
-                    <td>
-                        <div class="signature-line">
-                            {{ __('common.authorized_signature') }}
-                        </div>
-                    </td>
-                </tr>
-            </table>
-        </div>
-        <div class="printed">
-            {{ __('common.printed_on') }}
-            {{ now()->format('d-m-Y h:i A') }}
-        </div>
+
+            <section class="signature-section">
+                <div class="signature">
+                    <div class="signature-line">
+                        {{ __('common.prepared_by_label') }}<br><small>{{ $preparedBy }}</small></div>
+                </div>
+                <div class="signature">
+                    <div class="signature-line">{{ __('common.customer_signature') }}</div>
+                </div>
+                <div class="signature">
+                    <div class="signature-line">{{ __('common.authorized_signature') }}</div>
+                </div>
+            </section>
+
+            <footer class="document-footer">
+                <div class="footer-left">
+                    <strong>{{ $companyName }}</strong>
+                    @if ($companyAddress)
+                        · {{ $companyAddress }}
+                    @endif
+                    @if ($companyPhone)
+                        · {{ $companyPhone }}
+                    @endif
+                    @if ($companyWebsite)
+                        · {{ $companyWebsite }}
+                    @endif
+                </div>
+                <div class="footer-right">
+                    {{ __('common.printed_on') }}: {{ now()->format('d-M-Y h:i A') }}
+                </div>
+            </footer>
+        </main>
     </body>
 
 </html>

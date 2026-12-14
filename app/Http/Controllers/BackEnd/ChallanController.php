@@ -20,7 +20,7 @@ class ChallanController extends Controller
     public function index(Request $request)
     {
         $user = auth()->user();
-        $query = Receipt::with(['party', 'branch', 'creator', 'items', 'customerCompany'])->where('is_challan', true)->when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
+        $query = Receipt::with(['party', 'branch', 'creator', 'items', 'customerCompany'])->where('is_challan', true)->when(!$user->hasRole('Super-Admin'), function ($query) use ($user) {
             $query->where('created_by', $user->id);
         });
         // Search
@@ -46,7 +46,7 @@ class ChallanController extends Controller
         $perPage = $request->per_page ?? 24;
         $receipts = $query->latest()->paginate($perPage)->withQueryString();
         $companies = Company::orderBy('name')
-            ->when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
+            ->when(!$user->hasRole('Super-Admin'), function ($query) use ($user) {
                 $query->where(function ($q) use ($user) {
                     $q->where('id', $user->company_id)->orWhere('created_by', $user->id);
                 });
@@ -57,18 +57,18 @@ class ChallanController extends Controller
 
     public function createChallan()
     {
-        $companies = Company::when(! Auth::user()->hasRole('Super-Admin'), function ($q) {
+        $companies = Company::when(!Auth::user()->hasRole('Super-Admin'), function ($q) {
             $q->where('id', Auth::user()->company_id);
         })->get();
-        $branches = Branch::when(! Auth::user()->hasRole('Super-Admin'), function ($q) {
+        $branches = Branch::when(!Auth::user()->hasRole('Super-Admin'), function ($q) {
             $q->where('created_by', Auth::id())
                 ->orWhere('id', Auth::user()->branch_id);
         })->latest()->get();
-        $parties = Party::where('type', 'Income')->where('status', 'Active')->when(! Auth::user()->hasRole('Super-Admin'), function ($query) {
+        $parties = Party::where('type', 'Income')->where('status', 'Active')->when(!Auth::user()->hasRole('Super-Admin'), function ($query) {
             $query->where('created_by', Auth::id());
         })->get();
 
-        $categories = Category::where('type', 'Income')->where('status', 'Active')->when(! Auth::user()->hasRole('Super-Admin'), function ($query) {
+        $categories = Category::where('type', 'Income')->where('status', 'Active')->when(!Auth::user()->hasRole('Super-Admin'), function ($query) {
             $query->where('created_by', Auth::id());
         })->get();
 
@@ -98,7 +98,7 @@ class ChallanController extends Controller
         DB::beginTransaction();
         try {
             $items = json_decode($request->items, true);
-            if (! $items || count($items) == 0) {
+            if (!$items || count($items) == 0) {
                 return back()->withInput()->with('error', __('messages.please_add_at_least_one_item'));
             }
             $totalQty = 0;
@@ -184,18 +184,18 @@ class ChallanController extends Controller
             'items.category',
             'items.accountHead',
         ]);
-        $companies = Company::when(! Auth::user()->hasRole('Super-Admin'), function ($q) {
+        $companies = Company::when(!Auth::user()->hasRole('Super-Admin'), function ($q) {
             $q->where('id', Auth::user()->company_id);
         })->get();
-        $branches = Branch::when(! Auth::user()->hasRole('Super-Admin'), function ($q) {
+        $branches = Branch::when(!Auth::user()->hasRole('Super-Admin'), function ($q) {
             $q->where('created_by', Auth::id())
                 ->orWhere('id', Auth::user()->branch_id);
         })->latest()->get();
-        $parties = Party::where('type', 'Income')->where('status', 'Active')->when(! Auth::user()->hasRole('Super-Admin'), function ($query) {
+        $parties = Party::where('type', 'Income')->where('status', 'Active')->when(!Auth::user()->hasRole('Super-Admin'), function ($query) {
             $query->where('created_by', Auth::id());
         })->get();
 
-        $categories = Category::where('type', 'Income')->where('status', 'Active')->when(! Auth::user()->hasRole('Super-Admin'), function ($query) {
+        $categories = Category::where('type', 'Income')->where('status', 'Active')->when(!Auth::user()->hasRole('Super-Admin'), function ($query) {
             $query->where('created_by', Auth::id());
         })->get();
         $receiptItems = $receipt->items->map(function ($item) {
@@ -223,7 +223,7 @@ class ChallanController extends Controller
         DB::beginTransaction();
         try {
             $items = json_decode($request->items, true);
-            if (! $items || count($items) == 0) {
+            if (!$items || count($items) == 0) {
                 return back()->withInput()->with('error', __('messages.please_add_at_least_one_item'));
             }
             $totalQty = 0;
@@ -306,33 +306,27 @@ class ChallanController extends Controller
         return view('BackEnd.Challan.print', compact('receipt', 'design'));
     }
 
-    public function pdf(Request $request, Receipt $receipt)
+    public function pdf(Request $request, $id)
     {
-        $receipt->load([
+        $receipt = Receipt::with([
             'company',
             'branch',
             'party',
-            'creator',
             'items.product',
-            'items.category',
-            'items.accountHead',
-            'payments.paymentType',
-            'payments.account',
-            'payments.user',
-        ]);
+            'creator',
+        ])->findOrFail($id);
 
-        $design = $request->validate(['design' => 'nullable|in:modern,classic,compact,delivery'])['design'] ?? 'modern';
+        $design = $request->get('design', 'modern');
+        $header = $request->get('header', 'yes');
 
-        $pdf = Pdf::loadView('BackEnd.Challan.pdf', [
-            'receipt' => $receipt,
-            'design' => $design,
-        ]);
+        $pdf = Pdf::loadView('BackEnd.Challan.pdf', compact(
+            'receipt',
+            'design',
+            'header'
+        ));
 
         $pdf->setPaper('a4', 'portrait');
-        $this->configureBengaliPdfFont($pdf);
 
-        return $pdf->stream(
-            ($receipt->receipt_no ?? 'challan-'.$receipt->id).'.pdf'
-        );
+        return $pdf->stream('Challan-' . ($receipt->dm_no ?? $receipt->receipt_no) . '.pdf');
     }
 }

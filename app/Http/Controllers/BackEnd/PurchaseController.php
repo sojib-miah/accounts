@@ -27,13 +27,13 @@ class PurchaseController extends Controller
     protected function generateReceiptNo()
     {
         $last = Receipt::where('type', 'Purchase-Order')->orderByDesc('id')->first();
-        if (! $last) {
+        if (!$last) {
             return 'PO-10001';
         }
         preg_match('/(\d+)$/', $last->receipt_no, $matches);
         $number = isset($matches[1]) ? (int) $matches[1] : 10000;
 
-        return 'PO-'.($number + 1);
+        return 'PO-' . ($number + 1);
     }
 
     /**
@@ -45,7 +45,7 @@ class PurchaseController extends Controller
 
         $query = Receipt::with('supplier')
             ->where('type', 'Purchase-Order')
-            ->when(! auth()->user()->hasRole('Super-Admin'), function ($query) {
+            ->when(!auth()->user()->hasRole('Super-Admin'), function ($query) {
                 $query->where('created_by', auth()->id());
             });
 
@@ -81,18 +81,18 @@ class PurchaseController extends Controller
             $format = $request->string('export')->lower()->value();
             abort_unless(in_array($format, ['xlsx', 'csv'], true), 422);
 
-            return Excel::download(new ReceiptListExport(clone $query), 'purchase-orders.'.$format, $format === 'csv' ? \Maatwebsite\Excel\Excel::CSV : null);
+            return Excel::download(new ReceiptListExport(clone $query), 'purchase-orders.' . $format, $format === 'csv' ? \Maatwebsite\Excel\Excel::CSV : null);
         }
 
         $purchases = $query->latest()->paginate(10)->withQueryString();
 
         $suppliers = Party::whereIn('type', ['Supplier', 'Both'])
             ->where('status', 'Active')
-            ->when(! auth()->user()->hasRole('Super-Admin'), function ($query) {
+            ->when(!auth()->user()->hasRole('Super-Admin'), function ($query) {
                 $query->where('created_by', auth()->id());
             })->orderBy('name')->get();
         $companies = Company::orderBy('name')
-            ->when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
+            ->when(!$user->hasRole('Super-Admin'), function ($query) use ($user) {
                 $query->where(function ($q) use ($user) {
                     $q->where('id', $user->company_id)->orWhere('created_by', $user->id);
                 });
@@ -107,16 +107,16 @@ class PurchaseController extends Controller
     public function create()
     {
         $receiptNo = $this->generateReceiptNo();
-        $suppliers = Party::whereIn('type', ['Supplier', 'Both'])->where('status', 'Active')->when(! auth()->user()->hasRole('Super-Admin'), function ($query) {
+        $suppliers = Party::whereIn('type', ['Supplier', 'Both'])->where('status', 'Active')->when(!auth()->user()->hasRole('Super-Admin'), function ($query) {
             $query->where('created_by', auth()->id());
         })->orderBy('name')->get();
-        $products = Product::where('status', 'Active')->when(! auth()->user()->hasRole('Super-Admin'), function ($query) {
+        $products = Product::where('status', 'Active')->when(!auth()->user()->hasRole('Super-Admin'), function ($query) {
             $query->where(function ($q) {
                 $q->where('company_id', Auth::user()->company_id)
                     ->where('created_by', Auth::id());
             });
         })->orderBy('name')->get();
-        $customerCompanies = CustomerCompany::where('status', 'Supplier')->when(! Auth::user()->hasRole('Super-Admin'), function ($query) {
+        $customerCompanies = CustomerCompany::where('status', 'Supplier')->when(!Auth::user()->hasRole('Super-Admin'), function ($query) {
             $query->where('created_by', Auth::id());
         })->get();
 
@@ -177,7 +177,7 @@ class PurchaseController extends Controller
 
                 $serials = json_decode($serialJson, true);
 
-                if (! is_array($serials)) {
+                if (!is_array($serials)) {
                     $serials = [];
                 }
 
@@ -194,8 +194,8 @@ class PurchaseController extends Controller
                 if (count($serials) > 0 && count($serials) != $qty) {
 
                     throw new \Exception(
-                        "Serial quantity does not match Qty for product: {$product->name}. ".
-                            "Qty: {$qty}, Serial: ".count($serials)
+                        "Serial quantity does not match Qty for product: {$product->name}. " .
+                        "Qty: {$qty}, Serial: " . count($serials)
                     );
                 }
                 if (count($serials) !== count(array_unique($serials))) {
@@ -305,14 +305,26 @@ class PurchaseController extends Controller
         return view('BackEnd.Purchase.print', compact('purchase', 'design'));
     }
 
-    public function pdf(Request $request, Receipt $purchase)
+    public function pdf(Request $request, $id)
     {
-        $design = $request->validate(['design' => 'nullable|in:modern,classic,compact'])['design'] ?? 'modern';
-        $purchase->load(['supplier', 'company', 'branch', 'items.product', 'items.serialNumbers', 'customerCompany']);
-        $pdf = Pdf::loadView('BackEnd.Purchase.pdf', compact('purchase', 'design'))->setPaper('A4', 'portrait');
-        $this->configureBengaliPdfFont($pdf);
+        $purchase = Receipt::with([
+            'company',
+            'branch',
+            'supplier',
+            'customerCompany',
+            'items.product',
+            'items.serialNumbers',
+        ])->findOrFail($id);
 
-        return $pdf->stream('Purchase-'.$purchase->receipt_no.'.pdf');
+        $pdf = Pdf::loadView('BackEnd.Purchase.pdf', [
+            'purchase' => $purchase,
+            'design' => $request->get('design', 'modern'),
+            'header' => $request->get('header', 'yes'),
+        ]);
+
+        $pdf->setPaper('a4', 'portrait');
+
+        return $pdf->stream('Purchase-' . $purchase->receipt_no . '.pdf');
     }
 
     /**
@@ -324,16 +336,16 @@ class PurchaseController extends Controller
             return redirect()->route('purchase.index')->with('error', __('messages.cancelled_purchase_cannot_be_edited'));
         }
         $purchase->load('items.product', 'items.serialNumbers', 'party');
-        $suppliers = Party::whereIn('type', ['Supplier', 'Both'])->where('status', 'Active')->when(! auth()->user()->hasRole('Super-Admin'), function ($query) {
+        $suppliers = Party::whereIn('type', ['Supplier', 'Both'])->where('status', 'Active')->when(!auth()->user()->hasRole('Super-Admin'), function ($query) {
             $query->where('created_by', auth()->id());
         })->orderBy('name')->get();
-        $products = Product::where('status', 'Active')->when(! auth()->user()->hasRole('Super-Admin'), function ($query) {
+        $products = Product::where('status', 'Active')->when(!auth()->user()->hasRole('Super-Admin'), function ($query) {
             $query->where(function ($q) {
                 $q->where('company_id', Auth::user()->company_id)
                     ->where('created_by', Auth::id());
             });
         })->orderBy('name')->get();
-        $customerCompanies = CustomerCompany::where('status', 'Supplier')->when(! Auth::user()->hasRole('Super-Admin'), function ($query) {
+        $customerCompanies = CustomerCompany::where('status', 'Supplier')->when(!Auth::user()->hasRole('Super-Admin'), function ($query) {
             $query->where('created_by', Auth::id());
         })->get();
 
@@ -409,7 +421,7 @@ class PurchaseController extends Controller
                 $serialJson = $request->serial_json[$key] ?? '[]';
                 $serials = json_decode($serialJson, true);
 
-                if (! is_array($serials)) {
+                if (!is_array($serials)) {
                     $serials = [];
                 }
                 $serials = collect($serials)
@@ -425,18 +437,18 @@ class PurchaseController extends Controller
                     })->values()->toArray();
                 if (count($serials) > 0 && count($serials) != $qty) {
                     throw new \Exception(
-                        'Serial quantity does not match Qty for product: '.$product->name.'. Qty: '.$qty.', Serial: '.count($serials)
+                        'Serial quantity does not match Qty for product: ' . $product->name . '. Qty: ' . $qty . ', Serial: ' . count($serials)
                     );
                 }
                 if (count($serials) !== count(array_unique($serials))) {
                     throw new \Exception(
-                        'Duplicate serial found for product: '.$product->name
+                        'Duplicate serial found for product: ' . $product->name
                     );
                 }
                 foreach ($serials as $serial) {
                     $exists = SerialNumber::where('company_id', $companyId)->where('serial_no', $serial)->exists();
                     if ($exists) {
-                        throw new \Exception('Duplicate Serial Number: '.$serial);
+                        throw new \Exception('Duplicate Serial Number: ' . $serial);
                     }
                 }
                 foreach ($serials as $serial) {
@@ -531,10 +543,10 @@ class PurchaseController extends Controller
                     $stockToReverse[$productId] = ($stockToReverse[$productId] ?? 0) + (float) $transaction->stock_in - (float) $transaction->stock_out;
                 }
                 foreach ($items as $item) {
-                    if (! $item->product_id) {
+                    if (!$item->product_id) {
                         continue;
                     }
-                    if (! array_key_exists($item->product_id, $stockToReverse)) {
+                    if (!array_key_exists($item->product_id, $stockToReverse)) {
                         $stockToReverse[$item->product_id] = (float) $item->qty;
                     }
                 }
@@ -546,11 +558,11 @@ class PurchaseController extends Controller
                 }
                 $accountTransactions = AccountTransaction::where('receipt_id', $purchase->id)->lockForUpdate()->get();
                 foreach ($accountTransactions as $transaction) {
-                    if (! $transaction->account_id) {
+                    if (!$transaction->account_id) {
                         continue;
                     }
                     $account = Account::where('id', $transaction->account_id)->lockForUpdate()->first();
-                    if (! $account) {
+                    if (!$account) {
                         continue;
                     }
                     $reverseAmount = (float) $transaction->credit - (float) $transaction->debit;
@@ -609,10 +621,10 @@ class PurchaseController extends Controller
                     $stockToReverse[$productId] = ($stockToReverse[$productId] ?? 0) + (float) $transaction->stock_in - (float) $transaction->stock_out;
                 }
                 foreach ($items as $item) {
-                    if (! $item->product_id) {
+                    if (!$item->product_id) {
                         continue;
                     }
-                    if (! array_key_exists($item->product_id, $stockToReverse)) {
+                    if (!array_key_exists($item->product_id, $stockToReverse)) {
                         $stockToReverse[$item->product_id] = (float) $item->qty;
                     }
                 }
@@ -624,11 +636,11 @@ class PurchaseController extends Controller
                 }
                 $accountTransactions = AccountTransaction::where('receipt_id', $purchase->id)->lockForUpdate()->get();
                 foreach ($accountTransactions as $transaction) {
-                    if (! $transaction->account_id) {
+                    if (!$transaction->account_id) {
                         continue;
                     }
                     $account = Account::where('id', $transaction->account_id)->lockForUpdate()->first();
-                    if (! $account) {
+                    if (!$account) {
                         continue;
                     }
                     $reverseAmount = (float) $transaction->credit - (float) $transaction->debit;
@@ -668,7 +680,7 @@ class PurchaseController extends Controller
     {
         $user = Auth::user();
 
-        if (! $user->hasRole('Super-Admin')) {
+        if (!$user->hasRole('Super-Admin')) {
 
             if ($customerCompany->created_by != $user->id) {
                 return response()->json([
@@ -682,7 +694,7 @@ class PurchaseController extends Controller
             ->whereIn('type', ['Supplier', 'Both'])
             ->where('status', 'Active')
             ->when(
-                ! $user->hasRole('Super-Admin'),
+                !$user->hasRole('Super-Admin'),
                 function ($query) use ($user) {
                     $query->where('created_by', $user->id);
                 }
@@ -748,7 +760,7 @@ class PurchaseController extends Controller
 
         $serialNumber = $query->first();
 
-        if (! $serialNumber) {
+        if (!$serialNumber) {
 
             return response()->json([
                 'exists' => false,
