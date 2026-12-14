@@ -298,7 +298,17 @@ class PurchaseController extends Controller
 
     public function print(Request $request, Receipt $purchase)
     {
-        $purchase->load(['supplier', 'company', 'branch', 'items.product', 'items.serialNumbers', 'customerCompany']);
+        $purchase->load([
+            'supplier',
+            'company',
+            'branch',
+            'items.product',
+            'items.serialNumbers',
+            'customerCompany',
+            'payments.paymentType',
+            'payments.account',
+            'payments.user',
+        ]);
 
         $design = $request->validate(['design' => 'nullable|in:modern,classic,compact'])['design'] ?? 'modern';
 
@@ -314,6 +324,9 @@ class PurchaseController extends Controller
             'customerCompany',
             'items.product',
             'items.serialNumbers',
+            'payments.paymentType',
+            'payments.account',
+            'payments.user',
         ])->findOrFail($id);
 
         $pdf = Pdf::loadView('BackEnd.Purchase.pdf', [

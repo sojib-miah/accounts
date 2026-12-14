@@ -166,7 +166,7 @@
                 border: 1px solid #d8dee8;
                 border-radius: 5px;
                 padding: 10px 12px;
-                min-height: 120px;
+                min-height: 160px;
             }
 
             .information-card h4 {

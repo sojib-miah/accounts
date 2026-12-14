@@ -655,12 +655,8 @@
                         <div class="meta-value">{{ $receiptDate }}</div>
                     </div>
                     <div class="meta-item">
-                        <span class="meta-label">{{ __('common.status_colon') }} /
-                            {{ __('common.payment_status') }}</span>
-                        <div class="meta-value">
-                            <span
-                                class="status {{ strtolower($status) === 'draft' ? 'draft' : (strtolower($status) === 'cancelled' ? 'cancelled' : '') }}">{{ __('common.' . strtolower($status)) }}</span>
-                            &nbsp; {{ __('common.' . strtolower($paymentStatus)) }}
+                        <span class="meta-label">{{ __('common.payment_status') }}</span>
+                        <div class="meta-value"> {{ __('common.' . strtolower($paymentStatus)) }}
                         </div>
                     </div>
                 </div>
@@ -703,12 +699,10 @@
 
             <section class="summary-grid">
                 <div class="summary-left">
-                    @if (!empty($receipt->amount_in_words))
-                        <div class="amount-words">
-                            {{ __('common.amount_in_words') }}:
-                            <div class="amount-words-value">{{ $receipt->amount_in_words }}</div>
-                        </div>
-                    @endif
+                    <div class="amount-words">
+                        Amount in Words:
+                        <div class="amount-words-value">{{ $amountInWords }}</div>
+                    </div>
                 </div>
                 <div class="summary-right">
                     <table class="totals">
@@ -732,9 +726,9 @@
                 </div>
             </section>
 
-            <section class="payment-section">
-                <h3 class="section-title">{{ __('common.payment_history') }}</h3>
-                @if ($payments->count())
+            @if ($payments->count())
+                <section class="payment-section">
+                    <h3 class="section-title">{{ __('common.payment_history') }}</h3>
                     <table class="payment-table">
                         <thead>
                             <tr>
@@ -766,29 +760,29 @@
                             @endforeach
                         </tbody>
                     </table>
-                @else
-                    <p>{{ __('common.no_payment_received_yet') }}</p>
-                @endif
 
-                <table class="payment-summary">
-                    <tr>
-                        <td>{{ __('common.grand_total') }}</td>
-                        <td>{{ $money($grandTotal) }}</td>
-                    </tr>
-                    <tr>
-                        <td>{{ __('common.paid_amount') }}</td>
-                        <td>{{ $money($paidAmount) }}</td>
-                    </tr>
-                    <tr class="due">
-                        <td>{{ __('common.due_amount') }}</td>
-                        <td>{{ $money($dueAmount) }}</td>
-                    </tr>
-                    <tr>
-                        <td>{{ __('common.payment_status') }}</td>
-                        <td>{{ __('common.' . strtolower($paymentStatus)) }}</td>
-                    </tr>
-                </table>
-            </section>
+                    <table class="payment-summary">
+                        <tr>
+                            <td>{{ __('common.grand_total') }}</td>
+                            <td>{{ $money($grandTotal) }}</td>
+                        </tr>
+                        <tr>
+                            <td>{{ __('common.paid_amount') }}</td>
+                            <td>{{ $money($paidAmount) }}</td>
+                        </tr>
+                        <tr class="due">
+                            <td>{{ __('common.due_amount') }}</td>
+                            <td>{{ $money($dueAmount) }}</td>
+                        </tr>
+                        <tr>
+                            <td>{{ __('common.payment_status') }}</td>
+                            <td>{{ __('common.' . strtolower($paymentStatus)) }}</td>
+                        </tr>
+                    </table>
+                </section>
+            @else
+                <p>{{ __('common.no_payment_received_yet') }}</p>
+            @endif
 
             @if ($receipt->remarks)
                 <div class="remarks-box">
