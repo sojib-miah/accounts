@@ -1242,7 +1242,6 @@ return [
     'products' => 'Products',
     'products_list' => 'Products List',
     'category_list' => 'Category List',
-    'brand' => 'Brand',
     'warranty' => 'Warranty',
     'po_value' => 'PO Value',
     'vat_percentage' => 'VAT %',
@@ -1348,7 +1347,6 @@ return [
     'status' => 'Status',
     'action' => 'Action',
     'description' => 'Description',
-    'remarks' => 'Remarks',
 
     'pending' => 'Pending',
     'completed' => 'Completed',
@@ -1398,7 +1396,6 @@ return [
     'payment_type_first' => 'Select Payment Type First',
     'sales_order_limit_label' => 'Sales Order Limit',
     'transaction_id_label' => 'Transaction ID',
-    'customer_name' => 'Customer Name',
 
     'no_data' => 'No data available.',
     'are_you_sure' => 'Are you sure?',

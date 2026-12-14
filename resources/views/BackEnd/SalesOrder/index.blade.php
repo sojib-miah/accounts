@@ -6,16 +6,20 @@
     <div class="p-5 sales-order-index-page">
         <div class="mt-3">
             {{-- Page Header --}}
-            <div class="mb-3">
-                <h2 class="fw-bold mb-0"><i class="fa-solid fa-list-ul me-2"></i> {{ __('common.sales_order_list') }}</h2>
+            <div class="mb-3 d-flex flex-wrap justify-content-between align-items-center">
+                <div>
+                    <h2 class="fw-bold"><i class="fa-solid fa-list-ul me-2"></i> {{ __('common.sales_order_list') }}</h2>
+                </div>
+                <div class="d-flex flex-wrap justify-content-end gap-2">
+                    <a class="btn btn-outline-success btn-sm"
+                        href="{{ route('sales.order.index', array_merge(request()->query(), ['export' => 'xlsx'])) }}">{{ __('common.export_excel') }}</a>
+                    <a class="btn btn-outline-secondary btn-sm"
+                        href="{{ route('sales.order.index', array_merge(request()->query(), ['export' => 'csv'])) }}">{{ __('common.export_csv') }}</a>
+                </div>
             </div>
             {{-- Card --}}
             <div class="card border-0 shadow-sm">
                 <div class="card-body">
-                    <div class="d-flex flex-wrap justify-content-end gap-2 mb-3">
-                        <a class="btn btn-outline-success btn-sm" href="{{ route('sales.order.index', array_merge(request()->query(), ['export' => 'xlsx'])) }}">{{ __('common.export_excel') }}</a>
-                        <a class="btn btn-outline-secondary btn-sm" href="{{ route('sales.order.index', array_merge(request()->query(), ['export' => 'csv'])) }}">{{ __('common.export_csv') }}</a>
-                    </div>
                     {{-- Top Filter --}}
                     <form method="GET" action="{{ route('sales.order.index') }}">
                         <div class="mb-3">
@@ -33,7 +37,8 @@
                                 </div>
                                 <div class="col-12 col-sm-6 col-xl-3">
                                     <input type="text" name="search" class="form-control"
-                                        placeholder="{{ __('common.search_receipt_party') }}" value="{{ request('search') }}">
+                                        placeholder="{{ __('common.search_receipt_party') }}"
+                                        value="{{ request('search') }}">
                                 </div>
                                 <div class="col-6 col-sm-4 col-xl-1">
                                     <select name="per_page" class="form-select select2 w-100">
@@ -269,7 +274,7 @@
 
 @push('styles')
     <style>
-        .sales-order-index-page .sales-order-filter-row > [class*="col-"] {
+        .sales-order-index-page .sales-order-filter-row>[class*="col-"] {
             min-width: 0;
         }
 
@@ -283,7 +288,7 @@
                 padding: 1rem !important;
             }
 
-            .sales-order-index-page .sales-order-filter-row > [class*="col-"] {
+            .sales-order-index-page .sales-order-filter-row>[class*="col-"] {
                 flex: 0 0 auto;
             }
 

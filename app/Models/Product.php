@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -60,5 +61,15 @@ class Product extends Model
     public function serialNumbers()
     {
         return $this->hasMany(SerialNumber::class);
+    }
+
+    public function getWarrantyDaysAttribute()
+    {
+        if (!$this->start_warranty || !$this->end_warranty) {
+            return 0;
+        }
+
+        return Carbon::parse($this->start_warranty)
+            ->diffInDays(Carbon::parse($this->end_warranty));
     }
 }

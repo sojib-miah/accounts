@@ -60,7 +60,8 @@
                                     <input type="text" class="form-control" readonly
                                         value="{{ $receipt->company->name ?? '' }}">
                                     <div class="mt-3">
-                                        <p class="mb-1"><b>{{ __('common.company_name_space_colon') }}</b> {{ $receipt->company->name ?? '' }}</p>
+                                        <p class="mb-1"><b>{{ __('common.company_name_space_colon') }}</b>
+                                            {{ $receipt->company->name ?? '' }}</p>
                                     </div>
                                 </div>
                                 <!-- Branch -->
@@ -72,7 +73,8 @@
                                     <input type="text" class="form-control" readonly
                                         value="{{ $receipt->branch->name ?? '' }}">
                                     <div class="mt-3">
-                                        <p class="mb-1"><b>{{ __('common.company_name_space_colon') }}</b> {{ $receipt->branch->company->name ?? '' }}
+                                        <p class="mb-1"><b>{{ __('common.company_name_space_colon') }}</b>
+                                            {{ $receipt->branch->company->name ?? '' }}
                                         </p>
                                         <p class="mb-1">
                                             <b>{{ __('common.branch_name_colon') }}</b>
@@ -157,7 +159,8 @@
                     {{-- Income Receipt List --}}
                     <div class="card shadow-sm border-0 mt-3">
                         <div class="card-header" style="padding: 8px !important;">
-                            <h3 class="mb-0 fw-bold"><i class="fa-solid fa-tag me-2"></i> {{ __('common.invoice_item_list') }}</h3>
+                            <h3 class="mb-0 fw-bold"><i class="fa-solid fa-tag me-2"></i>
+                                {{ __('common.invoice_item_list') }}</h3>
                         </div>
                         <div class="card-body p-0">
                             <div class="table-responsive">
@@ -249,7 +252,8 @@
                                 <tr>
                                     <th class="d-flex align-items-center gap-2">
                                         <span>{{ __('common.vat') }}</span>
-                                        <i class="fa-solid fa-circle-info mt-1" title="{{ __('common.vat_count_percentage') }}"></i>
+                                        <i class="fa-solid fa-circle-info mt-1"
+                                            title="{{ __('common.vat_count_percentage') }}"></i>
                                     </th>
                                     <td class="text-end">
                                         {{ number_format($receipt->vat, 2) }}
@@ -338,6 +342,14 @@
                                 {{ __('common.modify') }}
                             </a>
                         @endcan
+                        {{-- <a href="{{ route('sales.order.pdf', ['receipt' => $receipt->id, 'design' => 'modern']) }}"
+                            target="_blank" class="btn btn-primary">
+                            {{ __('common.modern_invoice_pdf') }}
+                        </a>
+                        <a href="{{ route('sales.order.pdf', ['receipt' => $receipt->id, 'design' => 'compact']) }}"
+                            target="_blank" class="btn btn-secondary">
+                            {{ __('common.compact_invoice_pdf') }}
+                        </a> --}}
                         <a href="{{ route('sales.order.print', $receipt->id) }}" target="_blank"
                             class="btn btn-primary btn-lg">
                             <i class="fa fa-print me-2"></i>
@@ -347,14 +359,6 @@
                             target="_blank" class="btn btn-dark btn-lg">
                             <i class="fa-regular fa-file-pdf me-2"></i> {{ __('dashboard.pdf') }}
                         </a>
-                        {{-- <a href="{{ route('sales.order.pdf', ['receipt' => $receipt->id, 'design' => 'modern']) }}"
-                            target="_blank" class="btn btn-primary">
-                            {{ __('common.modern_invoice_pdf') }}
-                        </a>
-                        <a href="{{ route('sales.order.pdf', ['receipt' => $receipt->id, 'design' => 'compact']) }}"
-                            target="_blank" class="btn btn-secondary">
-                            {{ __('common.compact_invoice_pdf') }}
-                        </a> --}}
                         <a href="{{ route('income.receipt.index') }}" class="btn btn-secondary btn-lg d-block">
                             <i class="fa-solid fa-arrow-left me-2"></i>
                             {{ __('common.back') }}
@@ -564,7 +568,8 @@
                                         <label class="form-label fw-semibold">
                                             {{ __('common.payment_note') }}
                                         </label>
-                                        <textarea name="note" rows="3" class="form-control" placeholder="{{ __('common.write_a_payment_note') }}"></textarea>
+                                        <textarea name="note" rows="3" class="form-control"
+                                            placeholder="{{ __('common.write_a_payment_note') }}"></textarea>
                                     </div>
                                 </div>
                             </div>

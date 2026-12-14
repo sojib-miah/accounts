@@ -104,24 +104,7 @@
                             <tr>
                                 <th>{{ __('common.warranty') }}</th>
                                 <td>
-                                    @if ($product->start_warranty && $product->end_warranty)
-                                        @php
-                                            $today = now();
-                                            $endWarranty = \Carbon\Carbon::parse($product->end_warranty);
-
-                                            $warrantyDays = (int) floor($today->diffInDays($endWarranty, false));
-                                        @endphp
-
-                                        @if ($warrantyDays > 0)
-                                            {{ $warrantyDays }} days remaining
-                                        @elseif($warrantyDays == 0)
-                                            Last day
-                                        @else
-                                            Warranty expired
-                                        @endif
-                                    @else
-                                        -
-                                    @endif
+                                    {{ $product->warranty_days }} Days
                                 </td>
                             </tr>
                         </table>

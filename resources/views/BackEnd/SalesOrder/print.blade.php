@@ -1,24 +1,15 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="{{ app()->getLocale() }}">
 
     <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>{{ __('common.sales_invoice_title', ['number' => $receipt->inv_no ?? $receipt->so_no]) }}</title>
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
 
         <style>
-            :root {
-                --primary: #174ea6;
-                --primary-light: #eaf1ff;
-                --text: #202938;
-                --muted: #687386;
-                --border: #dce2ea;
-                --surface: #f5f7fb;
-                --success: #168653;
-                --danger: #c0392b;
+            @page {
+                size: A4 portrait;
+                margin: 10mm;
             }
 
             * {
@@ -27,231 +18,219 @@
 
             body {
                 margin: 0;
-                padding: 24px;
-                background: #edf1f6;
-                color: var(--text);
-                font-family: "Noto Sans Bengali", "Nirmala UI", sans-serif;
-                font-size: 13px;
-                line-height: 1.5;
-            }
-
-            .meta-table {
-                width: 100%;
-                margin-top: 12px;
-                border-collapse: collapse;
-            }
-
-            .meta-table td {
-                width: 50%;
-                padding: 7px 9px;
-                border: 1px solid #e0e5ed;
+                padding: 15px;
+                background: #eef1f6;
+                color: #263445;
+                font: 11px "Noto Sans Bengali", "Nirmala UI", DejaVu Sans, sans-serif;
             }
 
             .toolbar {
                 max-width: 1000px;
-                margin: 0 auto 18px;
-                padding: 14px 18px;
-                background: #fff;
-                border: 1px solid var(--border);
-                border-radius: 10px;
+                margin: 0 auto 15px;
                 display: flex;
                 align-items: center;
-                justify-content: space-between;
-                gap: 12px;
                 flex-wrap: wrap;
-            }
-
-            .toolbar-left,
-            .toolbar-right {
-                display: flex;
-                align-items: center;
                 gap: 10px;
-                flex-wrap: wrap;
-            }
-
-            .toolbar label {
-                font-weight: 700;
+                background: #fff;
+                padding: 12px 15px;
+                border-radius: 8px;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
             }
 
             .toolbar select,
-            .toolbar button {
-                min-height: 38px;
-                border-radius: 6px;
-                padding: 8px 13px;
-                font-size: 13px;
+            .toolbar button,
+            .toolbar a {
+                padding: 8px 12px;
+                border: 1px solid #d6dce5;
+                border-radius: 5px;
+                background: #fff;
+                color: #263445;
+                font-size: 12px;
+                text-decoration: none;
                 cursor: pointer;
             }
 
-            .toolbar select {
-                border: 1px solid #cbd3df;
-                background: #fff;
-                color: var(--text);
-            }
-
             .toolbar button {
-                border: 0;
-                background: var(--primary);
+                background: #24598b;
                 color: #fff;
-                font-weight: 700;
+                border-color: #24598b;
             }
 
-            .toolbar .secondary {
-                background: #e8edf5;
-                color: #273449;
+            .toolbar a.pdf-btn {
+                background: #b42318;
+                color: #fff;
+                border-color: #b42318;
             }
 
-            .invoice {
-                --invoice-primary: var(--primary);
-                max-width: 1000px;
-                min-height: 900px;
-                margin: 0 auto;
-                padding: 42px;
+            .sheet {
+                width: 210mm;
+                min-height: 297mm;
+                margin: auto;
+                padding: 10px 10mm;
                 background: #fff;
-                box-shadow: 0 5px 28px rgba(22, 34, 51, .09);
             }
 
-            .invoice-header {
-                display: flex;
-                justify-content: space-between;
-                align-items: flex-start;
-                gap: 28px;
-                padding-bottom: 26px;
-                border-bottom: 3px solid var(--invoice-primary);
+            .company-header {
+                display: table;
+                width: 100%;
+                table-layout: fixed;
+                padding-bottom: 10px;
+                border-bottom: 3px solid #24598b;
+                margin-bottom: 12px;
             }
 
-            .company-block {
-                display: flex;
-                align-items: flex-start;
-                gap: 15px;
-                min-width: 0;
+            .company-logo-cell {
+                display: table-cell;
+                width: 70px;
+                vertical-align: middle;
             }
 
             .company-logo {
-                width: auto !important;
-                height: auto !important;
-                max-width: 72px !important;
-                max-height: 56px !important;
+                width: 58px;
+                height: 58px;
                 object-fit: contain;
             }
 
-            .company-name {
-                margin: 0 0 7px;
-                color: var(--invoice-primary);
-                font-size: 24px;
-                line-height: 1.2;
-                font-weight: 800;
-                overflow-wrap: anywhere;
-            }
-
-            .company-info,
-            .muted {
-                color: var(--muted);
-                overflow-wrap: anywhere;
-            }
-
-            .company-info div {
-                margin: 2px 0;
-            }
-
-            .invoice-title {
-                flex: 0 0 auto;
-                text-align: right;
-            }
-
-            .invoice-title h1 {
-                margin: 0;
-                color: var(--invoice-primary);
-                font-size: 35px;
-                line-height: 1.1;
-                letter-spacing: 2px;
-            }
-
-            .invoice-title .order-number {
-                margin-top: 8px;
-                font-size: 15px;
+            .logo-placeholder {
+                width: 58px;
+                height: 58px;
+                border: 2px solid #24598b;
+                border-radius: 10px;
+                text-align: center;
+                line-height: 54px;
+                color: #24598b;
                 font-weight: 700;
-                overflow-wrap: anywhere;
+                font-size: 15px;
             }
 
-            .status {
+            .company-info {
+                display: table-cell;
+                vertical-align: middle;
+            }
+
+            .company-info h1 {
+                margin: 0 0 3px;
+                font-size: 20px;
+                color: #24598b;
+                font-weight: 700;
+            }
+
+            .company-info p {
+                margin: 2px 0;
+                font-size: 9px;
+                color: #465466;
+                line-height: 1.5;
+            }
+
+            .document-title {
+                text-align: center;
+                font-size: 21px;
+                font-weight: 700;
+                color: #24598b;
+                margin: 2px 0 12px;
+                text-transform: uppercase;
+            }
+
+            .document-title span {
+                font-weight: 400;
+            }
+
+            .information-grid {
+                display: table;
+                width: 100%;
+                table-layout: fixed;
+                border-collapse: collapse;
+                margin: 0 0 15px;
+            }
+
+            .information-cell {
+                display: table-cell;
+                width: 50%;
+                vertical-align: top;
+                padding: 0 5px;
+            }
+
+            .information-card {
+                width: 100%;
+                border: 1px solid #d8dee8;
+                border-radius: 5px;
+                padding: 10px 12px;
+                min-height: 120px;
+            }
+
+            .information-card h4 {
+                margin: 0 0 9px;
+                color: #24598b;
+                font-size: 11px;
+                font-weight: 700;
+                text-transform: uppercase;
+            }
+
+            .information-row {
+                width: 100%;
+                margin-bottom: 5px;
+                font-size: 10px;
+                line-height: 1.5;
+            }
+
+            .information-row span,
+            .information-row strong {
+                vertical-align: top;
+            }
+
+            .information-row span:first-child {
                 display: inline-block;
-                margin-top: 9px;
-                padding: 5px 11px;
-                border-radius: 20px;
-                background: #e8f7ef;
-                color: var(--success);
-                font-size: 11px;
-                font-weight: 800;
-                text-transform: uppercase;
+                width: 105px;
             }
 
-            .status.draft {
-                background: #fff4dc;
-                color: #946200;
+            .information-row span:nth-child(2) {
+                display: inline-block;
+                width: 10px;
             }
 
-            .status.cancelled {
-                background: #fdebea;
-                color: var(--danger);
-            }
-
-            .section {
-                margin-top: 28px;
-            }
-
-            .parties {
-                display: grid;
-                grid-template-columns: 1fr 1fr;
-                gap: 22px;
-            }
-
-            .party-card {
-                padding: 17px 19px;
-                border: 1px solid var(--border);
-                border-radius: 8px;
-            }
-
-            .section-label {
-                margin: 0 0 10px;
-                color: var(--invoice-primary);
-                font-size: 11px;
-                font-weight: 800;
-                letter-spacing: 1.2px;
-                text-transform: uppercase;
-            }
-
-            .party-name {
-                margin-bottom: 6px;
-                font-size: 16px;
-                font-weight: 800;
+            .information-row strong {
+                font-weight: 600;
+                overflow-wrap: break-word;
             }
 
             .meta-grid {
-                display: grid;
-                grid-template-columns: 1fr 1fr;
-                gap: 10px 18px;
-                margin-top: 22px;
+                display: table;
+                width: 100%;
+                table-layout: fixed;
+                border-collapse: collapse;
+                margin: 0 0 13px;
             }
 
             .meta-item {
-                padding: 10px 12px;
-                background: var(--surface);
-                border-radius: 6px;
+                display: table-cell;
+                width: 33.33%;
+                padding: 8px 10px;
+                background: #f5f7fb;
+                border: 1px solid #e1e6ee;
+                vertical-align: top;
             }
 
-            .meta-item .label {
+            .meta-label {
                 display: block;
-                margin-bottom: 3px;
-                color: var(--muted);
-                font-size: 10px;
+                margin-bottom: 4px;
+                color: #687586;
+                font-size: 9px;
                 font-weight: 700;
                 text-transform: uppercase;
-                letter-spacing: .6px;
             }
 
-            .meta-item .value {
+            .meta-value {
                 font-weight: 700;
-                overflow-wrap: anywhere;
+                font-size: 10px;
+                overflow-wrap: break-word;
+            }
+
+            .section-title {
+                margin: 3px 0 8px;
+                color: #24598b;
+                font-size: 11px;
+                font-weight: 700;
+                text-transform: uppercase;
             }
 
             table {
@@ -259,341 +238,355 @@
                 border-collapse: collapse;
             }
 
-            .items-table {
-                margin-top: 12px;
+            .items {
+                width: 100%;
+                max-width: 100%;
+                table-layout: fixed;
+                border-collapse: collapse;
+                margin: 2px 0 0;
             }
 
-            .items-table thead {
-                display: table-header-group;
+            .items th,
+            .items td {
+                border: 1px solid #cbd4df;
+                padding: 8px 6px;
+                vertical-align: top;
+                overflow-wrap: break-word;
             }
 
-            .items-table th {
-                padding: 12px 10px;
-                background: var(--invoice-primary);
-                color: #fff;
-                font-size: 10px;
-                text-align: left;
+            .items th {
+                background: #edf2fa;
+                color: #30465f;
+                font-size: 9px;
+                font-weight: 700;
                 text-transform: uppercase;
-                letter-spacing: .5px;
+                text-align: left;
             }
 
-            .items-table td {
-                padding: 12px 10px;
-                border-bottom: 1px solid var(--border);
+            .items td {
+                font-size: 10px;
+            }
+
+            .items .product-name {
+                font-weight: 700;
+                font-size: 10px;
+            }
+
+            .items .product-details {
+                color: #657386;
+                font-size: 9px;
+                margin-top: 4px;
+                line-height: 1.5;
+            }
+
+            .number {
+                text-align: right !important;
+                white-space: normal;
+            }
+
+            .center {
+                text-align: center !important;
+            }
+
+            .summary-grid {
+                display: table;
+                width: 100%;
+                table-layout: fixed;
+                margin-top: 14px;
+            }
+
+            .summary-left,
+            .summary-right {
+                display: table-cell;
                 vertical-align: top;
             }
 
-            .items-table tbody tr:nth-child(even) {
-                background: #fafbfd;
+            .summary-left {
+                width: 48%;
+                padding-right: 12px;
             }
 
-            .items-table .num {
-                text-align: right;
-                white-space: nowrap;
+            .summary-right {
+                width: 52%;
             }
 
-            .product-name {
+            .amount-words {
+                color: #24598b;
+                font-weight: 700;
+                margin-bottom: 13px;
+            }
+
+            .amount-words-value {
+                color: #465466;
+                font-weight: 400;
+                margin-top: 5px;
+                line-height: 1.6;
+            }
+
+            .payment-status {
+                margin-top: 12px;
+                font-size: 10px;
+            }
+
+            .totals {
+                width: 100%;
+                border-collapse: collapse;
+            }
+
+            .totals td {
+                padding: 7px 6px;
+                border-bottom: 1px solid #e1e6ee;
+                font-size: 10px;
+            }
+
+            .totals .grand td {
+                color: #24598b;
+                font-size: 13px;
+                font-weight: 800;
+                border-bottom: 2px solid #24598b;
+                padding-top: 9px;
+                padding-bottom: 9px;
+            }
+
+            .totals .paid td {
+                color: #16804a;
+            }
+
+            .totals .due td {
+                color: #b42318;
                 font-weight: 700;
             }
 
-            .product-details {
-                margin-top: 4px;
-                color: var(--muted);
-                font-size: 11px;
-                overflow-wrap: anywhere;
-            }
-
-            .summary-row {
-                display: flex;
-                justify-content: flex-end;
-                margin-top: 20px;
-            }
-
-            .summary {
-                width: 340px;
-                max-width: 100%;
-            }
-
-            .summary-line {
-                display: flex;
-                justify-content: space-between;
-                gap: 15px;
-                padding: 8px 3px;
-                border-bottom: 1px solid var(--border);
-            }
-
-            .summary-line strong {
-                text-align: right;
-                white-space: nowrap;
-            }
-
-            .summary-line.grand-total {
-                margin-top: 5px;
-                padding: 13px 12px;
-                background: var(--invoice-primary);
-                color: #fff;
-                border-radius: 6px;
-                font-size: 16px;
-                font-weight: 800;
-            }
-
-            .summary-line.balance {
-                color: var(--danger);
-                font-weight: 800;
-            }
-
-            .summary-line.paid {
-                color: var(--success);
+            .payment-section {
+                margin-top: 18px;
+                page-break-inside: avoid;
             }
 
             .payment-table {
-                margin-top: 12px;
+                width: 100%;
+                table-layout: fixed;
+                border-collapse: collapse;
+                margin-top: 8px;
             }
 
             .payment-table th,
             .payment-table td {
-                padding: 9px;
-                border: 1px solid var(--border);
+                padding: 7px 6px;
+                border: 1px solid #cbd4df;
                 text-align: left;
+                font-size: 9px;
+                overflow-wrap: break-word;
             }
 
             .payment-table th {
-                background: var(--surface);
+                background: #edf2fa;
+                color: #30465f;
+                font-weight: 700;
+                text-transform: uppercase;
             }
 
-            .remarks {
-                margin-top: 25px;
-                padding: 14px 16px;
-                background: var(--surface);
-                border-left: 3px solid var(--invoice-primary);
-                overflow-wrap: anywhere;
+            .remarks-box {
+                border: 1px solid #d8dee8;
+                padding: 10px;
+                margin-top: 18px;
+                min-height: 48px;
+                font-size: 10px;
+                line-height: 1.6;
+                overflow-wrap: break-word;
             }
 
-            .remarks strong {
-                display: block;
-                margin-bottom: 5px;
+            .remarks-box strong {
+                color: #24598b;
             }
 
-            .footer {
-                display: flex;
-                justify-content: space-between;
-                align-items: flex-end;
-                gap: 25px;
+            .terms {
+                border: 1px dashed #cbd4df;
+                padding: 10px 12px;
+                margin-top: 14px;
+                font-size: 9px;
+                line-height: 1.6;
+                color: #465466;
+            }
+
+            .signature-section {
+                display: table;
+                width: 100%;
+                table-layout: fixed;
                 margin-top: 55px;
-            }
-
-            .footer-note {
-                max-width: 55%;
-                color: var(--muted);
-                font-size: 11px;
+                page-break-inside: avoid;
             }
 
             .signature {
-                width: 190px;
-                padding-top: 9px;
-                border-top: 1px solid #687386;
+                display: table-cell;
+                width: 50%;
                 text-align: center;
-                font-size: 11px;
+                padding: 7px 25px 0;
+                border-top: 1px solid #687586;
+                font-size: 10px;
             }
 
-            .thank-you {
-                margin-top: 26px;
-                color: var(--invoice-primary);
-                font-weight: 800;
-                text-align: center;
+            .document-footer {
+                border-top: 1px solid #cbd4df;
+                margin-top: 25px;
+                padding-top: 8px;
+                display: table;
+                width: 100%;
+                table-layout: fixed;
+                font-size: 8px;
+                color: #687586;
+                line-height: 1.5;
             }
 
-            .currency {
-                white-space: nowrap;
+            .footer-left,
+            .footer-right {
+                display: table-cell;
+                vertical-align: top;
             }
 
-            /* Classic template */
-            .invoice.template-classic {
-                --invoice-primary: #252525;
+            .footer-left {
+                width: 65%;
             }
 
-            .template-classic .invoice-header {
-                border-bottom-width: 1px;
+            .footer-right {
+                width: 35%;
+                text-align: right;
             }
 
-            .template-classic .party-card,
-            .template-classic .meta-item {
-                border-radius: 0;
+            .status {
+                display: inline-block;
+                padding: 2px 7px;
+                border-radius: 10px;
+                background: #e7f7ee;
+                color: #16804a;
+                font-size: 9px;
+                font-weight: 700;
+                text-transform: uppercase;
             }
 
-            .template-classic .items-table th,
-            .template-classic .summary-line.grand-total {
-                background: #eeeeee;
+            .status.draft {
+                background: #fff0cf;
+                color: #946200;
+            }
+
+            .status.cancelled {
+                background: #fde8e7;
+                color: #b42318;
+            }
+
+            .design-classic .company-header {
+                border-bottom: 4px double #222;
+            }
+
+            .design-classic .company-info h1,
+            .design-classic .document-title,
+            .design-classic .information-card h4,
+            .design-classic .section-title,
+            .design-classic .remarks-box strong {
                 color: #222;
             }
 
-            .template-classic .items-table tbody tr:nth-child(even) {
-                background: #fff;
-            }
-
-            /* Compact template */
-            .template-compact {
-                padding: 25px;
-                min-height: auto;
-            }
-
-            .template-compact .invoice-header {
-                padding-bottom: 15px;
-            }
-
-            .template-compact .section {
-                margin-top: 17px;
-            }
-
-            .template-compact .party-card {
-                padding: 11px;
-            }
-
-            .template-compact .meta-grid {
-                margin-top: 14px;
-            }
-
-            .template-compact .items-table td,
-            .template-compact .items-table th {
-                padding: 7px 6px;
-            }
-
-            .template-compact .footer {
-                margin-top: 35px;
-            }
-
-            /* Thermal-style layout */
-            .template-thermal {
-                width: 80mm;
-                max-width: 100%;
-                min-height: auto;
-                margin: 0 auto;
-                padding: 5mm;
-                font-size: 11px;
-                box-shadow: 0 5px 28px rgba(22, 34, 51, .09);
-            }
-
-            .template-thermal .invoice-header {
-                display: block;
-                text-align: center;
-                padding-bottom: 12px;
-                border-bottom: 1px dashed #555;
-            }
-
-            .template-thermal .company-block {
-                display: block;
-            }
-
-            .template-thermal .company-logo {
-                display: block;
-                margin: 0 auto 8px;
-                max-width: 65px;
-                max-height: 45px;
-            }
-
-            .template-thermal .company-name {
-                font-size: 18px;
-            }
-
-            .template-thermal .invoice-title {
-                margin-top: 12px;
-                text-align: center;
-            }
-
-            .template-thermal .invoice-title h1 {
-                font-size: 22px;
-            }
-
-            .template-thermal .parties {
-                display: block;
-            }
-
-            .template-thermal .party-card {
-                margin-top: 12px;
-                padding: 10px;
-                border: 1px dashed #888;
-            }
-
-            .template-thermal .meta-grid {
-                grid-template-columns: 1fr;
-                gap: 5px;
-                margin-top: 12px;
-            }
-
-            .template-thermal .meta-item {
-                padding: 5px;
-            }
-
-            .template-thermal .section {
-                margin-top: 15px;
-            }
-
-            .template-thermal .items-table th {
-                background: #fff;
+            .design-classic .items th {
+                background: #eee;
                 color: #111;
-                border-bottom: 1px solid #111;
-                padding: 6px 3px;
-                font-size: 9px;
             }
 
-            .template-thermal .items-table td {
-                padding: 7px 3px;
-                border-bottom: 1px dashed #aaa;
-                font-size: 10px;
-            }
-
-            .template-thermal .items-table .num {
-                white-space: normal;
-            }
-
-            .template-thermal .summary-row {
-                margin-top: 12px;
-            }
-
-            .template-thermal .summary {
-                width: 100%;
-            }
-
-            .template-thermal .summary-line {
-                padding: 5px 0;
-                font-size: 11px;
-            }
-
-            .template-thermal .summary-line.grand-total {
-                background: #fff;
-                color: #111;
-                border-top: 1px solid #111;
-                border-bottom: 1px solid #111;
+            .design-classic .information-card {
+                border-color: #999;
                 border-radius: 0;
             }
 
-            .template-thermal .payment-table th,
-            .template-thermal .payment-table td {
-                padding: 5px 3px;
-                font-size: 10px;
+            .design-classic .meta-item {
+                background: #fff;
+                border-color: #bbb;
             }
 
-            .template-thermal .footer {
-                display: block;
-                margin-top: 25px;
+            .design-classic .totals .grand td {
+                color: #222;
+                border-color: #222;
             }
 
-            .template-thermal .footer-note {
-                max-width: 100%;
+            .design-compact {
+                font-size: 9px;
             }
 
-            .template-thermal .signature {
-                width: 100%;
+            .design-compact .items th,
+            .design-compact .items td {
+                padding: 4px;
+            }
+
+            .design-compact .information-card {
+                min-height: 95px;
+                padding: 7px;
+            }
+
+            .design-compact .document-title {
+                font-size: 17px;
+            }
+
+            .design-compact .signature-section {
                 margin-top: 35px;
             }
 
-            .template-thermal .thank-you {
-                font-size: 11px;
+            .without-header .company-header {
+                display: none;
             }
 
-            @page {
-                size: A4;
-                margin: 20mm 12mm 24mm;
+            .without-header .document-title {
+                margin-top: 0;
+            }
+
+            @media screen and (max-width: 800px) {
+                body {
+                    padding: 8px;
+                }
+
+                .sheet {
+                    width: 100%;
+                    min-height: 0;
+                    padding: 15px;
+                    overflow-x: auto;
+                }
+
+                .items {
+                    min-width: 650px;
+                }
+
+                .information-grid,
+                .information-cell {
+                    display: block;
+                    width: 100%;
+                }
+
+                .information-cell {
+                    margin-bottom: 8px;
+                }
+
+                .meta-grid,
+                .meta-item {
+                    display: block;
+                    width: 100%;
+                }
+
+                .summary-grid,
+                .summary-left,
+                .summary-right {
+                    display: block;
+                    width: 100%;
+                }
+
+                .summary-right {
+                    margin-top: 12px;
+                }
+
+                .signature-section,
+                .signature {
+                    display: block;
+                    width: 100%;
+                }
+
+                .signature {
+                    margin-top: 35px;
+                }
             }
 
             @media print {
@@ -601,7 +594,6 @@
                     padding: 0;
                     margin: 0;
                     background: #fff;
-                    font-size: 11px;
                     -webkit-print-color-adjust: exact;
                     print-color-adjust: exact;
                 }
@@ -610,392 +602,319 @@
                     display: none !important;
                 }
 
-                .invoice {
+                .sheet {
                     width: 100%;
-                    max-width: none;
                     min-height: 0;
                     margin: 0;
                     padding: 0;
                     box-shadow: none;
-                    border: 0;
                 }
 
-                .party-card,
+                thead {
+                    display: table-header-group;
+                }
+
+                tr,
+                .information-card,
                 .meta-item,
-                .summary-line,
-                .remarks,
-                .items-table tr {
+                .remarks-box,
+                .terms,
+                .signature-section {
                     break-inside: avoid;
                     page-break-inside: avoid;
-                }
-
-                .section {
-                    break-inside: auto;
-                    page-break-inside: auto;
-                }
-
-                .items-table tr {
-                    break-inside: avoid;
-                    page-break-inside: avoid;
-                }
-
-                .footer {
-                    break-inside: avoid;
-                    page-break-inside: avoid;
-                }
-
-                .template-thermal {
-                    width: 100%;
-                    max-width: none;
-                    padding: 0;
-                }
-            }
-
-            @media screen and (max-width: 650px) {
-                body {
-                    padding: 10px;
-                }
-
-                .invoice {
-                    padding: 20px;
-                }
-
-                .invoice-header {
-                    flex-direction: column;
-                }
-
-                .invoice-title {
-                    text-align: left;
-                }
-
-                .parties {
-                    grid-template-columns: 1fr;
-                }
-
-                .meta-grid {
-                    grid-template-columns: 1fr 1fr;
-                }
-
-                .items-table {
-                    font-size: 11px;
-                }
-
-                .items-table th,
-                .items-table td {
-                    padding: 7px 5px;
-                }
-
-                .footer {
-                    flex-direction: column;
-                    align-items: stretch;
-                }
-
-                .footer-note {
-                    max-width: 100%;
-                }
-
-                .signature {
-                    align-self: flex-end;
                 }
             }
         </style>
     </head>
 
+    @php
+        $design = $design ?? request('design', 'modern');
+        $header = $header ?? request('header', 'yes');
+        $design = in_array($design, ['modern', 'classic', 'compact'], true) ? $design : 'modern';
+        $header = in_array($header, ['yes', 'no'], true) ? $header : 'yes';
+
+        $company = $receipt->company;
+        $branch = $receipt->branch;
+        $party = $receipt->party;
+        $items = $receipt->items ?? collect();
+        $payments = $receipt->payments ?? collect();
+
+        $companyName = $company->name ?? ($company->company_name ?? config('app.name'));
+        $branchName = $branch->name ?? '—';
+        $customerName = $party->name ?? ($party->company_name ?? 'Customer');
+        $orderNumber = $receipt->inv_no ?? ($receipt->so_no ?? 'SO-' . $receipt->id);
+        $invoiceDate = $receipt->receipt_date
+            ? \Illuminate\Support\Carbon::parse($receipt->receipt_date)->format('d-M-Y')
+            : '—';
+
+        $subtotal = (float) ($receipt->sub_total ?? $items->sum('amount'));
+        $discount = (float) ($receipt->discount ?? 0);
+        $vatPercent = (float) ($receipt->vat ?? 0);
+        $vatAmount = (float) ($receipt->vat_amount ?? (($subtotal - $discount) * $vatPercent) / 100);
+        $grandTotal = (float) ($receipt->total_amount ?? 0);
+        $paidAmount = (float) ($receipt->paid_amount ?? $payments->sum('amount'));
+        $dueAmount = (float) ($receipt->due_amount ?? max(0, $grandTotal - $paidAmount));
+        $currency = $receipt->currency ?? 'BDT';
+        $money = fn($amount) => $currency . ' ' . number_format((float) $amount, 2);
+        $customerAddress = $party->address ?? '—';
+        $customerPhone = $party->phone ?? ($party->phone_one ?? '—');
+        $customerEmail = $party->email ?? '—';
+        $companyAddress = $company->address ?? ($branch->address ?? '');
+        $companyPhone = $company->phone ?? ($branch->phone_one ?? '');
+        $companyEmail = $company->email ?? ($branch->email ?? '');
+        $companyWebsite = $company->website ?? '';
+        $status = $receipt->status ?? 'Completed';
+        $paymentStatus = $receipt->payment_status ?? ($dueAmount <= 0 ? 'Paid' : 'Due');
+        $preparedBy = $receipt->creator->name ?? '—';
+        $formatQty = fn($qty) => rtrim(rtrim(number_format((float) $qty, 2, '.', ''), '0'), '.');
+    @endphp
+
     <body>
+        <div class="toolbar no-print">
+            <label for="design"><strong>{{ __('common.invoice_design') }}:</strong></label>
+            <select id="design">
+                <option value="modern" @selected($design === 'modern')>Modern</option>
+                <option value="classic" @selected($design === 'classic')>Classic</option>
+                <option value="compact" @selected($design === 'compact')>Compact</option>
+            </select>
 
-        @php
-            $company = $receipt->company;
-            $branch = $receipt->branch;
-            $party = $receipt->party;
+            <label for="header"><strong>Company Header:</strong></label>
+            <select id="header">
+                <option value="yes" @selected($header === 'yes')>With Header</option>
+                <option value="no" @selected($header === 'no')>Without Header</option>
+            </select>
 
-            $companyName = $company->name ?? ($company->company_name ?? config('app.name'));
-
-            $branchName = $branch->name ?? null;
-            $customerName = $party->name ?? ($party->company_name ?? 'Customer');
-
-            $orderNumber = $receipt->inv_no ?? ($receipt->so_no ?? 'SO-' . $receipt->id);
-
-            $receiptDate = $receipt->receipt_date
-                ? \Illuminate\Support\Carbon::parse($receipt->receipt_date)->format('d M Y')
-                : '—';
-
-            $items = $receipt->items ?? collect();
-
-            $subtotal = (float) ($receipt->sub_total ?? $items->sum('amount'));
-
-            $discount = (float) ($receipt->discount ?? 0);
-            $vatPercent = (float) ($receipt->vat ?? 0);
-
-            $vatAmount = (float) ($receipt->vat_amount ?? (($subtotal - $discount) * $vatPercent) / 100);
-
-            $grandTotal = (float) ($receipt->total_amount ?? 0);
-
-            $paidAmount = (float) ($receipt->paid_amount ?? ($receipt->payments?->sum('amount') ?? 0));
-
-            $dueAmount = (float) ($receipt->due_amount ?? max(0, $grandTotal - $paidAmount));
-
-            $currency = $receipt->currency ?? 'BDT';
-
-            $money = function ($amount) use ($currency) {
-                return $currency . ' ' . number_format((float) $amount, 2);
-            };
-            $companyAddress = $company->address ?? null;
-            $branchAddress = $branch->address ?? null;
-            $customerAddress = $party->address ?? null;
-            $customerPhone = $party->phone ?? ($party->phone_one ?? null);
-
-            $status = $receipt->status ?? 'Completed';
-        @endphp
-
-        <div class="toolbar">
-            <div class="toolbar-left">
-                <label for="invoiceTemplate">{{ __('common.invoice_design') }}</label>
-                <select id="invoiceTemplate" onchange="changeTemplate(this.value)">
-                    <option value="modern" @selected($design === 'modern')>{{ __('common.modern_professional') }}</option>
-                    <option value="classic" @selected($design === 'classic')>{{ __('common.classic_business') }}</option>
-                    <option value="compact" @selected($design === 'compact')>{{ __('common.compact_a4') }}</option>
-                    <option value="thermal" @selected($design === 'thermal')>{{ __('common.thermal_receipt_80mm') }}</option>
-                </select>
-                <a href="{{ route('sales.order.pdf', ['receipt' => $receipt->id, 'design' => 'modern']) }}" id="sales-pdf-link">{{ __('common.download_pdf') }}</a>
-            </div>
-
-            <div class="toolbar-right">
-                <button type="button" onclick="window.print()">
-                    {{ __('common.print_invoice') }}
-                </button>
-            </div>
+            <button type="button" onclick="window.print()">{{ __('common.print_invoice') }}</button>
+            <a class="pdf-btn"
+                href="{{ route('sales.order.pdf', ['receipt' => $receipt->id, 'design' => $design, 'header' => $header]) }}"
+                target="_blank">
+                {{ __('common.download_pdf') }}
+            </a>
         </div>
 
-        <main id="invoice" class="invoice template-modern">
-
-            <header class="invoice-header">
-                <div class="company-block">
+        <main class="sheet design-{{ $design }} {{ $header === 'no' ? 'without-header' : '' }}">
+            <header class="company-header">
+                <div class="company-logo-cell">
                     @if (optional(setting())->logo)
                         <img class="company-logo" src="{{ asset('uploads/settings/' . setting()->logo) }}"
-                            alt="{{ $companyName }} logo">
+                            alt="Company Logo">
+                    @else
+                        <div class="logo-placeholder">BIMS</div>
                     @endif
-                    <div>
-                        <h2 class="company-name">{{ $companyName }}</h2>
-
-                        <div class="company-info">
-                            @if ($branchName)
-                                <div><strong>{{ $branchName }}</strong></div>
-                            @endif
-
-                            @if ($branchAddress ?: $companyAddress)
-                                <div>{{ $branchAddress ?: $companyAddress }}</div>
-                            @endif
-                        </div>
-                    </div>
                 </div>
-
-                <div class="invoice-title">
-                    <h1>{{ __('common.invoice_label') }}</h1>
-                    <div class="order-number">{{ $orderNumber }}</div>
-
-                    <span class="status {{ strtolower($status) }}">
-                        {{ __('common.' . strtolower($status)) }}
-                    </span>
+                <div class="company-info">
+                    <h1>{{ $companyName }}</h1>
+                    <p>{{ $companyAddress }}</p>
+                    <p>
+                        Phone: {{ $companyPhone }} · Email: {{ $companyEmail }} · Web: {{ $companyWebsite }}
+                    </p>
+                    <p>
+                        BIN: {{ data_get($company, 'bin', '—') }}
+                        · Trade License: {{ data_get($company, 'trade_license', '—') }}
+                    </p>
                 </div>
             </header>
+            <div>
+                <h2 class="document-title">INVOICE <span>/ DELIVERY MEMO</span></h2>
+                <h3 style="text-align: center">ORIGINAL</h3>
+            </div>
 
-            <section class="section parties">
-                <div class="party-card">
-                    <h3 class="section-label">{{ __('common.bill_to') }}</h3>
-
-                    <div class="party-name">{{ $customerName }}</div>
-
-                    @if ($customerAddress)
-                        <div class="muted">{{ __('common.address_colon') }} {{ $customerAddress }}</div>
-                    @endif
-
-                    @if ($customerPhone)
-                        <div class="muted">{{ __('common.phone_colon') }} {{ $customerPhone }}</div>
-                    @endif
-
-                    @if (!empty($party->email))
-                        <div class="muted">{{ __('common.email_colon') }} {{ $party->email }}</div>
-                    @endif
+            <section class="information-grid">
+                <div class="information-cell">
+                    <div class="information-card">
+                        <h4>Customer Information</h4>
+                        <div class="information-row">
+                            <span>Customer</span><span>:</span><strong>{{ $customerName }}</strong>
+                        </div>
+                        <div class="information-row">
+                            <span>Address</span><span>:</span><strong>{{ $customerAddress }}</strong>
+                        </div>
+                        <div class="information-row">
+                            <span>Phone</span><span>:</span><strong>{{ $customerPhone }}</strong>
+                        </div>
+                        <div class="information-row">
+                            <span>Email</span><span>:</span><strong>{{ $customerEmail }}</strong>
+                        </div>
+                        @if (!empty($receipt->customer_company_id))
+                            <div class="information-row"><span>Customer
+                                    ID</span><span>:</span><strong>{{ $receipt->customer_company_id }}</strong></div>
+                        @endif
+                    </div>
                 </div>
 
-                <div class="party-card">
-                    <h3 class="section-label">{{ __('common.invoice_information') }}</h3>
-
-                    <div>
-                        <span class="muted">{{ __('common.invoice_no_colon') }}</span>
-                        <strong>{{ $orderNumber }}</strong>
-                    </div>
-
-                    <div>
-                        <span class="muted">{{ __('common.sales_order_label') }}</span>
-                        <strong>{{ $receipt->so_no ?? $orderNumber }}</strong>
-                    </div>
-
-                    <div>
-                        <span class="muted">{{ __('common.invoice_date_colon') }}</span>
-                        <strong>{{ $receiptDate }}</strong>
-                    </div>
-
-                    @if (!empty($receipt->created_by))
-                        <div>
-                            <span class="muted">{{ __('common.created_by_colon') }}</span>
-                            <strong>{{ $receipt->creator->name ?? '—' }}</strong>
+                <div class="information-cell">
+                    <div class="information-card">
+                        <h4>Invoice Information</h4>
+                        <div class="information-row"><span>Invoice
+                                No</span><span>:</span><strong>{{ $orderNumber }}</strong></div>
+                        <div class="information-row"><span>Sales
+                                Order</span><span>:</span><strong>{{ $receipt->so_no ?? $orderNumber }}</strong></div>
+                        <div class="information-row">
+                            <span>Date</span><span>:</span><strong>{{ $invoiceDate }}</strong>
                         </div>
-                    @endif
-
-                    @if (!empty($receipt->customer_company_id))
-                        <div>
-                            <span class="muted">{{ __('common.customer_company_id_colon') }}</span>
-                            <strong>{{ $receipt->customer_company_id }}</strong>
+                        <div class="information-row">
+                            <span>Branch</span><span>:</span><strong>{{ $branchName }}</strong>
                         </div>
-                    @endif
+                        <div class="information-row"><span>Prepared
+                                By</span><span>:</span><strong>{{ $preparedBy }}</strong></div>
+                        {{-- <div class="information-row"><span>Status</span><span>:</span><strong><span
+                                    class="status {{ strtolower($status) === 'draft' ? 'draft' : (strtolower($status) === 'cancelled' ? 'cancelled' : '') }}">{{ $status }}</span></strong>
+                        </div> --}}
+                    </div>
                 </div>
             </section>
 
-            <table class="meta-table">
-                <tr>
-                    <td>
-                        <span class="muted">{{ __('common.branch') }}</span><br>
-                        <strong>{{ $branch->name ?? '—' }}</strong>
-                    </td>
-                    <td>
-                        <span class="muted">{{ __('common.payment_status') }}</span><br>
-                        <strong>{{ __('common.' . strtolower($receipt->payment_status ?? ($dueAmount <= 0 ? 'Paid' : 'Due'))) }}</strong>
-                    </td>
-                </tr>
-            </table>
+            <section>
+                <div class="meta-grid">
+                    <div class="meta-item">
+                        <span class="meta-label">Payment Status</span>
+                        <div class="meta-value">{{ $paymentStatus }}</div>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Total Items</span>
+                        <div class="meta-value">{{ $items->count() }}</div>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Currency</span>
+                        <div class="meta-value">{{ $currency }}</div>
+                    </div>
+                </div>
+            </section>
 
-            <section class="section">
-                <h3 class="section-label">{{ __('common.order_details') }}</h3>
-
-                <table class="items-table">
+            <section>
+                <h3 class="section-title">{{ __('common.order_details') }}</h3>
+                <table class="items">
                     <thead>
                         <tr>
-                            <th style="width: 36px;">#</th>
-                            <th>{{ __('common.product_or_description') }}</th>
-                            <th class="num">{{ __('common.qty') }}</th>
-                            <th class="num">{{ __('common.unit_price') }}</th>
-                            <th class="num">{{ __('common.amount') }}</th>
+                            <th style="width: 5%;" class="center">SN</th>
+                            <th style="width: 12%;">Part No</th>
+                            <th style="width: 27%;">Product / Description</th>
+                            <th style="width: 10%;">Warranty</th>
+                            <th style="width: 8%;" class="number">Qty</th>
+                            <th style="width: 8%;">UOM</th>
+                            <th style="width: 15%;" class="number">Unit Price</th>
+                            <th style="width: 15%;" class="number">Amount</th>
                         </tr>
                     </thead>
-
                     <tbody>
-                        @forelse($items as $index => $item)
+                        @forelse ($items as $item)
+                            @php
+                                $product = $item->product;
+                                $serials = $item->serialNumbers->pluck('serial_no')->implode(', ');
+                                $model = data_get($product, 'model', data_get($product, 'model_no', ''));
+                                $sku = data_get($product, 'sku', '');
+                            @endphp
                             <tr>
-                                <td>{{ $index + 1 }}</td>
-
+                                <td class="center">{{ $loop->iteration }}</td>
                                 <td>
-                                    <div class="product-name">
-                                        {{ $item->product->name ?? ($item->category->name ?? ($item->accountHead->name ?? 'Item')) }}
-                                    </div>
+                                    {{ $product->sku ?? '—' }}
+                                </td>
+                                <td>
+                                    @if ($model)
+                                        Model: {{ $model }}
+                                    @endif
 
-                                    @if (!empty($item->details))
-                                        <div class="product-details">
-                                            {{ $item->details }}
-                                        </div>
+                                    @if ($sku)
+                                        {{ $model ? ' | ' : '' }}SKU: {{ $sku }}
+                                    @endif
+
+                                    @if ($serials)
+                                        <br>S/N: {{ $serials }}
+                                    @endif
+
+                                    @if (!$model && !$sku && !$serials && $product->description)
+                                        {{ $product->description }}
                                     @endif
                                 </td>
-
-                                <td class="num">
-                                    {{ rtrim(rtrim(number_format((float) $item->qty, 2, '.', ''), '0'), '.') }}
+                                <td>{{ $product->warranty_days ?? '—' }} Days</td>
+                                <td class="number">{{ $formatQty($item->qty) }}</td>
+                                <td class="center">
+                                    {{ $product->unit ?? '—' }}
+                                </td>
+                                <td class="number">
+                                    ৳ {{ number_format($item->rate, 2) }}
                                 </td>
 
-                                <td class="num">
-                                    {{ $money($item->rate) }}
-                                </td>
-
-                                <td class="num">
-                                    {{ $money($item->amount) }}
+                                <td class="number">
+                                    ৳ {{ number_format($item->amount, 2) }}
                                 </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="5" style="text-align:center;">
-                                    {{ __('common.no_items_found_invoice') }}
-                                </td>
+                                <td colspan="5" class="center">{{ __('common.no_items_found_invoice') }}</td>
                             </tr>
                         @endforelse
                     </tbody>
                 </table>
             </section>
 
-            <section class="summary-row">
-                <div class="summary">
-                    <div class="summary-line">
-                        <span>{{ __('common.subtotal') }}</span>
-                        <strong>{{ $money($subtotal) }}</strong>
-                    </div>
-
-                    @if ($discount > 0)
-                        <div class="summary-line">
-                            <span>{{ __('common.discount') }}</span>
-                            <strong>- {{ $money($discount) }}</strong>
+            <section class="summary-grid">
+                <div class="summary-left">
+                    @if (!empty($receipt->amount_in_words))
+                        <div class="amount-words">
+                            Amount in Words:
+                            <div class="amount-words-value">{{ $receipt->amount_in_words }}</div>
                         </div>
                     @endif
+                    <div class="payment-status"><strong>Payment Status:</strong> {{ $paymentStatus }}</div>
+                </div>
 
-                    @if ($vatPercent > 0 || $vatAmount > 0)
-                        <div class="summary-line">
-                            <span>VAT ({{ number_format($vatPercent, 2) }}%)</span>
-                            <strong>{{ $money($vatAmount) }}</strong>
-                        </div>
-                    @endif
-
-                    <div class="summary-line grand-total">
-                        <span>{{ __('common.grand_total') }}</span>
-                        <strong>{{ $money($grandTotal) }}</strong>
-                    </div>
-
-                    <div class="summary-line paid">
-                        <span>{{ __('common.paid_amount') }}</span>
-                        <strong>{{ $money($paidAmount) }}</strong>
-                    </div>
-
-                    <div class="summary-line balance">
-                        <span>{{ __('common.due_amount') }}</span>
-                        <strong>{{ $money($dueAmount) }}</strong>
-                    </div>
+                <div class="summary-right">
+                    <table class="totals">
+                        <tr>
+                            <td>{{ __('common.subtotal') }}</td>
+                            <td class="number">{{ $money($subtotal) }}</td>
+                        </tr>
+                        @if ($discount > 0)
+                            <tr>
+                                <td>{{ __('common.discount') }}</td>
+                                <td class="number">- {{ $money($discount) }}</td>
+                            </tr>
+                        @endif
+                        @if ($vatPercent > 0 || $vatAmount > 0)
+                            <tr>
+                                <td>VAT ({{ number_format($vatPercent, 2) }}%)</td>
+                                <td class="number">{{ $money($vatAmount) }}</td>
+                            </tr>
+                        @endif
+                        <tr class="grand">
+                            <td>{{ __('common.grand_total') }}</td>
+                            <td class="number">{{ $money($grandTotal) }}</td>
+                        </tr>
+                        <tr class="paid">
+                            <td>{{ __('common.paid_amount') }}</td>
+                            <td class="number">{{ $money($paidAmount) }}</td>
+                        </tr>
+                        <tr class="due">
+                            <td>{{ __('common.due_amount') }}</td>
+                            <td class="number">{{ $money($dueAmount) }}</td>
+                        </tr>
+                    </table>
                 </div>
             </section>
 
-            @if (($receipt->payments ?? collect())->isNotEmpty())
-                <section class="section">
-                    <h3 class="section-label">{{ __('common.payment_history') }}</h3>
-
+            @if ($payments->isNotEmpty())
+                <section class="payment-section">
+                    <h3 class="section-title">{{ __('common.payment_history') }}</h3>
                     <table class="payment-table">
                         <thead>
                             <tr>
-                                <th>{{ __('common.date') }}</th>
-                                <th>{{ __('common.method') }}</th>
-                                <th>{{ __('common.account') }}</th>
-                                <th>{{ __('common.received_by') }}</th>
-                                <th style="text-align:right;">{{ __('common.amount') }}</th>
+                                <th style="width: 17%;">{{ __('common.date') }}</th>
+                                <th style="width: 20%;">{{ __('common.method') }}</th>
+                                <th style="width: 25%;">{{ __('common.account') }}</th>
+                                <th style="width: 20%;">{{ __('common.received_by') }}</th>
+                                <th style="width: 18%;" class="number">{{ __('common.amount') }}</th>
                             </tr>
                         </thead>
-
                         <tbody>
-                            @foreach ($receipt->payments as $payment)
+                            @foreach ($payments as $payment)
                                 <tr>
-                                    <td>
-                                        {{ !empty($payment->payment_date)
-                                            ? \Illuminate\Support\Carbon::parse($payment->payment_date)->format('d M Y')
-                                            : '—' }}
+                                    <td>{{ !empty($payment->payment_date) ? \Illuminate\Support\Carbon::parse($payment->payment_date)->format('d-M-Y') : '—' }}
                                     </td>
-
-                                    <td>
-                                        {{ $payment->paymentType->name ?? ($payment->payment_type ?? '—') }}
-                                    </td>
-
-                                    <td>
-                                        {{ $payment->account->name ?? '—' }}
-                                    </td>
-
-                                    <td>
-                                        {{ $payment->user->name ?? '—' }}
-                                    </td>
-
-                                    <td style="text-align:right;">
-                                        {{ $money($payment->amount ?? 0) }}
-                                    </td>
+                                    <td>{{ $payment->paymentType->name ?? ($payment->payment_type ?? '—') }}</td>
+                                    <td>{{ $payment->account->name ?? '—' }}</td>
+                                    <td>{{ $payment->user->name ?? '—' }}</td>
+                                    <td class="number">{{ $money($payment->amount ?? 0) }}</td>
                                 </tr>
                             @endforeach
                         </tbody>
@@ -1003,61 +922,48 @@
                 </section>
             @endif
 
-            @if (!empty($receipt->remarks))
-                <div class="remarks">
-                    <strong>{{ __('common.remarks_notes') }}</strong>
-                    {{ $receipt->remarks }}
-                </div>
-            @endif
-
-            <footer class="footer">
-                <div class="footer-note">
-                    <strong>{{ __('common.terms_conditions') }}</strong>
-                    <p>
-                        {{ __('common.please_check_items_amounts') }}
-                        Contact us if you have any questions regarding this invoice.
-                    </p>
-                    <p>{{ __('common.thank_you_business') }}</p>
-                </div>
-
-                <div class="signature">
-                    {{ __('common.authorized_signature') }}
-                </div>
-            </footer>
-
-            <div class="thank-you">
-                {{ __('common.thank_you_for_choosing', ['company' => $companyName]) }}
+            <div class="remarks-box">
+                <strong>{{ __('common.remarks_notes') }}:</strong>
+                {{ $receipt->remarks ?: '—' }}
             </div>
 
+            <section class="terms">
+                <strong>{{ __('common.terms_conditions') }}:</strong>
+                <div>{{ __('common.please_check_items_amounts') }}</div>
+                <div>Contact us if you have any questions regarding this invoice.</div>
+                <div>{{ __('common.thank_you_business') }}</div>
+            </section>
+
+            <section class="signature-section">
+                <div class="signature">{{ __('common.prepared_by') }}<br><small>{{ $preparedBy }}</small></div>
+                <div class="signature">{{ __('common.authorized_signature') }}</div>
+            </section>
+
+            <footer class="document-footer">
+                <div class="footer-left">
+                    <strong>{{ $companyName }}</strong> · {{ $companyAddress }}
+                    · {{ $companyPhone }} · {{ $companyWebsite }}
+                </div>
+                <div class="footer-right">
+                    {{ __('common.printed_on') }}: {{ now()->format('d-M-Y h:i A') }}
+                </div>
+            </footer>
         </main>
 
         <script>
-            function changeTemplate(template) {
-                const invoice = document.getElementById('invoice');
+            const designSelect = document.getElementById('design');
+            const headerSelect = document.getElementById('header');
 
-                invoice.classList.remove(
-                    'template-modern',
-                    'template-classic',
-                    'template-compact',
-                    'template-thermal'
-                );
-
-                invoice.classList.add('template-' + template);
-                const pdfLink = document.getElementById('sales-pdf-link');
-                if (pdfLink) {
-                    pdfLink.href = @json(route('sales.order.pdf', ['receipt' => $receipt->id])) + '?design=' + encodeURIComponent(template === 'thermal' ? 'compact' : template);
-                }
-
-                if (template === 'thermal') {
-                    document.body.classList.add('thermal-print');
-                } else {
-                    document.body.classList.remove('thermal-print');
-                }
+            function updateInvoiceView() {
+                const url = new URL(window.location.href);
+                url.searchParams.set('design', designSelect.value);
+                url.searchParams.set('header', headerSelect.value);
+                window.location.href = url.toString();
             }
 
-            changeTemplate(@json($design));
+            designSelect.addEventListener('change', updateInvoiceView);
+            headerSelect.addEventListener('change', updateInvoiceView);
         </script>
-
     </body>
 
 </html>
