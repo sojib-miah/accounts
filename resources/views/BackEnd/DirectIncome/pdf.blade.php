@@ -1,5 +1,6 @@
-{{-- Direct Sales Invoice PDF View (Dompdf compatible)
-    Pass: $receipt, optional $design ('modern'|'classic'|'compact'), optional $header ('yes'|'no')
+{{-- Direct Income PDF View (Dompdf compatible)
+    Pass: $receipt, optional $design ('modern'|'classic'|'compact'),
+    optional $header ('yes'|'no'), optional $copyType ('ORIGINAL'|'DUPLICATE')
 --}}
 <!doctype html>
 <html lang="{{ app()->getLocale() }}">
@@ -8,11 +9,13 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>{{ __('common.direct_income_title', ['number' => $receipt->receipt_no]) }}</title>
-
+        <!-- Favicon -->
+        <link rel="icon" type="image/x-icon"
+            href="{{ optional(setting())->favaicon ? asset('uploads/settings/' . setting()->favaicon) : asset('default-favicon.png') }}" />
         <style>
             @page {
                 size: A4 portrait;
-                margin: 10mm;
+                margin: 0;
             }
 
             * {
@@ -27,15 +30,20 @@
                 font: 11px "Noto Sans Bengali", "Nirmala UI", DejaVu Sans, sans-serif;
             }
 
+
+
             .sheet {
-                width: 100%;
-                min-height: 0;
-                margin: 0;
-                padding: 0;
+                width: 190mm;
+                max-width: 190mm;
+                margin: 0 auto;
+                padding: 120px 0 0;
                 background: #fff;
+                box-sizing: border-box;
             }
 
             .company-header {
+                width: 100%;
+                max-width: 100%;
                 display: table;
                 width: 100%;
                 table-layout: fixed;
@@ -101,8 +109,9 @@
             }
 
             .information-grid {
-                display: table;
                 width: 100%;
+                max-width: 100%;
+                display: table;
                 table-layout: fixed;
                 border-collapse: collapse;
                 margin: 0 0 15px;
@@ -117,7 +126,7 @@
 
             .information-card {
                 width: 90%;
-                border: 1px solid #d8dee8;
+                border: 1px solid #24598b;
                 border-radius: 5px;
                 padding: 10px 12px;
                 min-height: 160px;
@@ -155,39 +164,7 @@
 
             .information-row strong {
                 font-weight: 600;
-                word-wrap: break-word;
-            }
-
-            .meta-grid {
-                display: table;
-                width: 100%;
-                table-layout: fixed;
-                border-collapse: collapse;
-                margin: 0 0 13px;
-            }
-
-            .meta-item {
-                display: table-cell;
-                width: 33.33%;
-                padding: 8px 10px;
-                background: #f5f7fb;
-                border: 1px solid #e1e6ee;
-                vertical-align: top;
-            }
-
-            .meta-label {
-                display: block;
-                margin-bottom: 4px;
-                color: #687586;
-                font-size: 9px;
-                font-weight: 700;
-                text-transform: uppercase;
-            }
-
-            .meta-value {
-                font-weight: 700;
-                font-size: 10px;
-                word-wrap: break-word;
+                overflow-wrap: break-word;
             }
 
             .section-title {
@@ -198,12 +175,21 @@
                 text-transform: uppercase;
             }
 
+            .payment-status {
+                margin-top: 12px;
+                font-size: 10px;
+            }
+
             table {
                 width: 100%;
+                max-width: 100%;
                 border-collapse: collapse;
+                table-layout: fixed;
             }
 
             .items {
+                width: 100%;
+                max-width: 100%;
                 width: 100%;
                 max-width: 100%;
                 table-layout: fixed;
@@ -213,10 +199,10 @@
 
             .items th,
             .items td {
-                border: 1px solid #cbd4df;
+                border: 1px solid #24598b;
                 padding: 8px 6px;
                 vertical-align: top;
-                word-wrap: break-word;
+                overflow-wrap: break-word;
             }
 
             .items th {
@@ -241,26 +227,9 @@
                 text-align: center !important;
             }
 
-            .quantity-box {
-                display: table;
-                width: 220px;
-                margin: 12px 0 0 auto;
-                padding: 9px 12px;
-                background: #edf2fa;
-                border: 1px solid #d7e4ff;
-            }
-
-            .quantity-box span,
-            .quantity-box strong {
-                display: table-cell;
-            }
-
-            .quantity-box strong {
-                text-align: right;
-                color: #24598b;
-            }
-
             .summary-grid {
+                width: 100%;
+                max-width: 100%;
                 display: table;
                 width: 100%;
                 table-layout: fixed;
@@ -302,7 +271,7 @@
 
             .totals td {
                 padding: 7px 6px;
-                border-bottom: 1px solid #e1e6ee;
+                border-bottom: 1px solid #24598b;
                 font-size: 10px;
             }
 
@@ -322,6 +291,9 @@
 
             .payment-table {
                 width: 100%;
+                max-width: 100%;
+                width: 100%;
+                max-width: 100%;
                 table-layout: fixed;
                 border-collapse: collapse;
                 margin-top: 8px;
@@ -330,10 +302,10 @@
             .payment-table th,
             .payment-table td {
                 padding: 7px 6px;
-                border: 1px solid #cbd4df;
+                border: 1px solid #24598b;
                 text-align: left;
                 font-size: 9px;
-                word-wrap: break-word;
+                overflow-wrap: break-word;
             }
 
             .payment-table th {
@@ -344,13 +316,15 @@
             }
 
             .payment-summary {
+                width: 100%;
+                max-width: 100%;
                 width: 52%;
                 margin: 10px 0 0 auto;
             }
 
             .payment-summary td {
                 padding: 6px;
-                border-bottom: 1px solid #e1e6ee;
+                border-bottom: 1px solid #24598b;
                 font-size: 10px;
             }
 
@@ -368,13 +342,13 @@
             }
 
             .remarks-box {
-                border: 1px solid #d8dee8;
+                border: 1px solid #24598b;
                 padding: 10px;
                 margin-top: 18px;
                 min-height: 42px;
                 font-size: 10px;
                 line-height: 1.6;
-                word-wrap: break-word;
+                overflow-wrap: break-word;
             }
 
             .remarks-box strong {
@@ -385,7 +359,8 @@
                 display: table;
                 width: 100%;
                 table-layout: fixed;
-                margin-top: 55px;
+                margin-top: 110px;
+                padding-top: 0;
                 page-break-inside: avoid;
             }
 
@@ -398,36 +373,9 @@
             }
 
             .signature-line {
-                border-top: 1px solid #687586;
+                border-top: 1px solid #24598b;
                 padding-top: 6px;
                 margin-top: 42px;
-            }
-
-            .document-footer {
-                border-top: 1px solid #cbd4df;
-                margin-top: 25px;
-                padding-top: 8px;
-                display: table;
-                width: 100%;
-                table-layout: fixed;
-                font-size: 8px;
-                color: #687586;
-                line-height: 1.5;
-            }
-
-            .footer-left,
-            .footer-right {
-                display: table-cell;
-                vertical-align: top;
-            }
-
-            .footer-left {
-                width: 65%;
-            }
-
-            .footer-right {
-                width: 35%;
-                text-align: right;
             }
 
             .status {
@@ -452,7 +400,7 @@
             }
 
             .design-classic .company-header {
-                border-bottom: 4px double #222;
+                border-bottom: 4px double #24598b;
             }
 
             .design-classic .company-info h1,
@@ -469,18 +417,13 @@
             }
 
             .design-classic .information-card {
-                border-color: #999;
+                border-color: #24598b;
                 border-radius: 0;
-            }
-
-            .design-classic .meta-item {
-                background: #fff;
-                border-color: #bbb;
             }
 
             .design-classic .totals .grand td {
                 color: #222;
-                border-color: #222;
+                border-color: #24598b;
             }
 
             .design-compact {
@@ -502,7 +445,7 @@
             }
 
             .design-compact .signature-section {
-                margin-top: 35px;
+                margin-top: 85px;
             }
         </style>
     </head>
@@ -513,6 +456,9 @@
 
         $header = $header ?? request('header', 'yes');
         $header = $header === 'no' ? 'no' : 'yes';
+
+        $copyType = strtoupper($copyType ?? request('copy', 'ORIGINAL'));
+        $copyType = in_array($copyType, ['ORIGINAL', 'DUPLICATE'], true) ? $copyType : 'ORIGINAL';
 
         $company = $receipt->company;
         $branch = $receipt->branch;
@@ -546,9 +492,11 @@
         $companyEmail = $branch->email ?? ($company->email ?? '');
         $companyWebsite = $company->website ?? '';
         $preparedBy = $receipt->creator->name ?? '—';
+        $amountInWords = numberToWords($receipt->total_amount);
     @endphp
 
     <body>
+
         <main class="sheet design-{{ $design }} {{ $header === 'no' ? 'header-hidden' : '' }}">
             <header class="company-header">
                 <div class="company-logo-cell">
@@ -582,10 +530,9 @@
                     @endif
                 </div>
             </header>
-
             <div>
-                <h2 class="document-title">{{ __('common.direct_sales_upper') }}</h2>
-                <h3 style="text-align: center;">ORIGINAL</h3>
+                <h2 class="document-title">INVOICE</h2>
+                <h3 id="invoice-copy-label" style="text-align: center;">{{ $copyType }}</h3>
             </div>
 
             <section class="information-grid">
@@ -645,25 +592,7 @@
             </section>
 
             <section>
-                <div class="meta-grid">
-                    <div class="meta-item">
-                        <span class="meta-label">{{ __('common.receipt_no_colon') }}</span>
-                        <div class="meta-value">{{ $receipt->receipt_no }}</div>
-                    </div>
-                    <div class="meta-item">
-                        <span class="meta-label">{{ __('common.date_colon') }}</span>
-                        <div class="meta-value">{{ $receiptDate }}</div>
-                    </div>
-                    <div class="meta-item">
-                        <span class="meta-label">{{ __('common.payment_status') }}</span>
-                        <div class="meta-value"> {{ __('common.' . strtolower($paymentStatus)) }}
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <section>
-                <h3 class="section-title">{{ __('common.income_details') }}</h3>
+                <h3 class="section-title">Invoice Detailes</h3>
                 <table class="items">
                     <thead>
                         <tr>
@@ -683,6 +612,12 @@
                                 <td class="number">{{ $money($item->rate) }}</td>
                                 <td class="number">{{ $money($item->amount) }}</td>
                             </tr>
+                            <tr>
+                                <td></td>
+                                <td align="right" colspan="2">{{ __('common.total_qty') }} :
+                                    {{ $formatQty($totalQty) }}</td>
+                                <td colspan="2"></td>
+                            </tr>
                         @empty
                             <tr>
                                 <td colspan="5" class="center">{{ __('common.no_income_items_found') }}</td>
@@ -690,11 +625,6 @@
                         @endforelse
                     </tbody>
                 </table>
-
-                <div class="quantity-box">
-                    <span>{{ __('common.total_qty') }}</span>
-                    <strong>{{ $formatQty($totalQty) }}</strong>
-                </div>
             </section>
 
             <section class="summary-grid">
@@ -703,6 +633,7 @@
                         Amount in Words:
                         <div class="amount-words-value">{{ $amountInWords }}</div>
                     </div>
+                    <div class="payment-status"><strong>Payment Status:</strong> {{ $paymentStatus }}</div>
                 </div>
                 <div class="summary-right">
                     <table class="totals">
@@ -790,10 +721,11 @@
                 </div>
             @endif
 
+
             <section class="signature-section">
                 <div class="signature">
                     <div class="signature-line">
-                        {{ __('common.prepared_by_label') }}<br><small>{{ $preparedBy }}</small></div>
+                        {{ __('common.prepared_by_label') }}</div>
                 </div>
                 <div class="signature">
                     <div class="signature-line">{{ __('common.customer_signature') }}</div>
@@ -802,25 +734,9 @@
                     <div class="signature-line">{{ __('common.authorized_signature') }}</div>
                 </div>
             </section>
-
-            <footer class="document-footer">
-                <div class="footer-left">
-                    <strong>{{ $companyName }}</strong>
-                    @if ($companyAddress)
-                        · {{ $companyAddress }}
-                    @endif
-                    @if ($companyPhone)
-                        · {{ $companyPhone }}
-                    @endif
-                    @if ($companyWebsite)
-                        · {{ $companyWebsite }}
-                    @endif
-                </div>
-                <div class="footer-right">
-                    {{ __('common.printed_on') }}: {{ now()->format('d-M-Y h:i A') }}
-                </div>
-            </footer>
         </main>
+
+
     </body>
 
 </html>

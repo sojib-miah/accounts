@@ -97,7 +97,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div
+                        {{-- <div
                             class="absolute -left-3 sm:-left-8 top-10 sm:top-16 z-10 animate-[float_4s_ease-in-out_infinite]">
                             <div
                                 class="flex items-center gap-3 rounded-xl border border-white bg-white/95 p-3 sm:p-4 shadow-xl shadow-slate-300/30 backdrop-blur-md">
@@ -110,8 +110,8 @@
                                     <p class="text-sm font-bold text-slate-900">{{ __('home.stock_management') }}</p>
                                 </div>
                             </div>
-                        </div>
-                        <div
+                        </div> 
+                         <div
                             class="absolute -right-2 sm:-right-7 bottom-12 sm:bottom-20 z-10 animate-[float_5s_ease-in-out_infinite]">
                             <div
                                 class="flex items-center gap-3 rounded-xl border border-white bg-white/95 p-3 sm:p-4 shadow-xl shadow-slate-300/30 backdrop-blur-md">
@@ -124,7 +124,7 @@
                                     <p class="text-sm font-bold text-slate-900">{{ __('home.smart_analytics') }}</p>
                                 </div>
                             </div>
-                        </div>
+                        </div> --}}
                         {{-- Bottom Badge --}}
                         <div class="absolute -bottom-5 left-1/2 -translate-x-1/2 z-10 w-max">
                             <div
@@ -585,7 +585,8 @@
                                     </div>
 
                                     <button type="button" onclick="this.parentElement.remove()"
-                                        class="ml-4 text-green-600 hover:text-green-900" aria-label="{{ __('common.close') }}">
+                                        class="ml-4 text-green-600 hover:text-green-900"
+                                        aria-label="{{ __('common.close') }}">
                                         ✕
                                     </button>
                                 </div>

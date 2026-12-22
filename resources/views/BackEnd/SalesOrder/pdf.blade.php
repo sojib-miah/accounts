@@ -3,13 +3,12 @@
 
     <head>
         <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
         <title>{{ __('common.sales_invoice_title', ['number' => $receipt->inv_no ?? $receipt->so_no]) }}</title>
-
         <style>
             @page {
                 size: A4 portrait;
-                margin: 10mm;
+                margin: 0;
             }
 
             * {
@@ -21,7 +20,16 @@
                 padding: 0;
                 background: #fff;
                 color: #263445;
-                font: 10px "DejaVu Sans", sans-serif;
+                font: 11px "Noto Sans Bengali", "Nirmala UI", DejaVu Sans, sans-serif;
+            }
+
+            .sheet {
+                position: relative;
+                width: 190mm;
+                min-height: 297mm;
+                margin: 0 10mm;
+                padding: 120px 0 70px;
+                background: #fff;
             }
 
             .company-header {
@@ -42,6 +50,7 @@
             .company-logo {
                 width: 58px;
                 height: 58px;
+                object-fit: contain;
             }
 
             .logo-placeholder {
@@ -84,10 +93,6 @@
                 text-transform: uppercase;
             }
 
-            .document-title span {
-                font-weight: 400;
-            }
-
             .information-grid {
                 display: table;
                 width: 100%;
@@ -100,14 +105,15 @@
                 display: table-cell;
                 width: 50%;
                 vertical-align: top;
-                padding: 0 4px;
+                padding: 0 5px;
             }
 
             .information-card {
                 width: 90%;
-                border: 1px solid #d8dee8;
-                padding: 9px 8px;
-                height: 160px;
+                border: 1px solid #24598b;
+                border-radius: 5px;
+                padding: 10px 12px;
+                min-height: 160px;
             }
 
             .information-card h4 {
@@ -121,8 +127,8 @@
             .information-row {
                 width: 100%;
                 margin-bottom: 5px;
-                font-size: 9px;
-                line-height: 1.45;
+                font-size: 10px;
+                line-height: 1.5;
             }
 
             .information-row span,
@@ -132,48 +138,16 @@
 
             .information-row span:first-child {
                 display: inline-block;
-                width: 82px;
+                width: 105px;
             }
 
             .information-row span:nth-child(2) {
                 display: inline-block;
-                width: 8px;
+                width: 10px;
             }
 
             .information-row strong {
                 font-weight: 600;
-                word-wrap: break-word;
-            }
-
-            .meta-grid {
-                display: table;
-                width: 100%;
-                table-layout: fixed;
-                border-collapse: collapse;
-                margin: 0 0 13px;
-            }
-
-            .meta-item {
-                display: table-cell;
-                width: 33.33%;
-                padding: 8px 10px;
-                background: #f5f7fb;
-                border: 1px solid #e1e6ee;
-                vertical-align: top;
-            }
-
-            .meta-label {
-                display: block;
-                margin-bottom: 4px;
-                color: #687586;
-                font-size: 9px;
-                font-weight: 700;
-                text-transform: uppercase;
-            }
-
-            .meta-value {
-                font-weight: 700;
-                font-size: 10px;
                 overflow-wrap: break-word;
             }
 
@@ -200,10 +174,10 @@
 
             .items th,
             .items td {
-                border: 1px solid #cbd4df;
-                padding: 7px 5px;
+                border: 1px solid #24598b;
+                padding: 8px 6px;
                 vertical-align: top;
-                word-wrap: break-word;
+                overflow-wrap: break-word;
             }
 
             .items th {
@@ -287,7 +261,7 @@
 
             .totals td {
                 padding: 7px 6px;
-                border-bottom: 1px solid #e1e6ee;
+                border-bottom: 1px solid #24598b;
                 font-size: 10px;
             }
 
@@ -323,11 +297,11 @@
 
             .payment-table th,
             .payment-table td {
-                padding: 6px 5px;
-                border: 1px solid #cbd4df;
+                padding: 7px 6px;
+                border: 1px solid #24598b;
                 text-align: left;
-                font-size: 8px;
-                word-wrap: break-word;
+                font-size: 9px;
+                overflow-wrap: break-word;
             }
 
             .payment-table th {
@@ -338,7 +312,7 @@
             }
 
             .remarks-box {
-                border: 1px solid #d8dee8;
+                border: 1px solid #24598b;
                 padding: 10px;
                 margin-top: 18px;
                 min-height: 48px;
@@ -351,20 +325,15 @@
                 color: #24598b;
             }
 
-            .terms {
-                border: 1px dashed #cbd4df;
-                padding: 10px 12px;
-                margin-top: 14px;
-                font-size: 9px;
-                line-height: 1.6;
-                color: #465466;
-            }
-
             .signature-section {
+                position: absolute;
+                left: 0;
+                bottom: 70px;
                 display: table;
-                width: 100%;
+                width: 190mm;
                 table-layout: fixed;
-                margin-top: 42px;
+                margin: 0;
+                padding-top: 0;
                 page-break-inside: avoid;
             }
 
@@ -373,60 +342,12 @@
                 width: 50%;
                 text-align: center;
                 padding: 7px 25px 0;
-                border-top: 1px solid #687586;
+                border-top: 1px solid #24598b;
                 font-size: 10px;
             }
 
-            .document-footer {
-                border-top: 1px solid #cbd4df;
-                margin-top: 20px;
-                padding-top: 8px;
-                display: table;
-                width: 100%;
-                table-layout: fixed;
-                font-size: 8px;
-                color: #687586;
-                line-height: 1.5;
-            }
-
-            .footer-left,
-            .footer-right {
-                display: table-cell;
-                vertical-align: top;
-            }
-
-            .footer-left {
-                width: 65%;
-            }
-
-            .footer-right {
-                width: 35%;
-                text-align: right;
-            }
-
-            .status {
-                display: inline-block;
-                padding: 2px 7px;
-                border-radius: 10px;
-                background: #e7f7ee;
-                color: #16804a;
-                font-size: 9px;
-                font-weight: 700;
-                text-transform: uppercase;
-            }
-
-            .status.draft {
-                background: #fff0cf;
-                color: #946200;
-            }
-
-            .status.cancelled {
-                background: #fde8e7;
-                color: #b42318;
-            }
-
             .design-classic .company-header {
-                border-bottom: 4px double #222;
+                border-bottom: 4px double #24598b;
             }
 
             .design-classic .company-info h1,
@@ -447,14 +368,9 @@
                 border-radius: 0;
             }
 
-            .design-classic .meta-item {
-                background: #fff;
-                border-color: #bbb;
-            }
-
             .design-classic .totals .grand td {
                 color: #222;
-                border-color: #222;
+                border-color: #24598b;
             }
 
             .design-compact {
@@ -476,7 +392,8 @@
             }
 
             .design-compact .signature-section {
-                margin-top: 35px;
+                margin-top: auto;
+                padding-top: 35px;
             }
 
             .without-header .company-header {
@@ -487,33 +404,33 @@
                 margin-top: 0;
             }
 
-            @media print {
-                * {
-                    -webkit-print-color-adjust: exact;
-                    print-color-adjust: exact;
-                }
 
-                thead {
-                    display: table-header-group;
-                }
+            * {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
 
-                tr,
-                .information-card,
-                .meta-item,
-                .remarks-box,
-                .terms,
-                .signature-section {
-                    page-break-inside: avoid;
-                }
+            thead {
+                display: table-header-group;
+            }
+
+            tr,
+            .information-card,
+            .remarks-box,
+            .signature-section {
+                page-break-inside: avoid;
             }
         </style>
     </head>
 
     @php
-        $design = $design ?? 'modern';
-        $header = $header ?? 'yes';
+        $design = $design ?? request('design', 'modern');
+        $header = $header ?? request('header', 'yes');
+        $copyType = strtoupper($copyType ?? request('copy', 'ORIGINAL'));
+
         $design = in_array($design, ['modern', 'classic', 'compact'], true) ? $design : 'modern';
         $header = in_array($header, ['yes', 'no'], true) ? $header : 'yes';
+        $copyType = in_array($copyType, ['ORIGINAL', 'DUPLICATE'], true) ? $copyType : 'ORIGINAL';
 
         $company = $receipt->company;
         $branch = $receipt->branch;
@@ -576,10 +493,9 @@
                     </p>
                 </div>
             </header>
-
             <div>
-                <h2 class="document-title">INVOICE <span>/ DELIVERY MEMO</span></h2>
-                <h3 style="text-align: center">ORIGINAL</h3>
+                <h2 class="document-title">INVOICE</h2>
+                <h3 id="invoice-copy-label" style="text-align: center">{{ $copyType }}</h3>
             </div>
 
             <section class="information-grid">
@@ -620,26 +536,6 @@
                         </div>
                         <div class="information-row"><span>Prepared
                                 By</span><span>:</span><strong>{{ $preparedBy }}</strong></div>
-                        {{-- <div class="information-row"><span>Status</span><span>:</span><strong><span
-                                    class="status {{ strtolower($status) === 'draft' ? 'draft' : (strtolower($status) === 'cancelled' ? 'cancelled' : '') }}">{{ $status }}</span></strong>
-                        </div> --}}
-                    </div>
-                </div>
-            </section>
-
-            <section>
-                <div class="meta-grid">
-                    <div class="meta-item">
-                        <span class="meta-label">Payment Status</span>
-                        <div class="meta-value">{{ $paymentStatus }}</div>
-                    </div>
-                    <div class="meta-item">
-                        <span class="meta-label">Total Items</span>
-                        <div class="meta-value">{{ $items->count() }}</div>
-                    </div>
-                    <div class="meta-item">
-                        <span class="meta-label">Currency</span>
-                        <div class="meta-value">{{ $currency }}</div>
                     </div>
                 </div>
             </section>
@@ -701,6 +597,11 @@
                                 <td class="number">
                                     ৳ {{ number_format($item->amount, 2) }}
                                 </td>
+                            </tr>
+                            <tr>
+                                <td colspan="3"></td>
+                                <td align="right" colspan="2">Total Qty : </td>
+                                <td colspan="3"></td>
                             </tr>
                         @empty
                             <tr>
@@ -796,28 +697,12 @@
                 {{ $receipt->remarks ?: '—' }}
             </div>
 
-            <section class="terms">
-                <strong>{{ __('common.terms_conditions') }}:</strong>
-                <div>{{ __('common.please_check_items_amounts') }}</div>
-                <div>Contact us if you have any questions regarding this invoice.</div>
-                <div>{{ __('common.thank_you_business') }}</div>
-            </section>
-
             <section class="signature-section">
-                <div class="signature">{{ __('common.prepared_by') }}<br><small>{{ $preparedBy }}</small></div>
+                <div class="signature">{{ __('common.prepared_by') }}</div>
                 <div class="signature">{{ __('common.authorized_signature') }}</div>
             </section>
-
-            <footer class="document-footer">
-                <div class="footer-left">
-                    <strong>{{ $companyName }}</strong> · {{ $companyAddress }}
-                    · {{ $companyPhone }} · {{ $companyWebsite }}
-                </div>
-                <div class="footer-right">
-                    {{ __('common.printed_on') }}: {{ now()->format('d-M-Y h:i A') }}
-                </div>
-            </footer>
         </main>
+
     </body>
 
 </html>

@@ -216,7 +216,7 @@
                                                 <th>{{ __('common.serial_no') }}</th>
                                                 <th>{{ __('common.stock') }}</th>
                                                 <th>{{ __('common.qty') }}</th>
-                                                <th>{{ __('common.po_value') }}</th>
+                                                <th>{{ __('common.po_value') }} (Unit)</th>
                                                 <th>{{ __('common.vat_percentage') }}</th>
                                                 <th>{{ __('common.base_price') }}</th>
                                                 <th>{{ __('common.vat_amount') }}</th>

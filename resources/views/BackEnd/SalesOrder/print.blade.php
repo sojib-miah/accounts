@@ -43,7 +43,7 @@
             .toolbar button,
             .toolbar a {
                 padding: 8px 12px;
-                border: 1px solid #d6dce5;
+                border: 1px solid #263445;
                 border-radius: 5px;
                 background: #fff;
                 color: #263445;
@@ -68,8 +68,11 @@
                 width: 210mm;
                 min-height: 297mm;
                 margin: auto;
-                padding: 10px 10mm;
+                padding: 120px 10mm 70px;
                 background: #fff;
+                display: flex;
+                flex-direction: column;
+                box-sizing: border-box;
             }
 
             .company-header {
@@ -133,10 +136,6 @@
                 text-transform: uppercase;
             }
 
-            .document-title span {
-                font-weight: 400;
-            }
-
             .information-grid {
                 display: table;
                 width: 100%;
@@ -154,7 +153,7 @@
 
             .information-card {
                 width: 100%;
-                border: 1px solid #d8dee8;
+                border: 1px solid #24598b;
                 border-radius: 5px;
                 padding: 10px 12px;
                 min-height: 160px;
@@ -195,38 +194,6 @@
                 overflow-wrap: break-word;
             }
 
-            .meta-grid {
-                display: table;
-                width: 100%;
-                table-layout: fixed;
-                border-collapse: collapse;
-                margin: 0 0 13px;
-            }
-
-            .meta-item {
-                display: table-cell;
-                width: 33.33%;
-                padding: 8px 10px;
-                background: #f5f7fb;
-                border: 1px solid #e1e6ee;
-                vertical-align: top;
-            }
-
-            .meta-label {
-                display: block;
-                margin-bottom: 4px;
-                color: #687586;
-                font-size: 9px;
-                font-weight: 700;
-                text-transform: uppercase;
-            }
-
-            .meta-value {
-                font-weight: 700;
-                font-size: 10px;
-                overflow-wrap: break-word;
-            }
-
             .section-title {
                 margin: 3px 0 8px;
                 color: #24598b;
@@ -250,7 +217,7 @@
 
             .items th,
             .items td {
-                border: 1px solid #cbd4df;
+                border: 1px solid #24598b;
                 padding: 8px 6px;
                 vertical-align: top;
                 overflow-wrap: break-word;
@@ -337,7 +304,7 @@
 
             .totals td {
                 padding: 7px 6px;
-                border-bottom: 1px solid #e1e6ee;
+                border-bottom: 1px solid #24598b;
                 font-size: 10px;
             }
 
@@ -374,7 +341,7 @@
             .payment-table th,
             .payment-table td {
                 padding: 7px 6px;
-                border: 1px solid #cbd4df;
+                border: 1px solid #24598b;
                 text-align: left;
                 font-size: 9px;
                 overflow-wrap: break-word;
@@ -388,7 +355,7 @@
             }
 
             .remarks-box {
-                border: 1px solid #d8dee8;
+                border: 1px solid #24598b;
                 padding: 10px;
                 margin-top: 18px;
                 min-height: 48px;
@@ -401,21 +368,15 @@
                 color: #24598b;
             }
 
-            .terms {
-                border: 1px dashed #cbd4df;
-                padding: 10px 12px;
-                margin-top: 14px;
-                font-size: 9px;
-                line-height: 1.6;
-                color: #465466;
-            }
-
             .signature-section {
                 display: table;
                 width: 100%;
                 table-layout: fixed;
-                margin-top: 55px;
+                margin-top: auto;
+                padding-top: 55px;
                 page-break-inside: avoid;
+                break-inside: avoid;
+                flex-shrink: 0;
             }
 
             .signature {
@@ -423,60 +384,12 @@
                 width: 50%;
                 text-align: center;
                 padding: 7px 25px 0;
-                border-top: 1px solid #687586;
+                border-top: 1px solid #24598b;
                 font-size: 10px;
             }
 
-            .document-footer {
-                border-top: 1px solid #cbd4df;
-                margin-top: 25px;
-                padding-top: 8px;
-                display: table;
-                width: 100%;
-                table-layout: fixed;
-                font-size: 8px;
-                color: #687586;
-                line-height: 1.5;
-            }
-
-            .footer-left,
-            .footer-right {
-                display: table-cell;
-                vertical-align: top;
-            }
-
-            .footer-left {
-                width: 65%;
-            }
-
-            .footer-right {
-                width: 35%;
-                text-align: right;
-            }
-
-            .status {
-                display: inline-block;
-                padding: 2px 7px;
-                border-radius: 10px;
-                background: #e7f7ee;
-                color: #16804a;
-                font-size: 9px;
-                font-weight: 700;
-                text-transform: uppercase;
-            }
-
-            .status.draft {
-                background: #fff0cf;
-                color: #946200;
-            }
-
-            .status.cancelled {
-                background: #fde8e7;
-                color: #b42318;
-            }
-
             .design-classic .company-header {
-                border-bottom: 4px double #222;
+                border-bottom: 4px double #24598b;
             }
 
             .design-classic .company-info h1,
@@ -493,18 +406,13 @@
             }
 
             .design-classic .information-card {
-                border-color: #999;
+                border-color: #24598b;
                 border-radius: 0;
-            }
-
-            .design-classic .meta-item {
-                background: #fff;
-                border-color: #bbb;
             }
 
             .design-classic .totals .grand td {
                 color: #222;
-                border-color: #222;
+                border-color: #24598b;
             }
 
             .design-compact {
@@ -526,7 +434,8 @@
             }
 
             .design-compact .signature-section {
-                margin-top: 35px;
+                margin-top: auto;
+                padding-top: 35px;
             }
 
             .without-header .company-header {
@@ -544,8 +453,8 @@
 
                 .sheet {
                     width: 100%;
-                    min-height: 0;
-                    padding: 15px;
+                    min-height: 297mm;
+                    padding: 120px 15px 70px;
                     overflow-x: auto;
                 }
 
@@ -561,12 +470,6 @@
 
                 .information-cell {
                     margin-bottom: 8px;
-                }
-
-                .meta-grid,
-                .meta-item {
-                    display: block;
-                    width: 100%;
                 }
 
                 .summary-grid,
@@ -592,6 +495,11 @@
             }
 
             @media print {
+                @page {
+                    size: A4 portrait;
+                    margin: 0;
+                }
+
                 body {
                     padding: 0;
                     margin: 0;
@@ -605,11 +513,23 @@
                 }
 
                 .sheet {
-                    width: 100%;
-                    min-height: 0;
+                    width: 210mm;
+                    height: 297mm;
+                    min-height: 297mm;
                     margin: 0;
-                    padding: 0;
+                    padding: 120px 10mm 70px;
+                    box-sizing: border-box;
+                    display: flex;
+                    flex-direction: column;
                     box-shadow: none;
+                }
+
+                .signature-section {
+                    margin-top: auto;
+                    margin-bottom: 0;
+                    flex-shrink: 0;
+                    page-break-inside: avoid;
+                    break-inside: avoid;
                 }
 
                 thead {
@@ -618,9 +538,7 @@
 
                 tr,
                 .information-card,
-                .meta-item,
                 .remarks-box,
-                .terms,
                 .signature-section {
                     break-inside: avoid;
                     page-break-inside: avoid;
@@ -632,8 +550,11 @@
     @php
         $design = $design ?? request('design', 'modern');
         $header = $header ?? request('header', 'yes');
+        $copyType = strtoupper($copyType ?? request('copy', 'ORIGINAL'));
+
         $design = in_array($design, ['modern', 'classic', 'compact'], true) ? $design : 'modern';
         $header = in_array($header, ['yes', 'no'], true) ? $header : 'yes';
+        $copyType = in_array($copyType, ['ORIGINAL', 'DUPLICATE'], true) ? $copyType : 'ORIGINAL';
 
         $company = $receipt->company;
         $branch = $receipt->branch;
@@ -687,9 +608,15 @@
                 <option value="no" @selected($header === 'no')>Without Header</option>
             </select>
 
+            <label for="copyType"><strong>Copy Type:</strong></label>
+            <select id="copyType">
+                <option value="ORIGINAL" @selected($copyType === 'ORIGINAL')>Original</option>
+                <option value="DUPLICATE" @selected($copyType === 'DUPLICATE')>Duplicate</option>
+            </select>
+
             <button type="button" onclick="window.print()">{{ __('common.print_invoice') }}</button>
-            <a class="pdf-btn"
-                href="{{ route('sales.order.pdf', ['receipt' => $receipt->id, 'design' => $design, 'header' => $header]) }}"
+            <a id="invoice-pdf-link" class="pdf-btn"
+                href="{{ route('sales.order.pdf', ['receipt' => $receipt->id, 'design' => $design, 'header' => $header, 'copy' => $copyType]) }}"
                 target="_blank">
                 {{ __('common.download_pdf') }}
             </a>
@@ -718,8 +645,8 @@
                 </div>
             </header>
             <div>
-                <h2 class="document-title">INVOICE <span>/ DELIVERY MEMO</span></h2>
-                <h3 style="text-align: center">ORIGINAL</h3>
+                <h2 class="document-title">INVOICE</h2>
+                <h3 id="invoice-copy-label" style="text-align: center">{{ $copyType }}</h3>
             </div>
 
             <section class="information-grid">
@@ -760,26 +687,6 @@
                         </div>
                         <div class="information-row"><span>Prepared
                                 By</span><span>:</span><strong>{{ $preparedBy }}</strong></div>
-                        {{-- <div class="information-row"><span>Status</span><span>:</span><strong><span
-                                    class="status {{ strtolower($status) === 'draft' ? 'draft' : (strtolower($status) === 'cancelled' ? 'cancelled' : '') }}">{{ $status }}</span></strong>
-                        </div> --}}
-                    </div>
-                </div>
-            </section>
-
-            <section>
-                <div class="meta-grid">
-                    <div class="meta-item">
-                        <span class="meta-label">Payment Status</span>
-                        <div class="meta-value">{{ $paymentStatus }}</div>
-                    </div>
-                    <div class="meta-item">
-                        <span class="meta-label">Total Items</span>
-                        <div class="meta-value">{{ $items->count() }}</div>
-                    </div>
-                    <div class="meta-item">
-                        <span class="meta-label">Currency</span>
-                        <div class="meta-value">{{ $currency }}</div>
                     </div>
                 </div>
             </section>
@@ -841,6 +748,12 @@
                                 <td class="number">
                                     ৳ {{ number_format($item->amount, 2) }}
                                 </td>
+                            </tr>
+                            <tr>
+                                <td colspan="3"></td>
+                                <td align="right" colspan="2">Total Qty :
+                                    {{ number_format($items->sum('qty'), 2) }}</td>
+                                <td colspan="3"></td>
                             </tr>
                         @empty
                             <tr>
@@ -936,42 +849,58 @@
                 {{ $receipt->remarks ?: '—' }}
             </div>
 
-            <section class="terms">
-                <strong>{{ __('common.terms_conditions') }}:</strong>
-                <div>{{ __('common.please_check_items_amounts') }}</div>
-                <div>Contact us if you have any questions regarding this invoice.</div>
-                <div>{{ __('common.thank_you_business') }}</div>
-            </section>
-
             <section class="signature-section">
-                <div class="signature">{{ __('common.prepared_by') }}<br><small>{{ $preparedBy }}</small></div>
+                <div class="signature">{{ __('common.prepared_by') }}</div>
                 <div class="signature">{{ __('common.authorized_signature') }}</div>
             </section>
-
-            <footer class="document-footer">
-                <div class="footer-left">
-                    <strong>{{ $companyName }}</strong> · {{ $companyAddress }}
-                    · {{ $companyPhone }} · {{ $companyWebsite }}
-                </div>
-                <div class="footer-right">
-                    {{ __('common.printed_on') }}: {{ now()->format('d-M-Y h:i A') }}
-                </div>
-            </footer>
         </main>
 
         <script>
             const designSelect = document.getElementById('design');
             const headerSelect = document.getElementById('header');
+            const copyTypeSelect = document.getElementById('copyType');
+            const copyLabel = document.getElementById('invoice-copy-label');
+            const pdfLink = document.getElementById('invoice-pdf-link');
 
             function updateInvoiceView() {
-                const url = new URL(window.location.href);
-                url.searchParams.set('design', designSelect.value);
-                url.searchParams.set('header', headerSelect.value);
-                window.location.href = url.toString();
+                const design = designSelect.value;
+                const header = headerSelect.value;
+                const copyType = copyTypeSelect.value;
+
+                // Update Original / Duplicate label immediately.
+                copyLabel.textContent = copyType;
+
+                // Keep selected options in the PDF download URL.
+                const pdfUrl = new URL(pdfLink.href, window.location.origin);
+                pdfUrl.searchParams.set('design', design);
+                pdfUrl.searchParams.set('header', header);
+                pdfUrl.searchParams.set('copy', copyType);
+                pdfLink.href = pdfUrl.toString();
+
+                // Preserve all selections in the current print page URL.
+                const currentUrl = new URL(window.location.href);
+                const oldDesign = currentUrl.searchParams.get('design') || 'modern';
+                const oldHeader = currentUrl.searchParams.get('header') || 'yes';
+                const oldCopy = (currentUrl.searchParams.get('copy') || 'ORIGINAL').toUpperCase();
+
+                currentUrl.searchParams.set('design', design);
+                currentUrl.searchParams.set('header', header);
+                currentUrl.searchParams.set('copy', copyType);
+
+                if (
+                    design !== oldDesign ||
+                    header !== oldHeader ||
+                    copyType !== oldCopy
+                ) {
+                    window.location.href = currentUrl.toString();
+                }
             }
 
             designSelect.addEventListener('change', updateInvoiceView);
             headerSelect.addEventListener('change', updateInvoiceView);
+            copyTypeSelect.addEventListener('change', updateInvoiceView);
+
+            updateInvoiceView();
         </script>
     </body>
 

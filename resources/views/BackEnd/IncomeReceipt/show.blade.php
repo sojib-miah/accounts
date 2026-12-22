@@ -7,7 +7,7 @@
         <div class="p-5">
             <div class="row">
                 <!-- LEFT SIDE -->
-                <div class="col-lg-9">
+                <div class="col-lg-12">
                     <div class="card shadow-sm border-0">
                         <div class="card-body">
                             <div class="row">
@@ -155,9 +155,13 @@
                             </div>
                         </div>
                     </div>
-
+                </div>
+            </div>
+            <!-- RIGHT SIDE -->
+            <div class="row mt-4">
+                <div class="col-lg-9">
                     {{-- Income Receipt List --}}
-                    <div class="card shadow-sm border-0 mt-3">
+                    <div class="card shadow-sm border-0">
                         <div class="card-header" style="padding: 8px !important;">
                             <h3 class="mb-0 fw-bold"><i class="fa-solid fa-tag me-2"></i>
                                 {{ __('common.invoice_item_list') }}</h3>
@@ -222,7 +226,15 @@
 
                     {{-- Total Section --}}
                     <div class="row mt-4">
-                        <div class="col-md-8"></div>
+                        <div class="col-md-8">
+                            <div>
+                                <strong class="mb-2">
+                                    {{ __('common.invoice_notes') }}
+                                </strong>
+                                <textarea class="form-control" rows="6" readonly>{{ $receipt->remarks }}</textarea>
+                            </div>
+                        </div>
+
                         <div class="col-md-4">
                             <table class="table border">
                                 <tr>
@@ -287,7 +299,7 @@
                         </div>
                     </div>
                 </div>
-                <!-- RIGHT SIDE -->
+
                 <div class="col-lg-3">
                     {{-- Receipt Status --}}
                     <div class="card shadow-sm border-0 mb-3">
@@ -298,32 +310,20 @@
                         <div class="card-body text-center">
                             @if ($receipt->payment_status == 'Paid')
                                 <i class="fa fa-check-circle fa-3x text-success mb-3"></i>
-                                <h2 class="text-success fw-bold">
+                                <h3 class="text-success fw-bold">
                                     {{ __('common.paid') }}
-                                </h2>
+                                </h3>
                             @elseif($receipt->payment_status == 'Partial')
                                 <i class="fa fa-clock fa-3x text-warning mb-3"></i>
-                                <h2 class="text-warning fw-bold">
+                                <h3 class="text-warning fw-bold">
                                     {{ __('common.partial') }}
-                                </h2>
+                                </h3>
                             @else
                                 <i class="fa fa-exclamation-circle fa-3x text-danger mb-3"></i>
-                                <h2 class="text-danger fw-bold">
+                                <h3 class="text-danger fw-bold">
                                     {{ __('common.pending') }}
-                                </h2>
+                                </h3>
                             @endif
-                        </div>
-                    </div>
-                    {{-- Receipt Notes --}}
-                    <div class="card shadow-sm border-0 mb-3">
-                        <div class="card-header">
-                            <strong>
-                                {{ __('common.invoice_notes') }}
-                            </strong>
-                            <span class="text-danger">*</span>
-                        </div>
-                        <div class="card-body">
-                            <textarea class="form-control" rows="6" readonly>{{ $receipt->remarks }}</textarea>
                         </div>
                     </div>
                     {{-- Action Buttons --}}

@@ -3,7 +3,7 @@
 @section('title', __('common.direct_income_details'))
 
 @section('content')
-    @php
+    {{-- @php
         $printDesign = request('design', 'modern');
     @endphp
     <div class="d-flex flex-wrap justify-content-end gap-2 px-3 pt-3">
@@ -20,10 +20,10 @@
         <a class="btn btn-outline-danger direct-print-link" data-base="{{ route('direct.income.pdf', $receipt) }}"
             href="{{ route('direct.income.pdf', ['receipt' => $receipt->id, 'design' => $printDesign]) }}"
             target="_blank">{{ __('common.download_pdf') }}</a>
-    </div>
+    </div> --}}
     <div class="p-5">
         <div class="row mt-3">
-            <!-- LEFT SIDE -->
+            <!-- top SIDE -->
             <div class="col-lg-12">
                 <div class="card shadow-sm border-0">
                     <div class="card-body">
@@ -184,251 +184,250 @@
                     </div>
                 </div>
             </div>
-            <div class="row mt-3">
-                <div class="col-lg-9">
-                    <div class="card shadow-sm border-0">
-                        <div class="card-header py-2">
-                            <h5 class="mb-0 fw-bold">
-                                <i class="fa fa-boxes-stacked me-2"></i>
-                                {{ __('common.direct_income_product_list') }}
-                            </h5>
-                        </div>
-                        <div class="card-body p-0">
-                            <div class="table-responsive">
-                                <table class="table table-bordered table-hover mb-0">
-                                    <thead>
-                                        <tr>
-                                            <th width="55" class="text-center">
-                                                SL
-                                            </th>
-                                            <th class="text-center">
-                                                {{ __('common.details') }}
-                                            </th>
-                                            <th width="90" class="text-end">
-                                                {{ __('common.qty') }}
-                                            </th>
-                                            <th width="120" class="text-end">
-                                                {{ __('common.unit_price') }}
-                                            </th>
-                                            <th width="140" class="text-end">
-                                                {{ __('common.total_price') }}
-                                            </th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        @php
-                                            $totalQty = 0;
-                                        @endphp
-                                        @forelse($receipt->items as $item)
-                                            @php
-                                                $totalQty += $item->qty;
-                                            @endphp
-                                            <tr>
-                                                <td class="text-center">
-                                                    {{ $loop->iteration }}
-                                                </td>
-                                                <td>
-                                                    {{ $item->details ?? '-' }}
-                                                </td>
-                                                <td class="text-end">
-                                                    {{ number_format($item->qty) }}
-                                                </td>
-                                                <td class="text-end">
-                                                    {{ number_format($item->rate, 2) }}
-                                                </td>
-                                                <td class="text-end fw-bold">
-                                                    {{ number_format($item->amount, 2) }}
-                                                </td>
-                                            </tr>
-                                        @empty
-                                            <tr>
-                                                <td colspan="5" class="text-center text-muted py-4">
-                                                    {{ __('common.no_product_found') }}
-                                                </td>
-                                            </tr>
-                                        @endforelse
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
+        </div>
+        <div class="row mt-3">
+            <div class="col-lg-9">
+                <div class="card shadow-sm border-0">
+                    <div class="card-header py-2">
+                        <h5 class="mb-0 fw-bold">
+                            <i class="fa fa-boxes-stacked me-2"></i>
+                            {{ __('common.direct_income_product_list') }}
+                        </h5>
                     </div>
-                    <div class="row mt-3">
-                        <div class="col-md-7">
-                            <label>{{ __('common.remarks') }}</label>
-                            <textarea name="remarks" rows="5" class="form-control">{{ $receipt->remarks }}</textarea>
-                        </div>
-                        <div class="col-md-5">
-                            <div class="card shadow-sm border-0">
-                                <table class="table table-bordered mb-0">
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-hover mb-0">
+                                <thead>
                                     <tr>
-                                        <th>
-                                            {{ __('common.total_qty') }}
+                                        <th width="55" class="text-center">
+                                            SL
                                         </th>
-                                        <td class="text-end fw-bold">
-                                            {{ number_format($totalQty) }}
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <th>
-                                            {{ __('common.sub_total') }}
+                                        <th class="text-center">
+                                            {{ __('common.details') }}
                                         </th>
-                                        <td class="text-end">
-                                            {{ number_format($receipt->sub_total, 2) }}
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <th>
-                                            {{ __('common.discount') }}
+                                        <th width="90" class="text-end">
+                                            {{ __('common.qty') }}
                                         </th>
-                                        <td class="text-end text-danger">
-                                            {{ number_format($receipt->discount, 2) }}
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <th>
-                                            {{ __('common.vat') }}
+                                        <th width="120" class="text-end">
+                                            {{ __('common.unit_price') }}
                                         </th>
-                                        <td class="text-end">
-                                            {{ number_format($receipt->vat, 2) }}
-                                        </td>
-                                    </tr>
-                                    <tr class="table-primary">
-                                        <th>
-                                            {{ __('common.grand_total') }}
+                                        <th width="140" class="text-end">
+                                            {{ __('common.total_price') }}
                                         </th>
-                                        <td class="text-end fw-bold">
-                                            {{ number_format($receipt->total_amount, 2) }}
-                                        </td>
                                     </tr>
-                                    <tr class="table-success">
-                                        <th>
-                                            {{ __('common.paid_amount') }}
-                                        </th>
-                                        <td class="text-end fw-bold">
-                                            {{ number_format($receipt->paid_amount, 2) }}
-                                        </td>
-                                    </tr>
-                                    <tr class="table-danger">
-                                        <th>
-                                            {{ __('common.due_amount') }}
-                                        </th>
-                                        <td class="text-end fw-bold">
-                                            {{ number_format($receipt->due_amount, 2) }}
-                                        </td>
-                                    </tr>
-                                </table>
-                            </div>
+                                </thead>
+                                <tbody>
+                                    @php
+                                        $totalQty = 0;
+                                    @endphp
+                                    @forelse($receipt->items as $item)
+                                        @php
+                                            $totalQty += $item->qty;
+                                        @endphp
+                                        <tr>
+                                            <td class="text-center">
+                                                {{ $loop->iteration }}
+                                            </td>
+                                            <td>
+                                                {{ $item->details ?? '-' }}
+                                            </td>
+                                            <td class="text-end">
+                                                {{ number_format($item->qty) }}
+                                            </td>
+                                            <td class="text-end">
+                                                {{ number_format($item->rate, 2) }}
+                                            </td>
+                                            <td class="text-end fw-bold">
+                                                {{ number_format($item->amount, 2) }}
+                                            </td>
+                                        </tr>
+                                    @empty
+                                        <tr>
+                                            <td colspan="5" class="text-center text-muted py-4">
+                                                {{ __('common.no_product_found') }}
+                                            </td>
+                                        </tr>
+                                    @endforelse
+                                </tbody>
+                            </table>
                         </div>
                     </div>
                 </div>
-                <div class="col-lg-3">
-                    {{-- PAYMENT STATUS --}}
-                    <div class="card shadow-sm border-0 mb-3">
-                        <div class="card-header py-2">
-                            <i class="fa fa-chart-pie me-2"></i>
-                            <strong>
-                                {{ __('common.payment_status') }}
-                            </strong>
-                        </div>
-                        <div class="card-body text-center">
-                            @if ($receipt->payment_status === 'Paid')
-                                <i class="fa fa-circle-check fa-3x text-success mb-2"></i>
-                                <h3 class="text-success fw-bold mb-0">
-                                    {{ __('common.paid') }}
-                                </h3>
-                            @elseif($receipt->payment_status === 'Partial')
-                                <i class="fa fa-clock fa-3x text-warning mb-2"></i>
-                                <h3 class="text-warning fw-bold mb-0">
-                                    {{ __('common.partial') }}
-                                </h3>
-                            @else
-                                <i class="fa fa-circle-exclamation fa-3x text-danger mb-2"></i>
-                                <h3 class="text-danger fw-bold mb-0">
-                                    {{ __('common.pending') }}
-                                </h3>
-                            @endif
-                        </div>
+                <div class="row mt-3">
+                    <div class="col-md-7">
+                        <label>{{ __('common.remarks') }}</label>
+                        <textarea name="remarks" rows="5" class="form-control">{{ $receipt->remarks }}</textarea>
                     </div>
-                    {{-- ACTION BUTTONS --}}
-                    <div class="d-grid gap-2">
-                        @if ($receipt->payment_status !== 'Paid' && $receipt->status !== 'Cancelled')
-                            <button type="button" class="btn btn-success btn-lg" data-bs-toggle="modal"
-                                data-bs-target="#paymentModal">
-                                <i class="fa fa-money-bill-wave me-2"></i>
-                                {{ __('common.receive_payment') }}
-                            </button>
-                        @endif
-                        @if ($receipt->payment_status == 'Pending' && $receipt->status !== 'Cancelled')
-                            <a href="{{ route('direct.income.edit', $receipt->id) }}"
-                                class="btn btn-dark btn-lg text-white">
-                                <i class="fa fa-edit me-2"></i>
-                                {{ __('common.modify') }}
-                            </a>
-                        @endif
-                        <a href="{{ route('direct.income.print', $receipt->id) }}" target="_blank"
-                            class="btn btn-primary btn-lg">
-                            <i class="fa fa-print me-2"></i>
-                            {{ __('common.print') }}
-                        </a>
-                        <a href="{{ route('direct.income.pdf', $receipt->id) }}" target="_blank"
-                            class="btn btn-secondary btn-lg">
-                            <i class="fa fa-file-pdf me-2"></i>
-                            {{ __('dashboard.pdf') }}
-                        </a>
-                        @if ($receipt->payment_status === 'Pending' || $receipt->status === 'Cancelled' || $receipt->status === 'Draft')
-                            <form action="{{ route('purchase.delete', $receipt->id) }}" method="POST">
-                                @csrf
-                                @method('DELETE')
-
-                                <button class="btn btn-danger btn-lg w-100" type="submit"
-                                    onclick="return confirm(@json(__('messages.delete_receipt_confirm')))">
-                                    <i class="fa fa-trash me-2"></i> {{ __('common.delete') }}
-                                </button>
-                            </form>
-                        @endif
-                    </div>
-                    {{-- PAYMENT SUMMARY --}}
-                    <div class="card shadow-sm border-0 mt-3">
-                        <div class="card-header py-2">
-                            <strong>
-                                {{ __('common.payment_summary') }}
-                            </strong>
-                        </div>
-                        <div class="card-body p-0">
+                    <div class="col-md-5">
+                        <div class="card shadow-sm border-0">
                             <table class="table table-bordered mb-0">
                                 <tr>
                                     <th>
-                                        {{ __('common.total_amount') }}
+                                        {{ __('common.total_qty') }}
+                                    </th>
+                                    <td class="text-end fw-bold">
+                                        {{ number_format($totalQty) }}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>
+                                        {{ __('common.sub_total') }}
                                     </th>
                                     <td class="text-end">
+                                        {{ number_format($receipt->sub_total, 2) }}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>
+                                        {{ __('common.discount') }}
+                                    </th>
+                                    <td class="text-end text-danger">
+                                        {{ number_format($receipt->discount, 2) }}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>
+                                        {{ __('common.vat') }}
+                                    </th>
+                                    <td class="text-end">
+                                        {{ number_format($receipt->vat, 2) }}
+                                    </td>
+                                </tr>
+                                <tr class="table-primary">
+                                    <th>
+                                        {{ __('common.grand_total') }}
+                                    </th>
+                                    <td class="text-end fw-bold">
                                         {{ number_format($receipt->total_amount, 2) }}
                                     </td>
                                 </tr>
-                                <tr>
+                                <tr class="table-success">
                                     <th>
-                                        {{ __('common.paid') }}
+                                        {{ __('common.paid_amount') }}
                                     </th>
-                                    <td class="text-end text-success fw-bold">
+                                    <td class="text-end fw-bold">
                                         {{ number_format($receipt->paid_amount, 2) }}
                                     </td>
                                 </tr>
-                                <tr>
+                                <tr class="table-danger">
                                     <th>
-                                        {{ __('common.due') }}
+                                        {{ __('common.due_amount') }}
                                     </th>
-                                    <td class="text-end text-danger fw-bold">
+                                    <td class="text-end fw-bold">
                                         {{ number_format($receipt->due_amount, 2) }}
                                     </td>
                                 </tr>
                             </table>
                         </div>
                     </div>
-                    <div>
-                        <a href="{{ route('direct.income.index') }}" class="btn d-block w-100 btn-secondary mt-3">
-                            <i class="fa-solid fa-arrow-left me-3"></i>
-                            {{ __('common.back') }}
-                        </a>
+                </div>
+            </div>
+            <div class="col-lg-3">
+                {{-- PAYMENT STATUS --}}
+                <div class="card shadow-sm border-0 mb-3">
+                    <div class="card-header py-2">
+                        <i class="fa fa-chart-pie me-2"></i>
+                        <strong>
+                            {{ __('common.payment_status') }}
+                        </strong>
                     </div>
+                    <div class="card-body text-center">
+                        @if ($receipt->payment_status === 'Paid')
+                            <i class="fa fa-circle-check fa-3x text-success mb-2"></i>
+                            <h3 class="text-success fw-bold mb-0">
+                                {{ __('common.paid') }}
+                            </h3>
+                        @elseif($receipt->payment_status === 'Partial')
+                            <i class="fa fa-clock fa-3x text-warning mb-2"></i>
+                            <h3 class="text-warning fw-bold mb-0">
+                                {{ __('common.partial') }}
+                            </h3>
+                        @else
+                            <i class="fa fa-circle-exclamation fa-3x text-danger mb-2"></i>
+                            <h3 class="text-danger fw-bold mb-0">
+                                {{ __('common.pending') }}
+                            </h3>
+                        @endif
+                    </div>
+                </div>
+                {{-- ACTION BUTTONS --}}
+                <div class="d-grid gap-2">
+                    @if ($receipt->payment_status !== 'Paid' && $receipt->status !== 'Cancelled')
+                        <button type="button" class="btn btn-success btn-lg" data-bs-toggle="modal"
+                            data-bs-target="#paymentModal">
+                            <i class="fa fa-money-bill-wave me-2"></i>
+                            {{ __('common.receive_payment') }}
+                        </button>
+                    @endif
+                    @if ($receipt->payment_status == 'Pending' && $receipt->status !== 'Cancelled')
+                        <a href="{{ route('direct.income.edit', $receipt->id) }}" class="btn btn-dark btn-lg text-white">
+                            <i class="fa fa-edit me-2"></i>
+                            {{ __('common.modify') }}
+                        </a>
+                    @endif
+                    <a href="{{ route('direct.income.print', $receipt->id) }}" target="_blank"
+                        class="btn btn-primary btn-lg">
+                        <i class="fa fa-print me-2"></i>
+                        {{ __('common.print') }}
+                    </a>
+                    <a href="{{ route('direct.income.pdf', $receipt->id) }}" target="_blank"
+                        class="btn btn-secondary btn-lg">
+                        <i class="fa fa-file-pdf me-2"></i>
+                        {{ __('dashboard.pdf') }}
+                    </a>
+                    @if ($receipt->payment_status === 'Pending' || $receipt->status === 'Cancelled' || $receipt->status === 'Draft')
+                        <form action="{{ route('purchase.delete', $receipt->id) }}" method="POST">
+                            @csrf
+                            @method('DELETE')
+
+                            <button class="btn btn-danger btn-lg w-100" type="submit"
+                                onclick="return confirm(@json(__('messages.delete_receipt_confirm')))">
+                                <i class="fa fa-trash me-2"></i> {{ __('common.delete') }}
+                            </button>
+                        </form>
+                    @endif
+                </div>
+                {{-- PAYMENT SUMMARY --}}
+                <div class="card shadow-sm border-0 mt-3">
+                    <div class="card-header py-2">
+                        <strong>
+                            {{ __('common.payment_summary') }}
+                        </strong>
+                    </div>
+                    <div class="card-body p-0">
+                        <table class="table table-bordered mb-0">
+                            <tr>
+                                <th>
+                                    {{ __('common.total_amount') }}
+                                </th>
+                                <td class="text-end">
+                                    {{ number_format($receipt->total_amount, 2) }}
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>
+                                    {{ __('common.paid') }}
+                                </th>
+                                <td class="text-end text-success fw-bold">
+                                    {{ number_format($receipt->paid_amount, 2) }}
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>
+                                    {{ __('common.due') }}
+                                </th>
+                                <td class="text-end text-danger fw-bold">
+                                    {{ number_format($receipt->due_amount, 2) }}
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+                <div>
+                    <a href="{{ route('direct.income.index') }}" class="btn d-block w-100 btn-secondary mt-3">
+                        <i class="fa-solid fa-arrow-left me-3"></i>
+                        {{ __('common.back') }}
+                    </a>
                 </div>
             </div>
         </div>
@@ -439,8 +438,7 @@
         data-bs-backdrop="static" data-bs-keyboard="false">
         <div class="modal-dialog modal-lg modal-dialog-centered">
             <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
-                <form action="{{ route('direct.income.payment.store', $receipt->id) }}" method="POST"
-                    id="paymentForm">
+                <form action="{{ route('direct.income.payment.store', $receipt->id) }}" method="POST" id="paymentForm">
                     @csrf
                     <!-- Header -->
                     <div class="modal-header border-0 px-4 py-3">

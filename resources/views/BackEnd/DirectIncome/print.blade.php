@@ -11,7 +11,7 @@
         <style>
             @page {
                 size: A4 portrait;
-                margin: 10mm;
+                margin: 0;
             }
 
             * {
@@ -43,7 +43,7 @@
             .toolbar button,
             .toolbar a {
                 padding: 8px 12px;
-                border: 1px solid #d6dce5;
+                border: 1px solid #24598b;
                 border-radius: 5px;
                 background: #fff;
                 color: #263445;
@@ -66,10 +66,14 @@
 
             .sheet {
                 width: 210mm;
+                height: 297mm;
                 min-height: 297mm;
-                margin: auto;
-                padding: 10px 10mm;
+                margin: 0 auto;
+                padding: 120px 10mm 70px;
                 background: #fff;
+                display: flex;
+                flex-direction: column;
+                box-sizing: border-box;
             }
 
             .company-header {
@@ -154,7 +158,7 @@
 
             .information-card {
                 width: 100%;
-                border: 1px solid #d8dee8;
+                border: 1px solid #24598b;
                 border-radius: 5px;
                 padding: 10px 12px;
                 min-height: 160px;
@@ -195,44 +199,17 @@
                 overflow-wrap: break-word;
             }
 
-            .meta-grid {
-                display: table;
-                width: 100%;
-                table-layout: fixed;
-                border-collapse: collapse;
-                margin: 0 0 13px;
-            }
-
-            .meta-item {
-                display: table-cell;
-                width: 33.33%;
-                padding: 8px 10px;
-                background: #f5f7fb;
-                border: 1px solid #e1e6ee;
-                vertical-align: top;
-            }
-
-            .meta-label {
-                display: block;
-                margin-bottom: 4px;
-                color: #687586;
-                font-size: 9px;
-                font-weight: 700;
-                text-transform: uppercase;
-            }
-
-            .meta-value {
-                font-weight: 700;
-                font-size: 10px;
-                overflow-wrap: break-word;
-            }
-
             .section-title {
                 margin: 3px 0 8px;
                 color: #24598b;
                 font-size: 11px;
                 font-weight: 700;
                 text-transform: uppercase;
+            }
+
+            .payment-status {
+                margin-top: 12px;
+                font-size: 10px;
             }
 
             table {
@@ -250,7 +227,7 @@
 
             .items th,
             .items td {
-                border: 1px solid #cbd4df;
+                border: 1px solid #24598b;
                 padding: 8px 6px;
                 vertical-align: top;
                 overflow-wrap: break-word;
@@ -276,25 +253,6 @@
 
             .center {
                 text-align: center !important;
-            }
-
-            .quantity-box {
-                display: table;
-                width: 220px;
-                margin: 12px 0 0 auto;
-                padding: 9px 12px;
-                background: #edf2fa;
-                border: 1px solid #d7e4ff;
-            }
-
-            .quantity-box span,
-            .quantity-box strong {
-                display: table-cell;
-            }
-
-            .quantity-box strong {
-                text-align: right;
-                color: #24598b;
             }
 
             .summary-grid {
@@ -339,7 +297,7 @@
 
             .totals td {
                 padding: 7px 6px;
-                border-bottom: 1px solid #e1e6ee;
+                border-bottom: 1px solid #24598b;
                 font-size: 10px;
             }
 
@@ -367,7 +325,7 @@
             .payment-table th,
             .payment-table td {
                 padding: 7px 6px;
-                border: 1px solid #cbd4df;
+                border: 1px solid #24598b;
                 text-align: left;
                 font-size: 9px;
                 overflow-wrap: break-word;
@@ -387,7 +345,7 @@
 
             .payment-summary td {
                 padding: 6px;
-                border-bottom: 1px solid #e1e6ee;
+                border-bottom: 1px solid #24598b;
                 font-size: 10px;
             }
 
@@ -405,7 +363,7 @@
             }
 
             .remarks-box {
-                border: 1px solid #d8dee8;
+                border: 1px solid #24598b;
                 padding: 10px;
                 margin-top: 18px;
                 min-height: 42px;
@@ -422,8 +380,11 @@
                 display: table;
                 width: 100%;
                 table-layout: fixed;
-                margin-top: 55px;
+                margin-top: auto;
+                padding-top: 55px;
                 page-break-inside: avoid;
+                break-inside: avoid;
+                flex-shrink: 0;
             }
 
             .signature {
@@ -435,36 +396,9 @@
             }
 
             .signature-line {
-                border-top: 1px solid #687586;
+                border-top: 1px solid #24598b;
                 padding-top: 6px;
                 margin-top: 42px;
-            }
-
-            .document-footer {
-                border-top: 1px solid #cbd4df;
-                margin-top: 25px;
-                padding-top: 8px;
-                display: table;
-                width: 100%;
-                table-layout: fixed;
-                font-size: 8px;
-                color: #687586;
-                line-height: 1.5;
-            }
-
-            .footer-left,
-            .footer-right {
-                display: table-cell;
-                vertical-align: top;
-            }
-
-            .footer-left {
-                width: 65%;
-            }
-
-            .footer-right {
-                width: 35%;
-                text-align: right;
             }
 
             .status {
@@ -489,7 +423,7 @@
             }
 
             .design-classic .company-header {
-                border-bottom: 4px double #222;
+                border-bottom: 4px double #24598b;
             }
 
             .design-classic .company-info h1,
@@ -506,18 +440,13 @@
             }
 
             .design-classic .information-card {
-                border-color: #999;
+                border-color: #24598b;
                 border-radius: 0;
-            }
-
-            .design-classic .meta-item {
-                background: #fff;
-                border-color: #bbb;
             }
 
             .design-classic .totals .grand td {
                 color: #222;
-                border-color: #222;
+                border-color: #24598b;
             }
 
             .design-compact {
@@ -539,7 +468,8 @@
             }
 
             .design-compact .signature-section {
-                margin-top: 35px;
+                margin-top: auto;
+                padding-top: 35px;
             }
 
             @media screen and (max-width: 800px) {
@@ -549,8 +479,9 @@
 
                 .sheet {
                     width: 100%;
-                    min-height: 0;
-                    padding: 15px;
+                    height: auto;
+                    min-height: 297mm;
+                    padding: 120px 15px 70px;
                     overflow-x: auto;
                 }
 
@@ -566,12 +497,6 @@
 
                 .information-cell {
                     margin-bottom: 8px;
-                }
-
-                .meta-grid,
-                .meta-item {
-                    display: block;
-                    width: 100%;
                 }
 
                 .summary-grid,
@@ -594,6 +519,10 @@
                 .signature {
                     margin-top: 25px;
                 }
+
+                .signature-section {
+                    margin-top: auto;
+                }
             }
 
             @media print {
@@ -610,11 +539,25 @@
                 }
 
                 .sheet {
-                    width: 100%;
-                    min-height: 0;
+                    width: 210mm;
+                    height: 297mm;
+                    min-height: 297mm;
                     margin: 0;
-                    padding: 0;
+                    padding: 120px 10mm 70px;
+                    box-sizing: border-box;
+                    display: flex;
+                    flex-direction: column;
                     box-shadow: none;
+                    overflow: hidden;
+                }
+
+                .signature-section {
+                    margin-top: auto;
+                    margin-bottom: 0;
+                    padding-top: 55px;
+                    flex-shrink: 0;
+                    page-break-inside: avoid;
+                    break-inside: avoid;
                 }
 
                 thead {
@@ -623,7 +566,6 @@
 
                 tr,
                 .information-card,
-                .meta-item,
                 .remarks-box,
                 .signature-section {
                     break-inside: avoid;
@@ -639,6 +581,9 @@
 
         $header = $header ?? request('header', 'yes');
         $header = $header === 'no' ? 'no' : 'yes';
+
+        $copyType = strtoupper($copyType ?? request('copy', 'ORIGINAL'));
+        $copyType = in_array($copyType, ['ORIGINAL', 'DUPLICATE'], true) ? $copyType : 'ORIGINAL';
 
         $company = $receipt->company;
         $branch = $receipt->branch;
@@ -688,9 +633,16 @@
                 <option value="yes" @selected($header === 'yes')>Show Header</option>
                 <option value="no" @selected($header === 'no')>Hide Header</option>
             </select>
+
+            <label for="copyType"><strong>Copy Type:</strong></label>
+            <select id="copyType">
+                <option value="ORIGINAL" @selected($copyType === 'ORIGINAL')>Original</option>
+                <option value="DUPLICATE" @selected($copyType === 'DUPLICATE')>Duplicate</option>
+            </select>
+
             <button type="button" onclick="window.print()">{{ __('common.print_invoice') }}</button>
             <a class="pdf-btn"
-                href="{{ route('direct.income.pdf', ['receipt' => $receipt->id, 'design' => $design, 'header' => $header]) }}"
+                href="{{ route('direct.income.pdf', ['receipt' => $receipt->id, 'design' => $design, 'header' => $header, 'copy' => $copyType]) }}"
                 target="_blank">
                 {{ __('common.download_pdf') }}
             </a>
@@ -730,8 +682,8 @@
                 </div>
             </header>
             <div>
-                <h2 class="document-title">{{ __('common.direct_sales_upper') }}</h2>
-                <h3 style="text-align: center;">ORIGINAL</h3>
+                <h2 class="document-title">INVOICE</h2>
+                <h3 id="invoice-copy-label" style="text-align: center;">{{ $copyType }}</h3>
             </div>
 
             <section class="information-grid">
@@ -791,25 +743,7 @@
             </section>
 
             <section>
-                <div class="meta-grid">
-                    <div class="meta-item">
-                        <span class="meta-label">{{ __('common.receipt_no_colon') }}</span>
-                        <div class="meta-value">{{ $receipt->receipt_no }}</div>
-                    </div>
-                    <div class="meta-item">
-                        <span class="meta-label">{{ __('common.date_colon') }}</span>
-                        <div class="meta-value">{{ $receiptDate }}</div>
-                    </div>
-                    <div class="meta-item">
-                        <span class="meta-label">{{ __('common.payment_status') }}</span>
-                        <div class="meta-value"> {{ __('common.' . strtolower($paymentStatus)) }}
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <section>
-                <h3 class="section-title">{{ __('common.income_details') }}</h3>
+                <h3 class="section-title">Invoice Detailes</h3>
                 <table class="items">
                     <thead>
                         <tr>
@@ -829,6 +763,12 @@
                                 <td class="number">{{ $money($item->rate) }}</td>
                                 <td class="number">{{ $money($item->amount) }}</td>
                             </tr>
+                            <tr>
+                                <td></td>
+                                <td align="right" colspan="2">{{ __('common.total_qty') }} :
+                                    {{ $formatQty($totalQty) }}</td>
+                                <td colspan="2"></td>
+                            </tr>
                         @empty
                             <tr>
                                 <td colspan="5" class="center">{{ __('common.no_income_items_found') }}</td>
@@ -836,11 +776,6 @@
                         @endforelse
                     </tbody>
                 </table>
-
-                <div class="quantity-box">
-                    <span>{{ __('common.total_qty') }}</span>
-                    <strong>{{ $formatQty($totalQty) }}</strong>
-                </div>
             </section>
 
             <section class="summary-grid">
@@ -849,6 +784,7 @@
                         Amount in Words:
                         <div class="amount-words-value">{{ $amountInWords }}</div>
                     </div>
+                    <div class="payment-status"><strong>Payment Status:</strong> {{ $paymentStatus }}</div>
                 </div>
                 <div class="summary-right">
                     <table class="totals">
@@ -939,7 +875,7 @@
             <section class="signature-section">
                 <div class="signature">
                     <div class="signature-line">
-                        {{ __('common.prepared_by_label') }}<br><small>{{ $preparedBy }}</small></div>
+                        {{ __('common.prepared_by_label') }}</div>
                 </div>
                 <div class="signature">
                     <div class="signature-line">{{ __('common.customer_signature') }}</div>
@@ -948,40 +884,49 @@
                     <div class="signature-line">{{ __('common.authorized_signature') }}</div>
                 </div>
             </section>
-
-            <footer class="document-footer">
-                <div class="footer-left">
-                    <strong>{{ $companyName }}</strong>
-                    @if ($companyAddress)
-                        · {{ $companyAddress }}
-                    @endif
-                    @if ($companyPhone)
-                        · {{ $companyPhone }}
-                    @endif
-                    @if ($companyWebsite)
-                        · {{ $companyWebsite }}
-                    @endif
-                </div>
-                <div class="footer-right">
-                    {{ __('common.printed_on') }}: {{ now()->format('d-M-Y h:i A') }}
-                </div>
-            </footer>
         </main>
 
         <script>
-            function updateInvoiceOption(key, value) {
-                const url = new URL(window.location.href);
-                url.searchParams.set(key, value);
-                window.location.href = url.toString();
+            const designSelect = document.getElementById('design');
+            const headerSelect = document.getElementById('header');
+            const copyTypeSelect = document.getElementById('copyType');
+            const copyLabel = document.getElementById('invoice-copy-label');
+            const pdfLink = document.querySelector('.pdf-btn');
+
+            function updateInvoiceOptions() {
+                const design = designSelect.value;
+                const header = headerSelect.value;
+                const copyType = copyTypeSelect.value;
+
+                // Update the visible invoice copy label immediately.
+                copyLabel.textContent = copyType;
+
+                // Keep the PDF download link synchronized with all selections.
+                const pdfUrl = new URL(pdfLink.href, window.location.origin);
+                pdfUrl.searchParams.set('design', design);
+                pdfUrl.searchParams.set('header', header);
+                pdfUrl.searchParams.set('copy', copyType);
+                pdfLink.href = pdfUrl.toString();
+
+                // Reload the preview so design/header changes are applied server-side.
+                const currentUrl = new URL(window.location.href);
+                const oldDesign = currentUrl.searchParams.get('design') || 'modern';
+                const oldHeader = currentUrl.searchParams.get('header') || 'yes';
+                const oldCopy = (currentUrl.searchParams.get('copy') || 'ORIGINAL').toUpperCase();
+
+                if (design !== oldDesign || header !== oldHeader || copyType !== oldCopy) {
+                    currentUrl.searchParams.set('design', design);
+                    currentUrl.searchParams.set('header', header);
+                    currentUrl.searchParams.set('copy', copyType);
+                    window.location.href = currentUrl.toString();
+                }
             }
 
-            document.getElementById('design').addEventListener('change', function() {
-                updateInvoiceOption('design', this.value);
-            });
+            designSelect.addEventListener('change', updateInvoiceOptions);
+            headerSelect.addEventListener('change', updateInvoiceOptions);
+            copyTypeSelect.addEventListener('change', updateInvoiceOptions);
 
-            document.getElementById('header').addEventListener('change', function() {
-                updateInvoiceOption('header', this.value);
-            });
+            updateInvoiceOptions();
         </script>
     </body>
 

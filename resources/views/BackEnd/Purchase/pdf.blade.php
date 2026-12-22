@@ -3,96 +3,76 @@
 
     <head>
         <meta charset="utf-8">
-        <title>
-            {{ __('common.purchase_details') }} - {{ $purchase->receipt_no }}
-        </title>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <title>{{ __('common.purchase_details') }} - {{ $purchase->receipt_no }}</title>
+
         <style>
             @page {
                 size: A4 portrait;
-                margin: 10mm;
+                margin: 0;
             }
 
             * {
                 box-sizing: border-box;
             }
 
+            html,
             body {
                 margin: 0;
                 padding: 0;
                 background: #fff;
                 color: #263445;
-                font: 11px "DejaVu Sans", sans-serif;
+                font-family: "Noto Sans Bengali", "DejaVu Sans", sans-serif;
+                font-size: 11px;
             }
 
-            .toolbar {
-                max-width: 1000px;
-                margin: 0 auto 15px;
-                display: flex;
-                align-items: center;
-                flex-wrap: wrap;
-                gap: 10px;
-                background: #fff;
-                padding: 12px 15px;
-                border-radius: 8px;
-                box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
-            }
-
-            .toolbar select,
-            .toolbar button,
-            .toolbar a {
-                padding: 8px 12px;
-                border: 1px solid #d6dce5;
-                border-radius: 5px;
-                background: #fff;
-                color: #263445;
-                font-size: 12px;
-                text-decoration: none;
-                cursor: pointer;
-            }
-
-            .toolbar button {
-                background: #24598b;
-                color: #fff;
-                border-color: #24598b;
-            }
-
-            .toolbar a.pdf-btn {
-                background: #b42318;
-                color: #fff;
-                border-color: #b42318;
-            }
-
+            /*
+         * Dompdf does not reliably support CSS flex/grid.
+         * Tables are used for the same two-column layout as the browser print view.
+         */
             .sheet {
-                width: auto;
-                max-width: 100%;
-                min-height: 0;
-                margin: 0;
-                padding: 0;
+                position: relative;
+                /*
+             * Dompdf may calculate width + padding even when box-sizing:border-box
+             * is declared. Keep the sheet's actual width at A4 printable width:
+             * 210mm - 10mm left - 10mm right = 190mm.
+             */
+                width: 190mm;
+                min-height: 297mm;
+                margin: 0 10mm;
+                padding: 120px 0 70px;
                 background: #fff;
+                overflow: hidden;
             }
-
-            /* Company Header */
 
             .company-header {
-                display: table;
-                table-layout: fixed;
                 width: 100%;
                 border-collapse: collapse;
-                padding-bottom: 10px;
                 border-bottom: 3px solid #24598b;
-                margin-bottom: 12px;
+                margin: 0 0 12px;
             }
 
-            .company-logo {
-                width: 58px;
-                height: 58px;
-                object-fit: contain;
-                flex-shrink: 0;
+            .company-header td {
+                vertical-align: middle;
+                padding: 0 0 10px;
             }
 
+            .company-header .logo-cell {
+                width: 70px;
+                padding-right: 12px;
+            }
+
+            .company-logo,
             .logo-placeholder {
                 width: 58px;
                 height: 58px;
+            }
+
+            .company-logo {
+                object-fit: contain;
+            }
+
+            .logo-placeholder {
                 border: 2px solid #24598b;
                 border-radius: 10px;
                 text-align: center;
@@ -100,36 +80,22 @@
                 color: #24598b;
                 font-weight: 700;
                 font-size: 15px;
-                flex-shrink: 0;
-            }
-
-            .company-header td {
-                vertical-align: middle;
-                padding-bottom: 10px;
-            }
-
-            .company-header .logo-cell {
-                width: 68px;
-            }
-
-            .company-info {
-                width: auto;
             }
 
             .company-info h1 {
                 margin: 0 0 3px;
                 font-size: 20px;
-                color: #24598b;
+                color: #102f4d;
                 font-weight: 700;
             }
 
             .company-info p {
                 margin: 2px 0;
-                font-size: 9px;
-                color: #465466;
+                font-size: 10px;
+                color: #172334;
+                font-weight: 600;
+                line-height: 1.45;
             }
-
-            /* Document Title */
 
             .document-title {
                 text-align: center;
@@ -140,30 +106,28 @@
                 text-transform: uppercase;
             }
 
-            .document-title span {
-                font-weight: 400;
+            .copy-label {
+                text-align: center;
+                font-size: 13px;
+                font-weight: 700;
+                margin: 0 0 12px;
             }
 
-            /* Supplier and Purchase Information */
-
             .information-grid {
-                display: table;
-                table-layout: fixed;
                 width: 100%;
-                border-collapse: collapse;
+                border-collapse: separate;
+                border-spacing: 6px 0;
+                table-layout: fixed;
                 margin: 0 0 15px;
             }
 
-            .information-cell {
+            .information-grid td {
                 width: 50%;
                 vertical-align: top;
-                padding: 0 5px;
             }
 
             .information-card {
-                width: 90%;
-                vertical-align: top;
-                border: 1px solid #d8dee8;
+                border: 1px solid #24598b;
                 border-radius: 5px;
                 padding: 10px 12px;
                 min-height: 160px;
@@ -178,37 +142,32 @@
             }
 
             .information-row {
-                display: block;
                 width: 100%;
                 margin-bottom: 5px;
                 font-size: 10px;
                 line-height: 1.5;
             }
 
-            .information-row span,
-            .information-row strong {
-                vertical-align: top;
-            }
-
-            .information-row span:first-child {
+            .information-row .field-label {
                 display: inline-block;
                 width: 105px;
+                vertical-align: top;
+                font-weight: 500;
             }
 
-            .information-row span:nth-child(2) {
+            .information-row .separator {
                 display: inline-block;
                 width: 10px;
+                vertical-align: top;
             }
 
             .information-row strong {
                 font-weight: 600;
             }
 
-            /* Product Table */
-
             .items {
                 width: 100%;
-                max-width: 100%;
+                max-width: 190mm;
                 table-layout: fixed;
                 border-collapse: collapse;
                 margin: 2px 0 0;
@@ -216,14 +175,8 @@
 
             .items th,
             .items td {
-                overflow-wrap: break-word;
-                word-wrap: break-word;
-            }
-
-            .items th,
-            .items td {
-                border: 1px solid #cbd4df;
-                padding: 6px 4px;
+                border: 1px solid #24598b;
+                padding: 8px 6px;
                 vertical-align: top;
                 overflow-wrap: break-word;
                 word-wrap: break-word;
@@ -235,11 +188,12 @@
                 font-size: 9px;
                 font-weight: 700;
                 text-transform: uppercase;
-                white-space: normal;
+                white-space: nowrap;
             }
 
             .items td {
                 font-size: 10px;
+                font-weight: 600;
             }
 
             .items .product-name {
@@ -252,38 +206,39 @@
                 font-size: 9px;
                 margin-top: 4px;
                 line-height: 1.5;
+                font-weight: 400;
             }
 
             .number {
-                text-align: right !important;
-                white-space: normal;
-                overflow-wrap: break-word;
+                text-align: right;
+                white-space: nowrap;
             }
 
             .center {
-                text-align: center !important;
+                text-align: center;
             }
 
-            /* Totals and Amount in Words */
+            .total-qty-row td {
+                padding-top: 7px;
+                padding-bottom: 7px;
+            }
 
             .summary-section {
-                display: table;
-                table-layout: fixed;
                 width: 100%;
+                table-layout: fixed;
                 border-collapse: collapse;
                 margin-top: 15px;
             }
 
-            .amount-words {
+            .summary-section .amount-words {
                 width: 52%;
                 vertical-align: top;
-                padding-top: 4px;
+                padding: 4px 12px 0 0;
             }
 
             .summary-section .totals-cell {
                 width: 48%;
                 vertical-align: top;
-                padding-left: 12px;
             }
 
             .amount-words strong {
@@ -297,11 +252,13 @@
                 font-size: 10px;
                 margin: 0 0 12px;
                 line-height: 1.6;
+                font-weight: 600;
             }
 
             .payment-status {
                 font-size: 10px;
                 margin-top: 10px;
+                font-weight: 600;
             }
 
             .totals {
@@ -311,8 +268,9 @@
 
             .totals td {
                 padding: 7px 5px;
-                border-bottom: 1px solid #dce2e9;
+                border-bottom: 1px solid #24598b;
                 font-size: 10px;
+                font-weight: 600;
             }
 
             .totals .grand-total td {
@@ -331,10 +289,49 @@
                 font-weight: 700;
             }
 
-            /* Remarks */
+            .payment-section {
+                margin-top: 18px;
+                page-break-inside: avoid;
+            }
+
+            .section-title {
+                margin: 0 0 7px;
+                color: #24598b;
+                font-size: 12px;
+                font-weight: 700;
+            }
+
+            .payment-table {
+                width: 100%;
+                max-width: 190mm;
+                table-layout: fixed;
+                border-collapse: collapse;
+                margin-top: 8px;
+            }
+
+            .payment-table th,
+            .payment-table td {
+                padding: 7px 6px;
+                border: 1px solid #24598b;
+                text-align: left;
+                font-size: 9px;
+                overflow-wrap: break-word;
+                word-wrap: break-word;
+            }
+
+            .payment-table td {
+                font-weight: 600;
+            }
+
+            .payment-table th {
+                background: #edf2fa;
+                color: #30465f;
+                font-weight: 700;
+                text-transform: uppercase;
+            }
 
             .remarks-box {
-                border: 1px solid #d8dee8;
+                border: 1px solid #24598b;
                 padding: 10px;
                 margin-top: 20px;
                 min-height: 48px;
@@ -346,65 +343,44 @@
                 color: #24598b;
             }
 
-            /* Signature */
+            .remarks-box span {
+                font-size: 9px;
+                font-weight: 600;
+            }
 
+            /*
+         * Fixed bottom placement mirrors the browser print layout's
+         * margin-top:auto signature position on a single A4 page.
+         */
             .signature-section {
-                display: table;
+                position: absolute;
+                left: 0;
+                right: 0;
+                bottom: 70px;
+                width: 190mm;
                 table-layout: fixed;
-                width: 100%;
                 border-collapse: collapse;
-                margin: 55px 0 0;
                 page-break-inside: avoid;
             }
 
             .signature-section td {
                 width: 50%;
-                padding: 0 35px;
+                padding: 0 30px;
                 vertical-align: top;
             }
 
             .signature {
                 width: 100%;
                 text-align: center;
-                border-top: 1px solid #263445;
+                border-top: 1px solid #24598b;
                 padding-top: 7px;
                 font-size: 10px;
-            }
-
-            /* Footer */
-
-            .document-footer {
-                display: table;
-                table-layout: fixed;
-                width: 100%;
-                border-collapse: collapse;
-                border-top: 1px solid #cbd4df;
-                margin-top: 28px;
-                padding-top: 8px;
-                overflow: hidden;
-                font-size: 8px;
-                color: #687586;
-                line-height: 1.5;
-            }
-
-            .document-footer td {
-                vertical-align: top;
-                padding-top: 8px;
-            }
-
-            .document-footer .footer-left {
-                width: 65%;
-            }
-
-            .document-footer .footer-right {
-                width: 35%;
-                text-align: right;
+                font-weight: 600;
             }
 
             /* Classic Design */
-
             .design-classic .company-header {
-                border-bottom: 4px double #222;
+                border-bottom: 4px double #24598b;
             }
 
             .design-classic .company-info h1,
@@ -420,11 +396,15 @@
             }
 
             .design-classic .information-card {
-                border-color: #999;
+                border-color: #24598b;
+            }
+
+            .design-classic .items th,
+            .design-classic .items td {
+                border-color: #24598b;
             }
 
             /* Compact Design */
-
             .design-compact {
                 font-size: 9px;
             }
@@ -444,11 +424,10 @@
             }
 
             .design-compact .signature-section {
-                padding-top: 35px;
+                bottom: 70px;
             }
 
             /* Without Header */
-
             .without-header .company-header {
                 display: none;
             }
@@ -468,25 +447,25 @@
 
     @php
         $design = $design ?? request('design', 'modern');
-        $header = $header ?? 'yes';
+        $header = $header ?? request('header', 'yes');
+        $copyType = strtoupper($copyType ?? request('copy', 'ORIGINAL'));
 
         $design = in_array($design, ['modern', 'classic', 'compact']) ? $design : 'modern';
-
         $header = in_array($header, ['yes', 'no']) ? $header : 'yes';
+        $copyType = in_array($copyType, ['ORIGINAL', 'DUPLICATE']) ? $copyType : 'ORIGINAL';
 
         $company = $purchase->company;
         $branch = $purchase->branch;
         $supplier = $purchase->supplier;
         $supplierCompany = $purchase->customerCompany;
 
-        $totalQty = (float) ($purchase->total_qty ?? $purchase->items->sum('qty'));
-
         $amountInWords = numberToWords($purchase->total_amount);
         $printedBy = data_get($purchase, 'creator.name', 'Admin');
+        $payments = $purchase->payments ?? collect();
+        $currency = '৳';
     @endphp
 
     <body>
-        {{-- Document --}}
         <main class="sheet design-{{ $design }} {{ $header === 'no' ? 'without-header' : '' }}">
 
             {{-- Company Header --}}
@@ -502,12 +481,15 @@
                     </td>
                     <td class="company-info">
                         <h1>{{ $company->name ?? config('app.name') }}</h1>
+
                         <p>{{ data_get($company, 'address', data_get($branch, 'address', '')) }}</p>
+
                         <p>
                             Phone: {{ data_get($company, 'phone', data_get($branch, 'phone_one', '')) }}
                             · Email: {{ data_get($company, 'email', data_get($branch, 'email', '')) }}
                             · Web: {{ data_get($company, 'website', '') }}
                         </p>
+
                         <p>
                             BIN: {{ data_get($company, 'bin', '—') }}
                             · Trade License: {{ data_get($company, 'trade_license', '—') }}
@@ -518,86 +500,82 @@
 
             {{-- Document Title --}}
             <div>
-                <h2 class="document-title">
-                    PURCHASE <span>/ RECEIPT</span>
-                </h2>
-                <h3 style="text-align: center">ORIGINAL</h3>
+                <h2 class="document-title">PURCHASE</h2>
+                <h3 class="copy-label">{{ $copyType }}</h3>
             </div>
+
             {{-- Supplier and Purchase Information --}}
             <table class="information-grid">
                 <tr>
-                    <td class="information-cell">
-
-                        {{-- Supplier --}}
+                    <td>
                         <div class="information-card">
                             <h4>Supplier Information</h4>
 
                             <div class="information-row">
-                                <span>Supplier Company</span>
-                                <span>:</span>
+                                <span class="field-label">Supplier Company</span>
+                                <span class="separator">:</span>
                                 <strong>{{ $supplierCompany->name ?? '—' }}</strong>
                             </div>
 
                             <div class="information-row">
-                                <span>Supplier</span>
-                                <span>:</span>
+                                <span class="field-label">Supplier</span>
+                                <span class="separator">:</span>
                                 <strong>{{ $supplier->name ?? '—' }}</strong>
                             </div>
 
                             <div class="information-row">
-                                <span>Address</span>
-                                <span>:</span>
+                                <span class="field-label">Address</span>
+                                <span class="separator">:</span>
                                 <strong>{{ data_get($supplier, 'address', data_get($supplierCompany, 'address', '—')) }}</strong>
                             </div>
 
                             <div class="information-row">
-                                <span>Phone</span>
-                                <span>:</span>
+                                <span class="field-label">Phone</span>
+                                <span class="separator">:</span>
                                 <strong>{{ data_get($supplier, 'phone', data_get($supplierCompany, 'phone', '—')) }}</strong>
                             </div>
 
                             <div class="information-row">
-                                <span>Email</span>
-                                <span>:</span>
+                                <span class="field-label">Email</span>
+                                <span class="separator">:</span>
                                 <strong>{{ data_get($supplier, 'email', data_get($supplierCompany, 'email', '—')) }}</strong>
                             </div>
                         </div>
                     </td>
-                    <td class="information-cell">
 
-                        {{-- Purchase Information --}}
+                    <td>
                         <div class="information-card">
                             <h4>Purchase Information</h4>
 
                             <div class="information-row">
-                                <span>Receipt No</span>
-                                <span>:</span>
+                                <span class="field-label">Receipt No</span>
+                                <span class="separator">:</span>
                                 <strong>{{ $purchase->receipt_no ?? '—' }}</strong>
                             </div>
 
                             <div class="information-row">
-                                <span>Date</span>
-                                <span>:</span>
+                                <span class="field-label">Date</span>
+                                <span class="separator">:</span>
                                 <strong>
                                     {{ $purchase->receipt_date ? \Carbon\Carbon::parse($purchase->receipt_date)->format('d-M-Y') : '—' }}
                                 </strong>
                             </div>
 
                             <div class="information-row">
-                                <span>Branch</span>
-                                <span>:</span>
+                                <span class="field-label">Branch</span>
+                                <span class="separator">:</span>
                                 <strong>{{ $branch->name ?? '—' }}</strong>
                             </div>
 
                             <div class="information-row">
-                                <span>Payment Status</span>
-                                <span>:</span>
+                                <span class="field-label">Payment Status</span>
+                                <span class="separator">:</span>
                                 <strong>{{ $purchase->payment_status ?? '—' }}</strong>
                             </div>
 
                             <div class="information-row">
-                                <span>Prepared By</span>
-                                <span>:</span>
+                                <span class="field-label">Prepared By</span>
+                                <span class="separator">:</span>
                                 <strong>{{ $printedBy }}</strong>
                             </div>
                         </div>
@@ -607,17 +585,17 @@
 
             {{-- Product Table --}}
             <table class="items">
-
                 <colgroup>
-                    <col style="width:4%">
-                    <col style="width:12%">
-                    <col style="width:25%">
-                    <col style="width:12%">
-                    <col style="width:8%">
-                    <col style="width:8%">
-                    <col style="width:15%">
-                    <col style="width:16%">
+                    <col style="width: 30px">
+                    <col style="width: 75px">
+                    <col>
+                    <col style="width: 65px">
+                    <col style="width: 40px">
+                    <col style="width: 45px">
+                    <col style="width: 85px">
+                    <col style="width: 90px">
                 </colgroup>
+
                 <thead>
                     <tr>
                         <th>SN</th>
@@ -632,7 +610,6 @@
                 </thead>
 
                 <tbody>
-
                     @forelse ($purchase->items as $item)
                         @php
                             $product = $item->product;
@@ -643,15 +620,10 @@
 
                         <tr>
                             <td class="center">{{ $loop->iteration }}</td>
+                            <td>{{ $product->sku ?? '—' }}</td>
 
                             <td>
-                                {{ $product->sku ?? '—' }}
-                            </td>
-
-                            <td>
-                                <div class="product-name">
-                                    {{ $product->name ?? '—' }}
-                                </div>
+                                <div class="product-name">{{ $product->name ?? '—' }}</div>
 
                                 <div class="product-details">
                                     @if ($model)
@@ -673,107 +645,126 @@
                             </td>
 
                             <td>{{ $product->warranty_days ?? '—' }} Days</td>
-
-                            <td class="number">
-                                {{ number_format($item->qty, 2) }}
-                            </td>
-
-                            <td class="center">
-                                {{ $product->unit ?? '—' }}
-                            </td>
-
-                            <td class="number">
-                                BDT {{ number_format($item->rate, 2) }}
-                            </td>
-
-                            <td class="number">
-                                BDT {{ number_format($item->amount, 2) }}
-                            </td>
+                            <td class="number">{{ number_format($item->qty, 2) }}</td>
+                            <td class="center">{{ $product->unit ?? '—' }}</td>
+                            <td class="number">{{ $currency }} {{ number_format($item->rate, 2) }}</td>
+                            <td class="number">{{ $currency }} {{ number_format($item->amount, 2) }}</td>
                         </tr>
-
                     @empty
-
                         <tr>
-                            <td colspan="8" class="center">
-                                No product found
-                            </td>
+                            <td colspan="8" class="center">No product found</td>
                         </tr>
                     @endforelse
 
+                    @if ($purchase->items->isNotEmpty())
+                        <tr class="total-qty-row">
+                            <td colspan="3"></td>
+                            <td colspan="2" class="number">
+                                <strong>Total Qty: {{ number_format($purchase->items->sum('qty'), 2) }}</strong>
+                            </td>
+                            <td colspan="3"></td>
+                        </tr>
+                    @endif
                 </tbody>
-
             </table>
 
             {{-- Summary --}}
             <table class="summary-section">
                 <tr>
                     <td class="amount-words">
-
                         <strong>Amount in Words:</strong>
-
-                        <p>
-                            {{ $amountInWords }}
-                        </p>
+                        <p>{{ $amountInWords }}</p>
 
                         <div class="payment-status">
                             <strong style="display:inline;">Payment Status:</strong>
                             {{ $purchase->payment_status ?? 'Pending' }}
+                        </div>
                     </td>
+
                     <td class="totals-cell">
-
                         <table class="totals">
-
                             <tr>
                                 <td>Sub Total</td>
-                                <td class="number">
-                                    BDT {{ number_format($purchase->sub_total, 2) }}
+                                <td class="number">{{ $currency }} {{ number_format($purchase->sub_total, 2) }}
                                 </td>
                             </tr>
-
                             <tr>
                                 <td>Discount</td>
-                                <td class="number">
-                                    BDT {{ number_format($purchase->discount, 2) }}
+                                <td class="number">{{ $currency }} {{ number_format($purchase->discount, 2) }}
                                 </td>
                             </tr>
-
                             <tr>
                                 <td>VAT</td>
-                                <td class="number">
-                                    BDT {{ number_format($purchase->vat, 2) }}
-                                </td>
+                                <td class="number">{{ $currency }} {{ number_format($purchase->vat, 2) }}</td>
                             </tr>
-
                             <tr class="grand-total">
                                 <td>Grand Total</td>
-                                <td class="number">
-                                    BDT {{ number_format($purchase->total_amount, 2) }}
+                                <td class="number">{{ $currency }} {{ number_format($purchase->total_amount, 2) }}
                                 </td>
                             </tr>
-
                             <tr class="paid">
                                 <td>Paid Amount</td>
-                                <td class="number">
-                                    BDT {{ number_format($purchase->paid_amount, 2) }}
+                                <td class="number">{{ $currency }} {{ number_format($purchase->paid_amount, 2) }}
                                 </td>
                             </tr>
-
                             <tr class="due">
                                 <td>Due Amount</td>
-                                <td class="number">
-                                    BDT {{ number_format($purchase->due_amount, 2) }}
+                                <td class="number">{{ $currency }} {{ number_format($purchase->due_amount, 2) }}
                                 </td>
                             </tr>
-
                         </table>
                     </td>
                 </tr>
             </table>
 
+            {{-- Payment History --}}
+            @if ($payments->isNotEmpty())
+                <section class="payment-section">
+                    <h3 class="section-title">{{ __('common.payment_history') }}</h3>
+
+                    <table class="payment-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 7%;">SL</th>
+                                <th style="width: 16%;">{{ __('common.date') }}</th>
+                                <th style="width: 18%;">{{ __('common.payment_type') }}</th>
+                                <th style="width: 24%;">{{ __('common.account') }}</th>
+                                <th style="width: 15%;" class="number">{{ __('common.amount') }}</th>
+                                <th style="width: 20%;">{{ __('common.note') }}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($payments as $payment)
+                                <tr>
+                                    <td class="center">{{ $loop->iteration }}</td>
+                                    <td>
+                                        {{ $payment->payment_date ? \Illuminate\Support\Carbon::parse($payment->payment_date)->format('d-M-Y') : '—' }}
+                                    </td>
+                                    <td>{{ $payment->paymentType->name ?? '—' }}</td>
+                                    <td>
+                                        {{ $payment->account->account_name ?? ($payment->account->name ?? '—') }}
+                                        @if ($payment->account?->account_number)
+                                            <br>
+                                            <small>
+                                                {{ __('common.account_colon') }}
+                                                {{ $payment->account->account_number }}
+                                            </small>
+                                        @endif
+                                    </td>
+                                    <td class="number">{{ $currency }} {{ number_format($payment->amount, 2) }}
+                                    </td>
+                                    <td>{{ $payment->note ?? '—' }}</td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </section>
+            @endif
+
             {{-- Remarks --}}
             <div class="remarks-box">
                 <strong>Remarks / Delivery Notes:</strong>
-                {{ $purchase->remarks ?: '—' }}
+                <span>{{ $purchase->remarks ?: '—' }}</span>
             </div>
 
             {{-- Signatures --}}
@@ -783,27 +774,7 @@
                         <div class="signature">Received By / Supplier Signature</div>
                     </td>
                     <td>
-                        <div class="signature">Authorised Signature & Company Seal</div>
-                    </td>
-                </tr>
-            </table>
-
-            {{-- Footer --}}
-            <table class="document-footer" style="margin-bottom: 0;">
-                <tr>
-                    <td class="footer-left">
-                        <strong>{{ $company->name ?? config('app.name') }}</strong>
-                        · {{ data_get($company, 'address', data_get($branch, 'address', '')) }}
-                        · {{ data_get($company, 'phone', data_get($branch, 'phone_one', '')) }}
-                        <br>
-                        {{ data_get($company, 'website', '') }}
-                    </td>
-
-                    <td class="footer-right">
-                        Printed by: {{ $printedBy }}
-                        · {{ now()->format('d-M-Y h:i A') }}
-                        <br>
-                        Page 1 of 1
+                        <div class="signature">Authorised Signature &amp; Company Seal</div>
                     </td>
                 </tr>
             </table>
