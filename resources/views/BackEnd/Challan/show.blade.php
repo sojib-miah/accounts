@@ -6,8 +6,8 @@
     <div class="mt-3">
         <div class="p-5">
             <div class="row">
-                <!-- LEFT SIDE -->
-                <div class="col-lg-9">
+                <!-- top SIDE -->
+                <div class="col-lg-12">
                     <div class="card shadow-sm border-0">
                         <div class="card-body">
                             <div class="row">
@@ -60,7 +60,8 @@
                                     <input type="text" class="form-control" readonly
                                         value="{{ $receipt->company->name ?? '' }}">
                                     <div class="mt-3">
-                                        <p class="mb-1"><b>{{ __('common.company_name_space_colon') }}</b> {{ $receipt->company->name ?? '' }}</p>
+                                        <p class="mb-1"><b>{{ __('common.company_name_space_colon') }}</b>
+                                            {{ $receipt->company->name ?? '' }}</p>
                                     </div>
                                 </div>
                                 <!-- Branch -->
@@ -72,7 +73,8 @@
                                     <input type="text" class="form-control" readonly
                                         value="{{ $receipt->branch->name ?? '' }}">
                                     <div class="mt-3">
-                                        <p class="mb-1"><b>{{ __('common.company_name_space_colon') }}</b> {{ $receipt->branch->company->name ?? '' }}
+                                        <p class="mb-1"><b>{{ __('common.company_name_space_colon') }}</b>
+                                            {{ $receipt->branch->company->name ?? '' }}
                                         </p>
                                         <p class="mb-1">
                                             <b>{{ __('common.branch_name_colon') }}</b>
@@ -153,11 +155,16 @@
                             </div>
                         </div>
                     </div>
-
+                </div>
+            </div>
+            <!-- bottom SIDE -->
+            <div class="row mt-4">
+                <div class="col-lg-9">
                     {{-- Income Receipt List --}}
-                    <div class="card shadow-sm border-0 mt-3">
+                    <div class="card shadow-sm border-0">
                         <div class="card-header" style="padding: 8px !important;">
-                            <h3 class="mb-0 fw-bold"><i class="fa-solid fa-tag me-2"></i> {{ __('common.delivery_items') }}</h3>
+                            <h3 class="mb-0 fw-bold"><i class="fa-solid fa-tag me-2"></i> {{ __('common.delivery_items') }}
+                            </h3>
                         </div>
                         <div class="card-body p-0">
                             <div class="table-responsive">
@@ -188,7 +195,8 @@
                                             </tr>
                                         @empty
                                             <tr>
-                                                <td colspan="5" class="text-center text-muted py-4">{{ __('common.no_item_found') }}</td>
+                                                <td colspan="5" class="text-center text-muted py-4">
+                                                    {{ __('common.no_item_found') }}</td>
                                             </tr>
                                         @endforelse
                                     </tbody>
@@ -197,7 +205,7 @@
                         </div>
                     </div>
                 </div>
-                <!-- RIGHT SIDE -->
+
                 <div class="col-lg-3">
                     {{-- Receipt Notes --}}
                     <div class="card shadow-sm border-0 mb-3">

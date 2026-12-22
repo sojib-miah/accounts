@@ -3,40 +3,62 @@
 
     <head>
         <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Delivery Challan - {{ $receipt->dm_no ?? $receipt->receipt_no }}</title>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+        <title>{{ __('common.delivery_challan_title', ['number' => $receipt->dm_no]) }}</title>
 
         <style>
             @page {
                 size: A4 portrait;
-                margin: 10mm;
+                margin: 0;
             }
 
             * {
                 box-sizing: border-box;
             }
 
+            html,
             body {
                 margin: 0;
                 padding: 0;
                 background: #fff;
                 color: #263445;
-                font: 10px "DejaVu Sans", sans-serif;
+                font-family: "Noto Sans Bengali", "Nirmala UI", "DejaVu Sans", sans-serif;
+                font-size: 11px;
             }
 
+            /*
+         * A4 width is 210mm. Keep the content area at 190mm so the
+         * 10mm left and right margins are always respected in Dompdf.
+         */
+            .sheet {
+                position: relative;
+                width: 190mm;
+                min-height: 297mm;
+                margin: 0 10mm;
+                padding: 120px 0 70px;
+                background: #fff;
+                overflow: hidden;
+            }
+
+            /* Company Header */
             .company-header {
                 display: table;
                 width: 100%;
                 table-layout: fixed;
+                border-collapse: collapse;
                 padding-bottom: 10px;
                 border-bottom: 3px solid #24598b;
-                margin-bottom: 12px;
+                margin: 0 0 12px;
+            }
+
+            .company-header td {
+                vertical-align: middle;
+                padding-bottom: 10px;
             }
 
             .company-logo-cell {
-                display: table-cell;
                 width: 70px;
-                vertical-align: middle;
+                padding-right: 12px;
             }
 
             .company-logo {
@@ -56,11 +78,6 @@
                 font-size: 15px;
             }
 
-            .company-info {
-                display: table-cell;
-                vertical-align: middle;
-            }
-
             .company-info h1 {
                 margin: 0 0 3px;
                 font-size: 20px;
@@ -72,8 +89,10 @@
                 margin: 2px 0;
                 font-size: 9px;
                 color: #465466;
+                line-height: 1.45;
             }
 
+            /* Document Title */
             .document-title {
                 text-align: center;
                 font-size: 21px;
@@ -83,25 +102,36 @@
                 text-transform: uppercase;
             }
 
-            .document-title span {
-                font-weight: 400;
+            .copy-label {
+                text-align: center;
+                font-size: 13px;
+                font-weight: 700;
+                margin: 0 0 12px;
             }
 
+            /* Receiver and Challan Information */
             .information-grid {
                 display: table;
                 width: 100%;
                 table-layout: fixed;
-                border-collapse: collapse;
+                border-collapse: separate;
+                border-spacing: 12px 0;
                 margin: 0 0 15px;
             }
 
-            .information-card {
-                display: table-cell;
+            .information-grid td {
                 width: 50%;
                 vertical-align: top;
-                border: 1px solid #d8dee8;
-                padding: 10px 8px;
-                height: 160px;
+                padding: 0;
+            }
+
+            .information-card {
+                width: 90%;
+                border: 1px solid #24598b;
+                border-radius: 5px;
+                padding: 10px 12px;
+                min-height: 160px;
+                vertical-align: top;
             }
 
             .information-card h4 {
@@ -113,56 +143,34 @@
             }
 
             .information-row {
-                display: block;
+                display: table;
                 width: 100%;
+                table-layout: fixed;
                 margin-bottom: 5px;
-                font-size: 9px;
+                font-size: 10px;
                 line-height: 1.5;
             }
 
+            .information-row span,
+            .information-row strong {
+                display: table-cell;
+                vertical-align: top;
+            }
+
             .information-row span:first-child {
-                display: inline-block;
-                width: 88px;
+                width: 105px;
+                font-weight: 600;
             }
 
             .information-row span:nth-child(2) {
-                display: inline-block;
-                width: 8px;
+                width: 10px;
+                font-weight: 600;
             }
 
             .information-row strong {
                 font-weight: 600;
-            }
-
-            .meta-grid {
-                display: table;
-                width: 100%;
-                table-layout: fixed;
-                margin: 0 0 13px;
-            }
-
-            .meta-item {
-                display: table-cell;
-                width: 33.33%;
-                padding: 8px 10px;
-                background: #f5f7fb;
-                border: 1px solid #e1e6ee;
-                vertical-align: top;
-            }
-
-            .meta-label {
-                display: block;
-                margin-bottom: 4px;
-                color: #687586;
-                font-size: 9px;
-                font-weight: 700;
-                text-transform: uppercase;
-            }
-
-            .meta-value {
-                font-weight: 700;
-                font-size: 10px;
                 overflow-wrap: break-word;
+                word-wrap: break-word;
             }
 
             .section-title {
@@ -173,9 +181,10 @@
                 text-transform: uppercase;
             }
 
+            /* Product Table */
             .items {
                 width: 100%;
-                max-width: 100%;
+                max-width: 190mm;
                 table-layout: fixed;
                 border-collapse: collapse;
                 margin-top: 2px;
@@ -183,10 +192,11 @@
 
             .items th,
             .items td {
-                border: 1px solid #cbd4df;
+                border: 1px solid #24598b;
                 padding: 8px 6px;
                 vertical-align: top;
                 overflow-wrap: break-word;
+                word-wrap: break-word;
             }
 
             .items th {
@@ -200,6 +210,7 @@
 
             .items td {
                 font-size: 10px;
+                font-weight: 600;
             }
 
             .items .product-name {
@@ -212,17 +223,19 @@
                 font-size: 9px;
                 margin-top: 4px;
                 line-height: 1.5;
+                font-weight: 400;
             }
 
             .number {
-                text-align: right !important;
+                text-align: right;
                 white-space: normal;
             }
 
             .center {
-                text-align: center !important;
+                text-align: center;
             }
 
+            /* Quantity Summary */
             .quantity-summary {
                 text-align: right;
                 margin-top: 13px;
@@ -234,7 +247,7 @@
                 margin-left: auto;
                 padding: 9px 12px;
                 background: #edf2fa;
-                border: 1px solid #d7e4ff;
+                border: 1px solid #24598b;
             }
 
             .quantity-box span,
@@ -248,48 +261,47 @@
                 color: #24598b;
             }
 
+            /* Remarks */
             .remarks-box {
-                border: 1px solid #d8dee8;
+                border: 1px solid #24598b;
                 padding: 10px;
                 margin-top: 18px;
                 min-height: 48px;
                 font-size: 10px;
                 line-height: 1.6;
                 overflow-wrap: break-word;
+                word-wrap: break-word;
             }
 
             .remarks-box strong {
                 color: #24598b;
             }
 
-            .declaration {
-                border: 1px dashed #cbd4df;
-                padding: 10px 12px;
-                margin-top: 15px;
-                font-size: 10px;
-                line-height: 1.6;
-                color: #465466;
+            .remarks-box span {
+                font-weight: 600;
             }
 
-            .declaration strong {
-                color: #24598b;
-            }
-
+            /* Signatures - fixed at the bottom of the A4 page */
             .signature-section {
-                display: table;
-                width: 100%;
+                position: absolute;
+                left: 0;
+                bottom: 70px;
+                width: 190mm;
                 table-layout: fixed;
-                margin-top: 55px;
-                padding-top: 0;
+                border-collapse: collapse;
                 page-break-inside: avoid;
             }
 
-            .signature {
-                display: table-cell;
-                width: 33.33%;
-                text-align: center;
+            .signature-section td {
+                width: 33.333%;
                 padding: 0 12px;
-                border-top: 1px solid #263445;
+                vertical-align: top;
+            }
+
+            .signature {
+                width: 100%;
+                text-align: center;
+                border-top: 1px solid #24598b;
                 padding-top: 7px;
                 font-size: 10px;
             }
@@ -301,64 +313,16 @@
                 font-size: 9px;
             }
 
-            .document-footer {
-                border-top: 1px solid #cbd4df;
-                margin-top: 25px;
-                padding-top: 8px;
-                display: table;
-                width: 100%;
-                table-layout: fixed;
-                font-size: 8px;
-                color: #687586;
-                line-height: 1.5;
-            }
-
-            .document-footer .footer-left,
-            .document-footer .footer-right {
-                display: table-cell;
-                vertical-align: top;
-            }
-
-            .document-footer .footer-left {
-                width: 65%;
-            }
-
-            .document-footer .footer-right {
-                width: 35%;
-                text-align: right;
-            }
-
-            .status {
-                display: inline-block;
-                padding: 2px 7px;
-                border-radius: 10px;
-                background: #e7f7ee;
-                color: #16804a;
-                font-size: 9px;
-                font-weight: 700;
-                text-transform: uppercase;
-            }
-
-            .status.draft {
-                background: #fff0cf;
-                color: #946200;
-            }
-
-            .status.cancelled {
-                background: #fde8e7;
-                color: #b42318;
-            }
-
+            /* Classic Design */
             .design-classic .company-header {
-                border-bottom: 4px double #222;
+                border-bottom: 4px double #24598b;
             }
 
             .design-classic .company-info h1,
             .design-classic .document-title,
             .design-classic .information-card h4,
             .design-classic .section-title,
-            .design-classic .remarks-box strong,
-            .design-classic .declaration strong {
+            .design-classic .remarks-box strong {
                 color: #222;
             }
 
@@ -368,16 +332,16 @@
             }
 
             .design-classic .information-card {
-                border-color: #999;
+                border-color: #24598b;
                 border-radius: 0;
             }
 
-            .design-classic .meta-item,
             .design-classic .quantity-box {
                 background: #fff;
-                border-color: #bbb;
+                border-color: #24598b;
             }
 
+            /* Compact Design */
             .design-compact {
                 font-size: 9px;
             }
@@ -397,9 +361,10 @@
             }
 
             .design-compact .signature-section {
-                padding-top: 35px;
+                bottom: 70px;
             }
 
+            /* Without Header */
             .without-header .company-header {
                 display: none;
             }
@@ -418,11 +383,13 @@
     </head>
 
     @php
-        $design = $design ?? 'modern';
-        $header = $header ?? 'yes';
+        $design = $design ?? request('design', 'modern');
+        $header = $header ?? request('header', 'yes');
+        $copyType = strtoupper($copyType ?? request('copy', 'ORIGINAL'));
 
         $design = in_array($design, ['modern', 'classic', 'compact'], true) ? $design : 'modern';
         $header = in_array($header, ['yes', 'no'], true) ? $header : 'yes';
+        $copyType = in_array($copyType, ['ORIGINAL', 'DUPLICATE'], true) ? $copyType : 'ORIGINAL';
 
         $company = $receipt->company;
         $branch = $receipt->branch;
@@ -436,7 +403,6 @@
             ? \Illuminate\Support\Carbon::parse($receipt->receipt_date)->format('d-M-Y')
             : '—';
         $totalQty = (float) ($receipt->total_qty ?? $items->sum('qty'));
-        $status = $receipt->status ?? 'Completed';
         $printedBy = data_get($receipt, 'creator.name', 'Admin');
         $branchAddress = data_get($branch, 'address', '');
         $partyPhone = data_get($party, 'phone', data_get($party, 'phone_one', ''));
@@ -444,104 +410,140 @@
     @endphp
 
     <body>
-
         <main class="sheet design-{{ $design }} {{ $header === 'no' ? 'without-header' : '' }}">
-            <header class="company-header" style="margin-top: 35px;">
-                <div class="company-logo-cell">
-                    @if (optional(setting())->logo)
-                        <img class="company-logo" src="{{ public_path('uploads/settings/' . setting()->logo) }}"
-                            alt="Company Logo">
-                    @else
-                        <div class="logo-placeholder">BIMS</div>
-                    @endif
-                </div>
-                <div class="company-info">
-                    <h1>{{ $companyName }}</h1>
-                    <p>{{ data_get($company, 'address', $branchAddress) }}</p>
-                    <p>
-                        Phone: {{ data_get($company, 'phone', data_get($branch, 'phone_one', '')) }}
-                        · Email: {{ data_get($company, 'email', data_get($branch, 'email', '')) }}
-                        · Web: {{ data_get($company, 'website', '') }}
-                    </p>
-                    <p>
-                        BIN: {{ data_get($company, 'bin', '—') }}
-                        · Trade License: {{ data_get($company, 'trade_license', '—') }}
-                    </p>
-                </div>
-            </header>
+
+            {{-- Company Header --}}
+            <table class="company-header">
+                <tr>
+                    <td class="company-logo-cell">
+                        @if (optional(setting())->logo)
+                            <img class="company-logo" src="{{ public_path('uploads/settings/' . setting()->logo) }}"
+                                alt="Company Logo">
+                        @else
+                            <div class="logo-placeholder">BIMS</div>
+                        @endif
+                    </td>
+
+                    <td class="company-info">
+                        <h1>{{ $companyName }}</h1>
+                        <p>{{ data_get($company, 'address', $branchAddress) }}</p>
+                        <p>
+                            Phone: {{ data_get($company, 'phone', data_get($branch, 'phone_one', '')) }}
+                            · Email: {{ data_get($company, 'email', data_get($branch, 'email', '')) }}
+                            · Web: {{ data_get($company, 'website', '') }}
+                        </p>
+                        <p>
+                            BIN: {{ data_get($company, 'bin', '—') }}
+                            · Trade License: {{ data_get($company, 'trade_license', '—') }}
+                        </p>
+                    </td>
+                </tr>
+            </table>
+
+            {{-- Document Title --}}
             <div>
-                <h2 class="document-title">DELIVERY CHALLAN <span>/ GOODS RECEIPT</span></h2>
-                <h3 style="text-align: center">ORIGINAL</h3>
+                <h2 class="document-title">DELIVERY CHALLAN</h2>
+                <h3 class="copy-label">{{ $copyType }}</h3>
             </div>
 
-            <section class="information-grid">
-                <div class="information-card">
-                    <h4>Delivery To / Receiver Information</h4>
-                    <div class="information-row">
-                        <span>Receiver</span><span>:</span><strong>{{ $partyName }}</strong>
-                    </div>
-                    <div class="information-row">
-                        <span>Address</span><span>:</span><strong>{{ data_get($party, 'address', '—') }}</strong>
-                    </div>
-                    <div class="information-row">
-                        <span>Phone</span><span>:</span><strong>{{ $partyPhone ?: '—' }}</strong>
-                    </div>
-                    <div class="information-row">
-                        <span>Email</span><span>:</span><strong>{{ data_get($party, 'email', '—') }}</strong>
-                    </div>
-                </div>
+            {{-- Receiver and Challan Information --}}
+            <table class="information-grid">
+                <tr>
+                    <td>
+                        <div class="information-card">
+                            <h4>Delivery To / Receiver Information</h4>
 
-                <div class="information-card">
-                    <h4>Challan Information</h4>
-                    <div class="information-row"><span>Challan
-                            No</span><span>:</span><strong>{{ $challanNo }}</strong></div>
-                    <div class="information-row"><span>Date</span><span>:</span><strong>{{ $challanDate }}</strong>
-                    </div>
-                    <div class="information-row">
-                        <span>Branch</span><span>:</span><strong>{{ data_get($branch, 'name', '—') }}</strong>
-                    </div>
-                    <div class="information-row"><span>Reference
-                            No</span><span>:</span><strong>{{ $receipt->so_no ?? ($receipt->receipt_no ?? '—') }}</strong>
-                    </div>
-                    <div class="information-row"><span>Prepared
-                            By</span><span>:</span><strong>{{ $printedBy }}</strong></div>
-                    <div class="information-row"><span>Status</span><span>:</span><strong><span
-                                class="status {{ strtolower($status) === 'draft' ? 'draft' : (strtolower($status) === 'cancelled' ? 'cancelled' : '') }}">{{ $status }}</span></strong>
-                    </div>
-                </div>
-            </section>
+                            <div class="information-row">
+                                <span>Receiver</span>
+                                <span>:</span>
+                                <strong>{{ $partyName }}</strong>
+                            </div>
 
-            <section>
-                <div class="meta-grid">
-                    <div class="meta-item">
-                        <span class="meta-label">Reference / Sales Order</span>
-                        <div class="meta-value">{{ $receipt->so_no ?? ($receipt->receipt_no ?? '—') }}</div>
-                    </div>
-                    <div class="meta-item">
-                        <span class="meta-label">Delivery Date</span>
-                        <div class="meta-value">{{ $challanDate }}</div>
-                    </div>
-                    <div class="meta-item">
-                        <span class="meta-label">Total Items</span>
-                        <div class="meta-value">{{ $items->count() }}</div>
-                    </div>
-                </div>
-            </section>
+                            <div class="information-row">
+                                <span>Address</span>
+                                <span>:</span>
+                                <strong>{{ data_get($party, 'address', '—') }}</strong>
+                            </div>
 
+                            <div class="information-row">
+                                <span>Phone</span>
+                                <span>:</span>
+                                <strong>{{ $partyPhone ?: '—' }}</strong>
+                            </div>
+
+                            <div class="information-row">
+                                <span>Email</span>
+                                <span>:</span>
+                                <strong>{{ data_get($party, 'email', '—') }}</strong>
+                            </div>
+                        </div>
+                    </td>
+
+                    <td>
+                        <div class="information-card">
+                            <h4>Challan Information</h4>
+
+                            <div class="information-row">
+                                <span>Challan No</span>
+                                <span>:</span>
+                                <strong>{{ $challanNo }}</strong>
+                            </div>
+
+                            <div class="information-row">
+                                <span>Date</span>
+                                <span>:</span>
+                                <strong>{{ $challanDate }}</strong>
+                            </div>
+
+                            <div class="information-row">
+                                <span>Branch</span>
+                                <span>:</span>
+                                <strong>{{ data_get($branch, 'name', '—') }}</strong>
+                            </div>
+
+                            <div class="information-row">
+                                <span>Reference No</span>
+                                <span>:</span>
+                                <strong>{{ $receipt->so_no ?? ($receipt->receipt_no ?? '—') }}</strong>
+                            </div>
+
+                            <div class="information-row">
+                                <span>Prepared By</span>
+                                <span>:</span>
+                                <strong>{{ $printedBy }}</strong>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+
+            {{-- Goods / Product Details --}}
             <section>
                 <h3 class="section-title">Goods / Product Details</h3>
+
                 <table class="items">
+                    <colgroup>
+                        <col style="width: 5%;">
+                        <col style="width: 16%;">
+                        <col style="width: 38%;">
+                        <col style="width: 10%;">
+                        <col style="width: 5%;">
+                        <col style="width: 6%;">
+                        <col style="width: 20%;">
+                    </colgroup>
+
                     <thead>
                         <tr>
-                            <th style="width: 5%;" class="center">SN</th>
-                            <th style="width: 16%;">Reference / Part No</th>
-                            <th style="width: 38%;">Product Description</th>
-                            <th style="width: 10%;">Warranty</th>
-                            <th style="width: 5%;" class="number">Qty</th>
-                            <th style="width: 6%;">UOM</th>
-                            <th style="width: 20%;">Remarks</th>
+                            <th class="center">SN</th>
+                            <th>Reference / Part No</th>
+                            <th>Product Description</th>
+                            <th>Warranty</th>
+                            <th class="number">Qty</th>
+                            <th>UOM</th>
+                            <th>Remarks</th>
                         </tr>
                     </thead>
+
                     <tbody>
                         @forelse ($items as $item)
                             @php
@@ -553,27 +555,29 @@
                                 );
                                 $itemReference = data_get($product, 'sku', data_get($product, 'product_code', '—'));
                             @endphp
+
                             <tr>
                                 <td class="center">{{ $loop->iteration }}</td>
                                 <td>{{ $itemReference }}</td>
+
                                 <td>
                                     <div class="product-name">{{ $itemName }}</div>
+
                                     @if (!empty($item->details))
                                         <div class="product-details">{{ $item->details }}</div>
                                     @elseif (!empty($product->description))
                                         <div class="product-details">{{ $product->description }}</div>
                                     @endif
                                 </td>
+
                                 <td>{{ $product->warranty_days ?? '—' }} Days</td>
                                 <td class="number">{{ $formatQty($item->qty) }}</td>
-                                <td class="center">
-                                    {{ $product->unit ?? '—' }}
-                                </td>
+                                <td class="center">{{ $product->unit ?? '—' }}</td>
                                 <td></td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="5" class="center">No challan items found</td>
+                                <td colspan="7" class="center">No challan items found</td>
                             </tr>
                         @endforelse
                     </tbody>
@@ -587,52 +591,38 @@
                 </div>
             </section>
 
-            @if (!empty($receipt->remarks))
-                <div class="remarks-box">
-                    <strong>Remarks / Delivery Notes:</strong>
-                    {{ $receipt->remarks }}
-                </div>
-            @else
-                <div class="remarks-box">
-                    <strong>Remarks / Delivery Notes:</strong>
-                    —
-                </div>
-            @endif
+            {{-- Remarks --}}
+            <div class="remarks-box">
+                <strong>Remarks / Delivery Notes:</strong>
+                <span>{{ $receipt->remarks ?? '—' }}</span>
+            </div>
 
-            <section class="declaration">
-                <strong>Receiver Declaration:</strong>
-                <p style="margin: 5px 0 0;">
-                    I/We acknowledge receipt of the above-mentioned goods in the stated quantities and condition.
-                </p>
-            </section>
+            {{-- Signatures --}}
+            <table class="signature-section">
+                <tr>
+                    <td>
+                        <div class="signature">
+                            Prepared By
+                            <small>Name, Signature &amp; Seal</small>
+                        </div>
+                    </td>
 
-            <section class="signature-section">
-                <div class="signature">
-                    Prepared By
-                    <small>{{ $printedBy }}</small>
-                </div>
-                <div class="signature">
-                    Delivered By
-                    <small>Name, Signature & Seal</small>
-                </div>
-                <div class="signature">
-                    Received By
-                    <small>Name, Signature & Seal</small>
-                </div>
-            </section>
+                    <td>
+                        <div class="signature">
+                            Delivered By
+                            <small>Name, Signature &amp; Seal</small>
+                        </div>
+                    </td>
 
-            <footer class="document-footer">
-                <div class="footer-left">
-                    <strong>{{ $companyName }}</strong>
-                    · {{ data_get($company, 'address', $branchAddress) }}
-                    · {{ data_get($company, 'phone', data_get($branch, 'phone_one', '')) }}
-                    <br>{{ data_get($company, 'website', '') }}
-                </div>
-                <div class="footer-right">
-                    Printed by: {{ $printedBy }}
-                    · {{ now()->format('d-M-Y h:i A') }}
-                </div>
-            </footer>
+                    <td>
+                        <div class="signature">
+                            Received By
+                            <small>Name, Signature &amp; Seal</small>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+
         </main>
     </body>
 

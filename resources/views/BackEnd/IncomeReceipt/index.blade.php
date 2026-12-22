@@ -29,14 +29,16 @@
                                 </div>
                                 <div>
                                     <input type="text" name="search" class="form-control"
-                                        placeholder="{{ __('common.search_receipt_party') }}" value="{{ request('search') }}">
+                                        placeholder="{{ __('common.search_receipt_party') }}"
+                                        value="{{ request('search') }}">
                                 </div>
                                 <div style="width: 100px;">
                                     <select name="per_page" class="form-select select2 w-100">
                                         <option value="10" {{ request('per_page') == 10 ? 'selected' : '' }}>10</option>
                                         <option value="24" {{ request('per_page', 24) == 24 ? 'selected' : '' }}>24
                                         </option>
-                                        <option value="50" {{ request('per_page') == 50 ? 'selected' : '' }}>50</option>
+                                        <option value="50" {{ request('per_page') == 50 ? 'selected' : '' }}>50
+                                        </option>
                                         <option value="100" {{ request('per_page') == 100 ? 'selected' : '' }}>100
                                         </option>
                                     </select>
@@ -194,16 +196,16 @@
 @push('styles')
     <style>
         @media (max-width: 767.98px) {
-            .income-receipt-index-page .card-body form > .mb-3 > .d-flex {
+            .income-receipt-index-page .card-body form>.mb-3>.d-flex {
                 display: grid !important;
                 grid-template-columns: minmax(0, 1fr);
                 align-items: stretch !important;
                 gap: .75rem !important;
             }
 
-            .income-receipt-index-page .card-body form > .mb-3 > .d-flex > div,
-            .income-receipt-index-page .card-body form > .mb-3 > .d-flex > a,
-            .income-receipt-index-page .card-body form > .mb-3 > .d-flex > button {
+            .income-receipt-index-page .card-body form>.mb-3>.d-flex>div,
+            .income-receipt-index-page .card-body form>.mb-3>.d-flex>a,
+            .income-receipt-index-page .card-body form>.mb-3>.d-flex>button {
                 width: 100% !important;
                 min-width: 0 !important;
                 margin: 0;
