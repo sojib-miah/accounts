@@ -14,11 +14,13 @@
             </div>
 
             <div class="d-flex flex-wrap gap-2">
-            <a class="btn btn-outline-success" href="{{ route('report.profit', array_merge(request()->query(), ['export' => 'xlsx'])) }}">{{ __('common.export_excel') }}</a>
-            <a class="btn btn-outline-secondary" href="{{ route('report.profit', array_merge(request()->query(), ['export' => 'csv'])) }}">{{ __('common.export_csv') }}</a>
-            <button type="button" onclick="window.print()" class="btn btn-primary">
+                <a class="btn btn-outline-success"
+                    href="{{ route('report.profit', array_merge(request()->query(), ['export' => 'xlsx'])) }}">{{ __('common.export_excel') }}</a>
+                <a class="btn btn-outline-secondary"
+                    href="{{ route('report.profit', array_merge(request()->query(), ['export' => 'csv'])) }}">{{ __('common.export_csv') }}</a>
+                {{-- <button type="button" onclick="window.print()" class="btn btn-primary">
                 <i class="fa fa-print me-1"></i> {{ __('common.print_report') }}
-            </button>
+            </button> --}}
             </div>
         </div>
 
@@ -39,13 +41,20 @@
                             <label class="form-label">{{ __('common.date_range') }}</label>
                             <select name="period" id="period" class="form-select select2">
                                 <option value="today" @selected($period == 'today')>{{ __('common.today') }}</option>
-                                <option value="yesterday" @selected($period == 'yesterday')>{{ __('common.yesterday') }}</option>
-                                <option value="last_7_days" @selected($period == 'last_7_days')>{{ __('common.last_7_days') }}</option>
-                                <option value="last_15_days" @selected($period == 'last_15_days')>{{ __('common.last_15_days') }}</option>
-                                <option value="last_30_days" @selected($period == 'last_30_days')>{{ __('common.last_30_days') }}</option>
-                                <option value="this_month" @selected($period == 'this_month')>{{ __('common.this_month') }}</option>
-                                <option value="last_month" @selected($period == 'last_month')>{{ __('common.last_month') }}</option>
-                                <option value="this_year" @selected($period == 'this_year')>{{ __('common.this_year') }}</option>
+                                <option value="yesterday" @selected($period == 'yesterday')>{{ __('common.yesterday') }}
+                                </option>
+                                <option value="last_7_days" @selected($period == 'last_7_days')>{{ __('common.last_7_days') }}
+                                </option>
+                                <option value="last_15_days" @selected($period == 'last_15_days')>{{ __('common.last_15_days') }}
+                                </option>
+                                <option value="last_30_days" @selected($period == 'last_30_days')>{{ __('common.last_30_days') }}
+                                </option>
+                                <option value="this_month" @selected($period == 'this_month')>{{ __('common.this_month') }}
+                                </option>
+                                <option value="last_month" @selected($period == 'last_month')>{{ __('common.last_month') }}
+                                </option>
+                                <option value="this_year" @selected($period == 'this_year')>{{ __('common.this_year') }}
+                                </option>
                                 <option value="custom" @selected($period == 'custom')>{{ __('common.custom_date') }}</option>
                                 <option value="all" @selected($period == 'all')>{{ __('common.all_time') }}</option>
                             </select>
@@ -330,9 +339,13 @@
                     <div class="tab-pane fade" id="productProfit">
                         <div class="d-flex justify-content-between align-items-center mb-3">
                             <h5 class="mb-0">{{ __('common.product_wise_profit_details') }}</h5>
-                            <div class="d-flex align-items-center gap-2"><a class="btn btn-sm btn-outline-success" href="{{ route('report.profit', array_merge(request()->query(), ['export' => 'xlsx', 'dataset' => 'products'])) }}">{{ __('common.export_excel') }}</a><a class="btn btn-sm btn-outline-secondary" href="{{ route('report.profit', array_merge(request()->query(), ['export' => 'csv', 'dataset' => 'products'])) }}">{{ __('common.export_csv') }}</a><span class="badge bg-primary">
-                                {{ __('common.products_count', ['count' => number_format($productProfits->total())]) }}
-                            </span></div>
+                            <div class="d-flex align-items-center gap-2"><a class="btn btn-sm btn-outline-success"
+                                    href="{{ route('report.profit', array_merge(request()->query(), ['export' => 'xlsx', 'dataset' => 'products'])) }}">{{ __('common.export_excel') }}</a><a
+                                    class="btn btn-sm btn-outline-secondary"
+                                    href="{{ route('report.profit', array_merge(request()->query(), ['export' => 'csv', 'dataset' => 'products'])) }}">{{ __('common.export_csv') }}</a><span
+                                    class="badge bg-primary">
+                                    {{ __('common.products_count', ['count' => number_format($productProfits->total())]) }}
+                                </span></div>
                         </div>
                         <div class="table-responsive">
                             <table class="table table-bordered table-hover align-middle">
@@ -392,7 +405,8 @@
                                 @if ($productProfits->count())
                                     <tfoot>
                                         <tr>
-                                            <th colspan="3" class="text-end">{{ __('common.current_page_total_label') }}</th>
+                                            <th colspan="3" class="text-end">
+                                                {{ __('common.current_page_total_label') }}</th>
 
                                             <th class="text-end">
                                                 {{ number_format($productProfits->sum('total_qty'), 2) }}
@@ -472,7 +486,9 @@
 @push('styles')
     <style>
         @media print {
-            @page { margin: 20mm 12mm 24mm; }
+            @page {
+                margin: 20mm 12mm 24mm;
+            }
 
             .sidebar,
             .main-sidebar,

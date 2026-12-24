@@ -68,7 +68,7 @@
                 width: 210mm;
                 min-height: 297mm;
                 margin: auto;
-                padding: 120px 10mm 70px;
+                padding: 25px 10mm;
                 background: #fff;
                 display: flex;
                 flex-direction: column;
@@ -168,7 +168,9 @@
             }
 
             .information-row {
+                display: table;
                 width: 100%;
+                table-layout: auto;
                 margin-bottom: 5px;
                 font-size: 10px;
                 line-height: 1.5;
@@ -176,22 +178,27 @@
 
             .information-row span,
             .information-row strong {
+                display: table-cell;
                 vertical-align: top;
             }
 
             .information-row span:first-child {
-                display: inline-block;
-                width: 105px;
+                width: 78px;
+                min-width: 78px;
             }
 
             .information-row span:nth-child(2) {
-                display: inline-block;
                 width: 10px;
+                min-width: 10px;
+                padding-right: 2px;
+                white-space: nowrap;
             }
 
             .information-row strong {
+                width: auto;
                 font-weight: 600;
                 overflow-wrap: break-word;
+                word-wrap: break-word;
             }
 
             .section-title {
@@ -246,6 +253,23 @@
                 font-size: 9px;
                 margin-top: 4px;
                 line-height: 1.5;
+            }
+
+            .items .vat-detail {
+                display: block;
+                margin-top: 3px;
+                color: #526579;
+                font-size: 8px;
+                line-height: 1.35;
+            }
+
+            .pos-item-meta {
+                display: none;
+                margin-top: 3px;
+                color: #526579;
+                font-size: 7px;
+                line-height: 1.35;
+                font-weight: normal;
             }
 
             .number {
@@ -381,7 +405,7 @@
 
             .signature {
                 display: table-cell;
-                width: 50%;
+                width: 40%;
                 text-align: center;
                 padding: 7px 25px 0;
                 border-top: 1px solid #24598b;
@@ -442,8 +466,342 @@
                 display: none;
             }
 
+            .without-header.sheet {
+                padding-top: 120px;
+                padding-bottom: 70px;
+            }
+
             .without-header .document-title {
                 margin-top: 0;
+            }
+
+
+            @page thermal {
+                size: 80mm auto;
+                margin: 3mm;
+            }
+
+            /* Compact 80mm POS thermal receipt; keeps all invoice information. */
+            .design-thermal.sheet {
+                page: thermal;
+                height: auto;
+                margin: 0 auto;
+                display: block;
+                color: #202a35;
+                width: 80mm;
+                max-width: 80mm;
+                min-height: 0;
+                padding: 7mm 5mm;
+                font-size: 9px;
+                border-top: 3px solid #24598b;
+            }
+
+            .design-thermal .company-header {
+                display: block;
+                text-align: center;
+                padding: 0 0 7px;
+                margin: 0 0 8px;
+                border-bottom: 1px dashed #8795a5;
+            }
+
+            .design-thermal .company-logo-cell,
+            .design-thermal .company-info {
+                display: block;
+                width: 100%;
+                text-align: center;
+            }
+
+            .design-thermal .company-logo {
+                width: 38px;
+                height: 38px;
+                object-fit: contain;
+                margin: 0 auto 5px;
+            }
+
+            .design-thermal .logo-placeholder {
+                width: 38px;
+                height: 38px;
+                line-height: 34px;
+                margin: 0 auto 5px;
+                border-radius: 50%;
+                font-size: 11px;
+            }
+
+            .design-thermal .company-info h1 {
+                font-size: 14px;
+                line-height: 1.25;
+                margin: 0 0 4px;
+            }
+
+            .design-thermal .company-info p {
+                font-size: 7px;
+                line-height: 1.35;
+                margin: 2px 0;
+                overflow-wrap: break-word;
+            }
+
+            .design-thermal .document-title {
+                font-size: 15px;
+                margin: 7px 0 2px;
+                line-height: 1.25;
+            }
+
+            .design-thermal #invoice-copy-label {
+                font-size: 8px;
+                margin: 0 0 8px;
+            }
+
+            .design-thermal .information-grid,
+            .design-thermal .information-cell {
+                display: block;
+                width: 100%;
+            }
+
+            .design-thermal .information-cell {
+                padding: 0;
+                margin: 0 0 6px;
+            }
+
+            .design-thermal .information-card {
+                min-height: 0;
+                padding: 6px;
+                border: 1px solid #cbd5e1;
+                border-radius: 3px;
+            }
+
+            .design-thermal .information-card h4 {
+                font-size: 8px;
+                margin: 0 0 4px;
+                padding-bottom: 3px;
+                border-bottom: 1px solid #e2e8f0;
+            }
+
+            .design-thermal .information-row {
+                display: table;
+                table-layout: auto;
+                width: 100%;
+                margin: 2px 0;
+                font-size: 7px;
+                line-height: 1.35;
+            }
+
+            .design-thermal .information-row span:first-child {
+                width: 25%;
+                min-width: 25%;
+            }
+
+            .design-thermal .information-row span:nth-child(2) {
+                width: 5%;
+                min-width: 5%;
+            }
+
+            .design-thermal .information-row strong {
+                width: 70%;
+                overflow-wrap: break-word;
+            }
+
+            .design-thermal .section-title {
+                font-size: 8px;
+                margin: 8px 0 5px;
+                padding-bottom: 3px;
+                border-bottom: 1px solid #24598b;
+            }
+
+            .design-thermal .items {
+                width: 100%;
+                min-width: 0;
+                table-layout: fixed;
+            }
+
+            .design-thermal .items th,
+            .design-thermal .items td {
+                padding: 4px 2px;
+                font-size: 6.5px;
+                line-height: 1.35;
+                white-space: normal;
+                overflow-wrap: break-word;
+            }
+
+            .design-thermal .items th:nth-child(2),
+            .design-thermal .items td:nth-child(2),
+            .design-thermal .items th:nth-child(4),
+            .design-thermal .items td:nth-child(4),
+            .design-thermal .items th:nth-child(6),
+            .design-thermal .items td:nth-child(6),
+            .design-thermal .items th:nth-child(7),
+            .design-thermal .items td:nth-child(7),
+            .design-thermal .items th:nth-child(8),
+            .design-thermal .items td:nth-child(8),
+            .design-thermal .items th:nth-child(9),
+            .design-thermal .items td:nth-child(9) {
+                display: none;
+            }
+
+            .design-thermal .items th:nth-child(1),
+            .design-thermal .items td:nth-child(1) {
+                width: 9% !important;
+            }
+
+            .design-thermal .items th:nth-child(3),
+            .design-thermal .items td:nth-child(3) {
+                width: 63% !important;
+            }
+
+            .design-thermal .items th:nth-child(5),
+            .design-thermal .items td:nth-child(5) {
+                width: 10% !important;
+            }
+
+            .design-thermal .items th:nth-child(10),
+            .design-thermal .items td:nth-child(10) {
+                width: 18% !important;
+            }
+
+            .design-thermal .pos-item-meta {
+                display: block;
+            }
+
+            .design-thermal .items .product-name {
+                font-size: 7px;
+            }
+
+            .design-thermal .items td:nth-child(3) {
+                padding-left: 4px;
+                padding-right: 4px;
+            }
+
+            .design-thermal .items .product-details,
+            .design-thermal .items .vat-detail {
+                font-size: 6px;
+            }
+
+            .design-thermal .pos-item-meta {
+                display: block;
+                margin-top: 4px;
+                padding-top: 3px;
+                border-top: 1px dotted #cbd5e1;
+                color: #475569;
+                font-size: 6px;
+                line-height: 1.4;
+                font-weight: normal;
+            }
+
+            .design-thermal .summary-grid,
+            .design-thermal .summary-left,
+            .design-thermal .summary-right {
+                display: block;
+                width: 100%;
+            }
+
+            .design-thermal .summary-left {
+                padding: 0;
+                margin-bottom: 7px;
+            }
+
+            .design-thermal .summary-right {
+                margin-top: 5px;
+            }
+
+            .design-thermal .amount-words {
+                font-size: 8px;
+                margin-bottom: 5px;
+            }
+
+            .design-thermal .amount-words-value {
+                font-size: 7px;
+                margin-top: 2px;
+            }
+
+            .design-thermal .payment-status {
+                font-size: 7px;
+                margin-top: 5px;
+            }
+
+            .design-thermal .totals {
+                width: 100%;
+                table-layout: fixed;
+                border-collapse: collapse;
+                margin-top: 4px;
+            }
+
+            .design-thermal .totals td {
+                padding: 4px 3px;
+                font-size: 7px;
+                line-height: 1.35;
+                border-bottom: 1px dashed #aeb9c6;
+                vertical-align: top;
+            }
+
+            .design-thermal .totals td:first-child {
+                width: 58%;
+            }
+
+            .design-thermal .totals td:last-child {
+                width: 42%;
+            }
+
+            .design-thermal .totals .discount-row td {
+                color: #b45309;
+            }
+
+            .design-thermal .totals .vat-row td {
+                color: #475569;
+            }
+
+            .design-thermal .totals .grand td {
+                font-size: 9px;
+                font-weight: 800;
+                padding: 6px 3px;
+                border-bottom: 2px solid #24598b;
+                color: #24598b;
+            }
+
+            .design-thermal .totals .paid td {
+                color: #16804a;
+            }
+
+            .design-thermal .totals .due td {
+                color: #b42318;
+                font-weight: 700;
+            }
+
+            .design-thermal .payment-section {
+                margin-top: 9px;
+            }
+
+            .design-thermal .payment-table th,
+            .design-thermal .payment-table td {
+                padding: 3px 2px;
+                font-size: 6px;
+                line-height: 1.3;
+            }
+
+            .design-thermal .remarks-box {
+                min-height: 0;
+                margin-top: 9px;
+                padding: 6px;
+                font-size: 7px;
+                border: 1px dashed #9aa8b8;
+            }
+
+            .design-thermal .signature-section {
+                display: table;
+                width: 100%;
+                margin-top: 18px;
+                padding-top: 0;
+                table-layout: fixed;
+            }
+
+            .design-thermal .signature {
+                display: table-cell;
+                width: 50%;
+                padding: 5px 2px 0;
+                font-size: 6.5px;
+            }
+
+            .design-thermal.without-header.sheet {
+                padding-top: 120px;
+                padding-bottom: 70px;
             }
 
             @media screen and (max-width: 800px) {
@@ -454,8 +812,20 @@
                 .sheet {
                     width: 100%;
                     min-height: 297mm;
-                    padding: 120px 15px 70px;
+                    padding: 25px 15px;
                     overflow-x: auto;
+                }
+
+                .sheet.without-header {
+                    padding-top: 120px;
+                    padding-bottom: 70px;
+                }
+
+                .design-thermal.sheet {
+                    width: 74mm;
+                    min-height: 0;
+                    padding: 5mm 0 7mm;
+                    overflow: visible;
                 }
 
                 .items {
@@ -500,6 +870,11 @@
                     margin: 0;
                 }
 
+                @page thermal {
+                    size: 80mm auto;
+                    margin: 3mm;
+                }
+
                 body {
                     padding: 0;
                     margin: 0;
@@ -517,11 +892,28 @@
                     height: 297mm;
                     min-height: 297mm;
                     margin: 0;
-                    padding: 120px 10mm 70px;
+                    padding: 18mm 10mm;
                     box-sizing: border-box;
                     display: flex;
                     flex-direction: column;
                     box-shadow: none;
+                }
+
+                .sheet.without-header {
+                    padding-top: 120px;
+                    padding-bottom: 70px;
+                }
+
+                .design-thermal.sheet {
+                    page: thermal;
+                    width: 74mm;
+                    min-width: 74mm;
+                    max-width: 74mm;
+                    min-height: 0;
+                    height: auto;
+                    margin: 0 auto;
+                    padding: 5mm 0 7mm;
+                    display: block;
                 }
 
                 .signature-section {
@@ -552,7 +944,7 @@
         $header = $header ?? request('header', 'yes');
         $copyType = strtoupper($copyType ?? request('copy', 'ORIGINAL'));
 
-        $design = in_array($design, ['modern', 'classic', 'compact'], true) ? $design : 'modern';
+        $design = in_array($design, ['modern', 'classic', 'compact', 'thermal'], true) ? $design : 'modern';
         $header = in_array($header, ['yes', 'no'], true) ? $header : 'yes';
         $copyType = in_array($copyType, ['ORIGINAL', 'DUPLICATE'], true) ? $copyType : 'ORIGINAL';
 
@@ -572,12 +964,16 @@
 
         $subtotal = (float) ($receipt->sub_total ?? $items->sum('amount'));
         $discount = (float) ($receipt->discount ?? 0);
-        $vatPercent = (float) ($receipt->vat ?? 0);
-        $vatAmount = (float) ($receipt->vat_amount ?? (($subtotal - $discount) * $vatPercent) / 100);
+        $vatAmount = (float) $items->sum('vat_amount');
+        if ($vatAmount <= 0) {
+            $vatAmount = (float) ($receipt->vat ?? 0);
+        }
+        $vatPercent = (float) ($items->sum('vat_percent') > 0 ? $items->avg('vat_percent') : 0);
         $grandTotal = (float) ($receipt->total_amount ?? 0);
         $paidAmount = (float) ($receipt->paid_amount ?? $payments->sum('amount'));
         $dueAmount = (float) ($receipt->due_amount ?? max(0, $grandTotal - $paidAmount));
-        $currency = $receipt->currency ?? 'BDT';
+        // $currency = $receipt->currency ?? 'BDT';
+        $currency = '';
         $money = fn($amount) => $currency . ' ' . number_format((float) $amount, 2);
         $customerAddress = $party->address ?? '—';
         $customerPhone = $party->phone ?? ($party->phone_one ?? '—');
@@ -591,6 +987,17 @@
         $preparedBy = $receipt->creator->name ?? '—';
         $formatQty = fn($qty) => rtrim(rtrim(number_format((float) $qty, 2, '.', ''), '0'), '.');
         $amountInWords = numberToWords($receipt->total_amount);
+
+        $companyLogoData = null;
+        $companyLogoFile = optional(setting())->logo;
+        if ($companyLogoFile) {
+            $companyLogoPath = public_path('uploads/settings/' . $companyLogoFile);
+            if (is_file($companyLogoPath) && is_readable($companyLogoPath)) {
+                $companyLogoMime = mime_content_type($companyLogoPath) ?: 'image/png';
+                $companyLogoData =
+                    'data:' . $companyLogoMime . ';base64,' . base64_encode(file_get_contents($companyLogoPath));
+            }
+        }
     @endphp
 
     <body>
@@ -600,6 +1007,7 @@
                 <option value="modern" @selected($design === 'modern')>Modern</option>
                 <option value="classic" @selected($design === 'classic')>Classic</option>
                 <option value="compact" @selected($design === 'compact')>Compact</option>
+                <option value="thermal" @selected($design === 'thermal')>POS Thermal (80mm)</option>
             </select>
 
             <label for="header"><strong>Company Header:</strong></label>
@@ -696,14 +1104,16 @@
                 <table class="items">
                     <thead>
                         <tr>
-                            <th style="width: 5%;" class="center">SN</th>
-                            <th style="width: 12%;">Part No</th>
-                            <th style="width: 27%;">Product / Description</th>
-                            <th style="width: 10%;">Warranty</th>
-                            <th style="width: 8%;" class="number">Qty</th>
-                            <th style="width: 8%;">UOM</th>
-                            <th style="width: 15%;" class="number">Unit Price</th>
-                            <th style="width: 15%;" class="number">Amount</th>
+                            <th style="width: 4%;" class="center">SN</th>
+                            <th style="width: 10%;">Part No</th>
+                            <th style="width: 22%;">Product / Description</th>
+                            <th style="width: 8%;">Warranty</th>
+                            <th style="width: 6%;" class="number">Qty</th>
+                            <th style="width: 6%;">UOM</th>
+                            <th style="width: 12%;" class="number">Unit Price</th>
+                            <th style="width: 8%;" class="number">VAT %</th>
+                            <th style="width: 10%;" class="number">VAT Amount</th>
+                            <th style="width: 14%;" class="number">Amount</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -735,31 +1145,37 @@
                                     @if (!$model && !$sku && !$serials && $product->description)
                                         {{ $product->description }}
                                     @endif
+
+                                    <div class="pos-item-meta">
+                                        Part: {{ $product->sku ?? '—' }} |
+                                        Warranty: {{ $product->warranty_days ?? '—' }} Days |
+                                        UOM: {{ $product->unit ?? '—' }} |
+                                        Unit: {{ $money($item->rate) }} |
+                                        VAT: {{ number_format((float) ($item->vat_percent ?? 0), 2) }}%
+                                        ({{ $money($item->vat_amount ?? 0) }})
+                                    </div>
                                 </td>
                                 <td>{{ $product->warranty_days ?? '—' }} Days</td>
                                 <td class="number">{{ $formatQty($item->qty) }}</td>
                                 <td class="center">
                                     {{ $product->unit ?? '—' }}
                                 </td>
-                                <td class="number">
-                                    ৳ {{ number_format($item->rate, 2) }}
-                                </td>
-
-                                <td class="number">
-                                    ৳ {{ number_format($item->amount, 2) }}
-                                </td>
-                            </tr>
-                            <tr>
-                                <td colspan="3"></td>
-                                <td align="right" colspan="2">Total Qty :
-                                    {{ number_format($items->sum('qty'), 2) }}</td>
-                                <td colspan="3"></td>
+                                <td class="number"> {{ number_format($item->rate, 2) }}</td>
+                                <td class="number">{{ number_format((float) ($item->vat_percent ?? 0), 2) }}%</td>
+                                <td class="number"> {{ number_format((float) ($item->vat_amount ?? 0), 2) }}</td>
+                                <td class="number"> {{ number_format($item->amount, 2) }}</td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="5" class="center">{{ __('common.no_items_found_invoice') }}</td>
+                                <td colspan="10" class="center">{{ __('common.no_items_found_invoice') }}</td>
                             </tr>
                         @endforelse
+                        <tr>
+                            <td colspan="4"></td>
+                            <td align="right" colspan="2">Total Qty:
+                                {{ number_format($items->sum('qty'), 2) }}</td>
+                            <td colspan="4"></td>
+                        </tr>
                     </tbody>
                 </table>
             </section>
@@ -779,18 +1195,10 @@
                             <td>{{ __('common.subtotal') }}</td>
                             <td class="number">{{ $money($subtotal) }}</td>
                         </tr>
-                        @if ($discount > 0)
-                            <tr>
-                                <td>{{ __('common.discount') }}</td>
-                                <td class="number">- {{ $money($discount) }}</td>
-                            </tr>
-                        @endif
-                        @if ($vatPercent > 0 || $vatAmount > 0)
-                            <tr>
-                                <td>VAT ({{ number_format($vatPercent, 2) }}%)</td>
-                                <td class="number">{{ $money($vatAmount) }}</td>
-                            </tr>
-                        @endif
+                        <tr class="discount-row">
+                            <td>{{ __('common.discount') }}</td>
+                            <td class="number">- {{ $money($discount) }}</td>
+                        </tr>
                         <tr class="grand">
                             <td>{{ __('common.grand_total') }}</td>
                             <td class="number">{{ $money($grandTotal) }}</td>
@@ -851,6 +1259,7 @@
 
             <section class="signature-section">
                 <div class="signature">{{ __('common.prepared_by') }}</div>
+                <div></div>
                 <div class="signature">{{ __('common.authorized_signature') }}</div>
             </section>
         </main>

@@ -10,11 +10,11 @@
                 <h4 class="mb-1">{{ __('common.balance_stock_report') }}</h4>
                 <p class="text-muted mb-0">{{ __('common.current_account_balance_inventory_details') }}</p>
             </div>
-            <div class="d-flex flex-wrap gap-2">
+            {{-- <div class="d-flex flex-wrap gap-2">
                 <button onclick="window.print()" class="btn btn-primary">
                     <i class="fa fa-print me-1"></i> {{ __('common.print_report') }}
                 </button>
-            </div>
+            </div> --}}
         </div>
 
         {{-- Summary Cards --}}

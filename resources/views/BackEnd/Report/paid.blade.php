@@ -12,13 +12,21 @@
             </div>
 
             <div class="d-flex flex-wrap gap-2">
-            <a class="btn btn-outline-success" href="{{ route('report.paid', array_merge(request()->query(), ['export' => 'xlsx', 'dataset' => 'customers'])) }}">{{ __('common.export_excel') }} / {{ __('common.customer') }}</a>
-            <a class="btn btn-outline-secondary" href="{{ route('report.paid', array_merge(request()->query(), ['export' => 'csv', 'dataset' => 'customers'])) }}">{{ __('common.export_csv') }} / {{ __('common.customer') }}</a>
-            <a class="btn btn-outline-success" href="{{ route('report.paid', array_merge(request()->query(), ['export' => 'xlsx', 'dataset' => 'suppliers'])) }}">{{ __('common.export_excel') }} / {{ __('common.supplier') }}</a>
-            <a class="btn btn-outline-secondary" href="{{ route('report.paid', array_merge(request()->query(), ['export' => 'csv', 'dataset' => 'suppliers'])) }}">{{ __('common.export_csv') }} / {{ __('common.supplier') }}</a>
-            <button type="button" onclick="window.print()" class="btn btn-primary">
+                <a class="btn btn-outline-success"
+                    href="{{ route('report.paid', array_merge(request()->query(), ['export' => 'xlsx', 'dataset' => 'customers'])) }}">{{ __('common.export_excel') }}
+                    / {{ __('common.customer') }}</a>
+                <a class="btn btn-outline-secondary"
+                    href="{{ route('report.paid', array_merge(request()->query(), ['export' => 'csv', 'dataset' => 'customers'])) }}">{{ __('common.export_csv') }}
+                    / {{ __('common.customer') }}</a>
+                <a class="btn btn-outline-success"
+                    href="{{ route('report.paid', array_merge(request()->query(), ['export' => 'xlsx', 'dataset' => 'suppliers'])) }}">{{ __('common.export_excel') }}
+                    / {{ __('common.supplier') }}</a>
+                <a class="btn btn-outline-secondary"
+                    href="{{ route('report.paid', array_merge(request()->query(), ['export' => 'csv', 'dataset' => 'suppliers'])) }}">{{ __('common.export_csv') }}
+                    / {{ __('common.supplier') }}</a>
+                {{-- <button type="button" onclick="window.print()" class="btn btn-primary">
                 <i class="fa fa-print"></i> {{ __('common.print_report') }}
-            </button>
+            </button> --}}
             </div>
         </div>
 
@@ -35,18 +43,28 @@
                         <div class="col-md-2">
                             <label class="form-label">{{ __('common.date_range') }}</label>
                             <select name="period" id="period" class="form-select select2">
-                                <option value="all" {{ $period == 'all' ? 'selected' : '' }}>{{ __('common.all_dates') }}</option>
-                                <option value="today" {{ $period == 'today' ? 'selected' : '' }}>{{ __('common.today') }}</option>
-                                <option value="yesterday" {{ $period == 'yesterday' ? 'selected' : '' }}>{{ __('common.yesterday') }}</option>
-                                <option value="last7" {{ $period == 'last7' ? 'selected' : '' }}>{{ __('common.last_7_days') }}</option>
-                                <option value="last15" {{ $period == 'last15' ? 'selected' : '' }}>{{ __('common.last_15_days') }}</option>
-                                <option value="last30" {{ $period == 'last30' ? 'selected' : '' }}>{{ __('common.last_30_days') }}</option>
-                                <option value="this_month" {{ $period == 'this_month' ? 'selected' : '' }}>{{ __('common.this_month') }}
+                                <option value="all" {{ $period == 'all' ? 'selected' : '' }}>
+                                    {{ __('common.all_dates') }}</option>
+                                <option value="today" {{ $period == 'today' ? 'selected' : '' }}>{{ __('common.today') }}
                                 </option>
-                                <option value="last_month" {{ $period == 'last_month' ? 'selected' : '' }}>{{ __('common.last_month') }}
+                                <option value="yesterday" {{ $period == 'yesterday' ? 'selected' : '' }}>
+                                    {{ __('common.yesterday') }}</option>
+                                <option value="last7" {{ $period == 'last7' ? 'selected' : '' }}>
+                                    {{ __('common.last_7_days') }}</option>
+                                <option value="last15" {{ $period == 'last15' ? 'selected' : '' }}>
+                                    {{ __('common.last_15_days') }}</option>
+                                <option value="last30" {{ $period == 'last30' ? 'selected' : '' }}>
+                                    {{ __('common.last_30_days') }}</option>
+                                <option value="this_month" {{ $period == 'this_month' ? 'selected' : '' }}>
+                                    {{ __('common.this_month') }}
                                 </option>
-                                <option value="this_year" {{ $period == 'this_year' ? 'selected' : '' }}>{{ __('common.this_year') }}</option>
-                                <option value="custom" {{ $period == 'custom' ? 'selected' : '' }}>{{ __('common.custom_date') }}</option>
+                                <option value="last_month" {{ $period == 'last_month' ? 'selected' : '' }}>
+                                    {{ __('common.last_month') }}
+                                </option>
+                                <option value="this_year" {{ $period == 'this_year' ? 'selected' : '' }}>
+                                    {{ __('common.this_year') }}</option>
+                                <option value="custom" {{ $period == 'custom' ? 'selected' : '' }}>
+                                    {{ __('common.custom_date') }}</option>
                             </select>
                         </div>
 
@@ -320,7 +338,8 @@
                                                                             <th>{{ __('common.payment_type') }}</th>
                                                                             <th>{{ __('common.account') }}</th>
                                                                             <th>{{ __('common.note') }}</th>
-                                                                            <th class="text-end">{{ __('common.amount') }}</th>
+                                                                            <th class="text-end">
+                                                                                {{ __('common.amount') }}</th>
                                                                         </tr>
                                                                     </thead>
 
@@ -444,7 +463,8 @@
                                         @if ($customerWise->count())
                                             <tfoot>
                                                 <tr>
-                                                    <th colspan="4" class="text-end">{{ __('common.current_page_total') }}</th>
+                                                    <th colspan="4" class="text-end">
+                                                        {{ __('common.current_page_total') }}</th>
                                                     <th class="text-end">
                                                         {{ number_format($customerWise->sum('total_qty'), 2) }}
                                                     </th>
@@ -591,7 +611,8 @@
                                                                             <th>{{ __('common.payment_type') }}</th>
                                                                             <th>{{ __('common.account') }}</th>
                                                                             <th>{{ __('common.note') }}</th>
-                                                                            <th class="text-end">{{ __('common.amount') }}</th>
+                                                                            <th class="text-end">
+                                                                                {{ __('common.amount') }}</th>
                                                                         </tr>
                                                                     </thead>
 
@@ -716,7 +737,8 @@
                                         @if ($supplierWise->count())
                                             <tfoot>
                                                 <tr>
-                                                    <th colspan="4" class="text-end">{{ __('common.current_page_total') }}</th>
+                                                    <th colspan="4" class="text-end">
+                                                        {{ __('common.current_page_total') }}</th>
                                                     <th class="text-end">
                                                         {{ number_format($supplierWise->sum('total_qty'), 2) }}
                                                     </th>
@@ -781,7 +803,10 @@
     {{-- Print Style --}}
     <style>
         @media print {
-            @page { margin: 20mm 12mm 24mm; }
+            @page {
+                margin: 20mm 12mm 24mm;
+            }
+
             body {
                 background: #fff !important;
             }

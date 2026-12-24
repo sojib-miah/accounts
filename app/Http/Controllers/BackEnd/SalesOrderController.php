@@ -1579,8 +1579,10 @@ class SalesOrderController extends Controller
 
     public function pdf(Request $request, Receipt $receipt)
     {
-        $request->validate([
-            'design' => 'nullable|in:modern,classic,compact',
+        $validated = $request->validate([
+            'design' => 'nullable|in:modern,classic,compact,thermal',
+            'header' => 'nullable|in:yes,no',
+            'copy' => 'nullable|in:ORIGINAL,DUPLICATE',
         ]);
 
         $receipt->load([
@@ -1591,19 +1593,39 @@ class SalesOrderController extends Controller
             'items.product',
             'items.category',
             'items.accountHead',
+            'items.serialNumbers',
             'payments.paymentType',
             'payments.account',
             'payments.user',
         ]);
 
-        $design = $request->query('design', 'modern');
+        $design = $validated['design'] ?? 'modern';
+        $header = $validated['header'] ?? 'yes';
+        $copyType = $validated['copy'] ?? 'ORIGINAL';
 
-        $pdf = Pdf::loadView('BackEnd.SalesOrder.pdf', [
-            'receipt' => $receipt,
-            'design' => $design,
-        ]);
+        $pdf = Pdf::loadView('BackEnd.SalesOrder.pdf', compact(
+            'receipt',
+            'design',
+            'header',
+            'copyType'
+        ));
 
-        $pdf->setPaper('a4', 'portrait');
+        if ($design === 'thermal') {
+            $itemCount = $receipt->items->count();
+            $paymentCount = $receipt->payments->count();
+
+            $height = max(150, 120 + ($itemCount * 20) + ($paymentCount * 14));
+
+            $pdf->setPaper([
+                0,
+                0,
+                80 * 2.83465,
+                $height * 2.83465,
+            ]);
+        } else {
+            $pdf->setPaper('a4', 'portrait');
+        }
+
         $this->configureBengaliPdfFont($pdf);
 
         return $pdf->stream(

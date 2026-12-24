@@ -1,17 +1,10 @@
-{{-- Direct Income PDF View (Dompdf compatible)
-    Pass: $receipt, optional $design ('modern'|'classic'|'compact'),
-    optional $header ('yes'|'no'), optional $copyType ('ORIGINAL'|'DUPLICATE')
---}}
 <!doctype html>
 <html lang="{{ app()->getLocale() }}">
 
     <head>
         <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>{{ __('common.direct_income_title', ['number' => $receipt->receipt_no]) }}</title>
-        <!-- Favicon -->
-        <link rel="icon" type="image/x-icon"
-            href="{{ optional(setting())->favaicon ? asset('uploads/settings/' . setting()->favaicon) : asset('default-favicon.png') }}" />
+
         <style>
             @page {
                 size: A4 portrait;
@@ -22,28 +15,33 @@
                 box-sizing: border-box;
             }
 
+            html,
             body {
                 margin: 0;
                 padding: 0;
                 background: #fff;
                 color: #263445;
-                font: 11px "Noto Sans Bengali", "Nirmala UI", DejaVu Sans, sans-serif;
+                font-family: "Noto Sans Bengali", "Nirmala UI", DejaVu Sans, sans-serif;
+                font-size: 11px;
             }
 
-
+            body {
+                padding: 0;
+            }
 
             .sheet {
                 width: 190mm;
                 max-width: 190mm;
+                min-height: 297mm;
                 margin: 0 auto;
-                padding: 120px 0 0;
+                padding: 25px 0;
                 background: #fff;
-                box-sizing: border-box;
+                color: #263445;
+                display: block;
+                position: relative;
             }
 
             .company-header {
-                width: 100%;
-                max-width: 100%;
                 display: table;
                 width: 100%;
                 table-layout: fixed;
@@ -53,7 +51,12 @@
             }
 
             .header-hidden .company-header {
-                display: none !important;
+                display: none;
+            }
+
+            .header-hidden.sheet {
+                padding-top: 120px;
+                padding-bottom: 70px;
             }
 
             .company-logo-cell {
@@ -65,7 +68,6 @@
             .company-logo {
                 width: 58px;
                 height: 58px;
-                object-fit: contain;
             }
 
             .logo-placeholder {
@@ -108,10 +110,15 @@
                 text-transform: uppercase;
             }
 
+            #invoice-copy-label {
+                text-align: center;
+                font-size: 11px;
+                margin: 0 0 12px;
+            }
+
             .information-grid {
-                width: 100%;
-                max-width: 100%;
                 display: table;
+                width: 100%;
                 table-layout: fixed;
                 border-collapse: collapse;
                 margin: 0 0 15px;
@@ -129,41 +136,51 @@
                 border: 1px solid #24598b;
                 border-radius: 5px;
                 padding: 10px 12px;
-                min-height: 160px;
+                min-height: 180px;
+                height: auto;
             }
 
             .information-card h4 {
                 margin: 0 0 9px;
                 color: #24598b;
                 font-size: 11px;
-                font-weight: 700;
+                font-weight: bold;
                 text-transform: uppercase;
             }
 
             .information-row {
+                display: table;
                 width: 100%;
+                table-layout: auto;
                 margin-bottom: 5px;
                 font-size: 10px;
-                line-height: 1.5;
+                line-height: 1.45;
             }
 
             .information-row span,
             .information-row strong {
+                display: table-cell;
                 vertical-align: top;
             }
 
+            /* Keep the value close to the colon in DomPDF. */
             .information-row span:first-child {
-                display: inline-block;
-                width: 105px;
+                width: 70px;
+                min-width: 70px;
+                white-space: normal;
             }
 
             .information-row span:nth-child(2) {
-                display: inline-block;
-                width: 10px;
+                width: 7px;
+                min-width: 7px;
+                padding-right: 1px;
+                white-space: nowrap;
             }
 
             .information-row strong {
-                font-weight: 600;
+                width: auto;
+                font-weight: bold;
+                word-wrap: break-word;
                 overflow-wrap: break-word;
             }
 
@@ -175,23 +192,14 @@
                 text-transform: uppercase;
             }
 
-            .payment-status {
-                margin-top: 12px;
-                font-size: 10px;
-            }
-
             table {
                 width: 100%;
-                max-width: 100%;
                 border-collapse: collapse;
-                table-layout: fixed;
             }
 
             .items {
-                width: 100%;
-                max-width: 100%;
-                width: 100%;
-                max-width: 100%;
+                width: 190mm;
+                max-width: 190mm;
                 table-layout: fixed;
                 border-collapse: collapse;
                 margin: 2px 0 0;
@@ -202,7 +210,7 @@
                 border: 1px solid #24598b;
                 padding: 8px 6px;
                 vertical-align: top;
-                overflow-wrap: break-word;
+                word-wrap: break-word;
             }
 
             .items th {
@@ -219,19 +227,18 @@
             }
 
             .number {
-                text-align: right !important;
+                text-align: right;
                 white-space: nowrap;
             }
 
             .center {
-                text-align: center !important;
+                text-align: center;
             }
 
             .summary-grid {
-                width: 100%;
-                max-width: 100%;
                 display: table;
-                width: 100%;
+                width: 190mm;
+                max-width: 190mm;
                 table-layout: fixed;
                 margin-top: 14px;
             }
@@ -264,6 +271,11 @@
                 line-height: 1.6;
             }
 
+            .payment-status {
+                margin-top: 12px;
+                font-size: 10px;
+            }
+
             .totals {
                 width: 100%;
                 border-collapse: collapse;
@@ -290,10 +302,8 @@
             }
 
             .payment-table {
-                width: 100%;
-                max-width: 100%;
-                width: 100%;
-                max-width: 100%;
+                width: 190mm;
+                max-width: 190mm;
                 table-layout: fixed;
                 border-collapse: collapse;
                 margin-top: 8px;
@@ -305,7 +315,7 @@
                 border: 1px solid #24598b;
                 text-align: left;
                 font-size: 9px;
-                overflow-wrap: break-word;
+                word-wrap: break-word;
             }
 
             .payment-table th {
@@ -316,8 +326,6 @@
             }
 
             .payment-summary {
-                width: 100%;
-                max-width: 100%;
                 width: 52%;
                 margin: 10px 0 0 auto;
             }
@@ -348,7 +356,7 @@
                 min-height: 42px;
                 font-size: 10px;
                 line-height: 1.6;
-                overflow-wrap: break-word;
+                word-wrap: break-word;
             }
 
             .remarks-box strong {
@@ -359,8 +367,7 @@
                 display: table;
                 width: 100%;
                 table-layout: fixed;
-                margin-top: 110px;
-                padding-top: 0;
+                margin-top: 55px;
                 page-break-inside: avoid;
             }
 
@@ -445,14 +452,235 @@
             }
 
             .design-compact .signature-section {
-                margin-top: 85px;
+                margin-top: 35px;
+            }
+
+            /* 80mm thermal receipt: use the same selected thermal layout, not a narrow A4 column. */
+            @page thermal {
+                size: 80mm auto;
+                margin: 3mm;
+            }
+
+            .design-thermal.sheet {
+                page: thermal;
+                width: 74mm;
+                min-width: 74mm;
+                max-width: 74mm;
+                min-height: 0;
+                margin: 0 auto;
+                padding: 5mm 0 7mm;
+                display: block;
+                font-size: 8px;
+            }
+
+            .design-thermal .information-grid,
+            .design-thermal .items,
+            .design-thermal .summary-grid,
+            .design-thermal .payment-table {
+                width: 100%;
+                max-width: 100%;
+            }
+
+            .design-thermal .company-header {
+                display: block;
+                width: 100%;
+                text-align: center;
+                padding-bottom: 7px;
+                margin-bottom: 8px;
+                border-bottom: 1px dashed #8795a5;
+            }
+
+            .design-thermal .company-logo-cell,
+            .design-thermal .company-info {
+                display: block;
+                width: 100%;
+                text-align: center;
+            }
+
+            .design-thermal .company-logo {
+                width: 38px;
+                height: 38px;
+            }
+
+            .design-thermal .company-info h1 {
+                font-size: 13px;
+            }
+
+            .design-thermal .company-info p {
+                font-size: 6px;
+                line-height: 1.4;
+            }
+
+            .design-thermal .document-title {
+                font-size: 15px;
+                margin: 7px 0 2px;
+            }
+
+            .design-thermal #invoice-copy-label {
+                font-size: 8px;
+                margin-bottom: 8px;
+            }
+
+            .design-thermal .information-grid,
+            .design-thermal .information-cell {
+                display: block;
+                width: 100%;
+                padding: 0;
+            }
+
+            .design-thermal .information-cell {
+                margin-bottom: 6px;
+            }
+
+            .design-thermal .information-card {
+                min-height: 0;
+                padding: 6px;
+                border: 1px solid #cbd5e1;
+                border-radius: 3px;
+            }
+
+            .design-thermal .information-card h4 {
+                font-size: 7px;
+                margin: 0 0 5px;
+            }
+
+            .design-thermal .information-row {
+                display: table;
+                width: 100%;
+                table-layout: auto;
+                margin-bottom: 3px;
+                font-size: 6px;
+                line-height: 1.4;
+            }
+
+            .design-thermal .information-row span,
+            .design-thermal .information-row strong {
+                display: table-cell;
+                vertical-align: top;
+            }
+
+            .design-thermal .information-row span:first-child {
+                width: 22%;
+            }
+
+            .design-thermal .information-row span:nth-child(2) {
+                width: 2%;
+                padding-right: 0;
+            }
+
+            .design-thermal .information-row strong {
+                width: 76%;
+                text-align: left;
+                word-wrap: break-word;
+            }
+
+            .design-thermal .section-title {
+                font-size: 7px;
+                margin: 8px 0 4px;
+            }
+
+            .design-thermal .items {
+                width: 100%;
+                min-width: 0;
+                table-layout: fixed;
+            }
+
+            .design-thermal .items th,
+            .design-thermal .items td {
+                padding: 4px 2px;
+                font-size: 6px;
+                line-height: 1.35;
+                white-space: normal;
+                word-wrap: break-word;
+            }
+
+            .design-thermal .number {
+                white-space: normal;
+            }
+
+            .design-thermal .summary-grid,
+            .design-thermal .summary-left,
+            .design-thermal .summary-right {
+                display: block;
+                width: 100%;
+            }
+
+            .design-thermal .summary-left {
+                padding: 0;
+                margin-bottom: 7px;
+            }
+
+            .design-thermal .amount-words {
+                font-size: 7px;
+                margin-bottom: 5px;
+            }
+
+            .design-thermal .amount-words-value,
+            .design-thermal .payment-status {
+                font-size: 6px;
+            }
+
+            .design-thermal .totals td {
+                padding: 4px 3px;
+                font-size: 6.5px;
+                border-bottom: 1px dashed #aeb9c6;
+            }
+
+            .design-thermal .totals .grand td {
+                font-size: 9px;
+                padding: 6px 3px;
+            }
+
+            .design-thermal .payment-section {
+                margin-top: 9px;
+            }
+
+            .design-thermal .payment-table th,
+            .design-thermal .payment-table td {
+                padding: 3px 2px;
+                font-size: 5.5px;
+            }
+
+            .design-thermal .payment-summary {
+                width: 100%;
+            }
+
+            .design-thermal .payment-summary td {
+                padding: 4px 3px;
+                font-size: 6px;
+            }
+
+            .design-thermal .remarks-box {
+                min-height: 0;
+                margin-top: 9px;
+                padding: 6px;
+                font-size: 6px;
+                border: 1px dashed #9aa8b8;
+            }
+
+            .design-thermal .signature-section {
+                margin-top: 22px;
+            }
+
+            .design-thermal .signature {
+                padding: 4px 2px 0;
+                font-size: 5.5px;
+            }
+
+            .design-thermal .signature-line {
+                margin-top: 18px;
+            }
+
+            .design-thermal.header-hidden.sheet {
+                padding-top: 120px;
+                padding-bottom: 70px;
             }
         </style>
-    </head>
 
+    </head>
     @php
         $design = $design ?? request('design', 'modern');
-        $design = in_array($design, ['modern', 'classic', 'compact'], true) ? $design : 'modern';
+        $design = in_array($design, ['modern', 'classic', 'compact', 'thermal'], true) ? $design : 'modern';
 
         $header = $header ?? request('header', 'yes');
         $header = $header === 'no' ? 'no' : 'yes';
@@ -493,16 +721,24 @@
         $companyWebsite = $company->website ?? '';
         $preparedBy = $receipt->creator->name ?? '—';
         $amountInWords = numberToWords($receipt->total_amount);
+
+        $companyLogoData = null;
+        $logoFile = optional(setting())->logo;
+        $logoPath = $logoFile ? public_path('uploads/settings/' . $logoFile) : null;
+
+        if ($logoPath && is_file($logoPath)) {
+            $logoMime = function_exists('mime_content_type') ? mime_content_type($logoPath) : 'image/png';
+
+            $companyLogoData = 'data:' . $logoMime . ';base64,' . base64_encode(file_get_contents($logoPath));
+        }
     @endphp
 
     <body>
-
         <main class="sheet design-{{ $design }} {{ $header === 'no' ? 'header-hidden' : '' }}">
             <header class="company-header">
                 <div class="company-logo-cell">
                     @if (optional(setting())->logo)
-                        <img class="company-logo" src="{{ public_path('uploads/settings/' . setting()->logo) }}"
-                            alt="Company Logo">
+                        <img class="company-logo" src="{{ $companyLogoData }}" alt="Company Logo">
                     @else
                         <div class="logo-placeholder">BIMS</div>
                     @endif
@@ -538,7 +774,7 @@
             <section class="information-grid">
                 <div class="information-cell">
                     <div class="information-card">
-                        <h4>{{ __('common.customer_company') }}</h4>
+                        <h4>Customer Information</h4>
                         <div class="information-row">
                             <span>{{ __('common.name_colon') }}</span><span>:</span><strong>{{ $customerName }}</strong>
                         </div>
@@ -561,7 +797,7 @@
                 </div>
                 <div class="information-cell">
                     <div class="information-card">
-                        <h4>{{ __('common.contact_person') }}</h4>
+                        <h4>Invoice Information</h4>
                         @if ($contactName)
                             <div class="information-row">
                                 <span>{{ __('common.name_colon') }}</span><span>:</span><strong>{{ $contactName }}</strong>
@@ -721,7 +957,6 @@
                 </div>
             @endif
 
-
             <section class="signature-section">
                 <div class="signature">
                     <div class="signature-line">
@@ -735,8 +970,6 @@
                 </div>
             </section>
         </main>
-
-
     </body>
 
 </html>

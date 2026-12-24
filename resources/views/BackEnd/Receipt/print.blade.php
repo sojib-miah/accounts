@@ -68,7 +68,7 @@
                 height: 297mm;
                 min-height: 297mm;
                 margin: 0 auto;
-                padding: 120px 10mm 70px;
+                padding: 25px 10mm;
                 background: #fff;
                 display: flex;
                 flex-direction: column;
@@ -86,6 +86,11 @@
 
             .header-hidden .company-header {
                 display: none !important;
+            }
+
+            .header-hidden.sheet {
+                padding-top: 120px;
+                padding-bottom: 70px;
             }
 
             .company-logo-cell {
@@ -172,7 +177,9 @@
             }
 
             .information-row {
+                display: table;
                 width: 100%;
+                table-layout: fixed;
                 margin-bottom: 5px;
                 font-size: 10px;
                 line-height: 1.5;
@@ -180,22 +187,28 @@
 
             .information-row span,
             .information-row strong {
+                display: table-cell;
                 vertical-align: top;
             }
 
             .information-row span:first-child {
-                display: inline-block;
                 width: 105px;
+                min-width: 105px;
             }
 
             .information-row span:nth-child(2) {
-                display: inline-block;
                 width: 10px;
+                min-width: 10px;
+                padding-right: 2px;
+                white-space: nowrap;
             }
 
             .information-row strong {
+                width: auto;
                 font-weight: 600;
                 overflow-wrap: break-word;
+                word-wrap: break-word;
+                word-break: normal;
             }
 
             .section-title {
@@ -456,6 +469,221 @@
                 padding-top: 35px;
             }
 
+
+            /* 80mm POS thermal receipt */
+            @page thermal {
+                size: 80mm auto;
+                margin: 3mm;
+            }
+
+            .design-thermal.sheet {
+                page: thermal;
+                height: auto;
+                min-height: 0;
+                margin: 0 auto;
+                display: block;
+                width: 80mm;
+                max-width: 80mm;
+                padding: 7mm 5mm;
+                font-size: 9px;
+                border-top: 3px solid #24598b;
+            }
+
+            .design-thermal .company-header {
+                display: block;
+                width: 100%;
+                text-align: center;
+                padding-bottom: 7px;
+                margin-bottom: 8px;
+                border-bottom: 1px dashed #8795a5;
+            }
+
+            .design-thermal .company-logo-cell,
+            .design-thermal .company-info {
+                display: block;
+                width: 100%;
+                text-align: center;
+            }
+
+            .design-thermal .company-logo {
+                width: 38px;
+                height: 38px;
+            }
+
+            .design-thermal .company-info h1 {
+                font-size: 13px;
+            }
+
+            .design-thermal .company-info p {
+                font-size: 6px;
+                line-height: 1.4;
+            }
+
+            .design-thermal .document-title {
+                font-size: 15px;
+                margin: 7px 0 3px;
+            }
+
+            .design-thermal #expense-copy-label {
+                font-size: 8px;
+                margin: 0 0 8px;
+            }
+
+            .design-thermal .information-grid,
+            .design-thermal .information-cell {
+                display: block;
+                width: 100%;
+                padding: 0;
+            }
+
+            .design-thermal .information-cell {
+                margin-bottom: 6px;
+            }
+
+            .design-thermal .information-card {
+                min-height: 0;
+                padding: 6px;
+                border: 1px solid #cbd5e1;
+                border-radius: 3px;
+            }
+
+            .design-thermal .information-card h4 {
+                font-size: 7px;
+                margin: 0 0 5px;
+            }
+
+            .design-thermal .information-row {
+                margin-bottom: 3px;
+                font-size: 6px;
+                line-height: 1.4;
+            }
+
+            .design-thermal .information-row span:first-child {
+                width: 22%;
+            }
+
+            .design-thermal .information-row span:nth-child(2) {
+                width: 3%;
+            }
+
+            .design-thermal .information-row strong {
+                width: 75%;
+                overflow-wrap: break-word;
+            }
+
+            .design-thermal .section-title {
+                font-size: 7px;
+                margin: 8px 0 4px;
+            }
+
+            .design-thermal .items {
+                width: 100%;
+                min-width: 0;
+                table-layout: fixed;
+            }
+
+            .design-thermal .items th,
+            .design-thermal .items td {
+                padding: 4px 2px;
+                font-size: 6px;
+                line-height: 1.35;
+                white-space: normal;
+                overflow-wrap: break-word;
+            }
+
+            .design-thermal .number {
+                white-space: normal;
+            }
+
+            .design-thermal .summary-grid,
+            .design-thermal .summary-left,
+            .design-thermal .summary-right {
+                display: block;
+                width: 100%;
+            }
+
+            .design-thermal .summary-grid {
+                margin-top: 8px;
+            }
+
+            .design-thermal .summary-left {
+                padding: 0;
+                margin-bottom: 7px;
+            }
+
+            .design-thermal .amount-words {
+                font-size: 7px;
+                margin-bottom: 5px;
+            }
+
+            .design-thermal .amount-words-value,
+            .design-thermal .payment-status {
+                font-size: 6px;
+            }
+
+            .design-thermal .totals td {
+                padding: 4px 3px;
+                font-size: 6.5px;
+                border-bottom: 1px dashed #aeb9c6;
+            }
+
+            .design-thermal .totals .grand td {
+                font-size: 9px;
+                padding: 6px 3px;
+            }
+
+            .design-thermal .payment-section {
+                margin-top: 9px;
+            }
+
+            .design-thermal .payment-table {
+                width: 100%;
+                table-layout: fixed;
+            }
+
+            .design-thermal .payment-table th,
+            .design-thermal .payment-table td {
+                padding: 3px 2px;
+                font-size: 5.5px;
+            }
+
+            .design-thermal .payment-summary {
+                width: 100%;
+            }
+
+            .design-thermal .payment-summary td {
+                padding: 4px 3px;
+                font-size: 6px;
+            }
+
+            .design-thermal .remarks-box {
+                min-height: 0;
+                margin-top: 9px;
+                padding: 6px;
+                font-size: 6px;
+                border: 1px dashed #9aa8b8;
+            }
+
+            .design-thermal .signature-section {
+                margin-top: auto;
+                padding-top: 22px;
+                width: 100%;
+            }
+
+            .design-thermal .signature {
+                padding: 4px 2px 0;
+                font-size: 5.5px;
+            }
+
+            .design-thermal .signature-line {
+                margin-top: 18px;
+            }
+
+            .design-thermal.header-hidden.sheet {
+                padding-top: 120px;
+                padding-bottom: 70px;
+            }
+
             @media screen and (max-width: 800px) {
                 body {
                     padding: 8px;
@@ -504,6 +732,11 @@
                     margin-top: 25px;
                 }
 
+                .header-hidden.sheet {
+                    padding-top: 120px;
+                    padding-bottom: 70px;
+                }
+
                 .signature-section {
                     margin-top: auto;
                 }
@@ -527,7 +760,7 @@
                     height: 297mm;
                     min-height: 297mm;
                     margin: 0;
-                    padding: 120px 10mm 70px;
+                    padding: 25px 10mm;
                     box-sizing: border-box;
                     display: flex;
                     flex-direction: column;
@@ -542,6 +775,21 @@
                     flex-shrink: 0;
                     page-break-inside: avoid;
                     break-inside: avoid;
+                }
+
+                .design-thermal.sheet {
+                    width: 74mm;
+                    max-width: 74mm;
+                    height: auto;
+                    min-height: 0;
+                    margin: 0 auto;
+                    padding: 5mm 0 7mm;
+                    overflow: visible;
+                }
+
+                .design-thermal.header-hidden.sheet {
+                    padding-top: 120px;
+                    padding-bottom: 70px;
                 }
 
                 thead {
@@ -576,7 +824,7 @@
 
             $status = $receipt->status ?? 'Completed';
             $design = $design ?? request('design', 'modern');
-            $design = in_array($design, ['modern', 'classic', 'compact'], true) ? $design : 'modern';
+            $design = in_array($design, ['modern', 'classic', 'compact', 'thermal'], true) ? $design : 'modern';
             $header = $header ?? request('header', 'yes');
             $header = $header === 'no' ? 'no' : 'yes';
             $copyType = strtoupper($copyType ?? request('copy', 'ORIGINAL'));
@@ -590,7 +838,8 @@
             $paidAmount = (float) ($receipt->paid_amount ?? $payments->sum('amount'));
             $dueAmount = (float) ($receipt->due_amount ?? max(0, $grandTotal - $paidAmount));
             $paymentStatus = $receipt->payment_status ?? ($dueAmount <= 0 ? 'Paid' : 'Pending');
-            $currency = $receipt->currency ?? 'BDT';
+            // $currency = $receipt->currency ?? 'BDT';
+            $currency = '';
 
             $money = fn($amount) => $currency . ' ' . number_format((float) $amount, 2);
             $formatQty = fn($qty) => rtrim(rtrim(number_format((float) $qty, 2, '.', ''), '0'), '.');
@@ -614,6 +863,7 @@
                 <option value="modern" @selected($design === 'modern')>{{ __('common.modern') }}</option>
                 <option value="classic" @selected($design === 'classic')>{{ __('common.classic') }}</option>
                 <option value="compact" @selected($design === 'compact')>{{ __('common.compact') }}</option>
+                <option value="thermal" @selected($design === 'thermal')>POS Thermal (80mm)</option>
             </select>
 
             <label for="header"><strong>Header:</strong></label>
@@ -843,16 +1093,16 @@
             <section class="signature-section">
                 <div class="signature">
                     <div class="signature-line">
-                        {{ __('common.prepared_by_label') }}<br><small>{{ $preparedBy }}</small></div>
+                        {{ __('common.prepared_by_label') }}</div>
                 </div>
                 <div class="signature">
                     <div class="signature-line">
-                        {{ __('common.checked_approved_by') }}<br><small>{{ __('common.name_signature_date') }}</small>
+                        {{ __('common.checked_approved_by') }}
                     </div>
                 </div>
                 <div class="signature">
                     <div class="signature-line">
-                        {{ __('common.received_by') }}<br><small>{{ __('common.name_signature_date') }}</small></div>
+                        {{ __('common.received_by') }}</div>
                 </div>
             </section>
         </main>
@@ -863,23 +1113,26 @@
             const pdfLink = document.querySelector('.pdf-btn');
 
             function updateExpenseOptions() {
-                const url = new URL(window.location.href);
-                url.searchParams.set('design', designSelect.value);
-                url.searchParams.set('header', headerSelect.value);
-                url.searchParams.set('copy', copyTypeSelect.value);
+                const design = designSelect.value;
+                const header = headerSelect.value;
+                const copy = copyTypeSelect.value;
 
-                // Keep the PDF download link synchronized with all selections.
+                const url = new URL(window.location.href);
+                url.searchParams.set('design', design);
+                url.searchParams.set('header', header);
+                url.searchParams.set('copy', copy);
+
                 const pdfUrl = new URL(pdfLink.href, window.location.origin);
                 pdfUrl.searchParams.set('design', design);
                 pdfUrl.searchParams.set('header', header);
-                pdfUrl.searchParams.set('copy', copyType);
+                pdfUrl.searchParams.set('copy', copy);
                 pdfLink.href = pdfUrl.toString();
 
                 const current = new URL(window.location.href);
                 if (
-                    (current.searchParams.get('design') || 'modern') !== designSelect.value ||
-                    (current.searchParams.get('header') || 'yes') !== headerSelect.value ||
-                    (current.searchParams.get('copy') || 'ORIGINAL').toUpperCase() !== copyTypeSelect.value
+                    (current.searchParams.get('design') || 'modern') !== design ||
+                    (current.searchParams.get('header') || 'yes') !== header ||
+                    (current.searchParams.get('copy') || 'ORIGINAL').toUpperCase() !== copy
                 ) {
                     window.location.href = url.toString();
                 }
