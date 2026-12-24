@@ -101,13 +101,13 @@
                                     <td class="text-center">
                                         <a href="{{ route('challan.show', $receipt->id) }}"
                                             class="text-decoration-none fw-semibold">
-                                            {{ $receipt->so_no ?? '-' }}
+                                            {{ document_number($receipt->so_no, 'SO-') ?? '-' }}
                                         </a>
                                     </td>
                                     <td class="text-center">
                                         <a href="{{ route('challan.show', $receipt->id) }}"
                                             class="text-decoration-none fw-semibold">
-                                            {{ $receipt->dm_no ?? '-' }}
+                                            {{ document_number($receipt->dm_no, 'DM-') ?? '-' }}
                                         </a>
                                     </td>
                                     <td class="text-center">{{ $receipt->customerCompany->name ?? '-' }}</td>

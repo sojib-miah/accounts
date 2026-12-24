@@ -10,6 +10,7 @@ use App\Models\Party;
 use App\Models\PaymentType;
 use App\Models\Receipt;
 use App\Models\ReceiptItem;
+use App\Support\ReceiptNumberGenerator;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -20,7 +21,7 @@ class ChallanController extends Controller
     public function index(Request $request)
     {
         $user = auth()->user();
-        $query = Receipt::with(['party', 'branch', 'creator', 'items', 'customerCompany'])->where('is_challan', true)->when(!$user->hasRole('Super-Admin'), function ($query) use ($user) {
+        $query = Receipt::with(['party', 'branch', 'creator', 'items', 'customerCompany'])->where('is_challan', true)->when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
             $query->where('created_by', $user->id);
         });
         // Search
@@ -46,7 +47,7 @@ class ChallanController extends Controller
         $perPage = $request->per_page ?? 24;
         $receipts = $query->latest()->paginate($perPage)->withQueryString();
         $companies = Company::orderBy('name')
-            ->when(!$user->hasRole('Super-Admin'), function ($query) use ($user) {
+            ->when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
                 $query->where(function ($q) use ($user) {
                     $q->where('id', $user->company_id)->orWhere('created_by', $user->id);
                 });
@@ -57,18 +58,18 @@ class ChallanController extends Controller
 
     public function createChallan()
     {
-        $companies = Company::when(!Auth::user()->hasRole('Super-Admin'), function ($q) {
+        $companies = Company::when(! Auth::user()->hasRole('Super-Admin'), function ($q) {
             $q->where('id', Auth::user()->company_id);
         })->get();
-        $branches = Branch::when(!Auth::user()->hasRole('Super-Admin'), function ($q) {
+        $branches = Branch::when(! Auth::user()->hasRole('Super-Admin'), function ($q) {
             $q->where('created_by', Auth::id())
                 ->orWhere('id', Auth::user()->branch_id);
         })->latest()->get();
-        $parties = Party::where('type', 'Income')->where('status', 'Active')->when(!Auth::user()->hasRole('Super-Admin'), function ($query) {
+        $parties = Party::where('type', 'Income')->where('status', 'Active')->when(! Auth::user()->hasRole('Super-Admin'), function ($query) {
             $query->where('created_by', Auth::id());
         })->get();
 
-        $categories = Category::where('type', 'Income')->where('status', 'Active')->when(!Auth::user()->hasRole('Super-Admin'), function ($query) {
+        $categories = Category::where('type', 'Income')->where('status', 'Active')->when(! Auth::user()->hasRole('Super-Admin'), function ($query) {
             $query->where('created_by', Auth::id());
         })->get();
 
@@ -77,11 +78,7 @@ class ChallanController extends Controller
 
     private function generateReceiptNo()
     {
-        $last = Receipt::orderByDesc('receipt_no')->first();
-
-        return $last
-            ? ((int) $last->receipt_no + 1)
-            : 10001;
+        return app(ReceiptNumberGenerator::class)->next('receipt_no');
     }
 
     public function store(Request $request)
@@ -98,7 +95,7 @@ class ChallanController extends Controller
         DB::beginTransaction();
         try {
             $items = json_decode($request->items, true);
-            if (!$items || count($items) == 0) {
+            if (! $items || count($items) == 0) {
                 return back()->withInput()->with('error', __('messages.please_add_at_least_one_item'));
             }
             $totalQty = 0;
@@ -184,18 +181,18 @@ class ChallanController extends Controller
             'items.category',
             'items.accountHead',
         ]);
-        $companies = Company::when(!Auth::user()->hasRole('Super-Admin'), function ($q) {
+        $companies = Company::when(! Auth::user()->hasRole('Super-Admin'), function ($q) {
             $q->where('id', Auth::user()->company_id);
         })->get();
-        $branches = Branch::when(!Auth::user()->hasRole('Super-Admin'), function ($q) {
+        $branches = Branch::when(! Auth::user()->hasRole('Super-Admin'), function ($q) {
             $q->where('created_by', Auth::id())
                 ->orWhere('id', Auth::user()->branch_id);
         })->latest()->get();
-        $parties = Party::where('type', 'Income')->where('status', 'Active')->when(!Auth::user()->hasRole('Super-Admin'), function ($query) {
+        $parties = Party::where('type', 'Income')->where('status', 'Active')->when(! Auth::user()->hasRole('Super-Admin'), function ($query) {
             $query->where('created_by', Auth::id());
         })->get();
 
-        $categories = Category::where('type', 'Income')->where('status', 'Active')->when(!Auth::user()->hasRole('Super-Admin'), function ($query) {
+        $categories = Category::where('type', 'Income')->where('status', 'Active')->when(! Auth::user()->hasRole('Super-Admin'), function ($query) {
             $query->where('created_by', Auth::id());
         })->get();
         $receiptItems = $receipt->items->map(function ($item) {
@@ -223,7 +220,7 @@ class ChallanController extends Controller
         DB::beginTransaction();
         try {
             $items = json_decode($request->items, true);
-            if (!$items || count($items) == 0) {
+            if (! $items || count($items) == 0) {
                 return back()->withInput()->with('error', __('messages.please_add_at_least_one_item'));
             }
             $totalQty = 0;
@@ -366,7 +363,7 @@ class ChallanController extends Controller
         }
 
         return $pdf->stream(
-            'Challan-' . ($receipt->dm_no ?? $receipt->receipt_no) . '.pdf'
+            'Challan-'.($receipt->dm_no ?? $receipt->receipt_no).'.pdf'
         );
     }
 }

@@ -85,7 +85,7 @@
                          callbacks: {
                              label: function(context) {
                                  return context.dataset.label + ': ৳ ' +
-                                     Number(context.raw).toLocaleString('en-BD', {
+                                     Number(context.raw).toLocaleString('en-IN', {
                                          minimumFractionDigits: 2,
                                          maximumFractionDigits: 2
                                      });
@@ -101,7 +101,7 @@
                          ticks: {
                              callback: function(value) {
                                  return '৳ ' +
-                                     Number(value).toLocaleString('en-BD');
+                                     Number(value).toLocaleString('en-IN');
                              }
                          }
                      }

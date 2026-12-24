@@ -118,7 +118,7 @@
                     <div class="card-body">
                         <div class="text-muted small">{{ __('common.total_orders') }}</div>
                         <h4 class="mb-0 text-primary">
-                            {{ number_format($summary->total_orders) }}
+                            {{ format_number($summary->total_orders) }}
                         </h4>
                     </div>
                 </div>
@@ -129,7 +129,7 @@
                     <div class="card-body">
                         <div class="text-muted small">{{ __('common.total_quantity') }}</div>
                         <h4 class="mb-0 text-info">
-                            {{ number_format($summary->total_qty, 2) }}
+                            {{ format_number($summary->total_qty, 2) }}
                         </h4>
                     </div>
                 </div>
@@ -140,7 +140,7 @@
                     <div class="card-body">
                         <div class="text-muted small">{{ __('common.total_sales') }}</div>
                         <h5 class="mb-0">
-                            {{ number_format($totalSales, 2) }}
+                            {{ format_number($totalSales, 2) }}
                         </h5>
                         <small class="text-muted">{{ __('common.bdt') }}</small>
                     </div>
@@ -152,7 +152,7 @@
                     <div class="card-body">
                         <div class="text-muted small">{{ __('common.total_cost_cogs') }}</div>
                         <h5 class="mb-0 text-danger">
-                            {{ number_format($totalCost, 2) }}
+                            {{ format_number($totalCost, 2) }}
                         </h5>
                         <small class="text-muted">{{ __('common.bdt') }}</small>
                     </div>
@@ -164,7 +164,7 @@
                     <div class="card-body">
                         <div class="text-muted small">{{ __('common.gross_profit_loss') }}</div>
                         <h5 class="mb-0 {{ $grossProfit >= 0 ? 'text-success' : 'text-danger' }}">
-                            {{ number_format($grossProfit, 2) }}
+                            {{ format_number($grossProfit, 2) }}
                         </h5>
                         <small class="text-muted">{{ __('common.bdt') }}</small>
                     </div>
@@ -176,7 +176,7 @@
                     <div class="card-body">
                         <div class="text-muted small">{{ __('common.profit_margin') }}</div>
                         <h5 class="mb-0 {{ $profitMargin >= 0 ? 'text-success' : 'text-danger' }}">
-                            {{ number_format($profitMargin, 2) }}%
+                            {{ format_number($profitMargin, 2) }}%
                         </h5>
                     </div>
                 </div>
@@ -218,7 +218,7 @@
                         <div class="d-flex justify-content-between align-items-center mb-3">
                             <h5 class="mb-0">{{ __('common.invoice_wise_profit') }} {{ __('common.details') }}</h5>
                             <span class="badge bg-primary">
-                                {{ number_format($sales->total()) }} {{ __('common.invoices_count') }}
+                                {{ format_number($sales->total()) }} {{ __('common.invoices_count') }}
                             </span>
                         </div>
 
@@ -263,10 +263,10 @@
                                             </td>
 
                                             <td>
-                                                <strong>{{ $sale->inv_no ?? $sale->receipt_no }}</strong>
+                                                <strong>{{ document_number($sale->inv_no, 'INV-', document_number($sale->receipt_no, 'RC-')) }}</strong>
                                             </td>
 
-                                            <td>{{ $sale->so_no ?? __('common.not_available') }}</td>
+                                            <td>{{ document_number($sale->so_no, 'SO-', __('common.not_available')) }}</td>
 
                                             <td>{{ $sale->company->name ?? __('common.not_available') }}</td>
 
@@ -279,24 +279,24 @@
                                             </td>
 
                                             <td class="text-end">
-                                                {{ number_format($sale->total_qty, 2) }}
+                                                {{ format_number($sale->total_qty, 2) }}
                                             </td>
 
                                             <td class="text-end">
-                                                {{ number_format($sale->total_amount, 2) }}
+                                                {{ format_number($sale->total_amount, 2) }}
                                             </td>
 
                                             <td class="text-end text-danger">
-                                                {{ number_format($sale->total_cost, 2) }}
+                                                {{ format_number($sale->total_cost, 2) }}
                                             </td>
 
                                             <td
                                                 class="text-end fw-bold {{ $invoiceProfit >= 0 ? 'text-success' : 'text-danger' }}">
-                                                {{ number_format($invoiceProfit, 2) }}
+                                                {{ format_number($invoiceProfit, 2) }}
                                             </td>
 
                                             <td class="text-end">
-                                                {{ number_format($invoiceMargin, 2) }}%
+                                                {{ format_number($invoiceMargin, 2) }}%
                                             </td>
 
                                             <td>{{ $sale->creator->name ?? __('common.not_available') }}</td>
@@ -316,13 +316,13 @@
                                                 {{ __('common.current_page_total_label') }}
                                             </th>
                                             <th class="text-end">
-                                                {{ number_format($sales->sum('total_amount'), 2) }}
+                                                {{ format_number($sales->sum('total_amount'), 2) }}
                                             </th>
                                             <th class="text-end text-danger">
-                                                {{ number_format($sales->sum('total_cost'), 2) }}
+                                                {{ format_number($sales->sum('total_cost'), 2) }}
                                             </th>
                                             <th class="text-end text-success">
-                                                {{ number_format($sales->sum('gross_profit'), 2) }}
+                                                {{ format_number($sales->sum('gross_profit'), 2) }}
                                             </th>
                                             <th colspan="2"></th>
                                         </tr>
@@ -344,7 +344,7 @@
                                     class="btn btn-sm btn-outline-secondary"
                                     href="{{ route('report.profit', array_merge(request()->query(), ['export' => 'csv', 'dataset' => 'products'])) }}">{{ __('common.export_csv') }}</a><span
                                     class="badge bg-primary">
-                                    {{ __('common.products_count', ['count' => number_format($productProfits->total())]) }}
+                                    {{ __('common.products_count', ['count' => format_number($productProfits->total())]) }}
                                 </span></div>
                         </div>
                         <div class="table-responsive">
@@ -377,20 +377,20 @@
                                                 <strong>{{ $product->product_name ?? __('common.deleted_product') }}</strong>
                                             </td>
                                             <td class="text-end">
-                                                {{ number_format($product->total_qty, 2) }}
+                                                {{ format_number($product->total_qty, 2) }}
                                             </td>
                                             <td class="text-end">
-                                                {{ number_format($product->total_sales, 2) }}
+                                                {{ format_number($product->total_sales, 2) }}
                                             </td>
                                             <td class="text-end text-danger">
-                                                {{ number_format($product->total_cost, 2) }}
+                                                {{ format_number($product->total_cost, 2) }}
                                             </td>
                                             <td
                                                 class="text-end fw-bold {{ $productProfit >= 0 ? 'text-success' : 'text-danger' }}">
-                                                {{ number_format($productProfit, 2) }}
+                                                {{ format_number($productProfit, 2) }}
                                             </td>
                                             <td class="text-end">
-                                                {{ number_format($productMargin, 2) }}%
+                                                {{ format_number($productMargin, 2) }}%
                                             </td>
                                         </tr>
                                     @empty
@@ -409,19 +409,19 @@
                                                 {{ __('common.current_page_total_label') }}</th>
 
                                             <th class="text-end">
-                                                {{ number_format($productProfits->sum('total_qty'), 2) }}
+                                                {{ format_number($productProfits->sum('total_qty'), 2) }}
                                             </th>
 
                                             <th class="text-end">
-                                                {{ number_format($productProfits->sum('total_sales'), 2) }}
+                                                {{ format_number($productProfits->sum('total_sales'), 2) }}
                                             </th>
 
                                             <th class="text-end text-danger">
-                                                {{ number_format($productProfits->sum('total_cost'), 2) }}
+                                                {{ format_number($productProfits->sum('total_cost'), 2) }}
                                             </th>
 
                                             <th class="text-end text-success">
-                                                {{ number_format($productProfits->sum('gross_profit'), 2) }}
+                                                {{ format_number($productProfits->sum('gross_profit'), 2) }}
                                             </th>
 
                                             <th></th>

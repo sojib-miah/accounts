@@ -139,10 +139,10 @@
                         <small class="text-muted">{{ __('common.customer_paid_invoices') }}</small>
                         <div class="d-flex gap-2 align-items-center">
                             <h4 class="mb-0">
-                                {{ number_format($customerSummary->total_invoices ?? 0) }}
+                                {{ format_number($customerSummary->total_invoices ?? 0) }}
                             </h4>
                             <small class="text-muted">
-                                {{ __('common.qty_colon') }} {{ number_format($customerSummary->total_qty ?? 0, 2) }}
+                                {{ __('common.qty_colon') }} {{ format_number($customerSummary->total_qty ?? 0, 2) }}
                             </small>
                         </div>
                     </div>
@@ -154,7 +154,7 @@
                     <div class="card-body">
                         <small class="text-muted">{{ __('common.customer_total_received') }}</small>
                         <h4 class="mb-0 text-success">
-                            ৳{{ number_format($customerSummary->total_paid ?? 0, 2) }}
+                            ৳{{ format_number($customerSummary->total_paid ?? 0, 2) }}
                         </h4>
                     </div>
                 </div>
@@ -166,10 +166,10 @@
                         <small class="text-muted">{{ __('common.supplier_paid_invoices') }}</small>
                         <div class="d-flex gap-2 align-items-center">
                             <h4 class="mb-0">
-                                {{ number_format($supplierSummary->total_invoices ?? 0) }}
+                                {{ format_number($supplierSummary->total_invoices ?? 0) }}
                             </h4>
                             <small class="text-muted">
-                                {{ __('common.qty_colon') }} {{ number_format($supplierSummary->total_qty ?? 0, 2) }}
+                                {{ __('common.qty_colon') }} {{ format_number($supplierSummary->total_qty ?? 0, 2) }}
                             </small>
                         </div>
                     </div>
@@ -181,7 +181,7 @@
                     <div class="card-body">
                         <small class="text-muted">{{ __('common.supplier_total_paid') }}</small>
                         <h4 class="mb-0">
-                            ৳{{ number_format($supplierSummary->total_paid ?? 0, 2) }}
+                            ৳{{ format_number($supplierSummary->total_paid ?? 0, 2) }}
                         </h4>
                     </div>
                 </div>
@@ -276,9 +276,9 @@
                                                         {{ $invoice->receipt_date ? \Carbon\Carbon::parse($invoice->receipt_date)->format('d M Y') : '-' }}
                                                     </td>
 
-                                                    <td>{{ $invoice->receipt_no }}</td>
-                                                    <td>{{ $invoice->inv_no ?? '-' }}</td>
-                                                    <td>{{ $invoice->so_no ?? '-' }}</td>
+                                                    <td>{{ document_number($invoice->receipt_no, 'RC-') }}</td>
+                                                    <td>{{ document_number($invoice->inv_no, 'INV-') }}</td>
+                                                    <td>{{ document_number($invoice->so_no, 'SO-') }}</td>
 
                                                     <td>
                                                         <strong>
@@ -294,15 +294,15 @@
                                                     <td>{{ $invoice->branch->name ?? '-' }}</td>
 
                                                     <td class="text-end">
-                                                        {{ number_format($invoice->total_qty, 2) }}
+                                                        {{ format_number($invoice->total_qty, 2) }}
                                                     </td>
 
                                                     <td class="text-end">
-                                                        {{ number_format($invoice->total_amount, 2) }}
+                                                        {{ format_number($invoice->total_amount, 2) }}
                                                     </td>
 
                                                     <td class="text-end text-success fw-bold">
-                                                        {{ number_format($invoice->paid_amount, 2) }}
+                                                        {{ format_number($invoice->paid_amount, 2) }}
                                                     </td>
 
                                                     <td>
@@ -361,7 +361,7 @@
                                                                                 <td>{{ $payment->note ?? '-' }}</td>
 
                                                                                 <td class="text-end">
-                                                                                    {{ number_format($payment->amount, 2) }}
+                                                                                    {{ format_number($payment->amount, 2) }}
                                                                                 </td>
                                                                             </tr>
                                                                         @endforeach
@@ -388,13 +388,13 @@
                                                         {{ __('common.current_page_total') }}
                                                     </th>
                                                     <th class="text-end">
-                                                        {{ number_format($customerInvoices->sum('total_qty'), 2) }}
+                                                        {{ format_number($customerInvoices->sum('total_qty'), 2) }}
                                                     </th>
                                                     <th class="text-end">
-                                                        {{ number_format($customerInvoices->sum('total_amount'), 2) }}
+                                                        {{ format_number($customerInvoices->sum('total_amount'), 2) }}
                                                     </th>
                                                     <th class="text-end">
-                                                        {{ number_format($customerInvoices->sum('paid_amount'), 2) }}
+                                                        {{ format_number($customerInvoices->sum('paid_amount'), 2) }}
                                                     </th>
                                                     <th colspan="3"></th>
                                                 </tr>
@@ -436,19 +436,19 @@
                                                     <td>{{ $item->party_phone ?: '-' }}</td>
 
                                                     <td class="text-center">
-                                                        {{ number_format($item->total_invoices) }}
+                                                        {{ format_number($item->total_invoices) }}
                                                     </td>
 
                                                     <td class="text-end">
-                                                        {{ number_format($item->total_qty, 2) }}
+                                                        {{ format_number($item->total_qty, 2) }}
                                                     </td>
 
                                                     <td class="text-end">
-                                                        {{ number_format($item->total_amount, 2) }}
+                                                        {{ format_number($item->total_amount, 2) }}
                                                     </td>
 
                                                     <td class="text-end text-success fw-bold">
-                                                        {{ number_format($item->total_paid, 2) }}
+                                                        {{ format_number($item->total_paid, 2) }}
                                                     </td>
                                                 </tr>
                                             @empty
@@ -466,13 +466,13 @@
                                                     <th colspan="4" class="text-end">
                                                         {{ __('common.current_page_total') }}</th>
                                                     <th class="text-end">
-                                                        {{ number_format($customerWise->sum('total_qty'), 2) }}
+                                                        {{ format_number($customerWise->sum('total_qty'), 2) }}
                                                     </th>
                                                     <th class="text-end">
-                                                        {{ number_format($customerWise->sum('total_amount'), 2) }}
+                                                        {{ format_number($customerWise->sum('total_amount'), 2) }}
                                                     </th>
                                                     <th class="text-end">
-                                                        {{ number_format($customerWise->sum('total_paid'), 2) }}
+                                                        {{ format_number($customerWise->sum('total_paid'), 2) }}
                                                     </th>
                                                 </tr>
                                             </tfoot>
@@ -550,8 +550,8 @@
                                                         {{ $invoice->receipt_date ? \Carbon\Carbon::parse($invoice->receipt_date)->format('d M Y') : '-' }}
                                                     </td>
 
-                                                    <td>{{ $invoice->receipt_no }}</td>
-                                                    <td>{{ $invoice->po_no ?? '-' }}</td>
+                                                    <td>{{ document_number($invoice->receipt_no, 'RC-') }}</td>
+                                                    <td>{{ document_number($invoice->po_no, 'PO-') }}</td>
 
                                                     <td>
                                                         <strong>
@@ -567,15 +567,15 @@
                                                     <td>{{ $invoice->branch->name ?? '-' }}</td>
 
                                                     <td class="text-end">
-                                                        {{ number_format($invoice->total_qty, 2) }}
+                                                        {{ format_number($invoice->total_qty, 2) }}
                                                     </td>
 
                                                     <td class="text-end">
-                                                        {{ number_format($invoice->total_amount, 2) }}
+                                                        {{ format_number($invoice->total_amount, 2) }}
                                                     </td>
 
                                                     <td class="text-end text-success fw-bold">
-                                                        {{ number_format($invoice->paid_amount, 2) }}
+                                                        {{ format_number($invoice->paid_amount, 2) }}
                                                     </td>
 
                                                     <td>
@@ -634,7 +634,7 @@
                                                                                 <td>{{ $payment->note ?? '-' }}</td>
 
                                                                                 <td class="text-end">
-                                                                                    {{ number_format($payment->amount, 2) }}
+                                                                                    {{ format_number($payment->amount, 2) }}
                                                                                 </td>
                                                                             </tr>
                                                                         @endforeach
@@ -661,13 +661,13 @@
                                                         {{ __('common.current_page_total') }}
                                                     </th>
                                                     <th class="text-end">
-                                                        {{ number_format($supplierInvoices->sum('total_qty'), 2) }}
+                                                        {{ format_number($supplierInvoices->sum('total_qty'), 2) }}
                                                     </th>
                                                     <th class="text-end">
-                                                        {{ number_format($supplierInvoices->sum('total_amount'), 2) }}
+                                                        {{ format_number($supplierInvoices->sum('total_amount'), 2) }}
                                                     </th>
                                                     <th class="text-end">
-                                                        {{ number_format($supplierInvoices->sum('paid_amount'), 2) }}
+                                                        {{ format_number($supplierInvoices->sum('paid_amount'), 2) }}
                                                     </th>
                                                     <th colspan="3"></th>
                                                 </tr>
@@ -710,19 +710,19 @@
                                                     <td>{{ $item->party_phone ?: '-' }}</td>
 
                                                     <td class="text-center">
-                                                        {{ number_format($item->total_invoices) }}
+                                                        {{ format_number($item->total_invoices) }}
                                                     </td>
 
                                                     <td class="text-end">
-                                                        {{ number_format($item->total_qty, 2) }}
+                                                        {{ format_number($item->total_qty, 2) }}
                                                     </td>
 
                                                     <td class="text-end">
-                                                        {{ number_format($item->total_amount, 2) }}
+                                                        {{ format_number($item->total_amount, 2) }}
                                                     </td>
 
                                                     <td class="text-end text-success fw-bold">
-                                                        {{ number_format($item->total_paid, 2) }}
+                                                        {{ format_number($item->total_paid, 2) }}
                                                     </td>
                                                 </tr>
                                             @empty
@@ -740,13 +740,13 @@
                                                     <th colspan="4" class="text-end">
                                                         {{ __('common.current_page_total') }}</th>
                                                     <th class="text-end">
-                                                        {{ number_format($supplierWise->sum('total_qty'), 2) }}
+                                                        {{ format_number($supplierWise->sum('total_qty'), 2) }}
                                                     </th>
                                                     <th class="text-end">
-                                                        {{ number_format($supplierWise->sum('total_amount'), 2) }}
+                                                        {{ format_number($supplierWise->sum('total_amount'), 2) }}
                                                     </th>
                                                     <th class="text-end">
-                                                        {{ number_format($supplierWise->sum('total_paid'), 2) }}
+                                                        {{ format_number($supplierWise->sum('total_paid'), 2) }}
                                                     </th>
                                                 </tr>
                                             </tfoot>

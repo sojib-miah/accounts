@@ -16,6 +16,7 @@ use App\Models\PaymentType;
 use App\Models\Receipt;
 use App\Models\ReceiptItem;
 use App\Models\ReceiptPayment;
+use App\Support\ReceiptNumberGenerator;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -30,7 +31,7 @@ class ReceiptController extends Controller
 
         $query = Receipt::with(['party', 'branch', 'creator', 'items', 'company'])
             ->where('type', 'Expense')
-            ->when(!$user->hasRole('Super-Admin'), function ($query) use ($user) {
+            ->when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
                 $query->where('created_by', $user->id);
             });
 
@@ -61,7 +62,7 @@ class ReceiptController extends Controller
             $format = $request->string('export')->lower()->value();
             abort_unless(in_array($format, ['xlsx', 'csv'], true), 422);
 
-            return Excel::download(new ReceiptListExport(clone $query), 'expenses.' . $format, $format === 'csv' ? \Maatwebsite\Excel\Excel::CSV : null);
+            return Excel::download(new ReceiptListExport(clone $query), 'expenses.'.$format, $format === 'csv' ? \Maatwebsite\Excel\Excel::CSV : null);
         }
 
         $perPage = $request->per_page ?? 24;
@@ -69,7 +70,7 @@ class ReceiptController extends Controller
         $receipts = $query->latest()->paginate($perPage)->withQueryString();
 
         $companies = Company::orderBy('name')
-            ->when(!$user->hasRole('Super-Admin'), function ($query) use ($user) {
+            ->when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
                 $query->where(function ($q) use ($user) {
                     $q->where('id', $user->company_id)->orWhere('created_by', $user->id);
                 });
@@ -83,7 +84,7 @@ class ReceiptController extends Controller
         $user = Auth::user();
 
         $companies = Company::when(
-            !$user->hasRole('Super-Admin'),
+            ! $user->hasRole('Super-Admin'),
             function ($q) use ($user) {
                 $q->where('id', $user->company_id);
             }
@@ -92,7 +93,7 @@ class ReceiptController extends Controller
             ->get();
 
         $branches = Branch::when(
-            !$user->hasRole('Super-Admin'),
+            ! $user->hasRole('Super-Admin'),
             function ($q) use ($user) {
                 $q->where(function ($query) use ($user) {
                     $query->where('created_by', $user->id)
@@ -106,21 +107,21 @@ class ReceiptController extends Controller
         $parties = Party::whereIn('type', ['Supplier', 'Both'])
             ->where('status', 'Active')
             ->when(
-                !$user->hasRole('Super-Admin'),
+                ! $user->hasRole('Super-Admin'),
                 function ($query) use ($user) {
                     $query->where('created_by', $user->id);
                 }
             )
             ->orderBy('name')
             ->get();
-        $customerCompanies = CustomerCompany::where('status', 'Supplier')->when(!Auth::user()->hasRole('Super-Admin'), function ($query) {
+        $customerCompanies = CustomerCompany::where('status', 'Supplier')->when(! Auth::user()->hasRole('Super-Admin'), function ($query) {
             $query->where('created_by', Auth::id());
         })->get();
 
         $categories = Category::where('type', 'Expense')
             ->where('status', 'Active')
             ->when(
-                !$user->hasRole('Super-Admin'),
+                ! $user->hasRole('Super-Admin'),
                 function ($query) use ($user) {
                     $query->where('created_by', $user->id);
                 }
@@ -146,7 +147,7 @@ class ReceiptController extends Controller
             'status' => ['required', 'in:Draft,Completed'],
         ]);
         $user = Auth::user();
-        if (!$user->hasRole('Super-Admin')) {
+        if (! $user->hasRole('Super-Admin')) {
             if ((int) $request->company_id !== (int) $user->company_id) {
                 return back()->withInput()->with('error', __('messages.you_are_not_allowed_to_create_expense_for_this_company'));
             }
@@ -155,7 +156,7 @@ class ReceiptController extends Controller
         DB::beginTransaction();
         try {
             $items = json_decode($request->items, true);
-            if (!is_array($items) || count($items) === 0) {
+            if (! is_array($items) || count($items) === 0) {
                 throw new \Exception('Please add at least one expense item.');
             }
             $totalQty = 0;
@@ -165,17 +166,17 @@ class ReceiptController extends Controller
                 $accountHeadId = $item['account_head_id'] ?? null;
                 $qty = (float) ($item['qty'] ?? 1);
                 $rate = (float) ($item['rate'] ?? 0);
-                if (!$categoryId) {
-                    throw new \Exception('Category is required for item #' . ($index + 1));
+                if (! $categoryId) {
+                    throw new \Exception('Category is required for item #'.($index + 1));
                 }
-                if (!$accountHeadId) {
-                    throw new \Exception('Expense is required for item #' . ($index + 1));
+                if (! $accountHeadId) {
+                    throw new \Exception('Expense is required for item #'.($index + 1));
                 }
                 if ($qty <= 0) {
-                    throw new \Exception('Quantity must be greater than 0 for item #' . ($index + 1));
+                    throw new \Exception('Quantity must be greater than 0 for item #'.($index + 1));
                 }
                 if ($rate < 0) {
-                    throw new \Exception('Rate cannot be negative for item #' . ($index + 1));
+                    throw new \Exception('Rate cannot be negative for item #'.($index + 1));
                 }
                 $amount = $qty * $rate;
                 $totalQty += $qty;
@@ -193,7 +194,7 @@ class ReceiptController extends Controller
             $vatAmount = ($afterDiscount * $vatPercent) / 100;
             $grandTotal = $afterDiscount + $vatAmount;
             $receipt = Receipt::create([
-                'receipt_no' => random_int(100000, 999999),
+                'receipt_no' => app(ReceiptNumberGenerator::class)->next('receipt_no'),
                 'type' => $request->type,
                 'company_id' => $request->company_id,
                 'branch_id' => $request->branch_id,
@@ -264,7 +265,7 @@ class ReceiptController extends Controller
         $totalQty = (float) ($receipt->total_qty ?? $receipt->items->sum('qty'));
         $paymentTypes = PaymentType::where('status', 'Active')
             ->when(
-                !$user->hasRole('Super-Admin'),
+                ! $user->hasRole('Super-Admin'),
                 function ($query) use ($user) {
                     $query->where('created_by', $user->id);
                 }
@@ -273,7 +274,7 @@ class ReceiptController extends Controller
             ->get();
         $accounts = Account::where('status', 'Active')
             ->when(
-                !$user->hasRole('Super-Admin'),
+                ! $user->hasRole('Super-Admin'),
                 function ($query) use ($user) {
                     $query->where('created_by', $user->id);
                 }
@@ -293,20 +294,20 @@ class ReceiptController extends Controller
             'items.category',
             'items.accountHead',
         ]);
-        $companies = Company::when(!Auth::user()->hasRole('Super-Admin'), function ($q) {
+        $companies = Company::when(! Auth::user()->hasRole('Super-Admin'), function ($q) {
             $q->where('id', Auth::user()->company_id);
         })->get();
-        $branches = Branch::when(!Auth::user()->hasRole('Super-Admin'), function ($q) {
+        $branches = Branch::when(! Auth::user()->hasRole('Super-Admin'), function ($q) {
             $q->where('created_by', Auth::id())
                 ->orWhere('id', Auth::user()->branch_id);
         })->latest()->get();
-        $parties = Party::whereIn('type', ['Supplier', 'Both'])->where('status', 'Active')->when(!Auth::user()->hasRole('Super-Admin'), function ($query) {
+        $parties = Party::whereIn('type', ['Supplier', 'Both'])->where('status', 'Active')->when(! Auth::user()->hasRole('Super-Admin'), function ($query) {
             $query->where('created_by', Auth::id());
         })->get();
-        $customerCompanies = CustomerCompany::where('status', 'Supplier')->when(!Auth::user()->hasRole('Super-Admin'), function ($query) {
+        $customerCompanies = CustomerCompany::where('status', 'Supplier')->when(! Auth::user()->hasRole('Super-Admin'), function ($query) {
             $query->where('created_by', Auth::id());
         })->get();
-        $categories = Category::where('type', 'Expense')->where('status', 'Active')->when(!Auth::user()->hasRole('Super-Admin'), function ($query) {
+        $categories = Category::where('type', 'Expense')->where('status', 'Active')->when(! Auth::user()->hasRole('Super-Admin'), function ($query) {
             $query->where('created_by', Auth::id());
         })->get();
 
@@ -321,6 +322,10 @@ class ReceiptController extends Controller
                 'details' => $item->details,
             ];
         });
+        $oldItems = json_decode((string) old('items', ''), true);
+        if (is_array($oldItems) && $oldItems !== []) {
+            $receiptItems = collect($oldItems);
+        }
 
         return view(
             'BackEnd.Receipt.edit',
@@ -349,7 +354,7 @@ class ReceiptController extends Controller
         DB::beginTransaction();
         try {
             $items = json_decode($request->items, true);
-            if (!$items || count($items) == 0) {
+            if (! $items || count($items) == 0) {
                 return back()->withInput()->with('error', __('messages.please_add_at_least_one_item'));
             }
             $totalQty = 0;
@@ -475,12 +480,12 @@ class ReceiptController extends Controller
 
             if ($paymentAmount > $dueAmount) {
                 throw new \Exception(
-                    'Payment amount cannot be greater than the remaining due amount. ' . 'Due: ' . number_format($dueAmount, 2) . ' TK'
+                    'Payment amount cannot be greater than the remaining due amount. '.'Due: '.format_number($dueAmount, 2).' TK'
                 );
             }
             $paymentType = PaymentType::where('id', $request->payment_type_id)->where('status', 'Active')->first();
 
-            if (!$paymentType) {
+            if (! $paymentType) {
                 throw new \Exception(
                     'Selected payment type is inactive or invalid.'
                 );
@@ -488,17 +493,17 @@ class ReceiptController extends Controller
 
             $account = Account::where('id', $request->account_id)->where('status', 'Active')->lockForUpdate()->first();
 
-            if (!$account) {
+            if (! $account) {
                 throw new \Exception(
                     'Selected account is inactive or not found.'
                 );
             }
-            if (!$user->hasRole('Super-Admin') && (int) $account->company_id !== (int) $user->company_id) {
+            if (! $user->hasRole('Super-Admin') && (int) $account->company_id !== (int) $user->company_id) {
                 throw new \Exception(
                     'You are not allowed to use this account.'
                 );
             }
-            if (!$user->hasRole('Super-Admin') && $account->branch_id && (int) $account->branch_id !== (int) $user->branch_id) {
+            if (! $user->hasRole('Super-Admin') && $account->branch_id && (int) $account->branch_id !== (int) $user->branch_id) {
                 throw new \Exception(
                     'You are not allowed to use this account.'
                 );
@@ -515,7 +520,7 @@ class ReceiptController extends Controller
 
             if ($currentBalance < $paymentAmount) {
                 throw new \Exception(
-                    'Insufficient account balance. ' . 'Available Balance: ' . number_format($currentBalance, 2) . ' TK'
+                    'Insufficient account balance. '.'Available Balance: '.format_number($currentBalance, 2).' TK'
                 );
             }
             $newBalance = round($currentBalance - $paymentAmount, 2);
@@ -586,7 +591,7 @@ class ReceiptController extends Controller
         $accounts = Account::where('payment_type_id', $paymentType)
             ->where('status', 'Active')
             ->when(
-                !$user->hasRole('Super-Admin'),
+                ! $user->hasRole('Super-Admin'),
                 function ($query) use ($user) {
                     $query->where('company_id', $user->company_id)
                         ->where('branch_id', $user->branch_id);
@@ -673,7 +678,7 @@ class ReceiptController extends Controller
         $this->configureBengaliPdfFont($pdf);
 
         return $pdf->stream(
-            ($receipt->receipt_no ?? 'expense-receipt-' . $receipt->id) . '.pdf'
+            ($receipt->receipt_no ?? 'expense-receipt-'.$receipt->id).'.pdf'
         );
     }
 
@@ -729,7 +734,7 @@ class ReceiptController extends Controller
     {
         $user = Auth::user();
 
-        if (!$user->hasRole('Super-Admin')) {
+        if (! $user->hasRole('Super-Admin')) {
 
             if ($customerCompany->created_by != $user->id) {
                 return response()->json([
@@ -742,7 +747,7 @@ class ReceiptController extends Controller
         $parties = Party::where('customer_company_id', $customerCompany->id)
             ->where('type', 'Customer')
             ->where('status', 'Active')
-            ->when(!$user->hasRole('Super-Admin'), function ($query) use ($user) {
+            ->when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
                 $query->where('created_by', $user->id);
             })
             ->orderBy('name')
@@ -767,7 +772,7 @@ class ReceiptController extends Controller
     {
         $user = Auth::user();
 
-        if (!$user->hasRole('Super-Admin')) {
+        if (! $user->hasRole('Super-Admin')) {
 
             if ($customerCompany->created_by != $user->id) {
                 return response()->json([
@@ -780,7 +785,7 @@ class ReceiptController extends Controller
         $parties = Party::where('customer_company_id', $customerCompany->id)
             ->whereIn('type', ['Supplier', 'Both'])
             ->where('status', 'Active')
-            ->when(!$user->hasRole('Super-Admin'), function ($query) use ($user) {
+            ->when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
                 $query->where('created_by', $user->id);
             })
             ->orderBy('name')
@@ -805,7 +810,7 @@ class ReceiptController extends Controller
     {
         $user = Auth::user();
 
-        if (!$user->hasRole('Super-Admin')) {
+        if (! $user->hasRole('Super-Admin')) {
 
             if ($customerCompany->created_by != $user->id) {
                 return response()->json([
@@ -880,7 +885,7 @@ class ReceiptController extends Controller
         $payments = $paymentQuery->latest()->paginate(20, ['*'], 'payment_page')->withQueryString();
         $paymentTypes = PaymentType::where('status', 'Active')
             ->when(
-                !$user->hasRole('Super-Admin'),
+                ! $user->hasRole('Super-Admin'),
                 function ($query) use ($user) {
                     $query->where('created_by', $user->id);
                 }
@@ -947,7 +952,7 @@ class ReceiptController extends Controller
                 ->where('status', 'Active')
                 ->first();
 
-            if (!$paymentType) {
+            if (! $paymentType) {
                 throw new \Exception(
                     'Selected payment type is inactive or invalid.'
                 );
@@ -976,9 +981,9 @@ class ReceiptController extends Controller
             if ($paymentAmount > $totalDue) {
 
                 throw new \Exception(
-                    'Payment amount cannot be greater than total due amount. ' .
-                    'Maximum payable: ' .
-                    number_format($totalDue, 2) .
+                    'Payment amount cannot be greater than total due amount. '.
+                    'Maximum payable: '.
+                    format_number($totalDue, 2).
                     ' TK'
                 );
             }
@@ -987,7 +992,7 @@ class ReceiptController extends Controller
                 ->lockForUpdate()
                 ->first();
 
-            if (!$account) {
+            if (! $account) {
 
                 throw new \Exception(
                     'Selected account is inactive or not found.'
@@ -1003,7 +1008,7 @@ class ReceiptController extends Controller
                     'Selected account does not belong to the selected payment type.'
                 );
             }
-            if (!$user->hasRole('Super-Admin')) {
+            if (! $user->hasRole('Super-Admin')) {
 
                 if (
                     (int) $account->company_id !==
@@ -1034,8 +1039,8 @@ class ReceiptController extends Controller
             if ($currentBalance < $paymentAmount) {
 
                 throw new \Exception(
-                    'Insufficient account balance. Available balance: ' .
-                    number_format($currentBalance, 2) .
+                    'Insufficient account balance. Available balance: '.
+                    format_number($currentBalance, 2).
                     ' TK'
                 );
             }
@@ -1142,7 +1147,7 @@ class ReceiptController extends Controller
 
                     'transaction_type' => 'Expense',
 
-                    'purpose' => 'Party Due Payment - ' .
+                    'purpose' => 'Party Due Payment - '.
                         $receipt->receipt_no,
 
                     'credit' => 0,

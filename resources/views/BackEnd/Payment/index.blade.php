@@ -124,7 +124,7 @@
                                         </td>
                                         <td>
                                             <strong>
-                                                {{ number_format($payment->amount, 2) }}
+                                                {{ format_number($payment->amount, 2) }}
                                             </strong>
                                             {{ $payment->currency }}
                                         </td>

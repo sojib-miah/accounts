@@ -31,7 +31,7 @@
                                 <div class="d-flex justify-content-between align-items-center">
                                     <div>
                                         <div class="text-muted small">{{ __('common.low_stock_products') }}</div>
-                                        <h3 class="mb-0 text-warning">{{ number_format($lowStockCount) }}</h3>
+                                        <h3 class="mb-0 text-warning">{{ format_number($lowStockCount) }}</h3>
                                     </div>
                                     <div>
                                         <i class="fa fa-triangle-exclamation fa-2x text-warning"></i>
@@ -47,7 +47,7 @@
                                 <div class="d-flex justify-content-between align-items-center">
                                     <div>
                                         <div class="text-muted small">{{ __('common.out_of_stock') }}</div>
-                                        <h3 class="mb-0 text-danger">{{ number_format($outOfStockCount) }}</h3>
+                                        <h3 class="mb-0 text-danger">{{ format_number($outOfStockCount) }}</h3>
                                     </div>
                                     <div><i class="fa fa-circle-xmark fa-2x text-danger"></i></div>
                                 </div>
@@ -61,7 +61,7 @@
                                 <div class="d-flex justify-content-between align-items-center">
                                     <div>
                                         <div class="text-muted small">{{ __('common.current_low_stock_qty') }}</div>
-                                        <h3 class="mb-0 text-primary">{{ number_format($lowStockQty) }}</h3>
+                                        <h3 class="mb-0 text-primary">{{ format_number($lowStockQty) }}</h3>
                                     </div>
                                     <div><i class="fa fa-box-open fa-2x text-primary"></i></div>
                                 </div>
@@ -75,7 +75,7 @@
                                 <div class="d-flex justify-content-between align-items-center">
                                     <div>
                                         <div class="text-muted small">{{ __('common.low_stock_value') }}</div>
-                                        <h3 class="mb-0 text-success">{{ number_format($lowStockValue, 2) }}</h3>
+                                        <h3 class="mb-0 text-success">{{ format_number($lowStockValue, 2) }}</h3>
                                     </div>
                                     <div><i class="fa fa-money-bill-wave fa-2x text-success"></i></div>
                                 </div>
@@ -158,21 +158,21 @@
                                     <td class="text-end">
                                         @if ($product->current_stock <= 0)
                                             <span class="badge bg-danger">
-                                                {{ number_format($product->current_stock) }}
+                                                {{ format_number($product->current_stock) }}
                                             </span>
                                         @else
                                             <span class="badge bg-warning text-dark">
-                                                {{ number_format($product->current_stock) }}
+                                                {{ format_number($product->current_stock) }}
                                             </span>
                                         @endif
                                     </td>
                                     <td class="text-end">
-                                        <span class="fw-semibold">{{ number_format($product->minimum_stock) }}</span>
+                                        <span class="fw-semibold">{{ format_number($product->minimum_stock) }}</span>
                                     </td>
-                                    <td class="text-end">{{ number_format($product->purchase_price, 2) }}</td>
-                                    <td class="text-end">{{ number_format($product->sale_price, 2) }}</td>
+                                    <td class="text-end">{{ format_number($product->purchase_price, 2) }}</td>
+                                    <td class="text-end">{{ format_number($product->sale_price, 2) }}</td>
                                     <td class="text-end">
-                                        <strong>{{ number_format($stockValue, 2) }}</strong>
+                                        <strong>{{ format_number($stockValue, 2) }}</strong>
                                     </td>
                                     <td class="text-center">
                                         @if ($product->current_stock <= 0)
@@ -205,12 +205,12 @@
                             <tfoot>
                                 <tr>
                                     <th colspan="8" class="text-end">{{ __('common.page_total_colon') }}</th>
-                                    <th class="text-end">{{ number_format($products->sum('current_stock')) }}</th>
+                                    <th class="text-end">{{ format_number($products->sum('current_stock')) }}</th>
                                     <th></th>
                                     <th></th>
                                     <th></th>
                                     <th class="text-end">
-                                        {{ number_format(
+                                        {{ format_number(
                                             $products->sum(function ($product) {
                                                 return $product->current_stock * $product->purchase_price;
                                             }),

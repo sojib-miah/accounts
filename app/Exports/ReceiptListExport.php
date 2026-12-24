@@ -41,7 +41,7 @@ class ReceiptListExport implements FromQuery, ShouldAutoSize, WithHeadings, With
     public function map($receipt): array
     {
         return [
-            $receipt->receipt_no,
+            document_number($receipt->receipt_no, 'RC-'),
             $receipt->getRawOriginal('receipt_date'),
             $receipt->company?->name,
             $receipt->branch?->name,

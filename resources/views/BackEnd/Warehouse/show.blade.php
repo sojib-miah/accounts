@@ -18,7 +18,7 @@
                         <label class="fw-bold">
                             {{ __('common.po_no') }}
                         </label>
-                        <input class="form-control" readonly value="{{ $receipt->po_no }}">
+                        <input class="form-control" readonly value="{{ document_number($receipt->po_no, 'PO-') }}">
                     </div>
                     {{-- Purchase Date --}}
                     <div class="col-md-3 mb-3">
@@ -133,9 +133,9 @@
                                         </button>
                                     </td>
                                     <td>{{ $item->product->unit }}</td>
-                                    <td class="text-end">{{ number_format($item->qty) }}</td>
-                                    <td class="text-end">{{ number_format($item->rate, 2) }}</td>
-                                    <td class="text-end">{{ number_format($item->amount, 2) }}</td>
+                                    <td class="text-end">{{ format_number($item->qty) }}</td>
+                                    <td class="text-end">{{ format_number($item->rate, 2) }}</td>
+                                    <td class="text-end">{{ format_number($item->amount, 2) }}</td>
                                 </tr>
                                 @empty
                                     <tr>
@@ -146,14 +146,14 @@
                             <tfoot>
                                 <tr>
                                     <th colspan="7" class="text-end">{{ __('common.total') }}</th>
-                                    <th class="text-end">{{ number_format($totalQty) }}</th>
+                                    <th class="text-end">{{ format_number($totalQty) }}</th>
                                     <th></th>
-                                    <th class="text-end">{{ number_format($totalAmount, 2) }}</th>
+                                    <th class="text-end">{{ format_number($totalAmount, 2) }}</th>
                                     <th></th>
                                 </tr>
                                 <tr>
                                     <th colspan="9" class="text-end">{{ __('common.discount') }}</th>
-                                    <th class="text-end">{{ number_format($receipt->discount ?? 0, 2) }}</th>
+                                    <th class="text-end">{{ format_number($receipt->discount ?? 0, 2) }}</th>
                                     <th></th>
                                 </tr>
                                 <tr>
@@ -162,14 +162,14 @@
                                         ({{ $receipt->vat ?? 0 }}%)
                                     </th>
                                     <th class="text-end">
-                                        {{ number_format(((($receipt->sub_total ?? 0) - ($receipt->discount ?? 0)) * ($receipt->vat ?? 0)) / 100, 2) }}
+                                        {{ format_number(((($receipt->sub_total ?? 0) - ($receipt->discount ?? 0)) * ($receipt->vat ?? 0)) / 100, 2) }}
                                     </th>
                                     <th></th>
                                 </tr>
                                 <tr>
                                     <th colspan="9" class="text-end">{{ __('common.grand_total') }}</th>
                                     <th class="text-end">
-                                        {{ number_format($receipt->total_amount ?? 0, 2) }}
+                                        {{ format_number($receipt->total_amount ?? 0, 2) }}
                                     </th>
                                     <th></th>
                                 </tr>

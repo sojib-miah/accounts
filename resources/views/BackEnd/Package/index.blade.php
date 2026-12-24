@@ -80,7 +80,7 @@
                                         </strong>
                                     </td>
                                     <td>
-                                        {{ number_format($package->price, 2) }}
+                                        {{ format_number($package->price, 2) }}
                                     </td>
                                     <td>
                                         {{ $package->company_limit }}

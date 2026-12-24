@@ -103,7 +103,38 @@
                 width: 100%;
                 max-width: 100%;
                 overflow-x: auto;
+                overflow-y: hidden;
                 -webkit-overflow-scrolling: touch;
+                scrollbar-width: thin;
+            }
+
+            .content-wrapper .table-responsive>table {
+                width: max-content;
+                min-width: 100%;
+                margin-bottom: 0;
+            }
+
+            .content-wrapper .table-responsive th,
+            .content-wrapper .table-responsive td {
+                vertical-align: middle;
+            }
+
+            .content-wrapper .table-responsive th,
+            .content-wrapper .table-responsive td:not(:has(.form-control, .form-select, input, select, textarea)) {
+                white-space: nowrap;
+            }
+
+            .content-wrapper .table-responsive td .form-control,
+            .content-wrapper .table-responsive td .form-select,
+            .content-wrapper .table-responsive td input,
+            .content-wrapper .table-responsive td select,
+            .content-wrapper .table-responsive td textarea {
+                min-width: 7rem;
+            }
+
+            .content-wrapper .table-responsive td .btn-group,
+            .content-wrapper .table-responsive td .btn-group-vertical {
+                white-space: nowrap;
             }
 
             .content-wrapper .card-datatable {
@@ -173,6 +204,28 @@
             }
 
             @media (max-width: 767.98px) {
+                .content-wrapper .table-responsive {
+                    overscroll-behavior-inline: contain;
+                }
+
+                .content-wrapper .btn,
+                .content-wrapper button:not(.btn-close) {
+                    max-width: 100%;
+                    white-space: normal;
+                }
+
+                .content-wrapper .btn-group,
+                .content-wrapper .btn-toolbar {
+                    max-width: 100%;
+                    flex-wrap: wrap;
+                }
+
+                .content-wrapper .card-body,
+                .content-wrapper .card-header,
+                .content-wrapper .container-p-y {
+                    overflow-wrap: anywhere;
+                }
+
                 .content-wrapper .p-5 {
                     padding: 1rem !important;
                 }
@@ -480,6 +533,221 @@
                 });
             </script>
         @endif
+
+        <script>
+            (() => {
+                function makeTablesScrollable(root = document) {
+                    root.querySelectorAll?.('.content-wrapper table').forEach((table) => {
+                        if (table.closest('.table-responsive, .card-datatable, .dataTables_wrapper, .print-area, [data-print-layout]')) {
+                            return;
+                        }
+
+                        const wrapper = document.createElement('div');
+                        wrapper.className = 'table-responsive';
+                        wrapper.tabIndex = 0;
+                        wrapper.setAttribute('role', 'region');
+                        wrapper.setAttribute('aria-label', 'Scrollable table');
+                        table.parentNode.insertBefore(wrapper, table);
+                        wrapper.appendChild(table);
+                    });
+
+                    root.querySelectorAll?.('.content-wrapper .table-responsive').forEach((wrapper) => {
+                        if (!wrapper.hasAttribute('tabindex')) {
+                            wrapper.tabIndex = 0;
+                        }
+                    });
+                }
+
+                makeTablesScrollable();
+                new MutationObserver((mutations) => {
+                    mutations.forEach((mutation) => {
+                        mutation.addedNodes.forEach((node) => {
+                            if (node.nodeType === Node.ELEMENT_NODE) {
+                                makeTablesScrollable(node);
+                            }
+                        });
+                    });
+                }).observe(document.body, { childList: true, subtree: true });
+            })();
+        </script>
+
+        <script>
+            (() => {
+                const originalParseFloat = window.parseFloat.bind(window);
+                const originalParseInt = window.parseInt.bind(window);
+
+                window.parseFloat = (value) => originalParseFloat(typeof value === 'string' ? value.replace(/,/g, '') : value);
+                window.parseInt = (value, radix) => originalParseInt(typeof value === 'string' ? value.replace(/,/g, '') : value, radix);
+
+                function formatIndianNumber(value) {
+                    const rawValue = String(value ?? '').replace(/,/g, '').trim();
+                    if (rawValue === '' || !/^-?(?:\d+\.?\d*|\.\d+)$/.test(rawValue)) {
+                        return rawValue;
+                    }
+
+                    const isNegative = rawValue.startsWith('-');
+                    const unsignedValue = isNegative ? rawValue.slice(1) : rawValue;
+                    const [integerPart, decimalPart] = unsignedValue.split('.');
+                    const wholeNumber = integerPart || '0';
+                    const lastThreeDigits = wholeNumber.slice(-3);
+                    const remainingDigits = wholeNumber.slice(0, -3).replace(/\B(?=(\d{2})+$)/g, ',');
+                    const groupedInteger = `${remainingDigits ? `${remainingDigits},` : ''}${lastThreeDigits}`;
+
+                    return `${isNegative ? '-' : ''}${groupedInteger}${decimalPart === undefined ? '' : `.${decimalPart}`}`;
+                }
+
+                function normalizeNumberInput(input) {
+                    if (input.type !== 'number') {
+                        return;
+                    }
+
+                    input.type = 'text';
+                    input.inputMode = 'decimal';
+                    input.dataset.numberFormat = 'indian';
+                    input.value = formatIndianNumber(input.value);
+                }
+
+                function normalizeReadonlyNumberInput(input) {
+                    if (!input.matches('.amount, .total, .stock, .base_price, .vat_amount, .unit_price, #totalQty, #subTotal, #grandTotal, #dueAmount, #total_qty, #sub_total, #grand_total, #total_vat, #totalAmount, #dueAmount')) {
+                        return;
+                    }
+
+                    if (input.value.trim() !== '' && /^-?(?:\d+\.?\d*|\.\d+)$/.test(input.value.trim())) {
+                        input.dataset.numberFormat = 'indian';
+                        input.value = formatIndianNumber(input.value);
+                    }
+                }
+
+                function normalizeNumberInputs(root = document) {
+                    if (root.matches?.('input[type="number"]')) {
+                        normalizeNumberInput(root);
+                    }
+
+                    root.querySelectorAll?.('input[type="number"]').forEach(normalizeNumberInput);
+                    if (root.matches?.('input[readonly], input:disabled')) {
+                        normalizeReadonlyNumberInput(root);
+                    }
+                    root.querySelectorAll?.('input[readonly], input:disabled').forEach(normalizeReadonlyNumberInput);
+                }
+
+                function stripNumberGrouping() {
+                    document.querySelectorAll('input[data-number-format="indian"]').forEach((input) => {
+                        input.value = input.value.replace(/,/g, '');
+                    });
+                }
+
+                function restoreNumberGrouping() {
+                    document.querySelectorAll('input[data-number-format="indian"]').forEach((input) => {
+                        input.value = formatIndianNumber(input.value);
+                    });
+                }
+
+                const originalJQueryVal = window.jQuery.fn.val;
+                window.jQuery.fn.val = function(...args) {
+                    const result = originalJQueryVal.apply(this, args);
+                    if (args.length > 0) {
+                        this.each(function() {
+                            if (this.matches('input[readonly], input:disabled')) {
+                                normalizeReadonlyNumberInput(this);
+                            }
+                        });
+                    }
+
+                    return result;
+                };
+
+                document.addEventListener('focusin', (event) => {
+                    if (event.target.matches('input[data-number-format="indian"]')) {
+                        event.target.value = event.target.value.replace(/,/g, '');
+                    }
+                });
+
+                document.addEventListener('input', (event) => {
+                    if (!event.target.matches('input[data-number-format="indian"]')) {
+                        return;
+                    }
+
+                    const input = event.target;
+                    let rawValue = input.value.replace(/,/g, '').replace(/[^\d.-]/g, '');
+                    const isNegative = rawValue.startsWith('-');
+                    rawValue = rawValue.replace(/-/g, '');
+                    const decimalIndex = rawValue.indexOf('.');
+                    if (decimalIndex !== -1) {
+                        rawValue = rawValue.slice(0, decimalIndex + 1) + rawValue.slice(decimalIndex + 1).replace(/\./g, '');
+                    }
+                    input.value = `${isNegative ? '-' : ''}${rawValue}`;
+                    input.setCustomValidity('');
+                });
+
+                document.addEventListener('focusout', (event) => {
+                    if (event.target.matches('input[data-number-format="indian"]')) {
+                        event.target.value = formatIndianNumber(event.target.value);
+                    }
+                });
+
+                document.addEventListener('submit', (event) => {
+                    const numberInputs = Array.from(event.target.querySelectorAll('input[data-number-format="indian"]'));
+                    let firstInvalidInput = null;
+
+                    numberInputs.forEach((input) => {
+                        const value = input.value.replace(/,/g, '').trim();
+                        const numericValue = value === '' ? null : Number(value);
+                        let message = '';
+
+                        if (numericValue !== null && !Number.isFinite(numericValue)) {
+                            message = 'Enter a valid number.';
+                        } else if (numericValue !== null && input.min !== '' && numericValue < Number(input.min)) {
+                            message = `Enter a number greater than or equal to ${input.min}.`;
+                        } else if (numericValue !== null && input.max !== '' && numericValue > Number(input.max)) {
+                            message = `Enter a number less than or equal to ${input.max}.`;
+                        } else if (numericValue !== null && input.getAttribute('step') && input.getAttribute('step') !== 'any') {
+                            const step = Number(input.getAttribute('step'));
+                            const stepBase = input.min !== '' ? Number(input.min) : 0;
+                            const stepRatio = (numericValue - stepBase) / step;
+                            if (Math.abs(stepRatio - Math.round(stepRatio)) > 1e-8) {
+                                message = `Enter a number in increments of ${step}.`;
+                            }
+                        }
+
+                        input.setCustomValidity(message);
+                        if (message && !firstInvalidInput) {
+                            firstInvalidInput = input;
+                        }
+                    });
+
+                    if (firstInvalidInput) {
+                        event.preventDefault();
+                        firstInvalidInput.reportValidity();
+                        queueMicrotask(restoreNumberGrouping);
+                        return;
+                    }
+
+                    stripNumberGrouping();
+                    queueMicrotask(() => {
+                        if (event.defaultPrevented) {
+                            restoreNumberGrouping();
+                        }
+                    });
+                }, true);
+
+                normalizeNumberInputs();
+                new MutationObserver((mutations) => {
+                    mutations.forEach((mutation) => {
+                        mutation.addedNodes.forEach((node) => {
+                            if (node.nodeType === Node.ELEMENT_NODE) {
+                                normalizeNumberInputs(node);
+                            }
+                        });
+                    });
+                }).observe(document.body, { childList: true, subtree: true });
+
+                window.setInterval(() => {
+                    document.querySelectorAll('input[data-number-format="indian"][readonly], input[data-number-format="indian"]:disabled').forEach((input) => {
+                        input.value = formatIndianNumber(input.value);
+                    });
+                }, 200);
+            })();
+        </script>
 
         @yield('script')
         @stack('scripts')

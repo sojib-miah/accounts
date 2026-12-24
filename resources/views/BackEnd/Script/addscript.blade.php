@@ -5,7 +5,51 @@
         let serialModalElement = document.getElementById('serialModal');
         let serialModal = new bootstrap.Modal(serialModalElement);
 
-        function addRow() {
+        function parseNumberValue(value) {
+            const parsed = parseFloat(String(value ?? '').replace(/,/g, ''));
+            return Number.isFinite(parsed) ? parsed : 0;
+        }
+
+        function formatNumberValue(value) {
+            const number = String(value ?? '').replace(/,/g, '').trim();
+            if (number === '' || !Number.isFinite(Number(number))) {
+                return number;
+            }
+
+            const [rawIntegerPart, decimalPart] = number.split('.');
+            const isNegative = rawIntegerPart.startsWith('-');
+            const integerPart = isNegative ? rawIntegerPart.slice(1) : rawIntegerPart;
+            const lastThreeDigits = integerPart.slice(-3);
+            const remainingDigits = integerPart.slice(0, -3).replace(/\B(?=(\d{2})+$)/g, ',');
+            const formattedInteger = `${isNegative ? '-' : ''}${remainingDigits ? `${remainingDigits},` : ''}${lastThreeDigits}`;
+            return decimalPart === undefined ? formattedInteger : `${formattedInteger}.${decimalPart}`;
+        }
+
+        function formatSalesNumberInputs(container) {
+            const $container = $(container);
+            $container.find('.sales-number').add($container.filter('.sales-number')).each(function() {
+                this.value = formatNumberValue(this.value);
+            });
+        }
+
+        $(document).on('focus', '.sales-number', function() {
+            this.value = this.value.replace(/,/g, '');
+        });
+
+        $(document).on('input', '.sales-number', function() {
+            let value = this.value.replace(/,/g, '').replace(/[^\d.]/g, '');
+            const decimalIndex = value.indexOf('.');
+            if (decimalIndex !== -1) {
+                value = value.slice(0, decimalIndex + 1) + value.slice(decimalIndex + 1).replace(/\./g, '');
+            }
+            this.value = value;
+        });
+
+        $(document).on('blur', '.sales-number', function() {
+            this.value = formatNumberValue(this.value);
+        });
+
+        function addRow(data = null) {
             let html = $('#salesRowTemplate').html();
 
             $('#salesBody').append(html);
@@ -33,14 +77,40 @@
                 '<small class="text-muted">{{ __('common.no_serial') }}</small>'
             );
 
+            if (data) {
+                row.find('.product').val(data.product_id).trigger('change');
+                row.find('.qty').val(data.qty ?? 1);
+                row.find('.po_value').val(data.po_value ?? 0);
+                row.find('.vat_percent').val(data.vat_percent ?? 0);
+                row.find('.details').val(data.details ?? '');
+                row.find('.serial_json').val(JSON.stringify(data.serials ?? []));
+            }
+
+            formatSalesNumberInputs(row);
+
             serial();
             calculate();
 
             rowNo++;
         }
         $(function() {
-            if ($('#salesBody tr').length === 0) {
+            const oldItems = @json($oldItems ?? []);
+            if (oldItems.length > 0) {
+                oldItems.forEach(function(item) {
+                    addRow(item);
+                });
+            } else if ($('#salesBody tr').length === 0) {
                 addRow();
+            }
+
+            const oldBranchId = @json(old('branch_id'));
+            const oldCustomerCompanyId = @json(old('customer_company_id'));
+            const oldPartyId = @json(old('party_id'));
+            if ($('#company_id').val()) {
+                $('#company_id').trigger('change', [{ oldBranchId: oldBranchId }]);
+            }
+            if (oldCustomerCompanyId) {
+                $('#customer_company_id').trigger('change', [{ oldPartyId: oldPartyId }]);
             }
         });
         $(document).on('click', '#addRow', function() {
@@ -94,10 +164,10 @@
                 $(this).val('').trigger('change');
                 return;
             }
-            let stock = parseFloat(option.data('stock')) || 0;
-            row.find('.stock').val(stock);
-            let price = parseFloat(option.data('price')) || 0;
-            row.find('.po_value').val(price);
+            let stock = parseNumberValue(option.data('stock'));
+            row.find('.stock').val(formatNumberValue(stock));
+            let price = parseNumberValue(option.data('price'));
+            row.find('.po_value').val(formatNumberValue(price));
             row.find('.vat_percent').val(0);
             let description = option.data('description') || '';
             row.find('.description').val(description);
@@ -161,7 +231,7 @@
                 return;
             }
             let productName = currentSerialRow.find('.product option:selected').text().trim();
-            let qty = parseInt(currentSerialRow.find('.qty').val()) || 0;
+            let qty = parseNumberValue(currentSerialRow.find('.qty').val());
             $('#serialProductName').val(productName);
             $('#serialRequiredQty').val(qty);
             $('#serialSelectedQty').val(0);
@@ -409,8 +479,8 @@
         }
         $(document).on('keyup change', '.qty', function() {
             let row = $(this).closest('tr');
-            let qty = parseInt($(this).val()) || 0;
-            let stock = parseFloat(row.find('.stock').val()) || 0;
+            let qty = parseNumberValue($(this).val());
+            let stock = parseNumberValue(row.find('.stock').val());
             if (qty > stock) {
                 Swal.fire({
                     icon: 'warning',
@@ -453,11 +523,11 @@
 
                 let row = $(this);
 
-                let stock = parseFloat(row.find('.stock').val()) || 0;
-                let qty = parseFloat(row.find('.qty').val()) || 0;
+                let stock = parseNumberValue(row.find('.stock').val());
+                let qty = parseNumberValue(row.find('.qty').val());
 
-                let poValue = parseFloat(row.find('.po_value').val()) || 0;
-                let vatPercent = parseFloat(row.find('.vat_percent').val()) || 0;
+                let poValue = parseNumberValue(row.find('.po_value').val());
+                let vatPercent = parseNumberValue(row.find('.vat_percent').val());
 
                 let product = row.find('.product').val();
 
@@ -480,10 +550,10 @@
                 let unitPrice = poValue;
                 let totalPrice = qty * unitPrice;
 
-                row.find('.base_price').val(basePrice.toFixed(2));
-                row.find('.vat_amount').val(vatAmount.toFixed(2));
-                row.find('.unit_price').val(unitPrice.toFixed(2));
-                row.find('.total').val(totalPrice.toFixed(2));
+                row.find('.base_price').val(formatNumberValue(basePrice.toFixed(2)));
+                row.find('.vat_amount').val(formatNumberValue(vatAmount.toFixed(2)));
+                row.find('.unit_price').val(formatNumberValue(unitPrice.toFixed(2)));
+                row.find('.total').val(formatNumberValue(totalPrice.toFixed(2)));
 
                 totalQty += qty;
                 subTotal += basePrice * qty;
@@ -492,7 +562,7 @@
 
             });
 
-            let discount = parseFloat($('#discount').val()) || 0;
+            let discount = parseNumberValue($('#discount').val());
 
             if (discount > subTotal) {
                 discount = subTotal;
@@ -501,11 +571,11 @@
 
             grandTotal -= discount;
 
-            $('#total_qty').val(totalQty);
-            $('#sub_total').val(subTotal.toFixed(2));
-            $('#grand_total').val(Math.max(0, grandTotal).toFixed(2));
+            $('#total_qty').val(formatNumberValue(totalQty));
+            $('#sub_total').val(formatNumberValue(subTotal.toFixed(2)));
+            $('#grand_total').val(formatNumberValue(Math.max(0, grandTotal).toFixed(2)));
 
-            $('#total_vat').val(totalVat.toFixed(2));
+            $('#total_vat').val(formatNumberValue(totalVat.toFixed(2)));
         }
         $(document).on(
             'keyup change',
@@ -585,7 +655,7 @@
                     'table-danger'
                 );
                 let product = row.find('.product').val();
-                let qty = parseFloat(row.find('.qty').val()) || 0;
+                let qty = parseNumberValue(row.find('.qty').val());
                 let poValue = row.find('.po_value').val();
                 let vatPercent = row.find('.vat_percent').val();
                 if (product === '' || qty <= 0 || poValue === '' || vatPercent === '') {
@@ -596,7 +666,7 @@
                     return;
                 }
                 let serials = getRowSerials(row);
-                let stock = parseFloat(row.find('.stock').val()) || 0;
+                let stock = parseNumberValue(row.find('.stock').val());
                 if (serials.length > 0 && serials.length !== qty) {
                     valid = false;
                     row.addClass('table-danger');
@@ -611,6 +681,9 @@
                 });
                 return false;
             }
+            $(this).find('.sales-number').each(function() {
+                this.value = this.value.replace(/,/g, '');
+            });
         });
         $(document).on('keydown', function(e) {
             if (e.ctrlKey && e.key.toLowerCase() === 's') {
@@ -618,7 +691,7 @@
                 $('#receiptForm').submit();
             }
         });
-        $('#company_id').change(function() {
+        $('#company_id').on('change', function(event, restore) {
             let company = $(this).val();
             if (company === '') {
                 $('#branch_id')
@@ -638,7 +711,11 @@
                             html += '<option value="' + item.id + '">' + item.name + '</option>';
                         }
                     );
-                    $('#branch_id').html(html).trigger('change');
+                    $('#branch_id').html(html);
+                    if (restore?.oldBranchId) {
+                        $('#branch_id').val(String(restore.oldBranchId));
+                    }
+                    $('#branch_id').trigger('change');
                 }
             );
         });
@@ -669,7 +746,7 @@
                 }
             );
         });
-        $('#customer_company_id').change(function() {
+        $('#customer_company_id').on('change', function(event, restore) {
 
             let companyId = $(this).val();
 
@@ -746,10 +823,11 @@
                         });
                     }
 
-                    $('#party_id')
-                        .html(html)
-                        .val('')
-                        .trigger('change');
+                    $('#party_id').html(html);
+                    if (restore?.oldPartyId) {
+                        $('#party_id').val(String(restore.oldPartyId));
+                    }
+                    $('#party_id').trigger('change');
 
                 }
             ).fail(function(xhr) {

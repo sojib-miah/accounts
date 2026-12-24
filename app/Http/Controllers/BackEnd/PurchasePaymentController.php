@@ -200,7 +200,7 @@ class PurchasePaymentController extends Controller
 
             if ($paymentAmount > $dueAmount) {
                 throw new \Exception(
-                    'Payment amount cannot be greater than due amount. '.'Due: '.number_format($dueAmount, 2)
+                    'Payment amount cannot be greater than due amount. '.'Due: '.format_number($dueAmount, 2)
                 );
             }
             $paymentType = PaymentType::where('id', $request->payment_type_id)->where('status', 'Active')->first();
@@ -240,7 +240,7 @@ class PurchasePaymentController extends Controller
             );
             if ($accountBalance < $paymentAmount) {
                 throw new \Exception(
-                    'Insufficient account balance. '.'Available: '.number_format($accountBalance, 2).', Required: '.number_format($paymentAmount, 2)
+                    'Insufficient account balance. '.'Available: '.format_number($accountBalance, 2).', Required: '.format_number($paymentAmount, 2)
                 );
             }
             ReceiptPayment::create([

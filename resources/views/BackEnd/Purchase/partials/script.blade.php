@@ -549,7 +549,7 @@
             });
         calculateSummary();
     });
-    $('#customer_company_id').on('change', function() {
+    $('#customer_company_id').on('change', function(event, restorePartyId) {
         let customerCompanyId = $(this).val();
         let partySelect = $('#party_id');
         partySelect.empty();
@@ -577,6 +577,9 @@
                             })
                         );
                     });
+                    if (restorePartyId) {
+                        partySelect.val(String(restorePartyId));
+                    }
                 }
             },
             error: function(xhr) {
@@ -592,5 +595,11 @@
                 partySelect.trigger('change');
             }
         });
+    });
+    $(function() {
+        const oldPartyId = @json(old('party_id'));
+        if ($('#customer_company_id').val()) {
+            $('#customer_company_id').trigger('change', [oldPartyId]);
+        }
     });
 </script>

@@ -4,7 +4,7 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>{{ __('common.delivery_challan_title', ['number' => $receipt->dm_no]) }}</title>
+        <title>{{ __('common.delivery_challan_title', ['number' => document_number($receipt->dm_no, 'DM-')]) }}</title>
         <!-- Favicon -->
         <link rel="icon" type="image/x-icon"
             href="{{ optional(setting())->favaicon ? asset('uploads/settings/' . setting()->favaicon) : asset('default-favicon.png') }}" />
@@ -739,7 +739,7 @@
 
         $companyName = $company->name ?? ($company->company_name ?? config('app.name'));
         $partyName = $party->name ?? ($party->company_name ?? 'Customer');
-        $challanNo = $receipt->dm_no ?? ($receipt->receipt_no ?? 'CH-' . $receipt->id);
+        $challanNo = document_number($receipt->dm_no, 'DM-', document_number($receipt->receipt_no, 'RC-', 'CH-' . $receipt->id));
         $challanDate = $receipt->receipt_date
             ? \Illuminate\Support\Carbon::parse($receipt->receipt_date)->format('d-M-Y')
             : '—';
@@ -748,7 +748,7 @@
         $printedBy = data_get($receipt, 'creator.name', 'Admin');
         $branchAddress = data_get($branch, 'address', '');
         $partyPhone = data_get($party, 'phone', data_get($party, 'phone_one', ''));
-        $formatQty = fn($qty) => rtrim(rtrim(number_format((float) $qty, 2, '.', ''), '0'), '.');
+        $formatQty = fn($qty) => rtrim(rtrim(format_number((float) $qty, 2), '0'), '.');
     @endphp
 
     <body>
@@ -837,7 +837,7 @@
                         <span>Branch</span><span>:</span><strong>{{ data_get($branch, 'name', '—') }}</strong>
                     </div>
                     <div class="information-row"><span>Reference
-                            No</span><span>:</span><strong>{{ $receipt->so_no ?? ($receipt->receipt_no ?? '—') }}</strong>
+                            No</span><span>:</span><strong>{{ document_number($receipt->so_no, 'SO-', document_number($receipt->receipt_no, 'RC-', '—')) }}</strong>
                     </div>
                     <div class="information-row"><span>Prepared
                             By</span><span>:</span><strong>{{ $printedBy }}</strong></div>

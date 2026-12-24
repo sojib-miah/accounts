@@ -5,7 +5,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>
-            {{ __('common.purchase_details') }} - {{ $purchase->receipt_no }}
+            {{ __('common.purchase_details') }} - {{ document_number($purchase->po_no ?? $purchase->receipt_no, 'PO-') }}
         </title>
         <!-- Favicon -->
         <link rel="icon" type="image/x-icon"
@@ -614,7 +614,7 @@
         $printedBy = data_get($purchase, 'creator.name', 'Admin');
 
         $currency = $purchase->currency ?? 'BDT';
-        $money = fn($amount) => $currency . ' ' . number_format((float) $amount, 2);
+        $money = fn($amount) => $currency . ' ' . format_number((float) $amount, 2);
         $payments = $purchase->payments ?? collect();
     @endphp
 
@@ -710,7 +710,7 @@
                             <div class="information-row">
                                 <span>Receipt No</span>
                                 <span>:</span>
-                                <strong>{{ $purchase->receipt_no ?? '—' }}</strong>
+                                <strong>{{ document_number($purchase->po_no ?? $purchase->receipt_no, 'PO-', '—') }}</strong>
                             </div>
 
                             <div class="information-row">
@@ -788,16 +788,16 @@
                             </td>
                             <td>{{ $product->warranty_days ?? '—' }} Days</td>
                             <td class="number">
-                                {{ number_format($item->qty, 2) }}
+                                {{ format_number($item->qty, 2) }}
                             </td>
                             <td class="center">
                                 {{ $product->unit ?? '—' }}
                             </td>
                             <td class="number">
-                                {{ number_format($item->rate, 2) }}
+                                {{ format_number($item->rate, 2) }}
                             </td>
                             <td class="number">
-                                {{ number_format($item->amount, 2) }}
+                                {{ format_number($item->amount, 2) }}
                             </td>
                         </tr>
                     @empty
@@ -811,7 +811,7 @@
                         <tr>
                             <td colspan="3"></td>
                             <td colspan="2" align="right">Total Qty:
-                                {{ number_format($purchase->items->sum('qty'), 2) }}</td>
+                                {{ format_number($purchase->items->sum('qty'), 2) }}</td>
                             <td colspan="3"></td>
                         </tr>
                     @endif
@@ -837,37 +837,37 @@
                             <tr>
                                 <td>Sub Total</td>
                                 <td class="number">
-                                    {{ number_format($purchase->sub_total, 2) }}
+                                    {{ format_number($purchase->sub_total, 2) }}
                                 </td>
                             </tr>
                             <tr>
                                 <td>Discount</td>
                                 <td class="number">
-                                    {{ number_format($purchase->discount, 2) }}
+                                    {{ format_number($purchase->discount, 2) }}
                                 </td>
                             </tr>
                             <tr>
                                 <td>VAT</td>
                                 <td class="number">
-                                    {{ number_format($purchase->vat, 2) }}
+                                    {{ format_number($purchase->vat, 2) }}
                                 </td>
                             </tr>
                             <tr class="grand-total">
                                 <td>Grand Total</td>
                                 <td class="number">
-                                    {{ number_format($purchase->total_amount, 2) }}
+                                    {{ format_number($purchase->total_amount, 2) }}
                                 </td>
                             </tr>
                             <tr class="paid">
                                 <td>Paid Amount</td>
                                 <td class="number">
-                                    {{ number_format($purchase->paid_amount, 2) }}
+                                    {{ format_number($purchase->paid_amount, 2) }}
                                 </td>
                             </tr>
                             <tr class="due">
                                 <td>Due Amount</td>
                                 <td class="number">
-                                    {{ number_format($purchase->due_amount, 2) }}
+                                    {{ format_number($purchase->due_amount, 2) }}
                                 </td>
                             </tr>
                         </table>

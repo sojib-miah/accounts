@@ -25,7 +25,7 @@
                                             </div>
                                             <div class="col-8">
                                                 <input type="text" class="form-control" readonly
-                                                    value="{{ $receipt->dm_no }}">
+                                                    value="{{ document_number($receipt->dm_no, 'DM-') }}">
                                             </div>
                                         </div>
                                         <div class="d-flex justify-content-center align-items-center gap-2">
@@ -190,7 +190,7 @@
                                                 <td class="text-center">{{ $loop->iteration }}</td>
                                                 <td>{{ $item->product->sku ?? '-' }}</td>
                                                 <td>{{ $item->product->description ?? '-' }}</td>
-                                                <td class="text-center">{{ number_format($item->qty) }}</td>
+                                                <td class="text-center">{{ format_number($item->qty) }}</td>
                                                 <td>{{ $item->details }}</td>
                                             </tr>
                                         @empty

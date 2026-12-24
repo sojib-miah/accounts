@@ -6,7 +6,11 @@
         <div class="row">
             <div class="col-md-3 mb-3">
                 <label class="form-label">{{ __('common.po_no') }}</label>
-                <input type="text" class="form-control" value="{{ $purchase->receipt_no }}" readonly disabled>
+                @php
+                    $rawPoNumber = old('po_no', $purchase->po_no ?? $purchase->receipt_no);
+                    $poPreviewNumber = str_starts_with((string) $rawPoNumber, 'PO-') ? $rawPoNumber : 'PO-' . $rawPoNumber;
+                @endphp
+                <input type="text" class="form-control" value="{{ $poPreviewNumber }}" readonly>
                 <input type="hidden" name="receipt_no" value="{{ $purchase->receipt_no }}">
             </div>
             <div class="col-md-3 mb-3">

@@ -317,7 +317,7 @@
                     <option value="">{{ __('common.select_product') }}</option>
                     @foreach($products as $product)
                         <option value="{{ $product->id }}" data-stock="{{ $product->current_stock }}" data-price="{{ $product->sale_price }}" data-code="{{ $product->product_code }}" data-unit="{{ $product->unit }}"  data-description="{{ $product->description }}">
-                            {{ $product->sku }}-{{ $product->name }}(Stock:{{ number_format($product->current_stock) }})
+                            {{ $product->sku }}-{{ $product->name }}(Stock:{{ format_number($product->current_stock) }})
                         </option>
                     @endforeach
                 </select>

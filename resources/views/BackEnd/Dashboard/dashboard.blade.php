@@ -227,7 +227,7 @@
                                     {{ __('dashboard.todays_sales') }}
                                 </span>
                                 <h3>
-                                    ৳ {{ number_format($todaySales, 2) }}
+                                    ৳ {{ format_number($todaySales, 2) }}
                                 </h3>
                             </div>
                             <div class="stat-icon">
@@ -246,7 +246,7 @@
                                     {{ __('dashboard.todays_purchase') }}
                                 </span>
                                 <h3>
-                                    ৳ {{ number_format($todayPurchases, 2) }}
+                                    ৳ {{ format_number($todayPurchases, 2) }}
                                 </h3>
                             </div>
                             <div class="stat-icon">
@@ -265,7 +265,7 @@
                                     {{ __('dashboard.todays_received') }}
                                 </span>
                                 <h3>
-                                    ৳ {{ number_format($todayReceived, 2) }}
+                                    ৳ {{ format_number($todayReceived, 2) }}
                                 </h3>
                             </div>
                             <div class="stat-icon">
@@ -284,7 +284,7 @@
                                     {{ __('dashboard.todays_paid') }}
                                 </span>
                                 <h3>
-                                    ৳ {{ number_format($todayPaid, 2) }}
+                                    ৳ {{ format_number($todayPaid, 2) }}
                                 </h3>
                             </div>
                             <div class="stat-icon">
@@ -303,7 +303,7 @@
                                     {{ __('dashboard.todays_expense') }}
                                 </span>
                                 <h3>
-                                    ৳ {{ number_format($todayExpenses, 2) }}
+                                    ৳ {{ format_number($todayExpenses, 2) }}
                                 </h3>
                             </div>
                             <div class="stat-icon">
@@ -322,7 +322,7 @@
                                     {{ __('dashboard.todays_profit') }}
                                 </span>
                                 <h3>
-                                    ৳ {{ number_format($todayProfit, 2) }}
+                                    ৳ {{ format_number($todayProfit, 2) }}
                                 </h3>
                             </div>
                             <div class="stat-icon">
@@ -341,7 +341,7 @@
                                     {{ __('dashboard.receivable') }}
                                 </span>
                                 <h3>
-                                    ৳ {{ number_format($receivable, 2) }}
+                                    ৳ {{ format_number($receivable, 2) }}
                                 </h3>
                             </div>
                             <div class="stat-icon">
@@ -360,7 +360,7 @@
                                     {{ __('dashboard.payable') }}
                                 </span>
                                 <h3>
-                                    ৳ {{ number_format($payable, 2) }}
+                                    ৳ {{ format_number($payable, 2) }}
                                 </h3>
                             </div>
                             <div class="stat-icon">
@@ -389,7 +389,7 @@
                         <div class="d-flex justify-content-between align-items-center">
                             <div>
                                 <span>{{ __('common.customers') }}</span>
-                                <h4>{{ number_format($customers) }}</h4>
+                                <h4>{{ format_number($customers) }}</h4>
                             </div>
                             <div class="small-stat-icon">
                                 <i class="fa fa-users"></i>
@@ -404,7 +404,7 @@
                         <div class="d-flex justify-content-between align-items-center">
                             <div>
                                 <span>{{ __('common.suppliers') }}</span>
-                                <h4>{{ number_format($suppliers) }}</h4>
+                                <h4>{{ format_number($suppliers) }}</h4>
                             </div>
                             <div class="small-stat-icon">
                                 <i class="fa fa-truck"></i>
@@ -419,7 +419,7 @@
                         <div class="d-flex justify-content-between align-items-center">
                             <div>
                                 <span>{{ __('common.branches') }}</span>
-                                <h4>{{ number_format($branches) }}</h4>
+                                <h4>{{ format_number($branches) }}</h4>
                             </div>
                             <div class="small-stat-icon">
                                 <i class="fa fa-code-branch"></i>
@@ -434,7 +434,7 @@
                         <div class="d-flex justify-content-between align-items-center">
                             <div>
                                 <span>{{ __('dashboard.accounts') }}</span>
-                                <h4>{{ number_format($accounts->count()) }}</h4>
+                                <h4>{{ format_number($accounts->count()) }}</h4>
                             </div>
                             <div class="small-stat-icon">
                                 <i class="fa fa-wallet"></i>
@@ -465,7 +465,7 @@
                                     {{ __('dashboard.total_account') }}
                                 </span>
                                 <h4>
-                                    ৳ {{ number_format($totalAccountBalance, 2) }}
+                                    ৳ {{ format_number($totalAccountBalance, 2) }}
                                 </h4>
                             </div>
                             <div class="account-big-icon">
@@ -483,7 +483,7 @@
                                     {{ __('dashboard.todays_credit') }}
                                 </span>
                                 <h4>
-                                    ৳ {{ number_format($todayAccountCredit, 2) }}
+                                    ৳ {{ format_number($todayAccountCredit, 2) }}
                                 </h4>
                             </div>
                             <div class="account-big-icon">
@@ -501,7 +501,7 @@
                                     {{ __('dashboard.todays_debit') }}
                                 </span>
                                 <h4>
-                                    ৳ {{ number_format($todayAccountDebit, 2) }}
+                                    ৳ {{ format_number($todayAccountDebit, 2) }}
                                 </h4>
                             </div>
                             <div class="account-big-icon">
@@ -520,7 +520,7 @@
                                 </span>
 
                                 <h4>
-                                    ৳ {{ number_format($totalStockValue, 2) }}
+                                    ৳ {{ format_number($totalStockValue, 2) }}
                                 </h4>
                             </div>
 
@@ -593,7 +593,7 @@
                                             {{ $customer->name }}
                                         </strong>
                                         <span class="text-success fw-bold">
-                                            ৳ {{ number_format($customer->total, 2) }}
+                                            ৳ {{ format_number($customer->total, 2) }}
                                         </span>
                                     </div>
                                     <div class="progress mt-2">
@@ -634,7 +634,7 @@
                                             {{ $supplier->name }}
                                         </strong>
                                         <span class="text-danger fw-bold">
-                                            ৳ {{ number_format($supplier->total, 2) }}
+                                            ৳ {{ format_number($supplier->total, 2) }}
                                         </span>
                                     </div>
                                     <div class="progress mt-2">

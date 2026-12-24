@@ -140,11 +140,11 @@
                                     <td class="text-center">
                                         @if ($product->current_stock <= $product->minimum_stock)
                                             <span class="badge bg-danger">
-                                                {{ number_format($product->current_stock) }}
+                                                {{ format_number($product->current_stock) }}
                                             </span>
                                         @else
                                             <span class="badge bg-success">
-                                                {{ number_format($product->current_stock) }}
+                                                {{ format_number($product->current_stock) }}
                                             </span>
                                         @endif
                                     </td>

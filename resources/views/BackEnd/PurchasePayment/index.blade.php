@@ -68,7 +68,7 @@
                                     <td>{{ $purchases->firstItem() + $loop->index }}</td>
                                     <td>{{ $purchase->company->name ?? '-' }}</td>
                                     <td>
-                                        <strong>{{ $purchase->po_no ?? ($purchase->receipt_no ?? '-') }}</strong>
+                                        <strong>{{ document_number($purchase->po_no ?? $purchase->receipt_no, 'PO-') }}</strong>
                                     </td>
                                     <td>{{ \Carbon\Carbon::parse($purchase->receipt_date)->format('d-m-Y') }}</td>
                                     <td>{{ $purchase->party->customerCompany->name ?? '-' }}</td>
@@ -79,9 +79,9 @@
                                             <small class="text-muted">{{ $purchase->party->phone }}</small>
                                         @endif
                                     </td>
-                                    <td class="text-end">{{ number_format($purchase->total_amount, 2) }}</td>
-                                    <td class="text-success text-end">{{ number_format($purchase->paid_amount, 2) }}</td>
-                                    <td class="text-danger fw-bold text-end">{{ number_format($purchase->due_amount, 2) }}
+                                    <td class="text-end">{{ format_number($purchase->total_amount, 2) }}</td>
+                                    <td class="text-success text-end">{{ format_number($purchase->paid_amount, 2) }}</td>
+                                    <td class="text-danger fw-bold text-end">{{ format_number($purchase->due_amount, 2) }}
                                     </td>
                                     <td class="text-center">
                                         @if ($purchase->payment_status === 'Pending')

@@ -91,9 +91,9 @@
                                     <td>{{ $account->account_holder_name }}</td>
                                     <td>{{ $account->account_number }}</td>
                                     <td>{{ $account->paymentType->name ?? '-' }}</td>
-                                    <td class="text-end">{{ number_format($account->opening_balance, 2) }}</td>
+                                    <td class="text-end">{{ format_number($account->opening_balance, 2) }}</td>
                                     <td class="text-end">
-                                        <strong>{{ number_format($account->current_balance, 2) }}</strong>
+                                        <strong>{{ format_number($account->current_balance, 2) }}</strong>
                                     </td>
                                     <td class="text-center">
                                         @if ($account->is_default == true)

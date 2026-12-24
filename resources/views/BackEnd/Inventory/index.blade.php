@@ -14,10 +14,10 @@
                             <a class="btn btn-sm btn-outline-secondary" href="{{ route('inventory.index', array_merge(request()->query(), ['export' => 'csv'])) }}">{{ __('common.export_csv') }}</a>
                         </div>
                         <span class="badge bg-primary me-2">
-                            {{ __('common.products') }}: {{ number_format($totalProducts) }}
+                            {{ __('common.products') }}: {{ format_number($totalProducts) }}
                         </span>
                         <span class="badge bg-success">
-                            {{ __('common.qty_colon') }} {{ number_format($totalQty) }}
+                            {{ __('common.qty_colon') }} {{ format_number($totalQty) }}
                         </span>
                     </div>
                 </div>
@@ -59,7 +59,7 @@
                         <div class="card border-primary shadow-sm">
                             <div class="card-body">
                                 <small class="text-muted">{{ __('common.total_products') }}</small>
-                                <h4 class="mb-0">{{ number_format($totalProducts) }}</h4>
+                                <h4 class="mb-0">{{ format_number($totalProducts) }}</h4>
                             </div>
                         </div>
                     </div>
@@ -67,7 +67,7 @@
                         <div class="card border-success shadow-sm">
                             <div class="card-body">
                                 <small class="text-muted">{{ __('common.total_received_qty') }}</small>
-                                <h4 class="mb-0">{{ number_format($totalQty) }}</h4>
+                                <h4 class="mb-0">{{ format_number($totalQty) }}</h4>
                             </div>
                         </div>
                     </div>
@@ -75,7 +75,7 @@
                         <div class="card border-info shadow-sm">
                             <div class="card-body">
                                 <small class="text-muted">{{ __('common.total_purchase_value') }}</small>
-                                <h4 class="mb-0">{{ number_format($totalValue, 2) }}</h4>
+                                <h4 class="mb-0">{{ format_number($totalValue, 2) }}</h4>
                             </div>
                         </div>
                     </div>
@@ -117,11 +117,11 @@
                                     <td>{{ $product->description ?? '-' }}</td>
                                     <td>{{ $product->unit ?? '-' }}</td>
                                     <td class="text-end">
-                                        <span class="badge bg-primary">{{ number_format($product->current_stock) }}</span>
+                                        <span class="badge bg-primary">{{ format_number($product->current_stock) }}</span>
                                     </td>
-                                    <td class="text-end">{{ number_format($row->average_rate, 2) }}</td>
+                                    <td class="text-end">{{ format_number($row->average_rate, 2) }}</td>
                                     <td class="text-end">
-                                        <strong>{{ number_format($row->total_value, 2) }}</strong>
+                                        <strong>{{ format_number($row->total_value, 2) }}</strong>
                                     </td>
                                     <td class="text-center">
                                         <div class="dropdown">

@@ -28,7 +28,7 @@
                                                     </div>
                                                     <div class="col-8">
                                                         <input type="date" name="receipt_date" class="form-control"
-                                                            value="{{ date('Y-m-d') }}">
+                                                            value="{{ old('receipt_date', date('Y-m-d')) }}">
                                                     </div>
                                                 </div>
                                                 <div class="d-flex justify-content-center align-items-center gap-2">
@@ -36,7 +36,7 @@
                                                         <b>{{ __('common.by_colon') }}</b>
                                                     </div>
                                                     <div class="col-8 mt-2">
-                                                        <input type="text" class="form-control" readonly disabled
+                                                        <input type="text" class="form-control" readonly
                                                             value="{{ auth()->user()->name }}">
                                                     </div>
                                                 </div>
@@ -52,7 +52,7 @@
                                             <select name="company_id" id="company_id" class="form-select select2" required>
                                                 <option value="">{{ __('common.select_company') }}</option>
                                                 @foreach ($companies as $company)
-                                                    <option value="{{ $company->id }}">
+                                                    <option value="{{ $company->id }}" @selected(old('company_id') == $company->id)>
                                                         {{ $company->name }}
                                                     </option>
                                                 @endforeach
@@ -80,7 +80,7 @@
                                             <div class="mb-2">
                                                 <label class="form-label">{{ __('common.customer_name') }}</label>
                                                 <input type="text" class="form-control" name="customer_name"
-                                                    placeholder="{{ __('common.customer_name_placeholder') }}">
+                                                    placeholder="{{ __('common.customer_name_placeholder') }}" value="{{ old('customer_name') }}">
                                             </div>
 
                                             <div>
@@ -91,7 +91,7 @@
                                                     class="form-select select2">
                                                     <option value="">{{ __('common.select_customer') }}</option>
                                                     @foreach ($customerCompanies as $company)
-                                                        <option value="{{ $company->id }}">{{ $company->name }}</option>
+                                                        <option value="{{ $company->id }}" @selected(old('customer_company_id') == $company->id)>{{ $company->name }}</option>
                                                     @endforeach
                                                 </select>
                                                 <div class="mt-3">
@@ -113,7 +113,7 @@
                                             <div class="mb-2">
                                                 <label class="form-label">{{ __('common.customer_phone') }}</label>
                                                 <input type="text" class="form-control" name="customer_phone"
-                                                    placeholder="{{ __('common.customer_phone_placeholder') }}">
+                                                    placeholder="{{ __('common.customer_phone_placeholder') }}" value="{{ old('customer_phone') }}">
                                             </div>
 
                                             <div>
@@ -182,14 +182,12 @@
                                                     </th>
                                                     <th>
                                                         <input type="text" id="totalQty"
-                                                            class="form-control text-end" value="0" readonly
-                                                            disabled>
+                                                            class="form-control text-end" value="0" readonly>
                                                     </th>
                                                     <th></th>
                                                     <th>
                                                         <input type="text" id="subTotal"
-                                                            class="form-control text-end" value="0.00" readonly
-                                                            disabled>
+                                                            class="form-control text-end" value="0.00" readonly>
                                                     </th>
                                                     <th></th>
                                                 </tr>
@@ -221,13 +219,12 @@
                                         <tr>
                                             <th>{{ __('common.vat_amount') }}</th>
                                             <td><input type="text" id="vatAmount" class="form-control text-end"
-                                                    value="0.00" readonly disabled></td>
+                                                    value="0.00" readonly></td>
                                         </tr>
                                         <tr>
                                             <th>{{ __('common.total_amount') }}</th>
                                             <td><input type="text" id="totalAmount"
-                                                    class="form-control text-end fw-bold" value="0.00" readonly
-                                                    disabled></td>
+                                                    class="form-control text-end fw-bold" value="0.00" readonly></td>
                                         </tr>
                                         <tr>
                                             <th>{{ __('common.paid_amount_cash') }}</th>
@@ -238,8 +235,7 @@
                                         <tr>
                                             <th>{{ __('common.due_amount') }}</th>
                                             <td><input type="text" id="dueAmount"
-                                                    class="form-control text-end fw-bold" value="0.00" readonly
-                                                    disabled></td>
+                                                    class="form-control text-end fw-bold" value="0.00" readonly></td>
                                         </tr>
                                     </table>
 
@@ -308,7 +304,7 @@
                     type="text"
                     class="form-control total text-end"
                     value="0.00"
-                    readonly disabled>
+                    readonly>
             </td>
             <td class="text-center">
                 <button
@@ -467,11 +463,21 @@
                     calculateDue();
                 }
             );
-            if (
-                $('#productBody tr.product-row').length === 0
-            ) {
-                let template =
-                    $('#rowTemplate').html();
+            const oldDetails = @json(old('details', []));
+            const oldQuantities = @json(old('qty', []));
+            const oldRates = @json(old('rate', []));
+            if (oldDetails.length > 0) {
+                const template = $('#rowTemplate').html();
+                $('#productBody').empty();
+                oldDetails.forEach(function(details, index) {
+                    const row = $(template);
+                    row.find('.details').val(details);
+                    row.find('.qty').val(oldQuantities[index] ?? 1);
+                    row.find('.rate').val(oldRates[index] ?? 0);
+                    $('#productBody').append(row);
+                });
+            } else if ($('#productBody tr.product-row').length === 0) {
+                const template = $('#rowTemplate').html();
                 $('#productBody').html(template);
             }
             reindexRows();
@@ -481,7 +487,7 @@
                 .focus();
         });
 
-        $('#company_id').change(function() {
+        $('#company_id').on('change', function(event, restore) {
             let company = $(this).val();
             if (company === '') {
                 $('#branch_id')
@@ -501,7 +507,11 @@
                             html += '<option value="' + item.id + '">' + item.name + '</option>';
                         }
                     );
-                    $('#branch_id').html(html).trigger('change');
+                    $('#branch_id').html(html);
+                    if (restore?.oldBranchId) {
+                        $('#branch_id').val(String(restore.oldBranchId));
+                    }
+                    $('#branch_id').trigger('change');
                 }
             );
         });
@@ -532,7 +542,7 @@
                 }
             );
         });
-        $('#customer_company_id').change(function() {
+        $('#customer_company_id').on('change', function(event, restore) {
 
             let companyId = $(this).val();
 
@@ -609,10 +619,11 @@
                         });
                     }
 
-                    $('#party_id')
-                        .html(html)
-                        .val('')
-                        .trigger('change');
+                    $('#party_id').html(html);
+                    if (restore?.oldPartyId) {
+                        $('#party_id').val(String(restore.oldPartyId));
+                    }
+                    $('#party_id').trigger('change');
 
                 }
             ).fail(function(xhr) {
@@ -650,5 +661,14 @@
                 }
             );
         });
+        const oldBranchId = @json(old('branch_id'));
+        const oldCustomerCompanyId = @json(old('customer_company_id'));
+        const oldPartyId = @json(old('party_id'));
+        if ($('#company_id').val()) {
+            $('#company_id').trigger('change', [{ oldBranchId: oldBranchId }]);
+        }
+        if (oldCustomerCompanyId) {
+            $('#customer_company_id').trigger('change', [{ oldPartyId: oldPartyId }]);
+        }
     </script>
 @endpush

@@ -118,7 +118,7 @@
                                     <td class="text-center">
                                         <a href="{{ route('direct.income.show', $receipt->id) }}"
                                             class="text-decoration-none fw-semibold">
-                                            {{ $receipt->receipt_no ?? '-' }}
+                                            {{ document_number($receipt->receipt_no, 'RC-') ?? '-' }}
                                         </a>
                                     </td>
                                     <td class="text-center">
@@ -126,8 +126,8 @@
                                     <td class="text-center">
                                         {{ $receipt->items->pluck('details')->implode(', ') }}
                                     </td>
-                                    <td class="text-center">{{ $receipt->total_qty ?? '-' }}</td>
-                                    <td class="text-center">{{ $receipt->total_amount ?? '-' }}</td>
+                                    <td class="text-center">{{ format_number($receipt->total_qty ?? 0) }}</td>
+                                    <td class="text-center">{{ format_number($receipt->total_amount ?? 0, 2) }}</td>
                                     <td class="text-center">{{ $receipt->creator->name ?? '-' }}</td>
                                     <td class="text-center">{{ $receipt->created_at->format('d-m-Y h:i A') }}</td>
                                     <td class="text-center">

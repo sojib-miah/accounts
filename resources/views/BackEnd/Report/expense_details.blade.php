@@ -38,7 +38,7 @@
                                         {{ __('dashboard.todays_expense') }}
                                     </h6>
                                     <h3 class="fw-bold">
-                                        {{ number_format($todayExpense, 2) }}
+                                        {{ format_number($todayExpense, 2) }}
                                     </h3>
                                 </div>
                                 <div class="align-self-center">
@@ -58,7 +58,7 @@
                                         {{ __('common.this_month') }}
                                     </h6>
                                     <h3 class="fw-bold">
-                                        {{ number_format($monthExpense, 2) }}
+                                        {{ format_number($monthExpense, 2) }}
                                     </h3>
                                 </div>
                                 <div class="align-self-center">
@@ -78,7 +78,7 @@
                                         {{ __('common.this_year') }}
                                     </h6>
                                     <h3 class="fw-bold">
-                                        {{ number_format($yearExpense, 2) }}
+                                        {{ format_number($yearExpense, 2) }}
                                     </h3>
                                 </div>
                                 <div class="align-self-center">
@@ -240,7 +240,7 @@
                                             {{ date('d-M-Y', strtotime($receipt->receipt_date)) }}
                                         </td>
                                         <td class="text-center fw-bold text-primary">
-                                            {{ $receipt->receipt_no ?? '-' }}
+                                            {{ document_number($receipt->receipt_no, 'RC-') ?? '-' }}
                                         </td>
                                         <td>
                                             <strong>
@@ -268,11 +268,11 @@
                                                     @endif
                                                     <div class="small mt-1">
                                                         {{ __('common.qty_colon') }}
-                                                        <strong>{{ number_format($item->qty ?? 0) }}</strong>
+                                                        <strong>{{ format_number($item->qty ?? 0) }}</strong>
                                                         |
                                                         {{ __('common.amount_colon') }}
                                                         <strong class="text-success">
-                                                            {{ number_format($item->amount ?? 0, 2) }}
+                                                            {{ format_number($item->amount ?? 0, 2) }}
                                                         </strong>
                                                     </div>
                                                 </div>
@@ -283,13 +283,13 @@
                                             @endforelse
                                         </td>
                                         <td class="text-end fw-bold text-danger">
-                                            {{ number_format($receipt->total_amount ?? 0, 2) }}
+                                            {{ format_number($receipt->total_amount ?? 0, 2) }}
                                         </td>
                                         <td class="text-end text-success fw-bold">
-                                            {{ number_format($receipt->paid_amount ?? 0, 2) }}
+                                            {{ format_number($receipt->paid_amount ?? 0, 2) }}
                                         </td>
                                         <td class="text-end text-danger fw-bold">
-                                            {{ number_format($receipt->due_amount ?? 0, 2) }}
+                                            {{ format_number($receipt->due_amount ?? 0, 2) }}
                                         </td>
                                         <td class="text-center">
                                             @if ($receipt->payment_status == 'Paid')
@@ -347,13 +347,13 @@
                                         {{ __('common.grand_total') }}
                                     </th>
                                     <th class="text-end text-danger">
-                                        {{ number_format($receipts->sum('total_amount'), 2) }}
+                                        {{ format_number($receipts->sum('total_amount'), 2) }}
                                     </th>
                                     <th class="text-end text-success">
-                                        {{ number_format($receipts->sum('paid_amount'), 2) }}
+                                        {{ format_number($receipts->sum('paid_amount'), 2) }}
                                     </th>
                                     <th class="text-end text-danger">
-                                        {{ number_format($receipts->sum('due_amount'), 2) }}
+                                        {{ format_number($receipts->sum('due_amount'), 2) }}
                                     </th>
                                     <th colspan="2"></th>
                                 </tr>
@@ -374,7 +374,7 @@
                                 {{ __('common.total_expense') }}
                             </h6>
                             <h3 class="text-danger fw-bold mb-0">
-                                {{ number_format($receipts->sum('total_amount'), 2) }}
+                                {{ format_number($receipts->sum('total_amount'), 2) }}
                             </h3>
                         </div>
                     </div>
@@ -386,7 +386,7 @@
                                 {{ __('common.total_paid') }}
                             </h6>
                             <h3 class="text-success fw-bold mb-0">
-                                {{ number_format($receipts->sum('paid_amount'), 2) }}
+                                {{ format_number($receipts->sum('paid_amount'), 2) }}
                             </h3>
                         </div>
                     </div>
@@ -398,7 +398,7 @@
                                 {{ __('common.total_due') }}
                             </h6>
                             <h3 class="text-warning fw-bold mb-0">
-                                {{ number_format($receipts->sum('due_amount'), 2) }}
+                                {{ format_number($receipts->sum('due_amount'), 2) }}
                             </h3>
                         </div>
                     </div>

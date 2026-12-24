@@ -121,7 +121,7 @@
                                     <td class="text-center">
                                         <a href="{{ route('receipt.show', $receipt->id) }}"
                                             class="text-decoration-none fw-semibold">
-                                            {{ $receipt->receipt_no ?? '-' }}
+                                            {{ document_number($receipt->receipt_no, 'RC-') ?? '-' }}
                                         </a>
                                     </td>
                                     <td class="text-center">

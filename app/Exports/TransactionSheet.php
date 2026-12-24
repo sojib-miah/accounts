@@ -4,6 +4,7 @@ namespace App\Exports;
 
 use App\Models\AccountTransaction;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Collection;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\ShouldAutoSize;
 use Maatwebsite\Excel\Concerns\WithHeadings;
@@ -12,15 +13,8 @@ use Maatwebsite\Excel\Concerns\WithStyles;
 use Maatwebsite\Excel\Concerns\WithTitle;
 use PhpOffice\PhpSpreadsheet\Style\Fill;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
-use Illuminate\Database\Eloquent\Collection;
 
-class TransactionSheet implements
-    FromCollection,
-    WithHeadings,
-    WithMapping,
-    WithStyles,
-    ShouldAutoSize,
-    WithTitle
+class TransactionSheet implements FromCollection, ShouldAutoSize, WithHeadings, WithMapping, WithStyles, WithTitle
 {
     public function title(): string
     {
@@ -61,7 +55,7 @@ class TransactionSheet implements
 
             'Created By',
 
-            'Created At'
+            'Created At',
 
         ];
     }
@@ -77,7 +71,7 @@ class TransactionSheet implements
 
             $transaction->account->account_name ?? '',
 
-            $transaction->receipt->receipt_no ?? '',
+            document_number($transaction->receipt?->receipt_no, 'RC-', ''),
 
             $transaction->transaction_type,
 
@@ -92,7 +86,7 @@ class TransactionSheet implements
             $transaction->creator->name ?? '',
 
             Carbon::parse($transaction->created_at)
-                ->format('d-m-Y H:i')
+                ->format('d-m-Y H:i'),
 
         ];
     }

@@ -13,7 +13,22 @@
                 <th width="10%" class="text-center">{{ __('common.action') }}</th>
             </tr>
         </thead>
+        @php
+            $purchaseRows = old('product_id')
+                ? collect(old('product_id'))->map(function ($productId, $index) {
+                    $serialInput = old('serial_json.' . $index, '[]');
+
+                    return [
+                        'product_id' => $productId,
+                        'qty' => old('qty.' . $index, 1),
+                        'rate' => old('rate.' . $index, 0),
+                        'serials' => is_array($serialInput) ? $serialInput : (json_decode((string) $serialInput, true) ?: []),
+                    ];
+                })
+                : collect([['product_id' => null, 'qty' => old('qty.0', 0), 'rate' => old('rate.0', 0), 'serials' => []]]);
+        @endphp
         <tbody id="purchaseBody">
+            @foreach ($purchaseRows as $row)
             <tr>
                 <td>
                     <select name="product_id[]" class="form-select product select2" required>
@@ -21,7 +36,7 @@
                             {{ __('common.select_product') }}
                         </option>
                         @foreach ($products as $product)
-                            <option value="{{ $product->id }}" data-unit="{{ $product->unit }}"
+                            <option value="{{ $product->id }}" @selected($row['product_id'] == $product->id) data-unit="{{ $product->unit }}"
                                 data-stock="{{ $product->current_stock }}" data-rate="{{ $product->purchase_price }}"
                                 data-description="{{ $product->description }}">
                                 {{ $product->sku }}
@@ -37,24 +52,24 @@
                     <button type="button" class="btn btn-info serialBtn">
                         <i class="fa fa-barcode"></i>
                     </button>
-                    <input type="hidden" name="serial_json[]" class="serial_json" value="[]">
+                    <input type="hidden" name="serial_json[]" class="serial_json" value="{{ json_encode($row['serials']) }}">
                 </td>
                 <td>
-                    <input type="text" name="unit[]" class="form-control unit" readonly disabled>
+                    <input type="text" name="unit[]" class="form-control unit" readonly>
                 </td>
                 <td>
-                    <input type="text" class="form-control stock text-end" readonly disabled>
+                    <input type="text" class="form-control stock text-end" readonly>
                 </td>
                 <td>
-                    <input type="number" min="1" value="0" name="qty[]"
+                    <input type="number" min="1" value="{{ $row['qty'] }}" name="qty[]"
                         class="form-control qty text-end">
                 </td>
                 <td>
-                    <input type="number" step="1" min="0" name="rate[]"
+                    <input type="number" step="1" min="0" name="rate[]" value="{{ $row['rate'] }}"
                         class="form-control rate text-end" required>
                 </td>
                 <td>
-                    <input type="text" name="amount[]" class="form-control amount text-end" readonly disabled>
+                    <input type="text" name="amount[]" class="form-control amount text-end" readonly>
                 </td>
                 <td class="text-center">
                     <button type="button" class="btn btn-danger removeRow">
@@ -62,6 +77,7 @@
                     </button>
                 </td>
             </tr>
+            @endforeach
         </tbody>
     </table>
 </div>
@@ -88,10 +104,10 @@
     <input type="hidden" name="serial_json[]" class="serial_json" value="[]">
 </td>
 <td>
-    <input type="text" name="unit[]" class="form-control unit" readonly disabled>
+    <input type="text" name="unit[]" class="form-control unit" readonly>
 </td>
 <td>
-    <input type="text" class="form-control stock" readonly disabled>
+    <input type="text" class="form-control stock" readonly>
 </td>
 <td>
     <input type="number" min="1" value="0" name="qty[]" class="form-control qty">
@@ -100,7 +116,7 @@
     <input type="number" step="0.01" min="0" name="rate[]" class="form-control rate" required>
 </td>
 <td>
-    <input type="text" name="amount[]" class="form-control amount" readonly disabled>
+    <input type="text" name="amount[]" class="form-control amount" readonly>
 </td>
 <td class="text-center">
     <button type="button" class="btn btn-danger removeRow">

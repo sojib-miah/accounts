@@ -24,7 +24,7 @@
             }
             initSelect2();
             $(document).on('change', '#company_id',
-                function() {
+                function(event, restore) {
                     const companyId = $(this).val();
                     const $companyOption =
                         $(this).find('option:selected');
@@ -97,7 +97,11 @@
                                 false
                             );
                             refreshBranchSelect();
-                            resetBranchInfo();
+                            if (restore?.oldBranchId) {
+                                $branch.val(String(restore.oldBranchId)).trigger('change');
+                            } else {
+                                resetBranchInfo();
+                            }
                         },
                         error: function(xhr) {
                             console.error(
@@ -207,7 +211,7 @@
                 $('#branch_address').text('-');
             }
 
-            $('#customer_company_id').on('change', function() {
+            $('#customer_company_id').on('change', function(event, restorePartyId) {
 
                 let customerCompanyId = $(this).val();
 
@@ -275,6 +279,7 @@
 
                             $('#party_id')
                                 .html(html)
+                                .val(restorePartyId ? String(restorePartyId) : '')
                                 .trigger('change');
                         }
                     }
@@ -329,13 +334,20 @@
                 $('#party_email').text('-');
                 $('#party_address').text('-');
             }
-            addExpenseRow();
+            const oldExpenseItems = @json(json_decode((string) old('items', '[]'), true) ?: []);
+            if (oldExpenseItems.length > 0) {
+                oldExpenseItems.forEach(function(item) {
+                    addExpenseRow(item);
+                });
+            } else {
+                addExpenseRow();
+            }
             $(document).on('click', '#addRow', function() {
                 addExpenseRow();
                 calculateGrandTotal();
             });
 
-            function addExpenseRow() {
+            function addExpenseRow(data = null) {
                 rowCounter++;
                 const template =
                     $('#expenseRowTemplate').html();
@@ -348,6 +360,13 @@
                 $('#expenseBody')
                     .append($row);
                 initSelect2($row);
+                if (data) {
+                    $row.find('.qty').val(data.qty ?? 1);
+                    $row.find('.rate').val(data.rate ?? 0);
+                    $row.find('.details').val(data.details ?? '');
+                    $row.attr('data-old-account-head', data.account_head_id ?? '');
+                    $row.find('.category').val(data.category_id ?? '').trigger('change');
+                }
                 updateRowNumbers();
                 updateRemoveButtons();
                 calculateRowTotal($row);
@@ -553,6 +572,11 @@
                             .trigger(
                                 'change'
                             );
+                        const oldAccountHeadId = $row.attr('data-old-account-head');
+                        if (oldAccountHeadId) {
+                            $accountHead.val(String(oldAccountHeadId)).trigger('change');
+                            $row.removeAttr('data-old-account-head');
+                        }
 
                     },
 
@@ -920,6 +944,21 @@
                         JSON.stringify(items)
                     );
 
+            });
+            const oldBranchId = @json(old('branch_id'));
+            const oldCustomerCompanyId = @json(old('customer_company_id'));
+            const oldPartyId = @json(old('party_id'));
+            if ($('#company_id').val()) {
+                $('#company_id').trigger('change', [{ oldBranchId: oldBranchId }]);
+            }
+            if (oldCustomerCompanyId) {
+                $('#customer_company_id').trigger('change', [oldPartyId]);
+            }
+            $('#expenseBody .expense-row').each(function() {
+                const $category = $(this).find('.category');
+                if ($category.val()) {
+                    $category.trigger('change');
+                }
             });
             calculateGrandTotal();
         });

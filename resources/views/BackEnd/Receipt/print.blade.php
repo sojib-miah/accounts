@@ -4,7 +4,7 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>{{ __('common.expense_receipt_title', ['number' => $receipt->receipt_no]) }}</title>
+        <title>{{ __('common.expense_receipt_title', ['number' => document_number($receipt->receipt_no, 'RC-')]) }}</title>
         <link rel="icon" type="image/x-icon"
             href="{{ optional(setting())->favaicon ? asset('uploads/settings/' . setting()->favaicon) : asset('default-favicon.png') }}" />
         <style>
@@ -817,7 +817,7 @@
 
             $companyName = $company->name ?? ($company->company_name ?? config('app.name'));
             $partyName = $party->name ?? ($party->company_name ?? __('common.payee'));
-            $receiptNo = $receipt->receipt_no ?? 'EXP-' . $receipt->id;
+            $receiptNo = document_number($receipt->receipt_no, 'RC-') ?? 'EXP-' . $receipt->id;
             $receiptDate = $receipt->receipt_date
                 ? \Illuminate\Support\Carbon::parse($receipt->receipt_date)->format('d M Y')
                 : '—';
@@ -841,8 +841,8 @@
             // $currency = $receipt->currency ?? 'BDT';
             $currency = '';
 
-            $money = fn($amount) => $currency . ' ' . number_format((float) $amount, 2);
-            $formatQty = fn($qty) => rtrim(rtrim(number_format((float) $qty, 2, '.', ''), '0'), '.');
+            $money = fn($amount) => $currency . ' ' . format_number((float) $amount, 2);
+            $formatQty = fn($qty) => rtrim(rtrim(format_number((float) $qty, 2), '0'), '.');
 
             $partyPhone = $party->phone ?? ($party->phone_one ?? null);
             $totalQty = (float) ($receipt->total_qty ?? $items->sum('qty'));
@@ -1036,7 +1036,7 @@
                         @endif
                         @if ($vatPercent > 0 || $vatAmount > 0)
                             <tr>
-                                <td>VAT ({{ number_format($vatPercent, 2) }}%)</td>
+                                <td>VAT ({{ format_number($vatPercent, 2) }}%)</td>
                                 <td class="number">{{ $money($vatAmount) }}</td>
                             </tr>
                         @endif

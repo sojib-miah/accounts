@@ -68,9 +68,9 @@
                             return __('common.unlimited');
                         }
                         if ($name === 'Storage') {
-                            return number_format((float) $value) . ' MB';
+                            return format_number((float) $value) . ' MB';
                         }
-                        return number_format((float) $value);
+                        return format_number((float) $value);
                     };
                 @endphp
                 <div class="col-12 col-sm-6 col-lg-6 col-xl-3">
@@ -108,7 +108,7 @@
                                 <div class="fw-bold">
                                     <span class="currency">৳</span>
                                     <span class="price-number">
-                                        {{ number_format($package->price, 0) }}
+                                        {{ format_number($package->price, 0) }}
                                     </span>
                                 </div>
                                 <small class="text-muted">

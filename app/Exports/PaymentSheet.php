@@ -4,25 +4,18 @@ namespace App\Exports;
 
 use App\Models\ReceiptPayment;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Collection;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\ShouldAutoSize;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\WithMapping;
 use Maatwebsite\Excel\Concerns\WithStyles;
 use Maatwebsite\Excel\Concerns\WithTitle;
-use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 use PhpOffice\PhpSpreadsheet\Style\Fill;
-use Illuminate\Database\Eloquent\Collection;
+use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
-class PaymentSheet implements
-    FromCollection,
-    WithHeadings,
-    WithMapping,
-    WithTitle,
-    ShouldAutoSize,
-    WithStyles
+class PaymentSheet implements FromCollection, ShouldAutoSize, WithHeadings, WithMapping, WithStyles, WithTitle
 {
-
     public function title(): string
     {
         return 'Receipt Payments';
@@ -64,7 +57,7 @@ class PaymentSheet implements
 
             'Created By',
 
-            'Created At'
+            'Created At',
 
         ];
     }
@@ -75,7 +68,7 @@ class PaymentSheet implements
 
             $payment->id,
 
-            $payment->receipt->receipt_no ?? '',
+            document_number($payment->receipt?->receipt_no, 'RC-', ''),
 
             $payment->receipt->type ?? '',
 
@@ -95,7 +88,7 @@ class PaymentSheet implements
             $payment->creator->name ?? '',
 
             Carbon::parse($payment->created_at)
-                ->format('d-m-Y H:i')
+                ->format('d-m-Y H:i'),
 
         ];
     }

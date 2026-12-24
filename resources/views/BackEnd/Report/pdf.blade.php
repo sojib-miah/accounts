@@ -127,13 +127,13 @@
                     {{ __('common.todays_income') }}
                 </td>
                 <td class="income text-right">
-                    {{ number_format($todayIncome, 2) }}
+                    {{ format_number($todayIncome, 2) }}
                 </td>
                 <td class="summary-title">
                     {{ __('dashboard.todays_expense') }}
                 </td>
                 <td class="expense text-right">
-                    {{ number_format($todayExpense, 2) }}
+                    {{ format_number($todayExpense, 2) }}
                 </td>
             </tr>
             <tr>
@@ -141,13 +141,13 @@
                     {{ __('dashboard.total_income') }}
                 </td>
                 <td class="income text-right">
-                    {{ number_format($totalIncome, 2) }}
+                    {{ format_number($totalIncome, 2) }}
                 </td>
                 <td class="summary-title">
                     {{ __('common.total_expense') }}
                 </td>
                 <td class="expense text-right">
-                    {{ number_format($totalExpense, 2) }}
+                    {{ format_number($totalExpense, 2) }}
                 </td>
             </tr>
             <tr>
@@ -155,13 +155,13 @@
                     {{ __('common.gross_profit') }}
                 </td>
                 <td class="profit text-right">
-                    {{ number_format($grossProfit, 2) }}
+                    {{ format_number($grossProfit, 2) }}
                 </td>
                 <td class="summary-title">
                     {{ __('common.current_balance') }}
                 </td>
                 <td class="profit text-right">
-                    {{ number_format($currentBalance, 2) }}
+                    {{ format_number($currentBalance, 2) }}
                 </td>
             </tr>
             <tr>
@@ -169,13 +169,13 @@
                     {{ __('dashboard.receivable') }}
                 </td>
                 <td class="text-right">
-                    {{ number_format($totalReceivable, 2) }}
+                    {{ format_number($totalReceivable, 2) }}
                 </td>
                 <td class="summary-title">
                     {{ __('dashboard.payable') }}
                 </td>
                 <td class="text-right">
-                    {{ number_format($totalPayable, 2) }}
+                    {{ format_number($totalPayable, 2) }}
                 </td>
             </tr>
         </table>
@@ -232,12 +232,12 @@
             <tbody>
                 @forelse($recentReceipts as $receipt)
                     <tr>
-                        <td>{{ $receipt->receipt_no }}</td>
+                        <td>{{ document_number($receipt->receipt_no, 'RC-') }}</td>
                         <td>{{ $receipt->party->name ?? '-' }}</td>
                         <td>{{ __('common.' . strtolower($receipt->type)) }}</td>
                         <td>{{ \Carbon\Carbon::parse($receipt->receipt_date)->format('d-m-Y') }}</td>
                         <td class="text-right">
-                            {{ number_format($receipt->total_amount, 2) }}
+                            {{ format_number($receipt->total_amount, 2) }}
                         </td>
                     </tr>
                 @empty
@@ -271,7 +271,7 @@
                 @forelse($recentPayments as $payment)
                     <tr>
                         <td>
-                            {{ $payment->receipt->receipt_no ?? '-' }}
+                            {{ document_number($payment->receipt->receipt_no, 'RC-') ?? '-' }}
                         </td>
                         <td>
                             {{ $payment->paymentType->name ?? '-' }}
@@ -283,7 +283,7 @@
                             {{ $payment->account->account_name ?? '-' }}
                         </td>
                         <td class="text-right">
-                            {{ number_format($payment->amount, 2) }}
+                            {{ format_number($payment->amount, 2) }}
                         </td>
                     </tr>
                 @empty
@@ -332,10 +332,10 @@
                             {{ $tran->account->account_name ?? '-' }}
                         </td>
                         <td class="text-right">
-                            {{ number_format($tran->credit, 2) }}
+                            {{ format_number($tran->credit, 2) }}
                         </td>
                         <td class="text-right">
-                            {{ number_format($tran->debit, 2) }}
+                            {{ format_number($tran->debit, 2) }}
                         </td>
                     </tr>
                 @empty
@@ -373,13 +373,13 @@
                     {{ __('common.total_receivable') }}
                 </td>
                 <td class="text-right">
-                    {{ number_format($totalReceivable, 2) }}
+                    {{ format_number($totalReceivable, 2) }}
                 </td>
                 <td class="summary-title">
                     {{ __('common.total_payable') }}
                 </td>
                 <td class="text-right">
-                    {{ number_format($totalPayable, 2) }}
+                    {{ format_number($totalPayable, 2) }}
                 </td>
             </tr>
             <tr>
@@ -387,7 +387,7 @@
                     {{ __('common.net_balance') }}
                 </td>
                 <td colspan="3" class="text-right profit">
-                    {{ number_format($currentBalance, 2) }}
+                    {{ format_number($currentBalance, 2) }}
                 </td>
             </tr>
         </table>
@@ -403,7 +403,7 @@
                     ✔ {{ __('dashboard.total_income') }}
                 </td>
                 <td class="income text-right">
-                    {{ number_format($totalIncome, 2) }}
+                    {{ format_number($totalIncome, 2) }}
                 </td>
             </tr>
             <tr>
@@ -411,7 +411,7 @@
                     ✔ {{ __('dashboard.total_expense') }}
                 </td>
                 <td class="expense text-right">
-                    {{ number_format($totalExpense, 2) }}
+                    {{ format_number($totalExpense, 2) }}
                 </td>
             </tr>
             <tr>
@@ -419,7 +419,7 @@
                     ✔ {{ __('common.gross_profit') }}
                 </td>
                 <td class="profit text-right">
-                    {{ number_format($grossProfit, 2) }}
+                    {{ format_number($grossProfit, 2) }}
                 </td>
             </tr>
         </table>

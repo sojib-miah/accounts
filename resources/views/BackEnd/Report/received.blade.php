@@ -154,7 +154,7 @@
                     <div class="card-body">
                         <small class="text-muted">{{ __('common.total_transactions') }}</small>
                         <h4 class="mb-0">
-                            {{ number_format($summary->total_transactions ?? 0) }}
+                            {{ format_number($summary->total_transactions ?? 0) }}
                         </h4>
                     </div>
                 </div>
@@ -165,7 +165,7 @@
                     <div class="card-body">
                         <small class="text-muted">{{ __('common.total_invoices') }}</small>
                         <h4 class="mb-0">
-                            {{ number_format($summary->total_invoices ?? 0) }}
+                            {{ format_number($summary->total_invoices ?? 0) }}
                         </h4>
                     </div>
                 </div>
@@ -176,7 +176,7 @@
                     <div class="card-body">
                         <small class="text-muted">{{ __('common.total_received') }}</small>
                         <h4 class="mb-0 text-success">
-                            ৳{{ number_format($summary->total_received ?? 0, 2) }}
+                            ৳{{ format_number($summary->total_received ?? 0, 2) }}
                         </h4>
                     </div>
                 </div>
@@ -187,7 +187,7 @@
                     <div class="card-body">
                         <small class="text-muted">{{ __('common.average_payment') }}</small>
                         <h4 class="mb-0">
-                            ৳{{ number_format($summary->average_payment ?? 0, 2) }}
+                            ৳{{ format_number($summary->average_payment ?? 0, 2) }}
                         </h4>
                     </div>
                 </div>
@@ -224,10 +224,10 @@
                                     <tr>
                                         <td>{{ $item->payment_type_name ?? __('common.unknown') }}</td>
                                         <td class="text-center">
-                                            {{ number_format($item->total_transactions) }}
+                                            {{ format_number($item->total_transactions) }}
                                         </td>
                                         <td class="text-end fw-bold">
-                                            ৳{{ number_format($item->total_received, 2) }}
+                                            ৳{{ format_number($item->total_received, 2) }}
                                         </td>
                                     </tr>
                                 @empty
@@ -243,7 +243,7 @@
                                     <tr>
                                         <th colspan="2">{{ __('common.total') }}</th>
                                         <th class="text-end">
-                                            ৳{{ number_format($paymentTypeWise->sum('total_received'), 2) }}
+                                            ৳{{ format_number($paymentTypeWise->sum('total_received'), 2) }}
                                         </th>
                                     </tr>
                                 </tfoot>
@@ -279,10 +279,10 @@
                                     <tr>
                                         <td>{{ $item->account_name ?? __('common.unknown_account') }}</td>
                                         <td class="text-center">
-                                            {{ number_format($item->total_transactions) }}
+                                            {{ format_number($item->total_transactions) }}
                                         </td>
                                         <td class="text-end fw-bold">
-                                            ৳{{ number_format($item->total_received, 2) }}
+                                            ৳{{ format_number($item->total_received, 2) }}
                                         </td>
                                     </tr>
                                 @empty
@@ -298,7 +298,7 @@
                                     <tr>
                                         <th colspan="2">{{ __('common.total') }}</th>
                                         <th class="text-end">
-                                            ৳{{ number_format($accountWise->sum('total_received'), 2) }}
+                                            ৳{{ format_number($accountWise->sum('total_received'), 2) }}
                                         </th>
                                     </tr>
                                 </tfoot>
@@ -376,9 +376,9 @@
                                                 {{ $item->payment_date ? \Carbon\Carbon::parse($item->payment_date)->format('d M Y') : '-' }}
                                             </td>
 
-                                            <td>{{ $item->receipt_no ?? '-' }}</td>
-                                            <td>{{ $item->inv_no ?? '-' }}</td>
-                                            <td>{{ $item->so_no ?? '-' }}</td>
+                                            <td>{{ document_number($item->receipt_no, 'RC-') }}</td>
+                                            <td>{{ document_number($item->inv_no, 'INV-') }}</td>
+                                            <td>{{ document_number($item->so_no, 'SO-') }}</td>
 
                                             <td>
                                                 <strong>
@@ -397,7 +397,7 @@
                                             <td>{{ $item->account_name ?? '-' }}</td>
 
                                             <td class="text-end text-success fw-bold">
-                                                {{ number_format($item->amount, 2) }}
+                                                {{ format_number($item->amount, 2) }}
                                             </td>
 
                                             <td>{{ $item->note ?? '-' }}</td>
@@ -419,7 +419,7 @@
                                             <th colspan="9" class="text-end">{{ __('common.current_page_total') }}
                                             </th>
                                             <th class="text-end">
-                                                {{ number_format($transactions->sum('amount'), 2) }}
+                                                {{ format_number($transactions->sum('amount'), 2) }}
                                             </th>
                                             <th colspan="2"></th>
                                         </tr>
@@ -463,9 +463,9 @@
                                         <tr>
                                             <td>{{ $invoiceWise->firstItem() + $key }}</td>
 
-                                            <td>{{ $item->receipt_no ?? '-' }}</td>
-                                            <td>{{ $item->inv_no ?? '-' }}</td>
-                                            <td>{{ $item->so_no ?? '-' }}</td>
+                                            <td>{{ document_number($item->receipt_no, 'RC-') }}</td>
+                                            <td>{{ document_number($item->inv_no, 'INV-') }}</td>
+                                            <td>{{ document_number($item->so_no, 'SO-') }}</td>
 
                                             <td>
                                                 {{ $item->party_name ?? ($item->customer_name ?? __('common.not_available')) }}
@@ -478,23 +478,23 @@
                                             <td>{{ $item->company_name ?? '-' }}</td>
 
                                             <td class="text-center">
-                                                {{ number_format($item->total_transactions) }}
+                                                {{ format_number($item->total_transactions) }}
                                             </td>
 
                                             <td class="text-end">
-                                                {{ number_format($item->total_amount, 2) }}
+                                                {{ format_number($item->total_amount, 2) }}
                                             </td>
 
                                             <td class="text-end text-success">
-                                                {{ number_format($item->paid_amount, 2) }}
+                                                {{ format_number($item->paid_amount, 2) }}
                                             </td>
 
                                             <td class="text-end text-danger">
-                                                {{ number_format($item->due_amount, 2) }}
+                                                {{ format_number($item->due_amount, 2) }}
                                             </td>
 
                                             <td class="text-end fw-bold text-success">
-                                                {{ number_format($item->total_received_in_period, 2) }}
+                                                {{ format_number($item->total_received_in_period, 2) }}
                                             </td>
                                         </tr>
                                     @empty
@@ -549,15 +549,15 @@
                                             </td>
 
                                             <td class="text-center">
-                                                {{ number_format($item->total_invoices) }}
+                                                {{ format_number($item->total_invoices) }}
                                             </td>
 
                                             <td class="text-center">
-                                                {{ number_format($item->total_transactions) }}
+                                                {{ format_number($item->total_transactions) }}
                                             </td>
 
                                             <td class="text-end fw-bold text-success">
-                                                {{ number_format($item->total_received, 2) }}
+                                                {{ format_number($item->total_received, 2) }}
                                             </td>
                                         </tr>
                                     @empty

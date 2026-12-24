@@ -81,7 +81,7 @@
                             <div class="d-inline-flex align-items-center gap-2">
                                 <span class="text-muted small">{{ __('common.pending') }}</span>
                                 <span class="badge bg-warning text-dark fs-6">
-                                    {{ number_format($pendingCount) }}
+                                    {{ format_number($pendingCount) }}
                                 </span>
                             </div>
                         </div>
@@ -116,7 +116,7 @@
                                     <td>{{ $purchase->company->name ?? '-' }}</td>
                                     <td>{{ $purchase->receipt_date ? date('d-m-Y', strtotime($purchase->receipt_date)) : '' }}
                                     </td>
-                                    <td><strong>{{ $purchase->po_no }}</strong></td>
+                                    <td><strong>{{ document_number($purchase->po_no, 'PO-') }}</strong></td>
                                     <td>{{ $purchase->supplier->name ?? '-' }}</td>
                                     <td>
                                         @foreach ($purchase->items as $item)
@@ -159,12 +159,12 @@
                                         @endforeach
                                     </td>
                                     <td class="text-end">
-                                        {{ number_format($purchase->total_qty) }}
+                                        {{ format_number($purchase->total_qty) }}
                                     </td>
                                     <td class="text-end">
                                         @foreach ($purchase->items as $item)
                                             <div>
-                                                {{ number_format($item->rate, 2) }}
+                                                {{ format_number($item->rate, 2) }}
                                                 @if (!$loop->last)
                                                     ,
                                                 @endif
@@ -172,7 +172,7 @@
                                         @endforeach
                                     </td>
                                     <td class="text-end">
-                                        {{ number_format($purchase->total_amount, 2) }}
+                                        {{ format_number($purchase->total_amount, 2) }}
                                     </td>
                                     <td class="text-center">
                                         @if ($purchase->status == 'Completed')

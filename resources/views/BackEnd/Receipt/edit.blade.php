@@ -31,8 +31,8 @@
                                                     <b>{{ __('common.receipt_no_colon') }}</b>
                                                 </div>
                                                 <div class="col-8">
-                                                    <input type="text" class="form-control" readonly disabled
-                                                        value="{{ $receipt->receipt_no }}">
+                                                    <input type="text" class="form-control" readonly
+                                                        value="{{ document_number($receipt->receipt_no, 'RC-') }}">
                                                 </div>
                                             </div>
                                             {{-- DATE --}}
@@ -42,7 +42,7 @@
                                                 </div>
                                                 <div class="col-8 mt-2">
                                                     <input type="date" name="receipt_date" class="form-control"
-                                                        value="{{ $receipt->receipt_date }}" required>
+                                                        value="{{ old('receipt_date', $receipt->receipt_date) }}" required>
                                                 </div>
                                             </div>
                                             {{-- CREATED BY --}}
@@ -51,7 +51,7 @@
                                                     <b>{{ __('common.by_colon') }}</b>
                                                 </div>
                                                 <div class="col-8 mt-2">
-                                                    <input type="text" class="form-control" readonly disabled
+                                                    <input type="text" class="form-control" readonly
                                                         value="{{ $receipt->creator->name ?? auth()->user()->name }}">
                                                 </div>
                                             </div>
@@ -70,7 +70,7 @@
                                         <select name="company_id" id="company_id" class="form-select select2" required>
                                             <option value="">{{ __('common.select_company') }}</option>
                                             @foreach ($companies as $company)
-                                                <option value="{{ $company->id }}" data-name="{{ $company->name }}"
+                                                <option value="{{ $company->id }}" @selected(old('company_id', $receipt->company_id) == $company->id) data-name="{{ $company->name }}"
                                                     {{ (int) $receipt->company_id === (int) $company->id ? 'selected' : '' }}>
                                                     {{ $company->name }}
                                                 </option>
@@ -133,7 +133,7 @@
                                             <option value="">{{ __('common.select_customer') }}</option>
                                             @foreach ($customerCompanies as $company)
                                                 <option value="{{ $company->id }}"
-                                                    {{ (int) $receipt->customer_company_id === (int) $company->id ? 'selected' : '' }}>
+                                                    {{ (int) old('customer_company_id', $receipt->customer_company_id) === (int) $company->id ? 'selected' : '' }}>
                                                     {{ $company->name }}</option>
                                             @endforeach
                                         </select>
@@ -159,7 +159,7 @@
                                                     data-designation="{{ $party->designation }}"
                                                     data-phone="{{ $party->phone }}" data-email="{{ $party->email }}"
                                                     data-address="{{ $party->address }}"
-                                                    {{ (int) $receipt->party_id === (int) $party->id ? 'selected' : '' }}>
+                                                    {{ (int) old('party_id', $receipt->party_id) === (int) $party->id ? 'selected' : '' }}>
                                                     {{ $party->name }}
                                                 </option>
                                             @endforeach
@@ -228,7 +228,7 @@
                             <div class="col-md-8">
                                 <div>
                                     <label class="form-label">{{ __('common.receipt_notes') }}</label>
-                                    <textarea name="remarks" rows="6" class="form-control" placeholder="{{ __('common.enter_receipt_notes') }}">{{ $receipt->remarks }}</textarea>
+                                    <textarea name="remarks" rows="6" class="form-control" placeholder="{{ __('common.enter_receipt_notes') }}">{{ old('remarks', $receipt->remarks) }}</textarea>
                                 </div>
                             </div>
                             <div class="col-md-4">
@@ -236,22 +236,20 @@
                                     <tr>
                                         <th width="180">{{ __('common.total_qty') }}</th>
                                         <td>
-                                            <input type="text" id="total_qty" class="form-control text-end" readonly
-                                                disabled value="{{ $receipt->total_qty }}">
+                                            <input type="text" id="total_qty" class="form-control text-end" readonly value="{{ $receipt->total_qty }}">
                                         </td>
                                     </tr>
                                     <tr>
                                         <th>{{ __('common.sub_total') }}</th>
                                         <td>
-                                            <input type="text" id="sub_total" class="form-control text-end" readonly
-                                                disabled value="{{ number_format($receipt->sub_total, 2, '.', '') }}">
+                                            <input type="text" id="sub_total" class="form-control text-end" readonly value="{{ format_number($receipt->sub_total, 2, '.', '') }}">
                                         </td>
                                     </tr>
                                     <tr>
                                         <th>{{ __('common.discount') }}</th>
                                         <td>
                                             <input type="number" name="discount" id="discount"
-                                                value="{{ $receipt->discount ?? 0 }}" class="form-control text-end"
+                                                value="{{ old('discount', $receipt->discount ?? 0) }}" class="form-control text-end"
                                                 min="0">
                                         </td>
                                     </tr>
@@ -261,7 +259,7 @@
                                         </th>
                                         <td>
                                             <input type="number" name="vat" id="vat"
-                                                value="{{ $receipt->vat ?? 0 }}" class="form-control text-end"
+                                                value="{{ old('vat', $receipt->vat ?? 0) }}" class="form-control text-end"
                                                 min="0">
                                         </td>
                                     </tr>
@@ -269,8 +267,8 @@
                                         <th>{{ __('common.grand_total') }}</th>
                                         <td>
                                             <input type="text" id="grand_total" class="form-control text-end fw-bold"
-                                                readonly disabled
-                                                value="{{ number_format($receipt->total_amount, 2, '.', '') }}">
+                                                readonly
+                                                value="{{ format_number($receipt->total_amount, 2, '.', '') }}">
                                         </td>
                                     </tr>
                                 </table>
@@ -304,9 +302,9 @@
         window.expenseEditData = {
             receiptItems: @json($receiptItems),
             categories: @json($categories),
-            receiptBranchId: @json($receipt->branch_id),
-            receiptCompanyId: @json($receipt->company_id),
-            receiptPartyId: @json($receipt->party_id)
+            receiptBranchId: @json(old('branch_id', $receipt->branch_id)),
+            receiptCompanyId: @json(old('company_id', $receipt->company_id)),
+            receiptPartyId: @json(old('party_id', $receipt->party_id))
         };
     </script>
 @endsection

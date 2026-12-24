@@ -36,49 +36,49 @@
                                 <th>{{ __('common.total_qty') }}</th>
                                 <td>
                                     <input type="text" id="totalQty" name="total_qty" class="form-control text-end"
-                                        value="{{ $purchase->total_qty }}" readonly disabled>
+                                        value="{{ old('total_qty', $purchase->total_qty) }}" readonly>
                                 </td>
                             </tr>
                             <tr>
                                 <th>{{ __('common.sub_total') }}</th>
                                 <td>
                                     <input type="text" id="subTotal" name="sub_total" class="form-control text-end"
-                                        value="{{ number_format($purchase->sub_total, 2, '.', '') }}" readonly disabled>
+                                        value="{{ old('sub_total', format_number($purchase->sub_total, 2, '.', '')) }}" readonly>
                                 </td>
                             </tr>
                             <tr>
                                 <th>{{ __('common.discount') }}</th>
                                 <td>
                                     <input type="number" step="1" id="discount" name="discount"
-                                        class="form-control text-end" value="{{ $purchase->discount }}">
+                                        class="form-control text-end" value="{{ old('discount', $purchase->discount) }}">
                                 </td>
                             </tr>
                             <tr>
                                 <th>{{ __('common.vat') }}</th>
                                 <td>
                                     <input type="number" step="1" id="vat" name="vat"
-                                        class="form-control text-end" value="{{ $purchase->vat }}">
+                                        class="form-control text-end" value="{{ old('vat', $purchase->vat) }}">
                                 </td>
                             </tr>
                             <tr>
                                 <th>{{ __('common.grand_total') }}</th>
                                 <td>
                                     <input type="text" id="grandTotal" class="form-control text-end"
-                                        value="{{ number_format($purchase->total_amount, 2, '.', '') }}" readonly disabled>
+                                        value="{{ old('total_amount', format_number($purchase->total_amount, 2, '.', '')) }}" readonly>
                                 </td>
                             </tr>
                             <tr class="d-none">
                                 <th>{{ __('common.paid_amount') }}</th>
                                 <td>
                                     <input type="number" step="1" id="paidAmount" name="paid_amount"
-                                        class="form-control text-end" value="{{ $purchase->paid_amount }}">
+                                        class="form-control text-end" value="{{ old('paid_amount', $purchase->paid_amount) }}">
                                 </td>
                             </tr>
                             <tr>
                                 <th>{{ __('common.due_amount') }}</th>
                                 <td>
                                     <input type="text" id="dueAmount" class="form-control text-end"
-                                        value="{{ number_format($purchase->due_amount, 2, '.', '') }}" readonly disabled>
+                                        value="{{ old('due_amount', format_number($purchase->due_amount, 2, '.', '')) }}" readonly>
                                 </td>
                             </tr>
                         </table>
@@ -117,7 +117,7 @@
                         <label class="form-label fw-bold">
                             {{ __('common.product') }}
                         </label>
-                        <input type="text" id="serialProductName" class="form-control" readonly disabled>
+                        <input type="text" id="serialProductName" class="form-control" readonly>
                     </div>
                     <!-- Serial Input -->
                     <div class="mb-3">

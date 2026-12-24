@@ -400,7 +400,7 @@
                                     <div class="mt-7 pb-7 border-b border-slate-100">
                                         <div class="flex items-end gap-1">
                                             <span class="text-4xl font-extrabold text-slate-900">
-                                                ৳{{ number_format($package->price, 0) }}
+                                                ৳{{ format_number($package->price, 0) }}
                                             </span>
                                             <span class="text-sm text-slate-500 mb-1">
                                                 / {{ __('home.package') }}

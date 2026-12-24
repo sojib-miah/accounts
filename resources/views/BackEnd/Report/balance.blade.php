@@ -25,7 +25,7 @@
                     <div class="card-body">
                         <div class="text-muted">{{ __('common.total_opening_balance') }}</div>
                         <h4 class="mb-0 text-primary">
-                            {{ number_format($totalOpeningBalance, 2) }}
+                            {{ format_number($totalOpeningBalance, 2) }}
                         </h4>
                         <small class="text-muted">{{ __('common.bdt') }}</small>
                     </div>
@@ -37,7 +37,7 @@
                     <div class="card-body">
                         <div class="text-muted">{{ __('common.total_current_balance') }}</div>
                         <h4 class="mb-0 text-success">
-                            {{ number_format($totalCurrentBalance, 2) }}
+                            {{ format_number($totalCurrentBalance, 2) }}
                         </h4>
                         <small class="text-muted">{{ __('common.bdt') }}</small>
                     </div>
@@ -49,7 +49,7 @@
                     <div class="card-body">
                         <div class="text-muted">{{ __('common.total_products') }}</div>
                         <h4 class="mb-0 text-info">
-                            {{ number_format($totalProducts) }}
+                            {{ format_number($totalProducts) }}
                         </h4>
                         <small class="text-muted">{{ __('common.products') }}</small>
                     </div>
@@ -61,7 +61,7 @@
                     <div class="card-body">
                         <div class="text-muted">{{ __('common.total_stock_value') }}</div>
                         <h4 class="mb-0 text-warning">
-                            {{ number_format($totalStockValue, 2) }}
+                            {{ format_number($totalStockValue, 2) }}
                         </h4>
                         <small class="text-muted">{{ __('common.bdt') }}</small>
                     </div>
@@ -207,10 +207,10 @@
                                             <td>{{ $account->branch->name ?? __('common.not_available') }}</td>
                                             <td>{{ $account->paymentType->name ?? __('common.not_available') }}</td>
                                             <td class="text-end">
-                                                {{ number_format($account->opening_balance, 2) }}
+                                                {{ format_number($account->opening_balance, 2) }}
                                             </td>
                                             <td class="text-end fw-bold text-success">
-                                                {{ number_format($account->current_balance, 2) }}
+                                                {{ format_number($account->current_balance, 2) }}
                                             </td>
                                             <td class="text-center">
                                                 <span
@@ -240,7 +240,7 @@
                             <div>
                                 <h5 class="mb-0">{{ __('common.product_stock_details') }}</h5>
                                 <small class="text-muted">
-                                    {{ __('common.total_stock') }}: {{ number_format($totalStock, 2) }}
+                                    {{ __('common.total_stock') }}: {{ format_number($totalStock, 2) }}
                                 </small>
                             </div>
                             <div class="d-flex flex-wrap align-items-center gap-2">
@@ -288,21 +288,21 @@
                                             <td>{{ $product->category->name ?? __('common.not_available') }}</td>
                                             <td>{{ $product->brand->name ?? __('common.not_available') }}</td>
                                             <td class="text-end">
-                                                {{ number_format($product->purchase_price, 2) }}
+                                                {{ format_number($product->purchase_price, 2) }}
                                             </td>
                                             <td class="text-end">
-                                                {{ number_format($product->sale_price, 2) }}
+                                                {{ format_number($product->sale_price, 2) }}
                                             </td>
                                             <td
                                                 class="text-end fw-bold {{ $product->current_stock <= $product->minimum_stock ? 'text-danger' : 'text-success' }}">
-                                                {{ number_format($product->current_stock, 2) }}
+                                                {{ format_number($product->current_stock, 2) }}
                                             </td>
                                             <td>{{ $product->unit }}</td>
                                             <td class="text-end fw-bold">
-                                                {{ number_format($product->current_stock * $product->purchase_price, 2) }}
+                                                {{ format_number($product->current_stock * $product->purchase_price, 2) }}
                                             </td>
                                             <td class="text-end">
-                                                {{ number_format($product->minimum_stock, 2) }}
+                                                {{ format_number($product->minimum_stock, 2) }}
                                             </td>
                                             <td>
                                                 @if ($product->current_stock <= 0)
@@ -372,7 +372,7 @@
                                             </td>
                                             <td>{{ $transaction->branch->name ?? __('common.not_available') }}</td>
                                             <td>
-                                                {{ $transaction->receipt->receipt_no ?? __('common.not_available') }}
+                                                {{ document_number($transaction->receipt?->receipt_no, 'RC-', __('common.not_available')) }}
                                             </td>
                                             <td class="text-center">
                                                 <span class="badge bg-primary">
@@ -380,13 +380,13 @@
                                                 </span>
                                             </td>
                                             <td class="text-end text-success">
-                                                {{ number_format($transaction->stock_in, 2) }}
+                                                {{ format_number($transaction->stock_in, 2) }}
                                             </td>
                                             <td class="text-end text-danger">
-                                                {{ number_format($transaction->stock_out, 2) }}
+                                                {{ format_number($transaction->stock_out, 2) }}
                                             </td>
                                             <td class="text-end fw-bold">
-                                                {{ number_format($transaction->balance, 2) }}
+                                                {{ format_number($transaction->balance, 2) }}
                                             </td>
                                             <td class="text-center">
                                                 {{ $transaction->remarks ?? __('common.not_available') }}</td>
@@ -460,13 +460,13 @@
                                                 </span>
                                             </td>
                                             <td class="text-end text-danger">
-                                                {{ number_format($transaction->debit, 2) }}
+                                                {{ format_number($transaction->debit, 2) }}
                                             </td>
                                             <td class="text-end text-success">
-                                                {{ number_format($transaction->credit, 2) }}
+                                                {{ format_number($transaction->credit, 2) }}
                                             </td>
                                             <td class="text-end fw-bold">
-                                                {{ number_format($transaction->balance, 2) }}
+                                                {{ format_number($transaction->balance, 2) }}
                                             </td>
                                             <td class="text-center">
                                                 {{ $transaction->remarks ?? __('common.not_available') }}</td>
