@@ -40,7 +40,7 @@
                                         </div>
                                         <div class="col-8">
                                             <input type="text" class="form-control" readonly
-                                                value="{{ $receipt->so_no }}">
+                                                value="{{ document_number($receipt->so_no, 'SO-') }}">
                                         </div>
                                     </div>
                                     <div class="d-flex justify-content-center align-items-center gap-2">
@@ -246,31 +246,31 @@
                                             </td>
 
                                             <td class="text-end">
-                                                {{ number_format($qty, 2) }}
+                                                {{ format_number($qty, 2) }}
                                             </td>
 
                                             <td class="text-end">
-                                                {{ number_format($poValue, 2) }}
+                                                {{ format_number($poValue, 2) }}
                                             </td>
 
                                             <td class="text-end">
-                                                {{ number_format($vatPercent, 2) }}%
+                                                {{ format_number($vatPercent, 2) }}%
                                             </td>
 
                                             <td class="text-end">
-                                                {{ number_format($basePrice, 2) }}
+                                                {{ format_number($basePrice, 2) }}
                                             </td>
 
                                             <td class="text-end">
-                                                {{ number_format($vatAmount, 2) }}
+                                                {{ format_number($vatAmount, 2) }}
                                             </td>
 
                                             <td class="text-end">
-                                                {{ number_format($unitPrice, 2) }}
+                                                {{ format_number($unitPrice, 2) }}
                                             </td>
 
                                             <td class="text-end fw-bold">
-                                                {{ number_format($amount, 2) }}
+                                                {{ format_number($amount, 2) }}
                                             </td>
 
                                             <td>{{ $item->details }}</td>
@@ -334,49 +334,49 @@
                             <tr>
                                 <th width="180">{{ __('common.total_qty') }}</th>
                                 <td class="text-end">
-                                    {{ number_format($totalQty, 2) }}
+                                    {{ format_number($totalQty, 2) }}
                                 </td>
                             </tr>
 
                             <tr>
                                 <th>{{ __('common.sub_total') }}</th>
                                 <td class="text-end">
-                                    {{ number_format($receipt->sub_total, 2) }}
+                                    {{ format_number($receipt->sub_total, 2) }}
                                 </td>
                             </tr>
 
                             <tr>
                                 <th>Total VAT</th>
                                 <td class="text-end">
-                                    {{ number_format($totalVatAmount, 2) }}
+                                    {{ format_number($totalVatAmount, 2) }}
                                 </td>
                             </tr>
 
                             <tr>
                                 <th>{{ __('common.discount') }}</th>
                                 <td class="text-end text-danger">
-                                    {{ number_format($receipt->discount, 2) }}
+                                    {{ format_number($receipt->discount, 2) }}
                                 </td>
                             </tr>
 
                             <tr class="table-primary">
                                 <th>{{ __('common.grand_total') }}</th>
                                 <td class="text-end fw-bold">
-                                    {{ number_format($receipt->total_amount, 2) }}
+                                    {{ format_number($receipt->total_amount, 2) }}
                                 </td>
                             </tr>
 
                             <tr class="table-success">
                                 <th>{{ __('common.paid_amount') }}</th>
                                 <td class="text-end fw-bold">
-                                    {{ number_format($receipt->paid_amount, 2) }}
+                                    {{ format_number($receipt->paid_amount, 2) }}
                                 </td>
                             </tr>
 
                             <tr class="table-danger">
                                 <th>{{ __('common.due_amount') }}</th>
                                 <td class="text-end fw-bold">
-                                    {{ number_format($receipt->due_amount, 2) }}
+                                    {{ format_number($receipt->due_amount, 2) }}
                                 </td>
                             </tr>
                         </table>
@@ -489,19 +489,19 @@
                         <tr>
                             <th>{{ __('common.total_amount') }}</th>
                             <td class="text-end">
-                                {{ number_format($receipt->total_amount, 2) }}
+                                {{ format_number($receipt->total_amount, 2) }}
                             </td>
                         </tr>
                         <tr>
                             <th>{{ __('common.paid') }}</th>
                             <td class="text-end text-success">
-                                {{ number_format($receipt->paid_amount, 2) }}
+                                {{ format_number($receipt->paid_amount, 2) }}
                             </td>
                         </tr>
                         <tr>
                             <th>{{ __('common.due') }}</th>
                             <td class="text-end text-danger fw-bold">
-                                {{ number_format($receipt->due_amount, 2) }}
+                                {{ format_number($receipt->due_amount, 2) }}
                             </td>
                         </tr>
                     </table>
@@ -525,7 +525,7 @@
                                 {{ __('common.bill_payment') }}
                             </h4>
                             <small class="opacity-75">
-                                {{ __('common.receipt_no_colon') }} {{ $receipt->receipt_no }}
+                                {{ __('common.receipt_no_colon') }} {{ document_number($receipt->receipt_no, 'RC-') }}
                             </small>
                         </div>
                         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
@@ -548,7 +548,7 @@
                                         </span>
                                     </div>
                                     <h4 class="fw-bold mb-0">
-                                        {{ number_format($receipt->total_amount, 2) }}
+                                        {{ format_number($receipt->total_amount, 2) }}
                                         <small class="fs-6 text-muted">{{ __('common.tk') }}</small>
                                     </h4>
                                 </div>
@@ -565,7 +565,7 @@
                                         </span>
                                     </div>
                                     <h4 class="fw-bold text-success mb-0">
-                                        {{ number_format($receipt->paid_amount, 2) }}
+                                        {{ format_number($receipt->paid_amount, 2) }}
                                         <small class="fs-6 text-muted">{{ __('common.tk') }}</small>
                                     </h4>
                                 </div>
@@ -582,7 +582,7 @@
                                         </span>
                                     </div>
                                     <h4 class="fw-bold text-danger mb-0">
-                                        {{ number_format($receipt->due_amount, 2) }}
+                                        {{ format_number($receipt->due_amount, 2) }}
                                         <small class="fs-6 text-muted">{{ __('common.tk') }}</small>
                                     </h4>
                                 </div>
@@ -647,7 +647,7 @@
                                         </div>
                                         <small class="text-muted">
                                             {{ __('common.maximum_payable') }}
-                                            <strong>{{ number_format($receipt->due_amount, 2) }}
+                                            <strong>{{ format_number($receipt->due_amount, 2) }}
                                                 TK</strong>
                                         </small>
                                     </div>

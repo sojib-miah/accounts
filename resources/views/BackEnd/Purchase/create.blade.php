@@ -31,48 +31,46 @@
                         <tr>
                             <th>{{ __('common.total_qty') }}</th>
                             <td>
-                                <input type="text" id="totalQty" name="total_qty" class="form-control text-end" readonly
-                                    disabled>
+                                <input type="text" id="totalQty" name="total_qty" class="form-control text-end" readonly value="{{ old('total_qty', 0) }}">
                             </td>
                         </tr>
                         <tr>
                             <th>{{ __('common.sub_total') }}</th>
                             <td>
-                                <input type="text" id="subTotal" name="sub_total" class="form-control text-end" readonly
-                                    disabled>
+                                <input type="text" id="subTotal" name="sub_total" class="form-control text-end" readonly value="{{ old('sub_total', 0) }}">
                             </td>
                         </tr>
                         <tr>
                             <th>{{ __('common.discount') }}</th>
                             <td>
-                                <input type="number" step="1" id="discount" name="discount" value="0"
+                                <input type="number" step="1" id="discount" name="discount" value="{{ old('discount', 0) }}"
                                     class="form-control text-end">
                             </td>
                         </tr>
                         <tr>
                             <th>{{ __('common.vat') }} (%)</th>
                             <td>
-                                <input type="number" step="1" id="vat" name="vat" value="0"
+                                <input type="number" step="1" id="vat" name="vat" value="{{ old('vat', 0) }}"
                                     class="form-control text-end">
                             </td>
                         </tr>
                         <tr>
                             <th>{{ __('common.grand_total') }}</th>
                             <td>
-                                <input type="text" id="grandTotal" class="form-control text-end" readonly disabled>
+                                <input type="text" id="grandTotal" class="form-control text-end" readonly value="{{ old('total_amount', 0) }}">
                             </td>
                         </tr>
                         <tr class="d-none">
                             <th>{{ __('common.paid_amount') }}</th>
                             <td>
-                                <input type="number" step="1" id="paidAmount" name="paid_amount" value="0"
+                                <input type="number" step="1" id="paidAmount" name="paid_amount" value="{{ old('paid_amount', 0) }}"
                                     class="form-control text-end">
                             </td>
                         </tr>
                         <tr>
                             <th>{{ __('common.due_amount') }}</th>
                             <td>
-                                <input type="text" id="dueAmount" class="form-control text-end" readonly disabled>
+                                <input type="text" id="dueAmount" class="form-control text-end" readonly value="{{ old('due_amount', 0) }}">
                             </td>
                         </tr>
                     </table>
@@ -110,7 +108,7 @@
                         <label class="form-label fw-bold">
                             {{ __('common.product') }}
                         </label>
-                        <input type="text" id="serialProductName" class="form-control" readonly disabled>
+                        <input type="text" id="serialProductName" class="form-control" readonly>
                     </div>
                     <!-- Serial Input -->
                     <div class="mb-3">

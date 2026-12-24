@@ -69,23 +69,23 @@
                             </tr>
                             <tr>
                                 <th>{{ __('product.purchase_price') }}</th>
-                                <td>{{ number_format($product->purchase_price, 2) }}</td>
+                                <td>{{ format_number($product->purchase_price, 2) }}</td>
                             </tr>
                             <tr>
                                 <th>{{ __('product.sale_price') }}</th>
-                                <td>{{ number_format($product->sale_price, 2) }}</td>
+                                <td>{{ format_number($product->sale_price, 2) }}</td>
                             </tr>
                             <tr>
                                 <th>{{ __('product.minimum_stock') }}</th>
-                                <td>{{ number_format($product->minimum_stock) }}</td>
+                                <td>{{ format_number($product->minimum_stock) }}</td>
                             </tr>
                             <tr>
                                 <th>{{ __('product.current_stock') }}</th>
                                 <td>
                                     @if ($product->current_stock <= $product->minimum_stock)
-                                        <span class="badge bg-danger">{{ number_format($product->current_stock) }}</span>
+                                        <span class="badge bg-danger">{{ format_number($product->current_stock) }}</span>
                                     @else
-                                        <span class="badge bg-success">{{ number_format($product->current_stock) }}</span>
+                                        <span class="badge bg-success">{{ format_number($product->current_stock) }}</span>
                                     @endif
                                 </td>
                             </tr>

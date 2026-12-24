@@ -3,7 +3,7 @@
 
     <head>
         <meta charset="utf-8">
-        <title>{{ __('common.sales_invoice_title', ['number' => $receipt->inv_no ?? $receipt->so_no]) }}</title>
+        <title>{{ __('common.sales_invoice_title', ['number' => document_number($receipt->inv_no, 'INV-', document_number($receipt->so_no, 'SO-'))]) }}</title>
 
         <style>
             @page {
@@ -667,7 +667,7 @@
         $companyName = $company->name ?? ($company->company_name ?? config('app.name'));
         $branchName = $branch->name ?? '—';
         $customerName = $party->name ?? ($party->company_name ?? 'Customer');
-        $orderNumber = $receipt->inv_no ?? ($receipt->so_no ?? 'SO-' . $receipt->id);
+        $orderNumber = document_number($receipt->inv_no, 'INV-', document_number($receipt->so_no, 'SO-', 'SO-' . $receipt->id));
         $invoiceDate = $receipt->receipt_date
             ? \Illuminate\Support\Carbon::parse($receipt->receipt_date)->format('d-M-Y')
             : '—';
@@ -684,7 +684,7 @@
         $dueAmount = (float) ($receipt->due_amount ?? max(0, $grandTotal - $paidAmount));
         // $currency = $receipt->currency ?? 'BDT';
         $currency = '';
-        $money = fn($amount) => $currency . ' ' . number_format((float) $amount, 2);
+        $money = fn($amount) => $currency . ' ' . format_number((float) $amount, 2);
         $customerAddress = $party->address ?? '—';
         $customerPhone = $party->phone ?? ($party->phone_one ?? '—');
         $customerEmail = $party->email ?? '—';
@@ -695,7 +695,7 @@
         $status = $receipt->status ?? 'Completed';
         $paymentStatus = $receipt->payment_status ?? ($dueAmount <= 0 ? 'Paid' : 'Due');
         $preparedBy = $receipt->creator->name ?? '—';
-        $formatQty = fn($qty) => rtrim(rtrim(number_format((float) $qty, 2, '.', ''), '0'), '.');
+        $formatQty = fn($qty) => rtrim(rtrim(format_number((float) $qty, 2), '0'), '.');
         $amountInWords = numberToWords($receipt->total_amount);
 
         $companyLogoData = null;
@@ -766,7 +766,7 @@
                         <div class="information-row"><span>Invoice
                                 No</span><span>:</span><strong>{{ $orderNumber }}</strong></div>
                         <div class="information-row"><span>Sales
-                                Order</span><span>:</span><strong>{{ $receipt->so_no ?? $orderNumber }}</strong></div>
+                                Order</span><span>:</span><strong>{{ document_number($receipt->so_no, 'SO-') ?? $orderNumber }}</strong></div>
                         <div class="information-row">
                             <span>Date</span><span>:</span><strong>{{ $invoiceDate }}</strong>
                         </div>
@@ -831,7 +831,7 @@
                                         Warranty: {{ $product->warranty_days ?? '—' }} Days |
                                         UOM: {{ $product->unit ?? '—' }} |
                                         Unit: {{ $money($item->rate) }} |
-                                        VAT: {{ number_format((float) ($item->vat_percent ?? 0), 2) }}%
+                                        VAT: {{ format_number((float) ($item->vat_percent ?? 0), 2) }}%
                                         ({{ $money($item->vat_amount ?? 0) }})
                                     </div>
                                 </td>
@@ -840,10 +840,10 @@
                                 <td class="center">
                                     {{ $product->unit ?? '—' }}
                                 </td>
-                                <td class="number"> {{ number_format($item->rate, 2) }}</td>
-                                <td class="number">{{ number_format((float) ($item->vat_percent ?? 0), 2) }}%</td>
-                                <td class="number"> {{ number_format((float) ($item->vat_amount ?? 0), 2) }}</td>
-                                <td class="number"> {{ number_format($item->amount, 2) }}</td>
+                                <td class="number"> {{ format_number($item->rate, 2) }}</td>
+                                <td class="number">{{ format_number((float) ($item->vat_percent ?? 0), 2) }}%</td>
+                                <td class="number"> {{ format_number((float) ($item->vat_amount ?? 0), 2) }}</td>
+                                <td class="number"> {{ format_number($item->amount, 2) }}</td>
                             </tr>
                         @empty
                             <tr>
@@ -853,7 +853,7 @@
                         <tr>
                             <td colspan="4"></td>
                             <td align="right" colspan="2">Total Qty:
-                                {{ number_format($items->sum('qty'), 2) }}</td>
+                                {{ format_number($items->sum('qty'), 2) }}</td>
                             <td colspan="4"></td>
                         </tr>
                     </tbody>

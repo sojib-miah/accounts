@@ -106,19 +106,19 @@
                                     <td class="text-center">
                                         <a href="{{ route('income.receipt.show', $receipt->id) }}"
                                             class="text-decoration-none fw-semibold">
-                                            {{ $receipt->so_no ?? '-' }}
+                                            {{ document_number($receipt->so_no, 'SO-') ?? '-' }}
                                         </a>
                                     </td>
                                     <td class="text-center">
                                         <a href="{{ route('income.receipt.show', $receipt->id) }}"
                                             class="text-decoration-none fw-semibold">
-                                            {{ $receipt->dm_no ?? '-' }}
+                                            {{ document_number($receipt->dm_no, 'DM-') ?? '-' }}
                                         </a>
                                     </td>
                                     <td class="text-center">
                                         <a href="{{ route('income.receipt.show', $receipt->id) }}"
                                             class="text-decoration-none fw-semibold">
-                                            {{ $receipt->inv_no ?? '-' }}
+                                            {{ document_number($receipt->inv_no, 'INV-') }}
                                         </a>
                                     </td>
                                     <td class="text-center">
@@ -137,7 +137,7 @@
                                             {{ $item->product->description }}
                                         @endforeach
                                     </td>
-                                    <td class="text-center">{{ $receipt->total_qty ?? '-' }}</td>
+                                    <td class="text-center">{{ format_number($receipt->total_qty ?? 0) }}</td>
                                     <td class="text-center">{{ $receipt->creator->name ?? '-' }}</td>
                                     <td class="text-center">{{ $receipt->created_at->format('d-m-Y h:i A') }}</td>
                                     <td class="text-center">

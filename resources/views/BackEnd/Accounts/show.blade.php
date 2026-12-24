@@ -79,7 +79,7 @@
                             {{ __('common.opening_balance') }}
                         </h6>
                         <h3>
-                            {{ number_format($openingBalance, 2) }}
+                            {{ format_number($openingBalance, 2) }}
                         </h3>
                     </div>
                 </div>
@@ -91,7 +91,7 @@
                             {{ __('common.total_credit') }}
                         </h6>
                         <h3>
-                            {{ number_format($totalCredit, 2) }}
+                            {{ format_number($totalCredit, 2) }}
                         </h3>
                     </div>
                 </div>
@@ -103,7 +103,7 @@
                             {{ __('common.total_debit') }}
                         </h6>
                         <h3>
-                            {{ number_format($totalDebit, 2) }}
+                            {{ format_number($totalDebit, 2) }}
                         </h3>
                     </div>
                 </div>
@@ -115,7 +115,7 @@
                             {{ __('common.current_balance') }}
                         </h6>
                         <h3>
-                            {{ number_format($currentBalance, 2) }}
+                            {{ format_number($currentBalance, 2) }}
                         </h3>
                     </div>
                 </div>
@@ -258,21 +258,21 @@
                                     </td>
                                     <td class="text-end text-success fw-bold">
                                         @if ($transaction->credit > 0)
-                                            {{ number_format($transaction->credit, 2) }}
+                                            {{ format_number($transaction->credit, 2) }}
                                         @else
                                             -
                                         @endif
                                     </td>
                                     <td class="text-end text-danger fw-bold">
                                         @if ($transaction->debit > 0)
-                                            {{ number_format($transaction->debit, 2) }}
+                                            {{ format_number($transaction->debit, 2) }}
                                         @else
                                             -
                                         @endif
                                     </td>
                                     <td class="text-end">
                                         <strong>
-                                            {{ number_format($runningBalance, 2) }}
+                                            {{ format_number($runningBalance, 2) }}
                                         </strong>
                                     </td>
                                     <td>
@@ -295,13 +295,13 @@
                                         {{ __('common.grand_total') }}
                                     </th>
                                     <th class="text-end text-success">
-                                        {{ number_format($totalCredit, 2) }}
+                                        {{ format_number($totalCredit, 2) }}
                                     </th>
                                     <th class="text-end text-danger">
-                                        {{ number_format($totalDebit, 2) }}
+                                        {{ format_number($totalDebit, 2) }}
                                     </th>
                                     <th class="text-end">
-                                        {{ number_format($currentBalance, 2) }}
+                                        {{ format_number($currentBalance, 2) }}
                                     </th>
                                     <th></th>
                                 </tr>

@@ -5,6 +5,50 @@
     const serialModalElement = document.getElementById('serialModal');
     const serialModal = new bootstrap.Modal(serialModalElement);
 
+    function parseNumberValue(value) {
+        const parsed = parseFloat(String(value ?? '').replace(/,/g, ''));
+        return Number.isFinite(parsed) ? parsed : 0;
+    }
+
+    function formatNumberValue(value) {
+        const number = String(value ?? '').replace(/,/g, '').trim();
+        if (number === '' || !Number.isFinite(Number(number))) {
+            return number;
+        }
+
+        const [rawIntegerPart, decimalPart] = number.split('.');
+        const isNegative = rawIntegerPart.startsWith('-');
+        const integerPart = isNegative ? rawIntegerPart.slice(1) : rawIntegerPart;
+        const lastThreeDigits = integerPart.slice(-3);
+        const remainingDigits = integerPart.slice(0, -3).replace(/\B(?=(\d{2})+$)/g, ',');
+        const formattedInteger = `${isNegative ? '-' : ''}${remainingDigits ? `${remainingDigits},` : ''}${lastThreeDigits}`;
+        return decimalPart === undefined ? formattedInteger : `${formattedInteger}.${decimalPart}`;
+    }
+
+    function formatSalesNumberInputs(container) {
+        const $container = $(container);
+        $container.find('.sales-number').add($container.filter('.sales-number')).each(function() {
+            this.value = formatNumberValue(this.value);
+        });
+    }
+
+    $(document).on('focus', '.sales-number', function() {
+        this.value = this.value.replace(/,/g, '');
+    });
+
+    $(document).on('input', '.sales-number', function() {
+        let value = this.value.replace(/,/g, '').replace(/[^\d.]/g, '');
+        const decimalIndex = value.indexOf('.');
+        if (decimalIndex !== -1) {
+            value = value.slice(0, decimalIndex + 1) + value.slice(decimalIndex + 1).replace(/\./g, '');
+        }
+        this.value = value;
+    });
+
+    $(document).on('blur', '.sales-number', function() {
+        this.value = formatNumberValue(this.value);
+    });
+
     function addRow(data = null) {
         let html = $('#salesRowTemplate').html();
         $('#salesBody').append(html);
@@ -29,9 +73,11 @@
                 updateSerialDisplay(
                     row
                 );
+                formatSalesNumberInputs(row);
                 calculate();
             }, 300);
         }
+        formatSalesNumberInputs(row);
         rowNo++;
         serial();
         calculate();
@@ -103,12 +149,8 @@
             calculate();
             return;
         }
-        row.find('.stock').val(
-            option.data('stock') ?? 0
-        );
-        row.find('.po_value').val(
-            option.data('price') ?? 0
-        );
+        row.find('.stock').val(formatNumberValue(option.data('stock') ?? 0));
+        row.find('.po_value').val(formatNumberValue(option.data('price') ?? 0));
 
         row.find('.vat_percent').val(0);
         row.find('.description').val(
@@ -157,7 +199,7 @@
             return;
         }
         let productName = row.find('.product option:selected').text();
-        let qty = parseFloat(row.find('.qty').val()) || 0;
+        let qty = parseNumberValue(row.find('.qty').val());
         if (qty < 1) {
             Swal.fire({
                 icon: 'warning',
@@ -374,10 +416,10 @@
                 return;
             }
 
-            let stock = parseFloat(row.find('.stock').val()) || 0;
-            let qty = parseFloat(row.find('.qty').val()) || 0;
-            let poValue = parseFloat(row.find('.po_value').val()) || 0;
-            let vatPercent = parseFloat(row.find('.vat_percent').val()) || 0;
+            let stock = parseNumberValue(row.find('.stock').val());
+            let qty = parseNumberValue(row.find('.qty').val());
+            let poValue = parseNumberValue(row.find('.po_value').val());
+            let vatPercent = parseNumberValue(row.find('.vat_percent').val());
 
             if (qty < 1) {
                 qty = 1;
@@ -420,10 +462,10 @@
             let unitPrice = poValue;
             let totalPrice = qty * unitPrice;
 
-            row.find('.base_price').val(basePrice.toFixed(2));
-            row.find('.vat_amount').val(vatAmount.toFixed(2));
-            row.find('.unit_price').val(unitPrice.toFixed(2));
-            row.find('.total').val(totalPrice.toFixed(2));
+            row.find('.base_price').val(formatNumberValue(basePrice.toFixed(2)));
+            row.find('.vat_amount').val(formatNumberValue(vatAmount.toFixed(2)));
+            row.find('.unit_price').val(formatNumberValue(unitPrice.toFixed(2)));
+            row.find('.total').val(formatNumberValue(totalPrice.toFixed(2)));
 
             totalQty += qty;
             subTotal += basePrice * qty;
@@ -431,7 +473,7 @@
             grandTotal += totalPrice;
         });
 
-        let discount = parseFloat($('#discount').val()) || 0;
+        let discount = parseNumberValue($('#discount').val());
 
         if (discount < 0) {
             discount = 0;
@@ -449,10 +491,10 @@
             grandTotal = 0;
         }
 
-        $('#total_qty').val(totalQty);
-        $('#sub_total').val(subTotal.toFixed(2));
-        $('#total_vat').val(totalVatAmount.toFixed(2));
-        $('#grand_total').val(grandTotal.toFixed(2));
+        $('#total_qty').val(formatNumberValue(totalQty));
+        $('#sub_total').val(formatNumberValue(subTotal.toFixed(2)));
+        $('#total_vat').val(formatNumberValue(totalVatAmount.toFixed(2)));
+        $('#grand_total').val(formatNumberValue(grandTotal.toFixed(2)));
     }
     $(document).on('keyup change', '.qty, .po_value, .vat_percent', function() {
         calculate();
@@ -465,7 +507,7 @@
         } catch (e) {
             serials = [];
         }
-        let qty = parseInt($(this).val()) || 0;
+        let qty = parseNumberValue($(this).val());
         if (serials.length > qty) {
             Swal.fire({
                 icon: 'warning',
@@ -565,12 +607,12 @@
             let row = $(this);
             row.removeClass('table-danger');
             let product = row.find('.product').val();
-            let qty = parseFloat(row.find('.qty').val()) || 0;
-            let poValue = parseFloat(
+            let qty = parseNumberValue(row.find('.qty').val());
+            let poValue = parseNumberValue(
                 row.find('.po_value').val()
             );
 
-            let vatPercent = parseFloat(
+            let vatPercent = parseNumberValue(
                 row.find('.vat_percent').val()
             );
             if (!product) {
@@ -615,6 +657,9 @@
             });
             return false;
         }
+        $(this).find('.sales-number').each(function() {
+            this.value = this.value.replace(/,/g, '');
+        });
     });
     $(document).keydown(function(e) {
         if (e.ctrlKey && e.key.toLowerCase() === 's') {

@@ -39,7 +39,7 @@
                                                     </div>
                                                     <div class="col-8">
                                                         <input type="date" name="receipt_date" class="form-control"
-                                                            value="{{ date('Y-m-d') }}">
+                                                            value="{{ old('receipt_date', date('Y-m-d')) }}">
                                                     </div>
                                                 </div>
                                                 <div class="d-flex justify-content-center align-items-center gap-2">
@@ -66,7 +66,7 @@
                                                 <option value="">{{ __('common.select_company') }}</option>
 
                                                 @foreach ($companies as $company)
-                                                    <option value="{{ $company->id }}">
+                                                    <option value="{{ $company->id }}" @selected(old('company_id', auth()->user()->company_id) == $company->id)>
                                                         {{ $company->name }}
                                                     </option>
                                                 @endforeach
@@ -206,7 +206,7 @@
                                                 {{ __('common.discount') }}
                                             </th>
                                             <td>
-                                                <input type="number" name="discount" id="discount" value="0"
+                                                <input type="number" name="discount" id="discount" value="{{ old('discount', 0) }}"
                                                     class="form-control text-end" min="0">
                                             </td>
                                         </tr>
@@ -216,7 +216,7 @@
                                                 <i class="fa-solid fa-circle-info mt-1" title="{{ __('common.vat_count_percentage') }}"></i>
                                             </th>
                                             <td>
-                                                <input type="number" name="vat" id="vat" value="0"
+                                                <input type="number" name="vat" id="vat" value="{{ old('vat', 0) }}"
                                                     class="form-control text-end" min="0">
                                             </td>
                                         </tr>
@@ -244,7 +244,7 @@
                                     </strong>
                                 </div>
                                 <div class="card-body">
-                                    <textarea name="remarks" rows="5" class="form-control" placeholder="{{ __('common.enter_notes') }}"></textarea>
+                                    <textarea name="remarks" rows="5" class="form-control" placeholder="{{ __('common.enter_notes') }}">{{ old('remarks') }}</textarea>
                                     <button class="btn btn-primary w-100 mt-3">
                                         {{ __('common.save_invoice') }}
                                     </button>
@@ -258,6 +258,29 @@
     </div>
 @endsection
 
+    <script type="text/template" id="expenseRowTemplate">
+        <tr class="expense-row">
+            <td class="serial-no text-center">1</td>
+            <td>
+                <select name="category_id[]" class="form-select category select2-expense" required>
+                    <option value="">{{ __('common.select_category') }}</option>
+                    @foreach ($categories as $category)
+                        <option value="{{ $category->id }}">{{ $category->name }}</option>
+                    @endforeach
+                </select>
+            </td>
+            <td>
+                <select name="account_head_id[]" class="form-select account-head select2-expense" required disabled>
+                    <option value="">{{ __('common.select_expense') }}</option>
+                </select>
+            </td>
+            <td><input type="number" name="qty[]" class="form-control qty text-end" min="1" value="1" required></td>
+            <td><input type="number" name="rate[]" class="form-control rate text-end" min="0" value="0" required></td>
+            <td><input type="text" class="form-control total text-end" value="0.00" readonly></td>
+            <td><input type="text" name="details[]" class="form-control details" placeholder="{{ __('common.enter_remarks') }}"></td>
+            <td class="text-center"><button type="button" class="btn btn-danger btn-sm removeRow"><i class="fa fa-trash"></i></button></td>
+        </tr>
+    </script>
 @push('scripts')
-    @include('BackEnd.Script.addscript')
+    @include('BackEnd.Receipt.partials.script')
 @endpush

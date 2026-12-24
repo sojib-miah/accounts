@@ -120,7 +120,7 @@
                                 {{ __('common.income_receipt_details') }}
                             </h5>
                             <h5 class="text-danger fw-bold mb-0">
-                                {{ number_format($summary['due'], 2) }} TK
+                                {{ format_number($summary['due'], 2) }} TK
                             </h5>
                         </div>
                     </div>
@@ -142,7 +142,7 @@
                                     {{ __('common.net_amount') }}
                                 </span>
                                 <strong>
-                                    {{ number_format($summary['net'], 2) }}
+                                    {{ format_number($summary['net'], 2) }}
                                     TK
                                 </strong>
                             </li>
@@ -152,7 +152,7 @@
                                     {{ __('common.paid_amount') }}
                                 </span>
                                 <strong class="text-success">
-                                    {{ number_format($summary['paid'], 2) }}
+                                    {{ format_number($summary['paid'], 2) }}
                                     TK
                                 </strong>
                             </li>
@@ -162,7 +162,7 @@
                                     {{ __('common.due_amount') }}
                                 </span>
                                 <strong class="text-danger">
-                                    {{ number_format($summary['due'], 2) }}
+                                    {{ format_number($summary['due'], 2) }}
                                     TK
                                 </strong>
                             </li>
@@ -177,7 +177,7 @@
                                 {{ __('common.receive_due_payment') }}
 
                                 <span class="badge bg-light text-primary ms-2">
-                                    {{ number_format($summary['due'], 2) }} TK
+                                    {{ format_number($summary['due'], 2) }} TK
                                 </span>
 
                             </button>
@@ -274,19 +274,19 @@
                                         <tr>
                                             <td>{{ $loop->iteration }}</td>
                                             <td class="text-center">
-                                                {{ $receipt->so_no }}
+                                                {{ document_number($receipt->so_no, 'SO-') }}
                                             </td>
                                             <td class="text-center">
-                                                {{ $receipt->total_qty }}
+                                                {{ format_number($receipt->total_qty) }}
                                             </td>
                                             <td class="text-center">
-                                                {{ number_format($receipt->total_amount, 2) }}
+                                                {{ format_number($receipt->total_amount, 2) }}
                                             </td>
                                             <td class="text-center">
-                                                {{ number_format($receipt->paid_amount, 2) }}
+                                                {{ format_number($receipt->paid_amount, 2) }}
                                             </td>
                                             <td class="text-center text-danger fw-bold">
-                                                {{ number_format($receipt->due_amount, 2) }}
+                                                {{ format_number($receipt->due_amount, 2) }}
                                             </td>
                                             <td class="text-center">
                                                 @if ($receipt->payment_status == 'Paid')
@@ -406,10 +406,10 @@
                                         <tr>
                                             <td>{{ $loop->iteration }}</td>
                                             <td class="text-center">
-                                                {{ $payment->receipt->so_no ?? '' }}
+                                                {{ document_number($payment->receipt->so_no, 'SO-') ?? '' }}
                                             </td>
                                             <td class="text-center fw-bold text-success">
-                                                {{ number_format($payment->amount, 2) }} TK
+                                                {{ format_number($payment->amount, 2) }} TK
                                             </td>
                                             <td class="text-center">
                                                 {{ $payment->paymentType->name ?? '-' }}
@@ -500,7 +500,7 @@
                                         {{ __('common.total_invoice') }}
                                     </small>
                                     <h5 class="mb-0 mt-1">
-                                        {{ number_format($summary['net'], 2) }}
+                                        {{ format_number($summary['net'], 2) }}
                                         TK
                                     </h5>
                                 </div>
@@ -511,7 +511,7 @@
                                         {{ __('common.total_paid') }}
                                     </small>
                                     <h5 class="mb-0 mt-1 text-success">
-                                        {{ number_format($summary['paid'], 2) }}
+                                        {{ format_number($summary['paid'], 2) }}
                                         TK
                                     </h5>
                                 </div>
@@ -522,7 +522,7 @@
                                         {{ __('common.total_due') }}
                                     </small>
                                     <h5 class="mb-0 mt-1 text-danger">
-                                        {{ number_format($summary['due'], 2) }}
+                                        {{ format_number($summary['due'], 2) }}
                                         TK
                                     </h5>
                                 </div>
@@ -574,7 +574,7 @@
                             <small class="text-muted">
                                 {{ __('common.maximum_payable') }}
                                 <strong>
-                                    {{ number_format($summary['due'], 2) }}
+                                    {{ format_number($summary['due'], 2) }}
                                     TK
                                 </strong>
                             </small>
@@ -689,7 +689,7 @@
                                                     account.account_number +
                                                     ' (' +
                                                     balance.toLocaleString(
-                                                        'en-BD', {
+                                                        'en-IN', {
                                                             minimumFractionDigits: 2,
                                                             maximumFractionDigits: 2
                                                         }
@@ -786,7 +786,7 @@
                     {{ __('common.available_balance') }}:
 
                     <strong>
-                        ${balance.toLocaleString('en-BD', {
+                        ${balance.toLocaleString('en-IN', {
                             minimumFractionDigits: 2,
                             maximumFractionDigits: 2
                         })} TK

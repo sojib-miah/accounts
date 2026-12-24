@@ -39,7 +39,7 @@
                                                     </div>
                                                     <div class="col-8">
                                                         <input type="date" name="receipt_date" class="form-control"
-                                                            value="{{ date('Y-m-d') }}">
+                                                            value="{{ old('receipt_date', date('Y-m-d')) }}">
                                                     </div>
                                                 </div>
                                                 <div class="d-flex justify-content-center align-items-center gap-2">
@@ -206,7 +206,7 @@
                                                 {{ __('common.discount') }}
                                             </th>
                                             <td>
-                                                <input type="number" name="discount" id="discount" value="0"
+                                                <input type="number" name="discount" id="discount" value="{{ old('discount', 0) }}"
                                                     class="form-control text-end" min="0">
                                             </td>
                                         </tr>
@@ -216,7 +216,7 @@
                                                 <i class="fa-solid fa-circle-info mt-1" title="{{ __('common.vat_count_percentage') }}"></i>
                                             </th>
                                             <td>
-                                                <input type="number" name="vat" id="vat" value="0"
+                                                <input type="number" name="vat" id="vat" value="{{ old('vat', 0) }}"
                                                     class="form-control text-end" min="0">
                                             </td>
                                         </tr>

@@ -3,7 +3,7 @@
 
     <head>
         <meta charset="utf-8">
-        <title>{{ __('common.direct_income_title', ['number' => $receipt->receipt_no]) }}</title>
+        <title>{{ __('common.direct_income_title', ['number' => document_number($receipt->receipt_no, 'RC-')]) }}</title>
 
         <style>
             @page {
@@ -712,8 +712,8 @@
         $dueAmount = (float) ($receipt->due_amount ?? max(0, $grandTotal - $paidAmount));
         $paymentStatus = $receipt->payment_status ?? ($dueAmount <= 0 ? 'Paid' : 'Due');
         $status = $receipt->status ?? 'Completed';
-        $formatQty = fn($qty) => number_format((float) $qty, 2);
-        $money = fn($amount) => number_format((float) $amount, 2);
+        $formatQty = fn($qty) => format_number((float) $qty, 2);
+        $money = fn($amount) => format_number((float) $amount, 2);
         $totalQty = (float) $items->sum('qty');
         $companyAddress = $branch->address ?? ($company->address ?? '');
         $companyPhone = $branch->phone_one ?? ($company->phone ?? '');
@@ -882,7 +882,7 @@
                             <td class="number">{{ $money($discount) }}</td>
                         </tr>
                         <tr>
-                            <td>VAT ({{ number_format($vatPercent, 2) }}%)</td>
+                            <td>VAT ({{ format_number($vatPercent, 2) }}%)</td>
                             <td class="number">{{ $money($vatAmount) }}</td>
                         </tr>
                         <tr class="grand">

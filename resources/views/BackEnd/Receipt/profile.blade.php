@@ -120,7 +120,7 @@
                                 {{ __('common.expense_receipt_details') }}
                             </h5>
                             <h5 class="text-danger fw-bold mb-0">
-                                {{ number_format($summary['due'], 2) }} TK
+                                {{ format_number($summary['due'], 2) }} TK
                             </h5>
                         </div>
                     </div>
@@ -142,7 +142,7 @@
                                     {{ __('common.net_amount') }}
                                 </span>
                                 <strong>
-                                    {{ number_format($summary['net'], 2) }}
+                                    {{ format_number($summary['net'], 2) }}
                                     TK
                                 </strong>
                             </li>
@@ -152,7 +152,7 @@
                                     {{ __('common.paid_amount') }}
                                 </span>
                                 <strong class="text-success">
-                                    {{ number_format($summary['paid'], 2) }}
+                                    {{ format_number($summary['paid'], 2) }}
                                     TK
                                 </strong>
                             </li>
@@ -162,7 +162,7 @@
                                     {{ __('common.due_amount') }}
                                 </span>
                                 <strong class="text-danger">
-                                    {{ number_format($summary['due'], 2) }}
+                                    {{ format_number($summary['due'], 2) }}
                                     TK
                                 </strong>
                             </li>
@@ -268,20 +268,20 @@
                                             <td class="text-center">
                                                 <a href="{{ route('receipt.show', $receipt->id) }}"
                                                     class="text-decoration-none text-primary">
-                                                    {{ $receipt->receipt_no }}
+                                                    {{ document_number($receipt->receipt_no, 'RC-') }}
                                                 </a>
                                             </td>
                                             <td class="text-center">
                                                 {{ $receipt->total_qty }}
                                             </td>
                                             <td class="text-center">
-                                                {{ number_format($receipt->total_amount, 2) }}
+                                                {{ format_number($receipt->total_amount, 2) }}
                                             </td>
                                             <td class="text-center">
-                                                {{ number_format($receipt->paid_amount, 2) }}
+                                                {{ format_number($receipt->paid_amount, 2) }}
                                             </td>
                                             <td class="text-center text-danger fw-bold">
-                                                {{ number_format($receipt->due_amount, 2) }}
+                                                {{ format_number($receipt->due_amount, 2) }}
                                             </td>
                                             <td class="text-center">
                                                 @if ($receipt->payment_status == 'Paid')
@@ -408,10 +408,10 @@
                                                 </a>
                                             </td>
                                             <td class="text-center">
-                                                {{ $payment->receipt->receipt_no ?? '' }}
+                                                {{ document_number($payment->receipt->receipt_no, 'RC-') ?? '' }}
                                             </td>
                                             <td class="text-center fw-bold text-success">
-                                                {{ number_format($payment->amount, 2) }} TK
+                                                {{ format_number($payment->amount, 2) }} TK
                                             </td>
                                             <td class="text-center">
                                                 {{ $payment->paymentType->name ?? '-' }}
@@ -525,7 +525,7 @@
                                             {{ __('common.outstanding_due') }}
                                         </small>
                                         <h2 class="text-danger fw-bold mb-0">
-                                            {{ number_format($summary['due'], 2) }}
+                                            {{ format_number($summary['due'], 2) }}
                                             <small class="fs-6">{{ __('common.tk') }}</small>
                                         </h2>
                                     </div>
@@ -587,7 +587,7 @@
                             <small class="text-muted">
                                 {{ __('common.maximum_payable') }}
                                 <strong>
-                                    {{ number_format($summary['due'], 2) }} TK
+                                    {{ format_number($summary['due'], 2) }} TK
                                 </strong>
                             </small>
                         </div>
@@ -599,7 +599,7 @@
                                         {{ __('common.remaining_due') }}
                                     </span>
                                     <strong id="party_remaining_due" class="text-danger">
-                                        {{ number_format($summary['due'], 2) }}
+                                        {{ format_number($summary['due'], 2) }}
                                         TK
                                     </strong>
                                 </div>
@@ -831,7 +831,7 @@
 
                 <strong>
 
-                    ${balance.toLocaleString('en-BD', {
+                    ${balance.toLocaleString('en-IN', {
                         minimumFractionDigits: 2,
                         maximumFractionDigits: 2
                     })}

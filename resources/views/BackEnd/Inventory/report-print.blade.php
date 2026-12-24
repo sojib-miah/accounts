@@ -132,7 +132,7 @@
                         {{ __('common.total_products') }}
                     </div>
                     <div class="summary-value">
-                        {{ number_format($totalProducts) }}
+                        {{ format_number($totalProducts) }}
                     </div>
                 </td>
                 <td>
@@ -140,7 +140,7 @@
                         {{ __('common.received_qty') }}
                     </div>
                     <div class="summary-value">
-                        {{ number_format($totalReceivedQty, 2) }}
+                        {{ format_number($totalReceivedQty, 2) }}
                     </div>
                 </td>
                 <td>
@@ -148,7 +148,7 @@
                         {{ __('common.current_stock') }}
                     </div>
                     <div class="summary-value">
-                        {{ number_format($totalCurrentStock, 2) }}
+                        {{ format_number($totalCurrentStock, 2) }}
                     </div>
                 </td>
                 <td>
@@ -156,7 +156,7 @@
                         {{ __('common.stock_value') }}
                     </div>
                     <div class="summary-value">
-                        {{ number_format($totalStockValue, 2) }}
+                        {{ format_number($totalStockValue, 2) }}
                     </div>
                 </td>
             </tr>
@@ -232,19 +232,19 @@
                             {{ $product->unit ?? '-' }}
                         </td>
                         <td class="text-end">
-                            {{ number_format($receivedQty, 2) }}
+                            {{ format_number($receivedQty, 2) }}
                         </td>
                         <td class="text-end">
-                            {{ number_format($product->purchase_price, 2) }}
+                            {{ format_number($product->purchase_price, 2) }}
                         </td>
                         <td class="text-end">
-                            {{ number_format($product->sale_price, 2) }}
+                            {{ format_number($product->sale_price, 2) }}
                         </td>
                         <td class="text-end">
-                            {{ number_format($product->current_stock, 2) }}
+                            {{ format_number($product->current_stock, 2) }}
                         </td>
                         <td class="text-end">
-                            {{ number_format($stockValue, 2) }}
+                            {{ format_number($stockValue, 2) }}
                         </td>
                     </tr>
                 @endforeach
@@ -255,7 +255,7 @@
                         {{ __('common.total') }}
                     </th>
                     <th class="text-end">
-                        {{ number_format(
+                        {{ format_number(
                             $products->sum(function ($product) {
                                 return $product->receiptItems->filter(function ($item) {
                                         return $item->receipt &&
@@ -268,10 +268,10 @@
                     </th>
                     <th colspan="2"></th>
                     <th class="text-end">
-                        {{ number_format($products->sum('current_stock'), 2) }}
+                        {{ format_number($products->sum('current_stock'), 2) }}
                     </th>
                     <th class="text-end">
-                        {{ number_format(
+                        {{ format_number(
                             $products->sum(function ($product) {
                                 return $product->current_stock * $product->purchase_price;
                             }),

@@ -140,7 +140,7 @@
                     <div class="card-body">
                         <div class="text-muted small">{{ __('common.total_orders') }}</div>
                         <h4 class="mb-0 text-primary">
-                            {{ number_format($summary['total_orders']) }}
+                            {{ format_number($summary['total_orders']) }}
                         </h4>
                     </div>
                 </div>
@@ -151,7 +151,7 @@
                     <div class="card-body">
                         <div class="text-muted small">{{ __('common.total_quantity') }}</div>
                         <h4 class="mb-0 text-info">
-                            {{ number_format($summary['total_qty'], 2) }}
+                            {{ format_number($summary['total_qty'], 2) }}
                         </h4>
                     </div>
                 </div>
@@ -162,7 +162,7 @@
                     <div class="card-body">
                         <div class="text-muted small">{{ __('common.total_sales') }}</div>
                         <h5 class="mb-0 text-primary">
-                            {{ number_format($summary['total_sales'], 2) }}
+                            {{ format_number($summary['total_sales'], 2) }}
                         </h5>
                         <small class="text-muted">{{ __('common.bdt') }}</small>
                     </div>
@@ -174,7 +174,7 @@
                     <div class="card-body">
                         <div class="text-muted small">{{ __('common.total_received') }}</div>
                         <h5 class="mb-0 text-success">
-                            {{ number_format($summary['total_paid'], 2) }}
+                            {{ format_number($summary['total_paid'], 2) }}
                         </h5>
                         <small class="text-muted">{{ __('common.bdt') }}</small>
                     </div>
@@ -186,7 +186,7 @@
                     <div class="card-body">
                         <div class="text-muted small">{{ __('common.total_due') }}</div>
                         <h5 class="mb-0 text-danger">
-                            {{ number_format($summary['total_due'], 2) }}
+                            {{ format_number($summary['total_due'], 2) }}
                         </h5>
                         <small class="text-muted">{{ __('common.bdt') }}</small>
                     </div>
@@ -198,7 +198,7 @@
                     <div class="card-body">
                         <div class="text-muted small">{{ __('common.total_discount') }}</div>
                         <h5 class="mb-0 text-warning">
-                            {{ number_format($summary['total_discount'], 2) }}
+                            {{ format_number($summary['total_discount'], 2) }}
                         </h5>
                         <small class="text-muted">{{ __('common.bdt') }}</small>
                     </div>
@@ -213,7 +213,7 @@
             <div class="card-header bg-white d-flex justify-content-between align-items-center">
                 <h5 class="mb-0">{{ __('common.sales_details') }}</h5>
                 <span class="badge bg-primary">
-                    {{ __('common.records_count', ['count' => number_format($sales->total())]) }}
+                    {{ __('common.records_count', ['count' => format_number($sales->total())]) }}
                 </span>
             </div>
 
@@ -252,10 +252,10 @@
                                     </td>
 
                                     <td>
-                                        <strong>{{ $sale->inv_no ?? $sale->receipt_no }}</strong>
+                                        <strong>{{ document_number($sale->inv_no, 'INV-', document_number($sale->receipt_no, 'RC-')) }}</strong>
                                     </td>
 
-                                    <td>{{ $sale->so_no ?? __('common.not_available') }}</td>
+                                    <td>{{ document_number($sale->so_no, 'SO-', __('common.not_available')) }}</td>
 
                                     <td>{{ $sale->company->name ?? __('common.not_available') }}</td>
 
@@ -272,19 +272,19 @@
                                     <td>{{ $sale->branch->name ?? __('common.not_available') }}</td>
 
                                     <td class="text-end">
-                                        {{ number_format($sale->total_qty, 2) }}
+                                        {{ format_number($sale->total_qty, 2) }}
                                     </td>
 
                                     <td class="text-end fw-bold">
-                                        {{ number_format($sale->total_amount, 2) }}
+                                        {{ format_number($sale->total_amount, 2) }}
                                     </td>
 
                                     <td class="text-end text-success">
-                                        {{ number_format($sale->paid_amount, 2) }}
+                                        {{ format_number($sale->paid_amount, 2) }}
                                     </td>
 
                                     <td class="text-end text-danger">
-                                        {{ number_format($sale->due_amount, 2) }}
+                                        {{ format_number($sale->due_amount, 2) }}
                                     </td>
 
                                     <td>
@@ -328,13 +328,13 @@
                                 <tr>
                                     <th colspan="8" class="text-end">{{ __('common.current_page_total_label') }}</th>
                                     <th class="text-end">
-                                        {{ number_format($sales->sum('total_amount'), 2) }}
+                                        {{ format_number($sales->sum('total_amount'), 2) }}
                                     </th>
                                     <th class="text-end text-success">
-                                        {{ number_format($sales->sum('paid_amount'), 2) }}
+                                        {{ format_number($sales->sum('paid_amount'), 2) }}
                                     </th>
                                     <th class="text-end text-danger">
-                                        {{ number_format($sales->sum('due_amount'), 2) }}
+                                        {{ format_number($sales->sum('due_amount'), 2) }}
                                     </th>
                                     <th colspan="3"></th>
                                 </tr>

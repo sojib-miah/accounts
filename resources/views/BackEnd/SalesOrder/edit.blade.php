@@ -2,6 +2,16 @@
 
 @section('title', __('common.modify_sales_order'))
 
+@push('styles')
+    <style>
+        .sales-order-table-scroll { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        .sales-order-items-table { width: 100%; min-width: 2030px; table-layout: fixed; }
+        .sales-order-items-table th, .sales-order-items-table td { white-space: nowrap; vertical-align: middle; }
+        .sales-order-items-table .form-control, .sales-order-items-table .form-select, .sales-order-items-table .select2-container { min-width: 100%; }
+        .sales-order-items-table .details, .sales-order-items-table .description { min-width: 220px; }
+    </style>
+@endpush
+
 @section('content')
     <div class="mt-3">
         <div class="p-5">
@@ -27,7 +37,7 @@
                                                 </div>
                                                 <div class="col-8">
                                                     <input type="text" class="form-control" readonly
-                                                        value="{{ $receipt->receipt_no }}" disabled>
+                                                        value="{{ document_number($receipt->receipt_no, 'RC-') }}" disabled>
                                                 </div>
                                             </div>
                                             <div class="d-flex justify-content-center align-items-center gap-2">
@@ -36,7 +46,7 @@
                                                 </div>
                                                 <div class="col-8 mt-2">
                                                     <input type="date" name="receipt_date" class="form-control"
-                                                        value="{{ $receipt->receipt_date }}">
+                                                        value="{{ old('receipt_date', $receipt->receipt_date) }}">
                                                 </div>
                                             </div>
                                             <div class="d-flex justify-content-center align-items-center gap-2">
@@ -44,7 +54,7 @@
                                                     <b>{{ __('common.by_colon') }}</b>
                                                 </div>
                                                 <div class="col-8 mt-2">
-                                                    <input type="text" class="form-control" readonly disabled
+                                                    <input type="text" class="form-control" readonly
                                                         value="{{ $receipt->creator->name ?? auth()->user()->name }}">
                                                 </div>
                                             </div>
@@ -62,7 +72,7 @@
                                             <option value="">{{ __('common.select_company') }}</option>
                                             @foreach ($companies as $company)
                                                 <option value="{{ $company->id }}"
-                                                    {{ $receipt->company_id == $company->id ? 'selected' : '' }}>
+                                                    {{ old('company_id', $receipt->company_id) == $company->id ? 'selected' : '' }}>
                                                     {{ $company->name }}
                                                 </option>
                                             @endforeach
@@ -82,7 +92,7 @@
                                             <option value="">{{ __('common.select_branch') }}</option>
                                             @foreach ($branches as $branch)
                                                 <option value="{{ $branch->id }}"
-                                                    {{ $receipt->branch_id == $branch->id ? 'selected' : '' }}>
+                                                    {{ old('branch_id', $receipt->branch_id) == $branch->id ? 'selected' : '' }}>
                                                     {{ $branch->name }}
                                                 </option>
                                             @endforeach
@@ -128,7 +138,7 @@
                                             class="form-select select2" required>
                                             <option value="">{{ __('common.select_customer') }}</option>
                                             @foreach ($customerCompanies as $company)
-                                                <option value="{{ $company->id }}" @selected($receipt->customer_company_id == $company->id)>
+                                                <option value="{{ $company->id }}" @selected(old('customer_company_id', $receipt->customer_company_id) == $company->id)>
                                                     {{ $company->name }}
                                                 </option>
                                             @endforeach
@@ -157,7 +167,7 @@
                                             data-selected-party="{{ $receipt->party_id }}">
                                             @foreach ($parties as $party)
                                                 <option value="{{ $party->id }}"
-                                                    {{ $receipt->party_id == $party->id ? 'selected' : '' }}>
+                                                    {{ old('party_id', $receipt->party_id) == $party->id ? 'selected' : '' }}>
                                                     {{ $party->name }}
                                                 </option>
                                             @endforeach
@@ -206,8 +216,14 @@
                                 </div>
                             </div>
                             <div class="card-body p-0">
-                                <div class="table-responsive">
-                                    <table class="table table-bordered mb-0">
+                                <div class="table-responsive sales-order-table-scroll">
+                                    <table class="table table-bordered mb-0 sales-order-items-table">
+                                        <colgroup>
+                                            <col style="width:70px"><col style="width:260px"><col style="width:230px"><col style="width:175px">
+                                            <col style="width:115px"><col style="width:115px"><col style="width:160px"><col style="width:120px">
+                                            <col style="width:150px"><col style="width:150px"><col style="width:150px"><col style="width:160px">
+                                            <col style="width:240px"><col style="width:85px">
+                                        </colgroup>
                                         <thead>
                                             <tr>
                                                 <th>SN</th>
@@ -235,41 +251,39 @@
                         <div class="row mt-4">
                             <div class="col-md-8">
                                 <label>{{ __('common.remarks') }}</label>
-                                <textarea name="remarks" rows="5" class="form-control">{{ $receipt->remarks }}</textarea>
+                                <textarea name="remarks" rows="5" class="form-control">{{ old('remarks', $receipt->remarks) }}</textarea>
                             </div>
                             <div class="col-md-4">
                                 <table class="table border">
                                     <tr>
                                         <th>{{ __('common.total_qty') }}</th>
                                         <td>
-                                            <input id="total_qty" readonly class="form-control text-end" disabled>
+                                            <input id="total_qty" readonly class="form-control text-end">
                                         </td>
                                     </tr>
                                     <tr>
                                         <th>{{ __('common.sub_total') }}</th>
                                         <td>
-                                            <input id="sub_total" readonly class="form-control text-end" disabled>
+                                            <input id="sub_total" readonly class="form-control text-end">
                                         </td>
                                     </tr>
                                     <tr>
                                         <th>{{ __('common.discount') }}</th>
                                         <td>
-                                            <input type="number" id="discount" name="discount"
-                                                value="{{ $receipt->discount }}" class="form-control text-end">
+                                            <input type="text" inputmode="decimal" id="discount" name="discount"
+                                                value="{{ old('discount', $receipt->discount) }}" class="form-control text-end sales-number">
                                         </td>
                                     </tr>
                                     <tr>
                                         <th>{{ __('common.total_vat') }}</th>
                                         <td>
-                                            <input type="text" id="total_vat" class="form-control text-end" readonly
-                                                disabled>
+                                            <input type="text" id="total_vat" class="form-control text-end" readonly>
                                         </td>
                                     </tr>
                                     <tr class="table-primary">
                                         <th>{{ __('common.grand_total') }}</th>
                                         <td>
-                                            <input id="grand_total" readonly class="form-control text-end fw-bold"
-                                                disabled>
+                                            <input id="grand_total" readonly class="form-control text-end fw-bold">
                                         </td>
                                     </tr>
                                 </table>
@@ -315,21 +329,21 @@
                     <div class="row mb-3">
                         <div class="col-md-6">
                             <label class="fw-bold">{{ __('common.product') }}</label>
-                            <input type="text" id="serialProductName" class="form-control" readonly disabled>
+                            <input type="text" id="serialProductName" class="form-control" readonly>
                         </div>
                         <div class="col-md-2">
                             <label class="fw-bold">{{ __('common.qty') }}</label>
-                            <input type="text" id="serialQty" class="form-control text-end" readonly disabled>
+                            <input type="text" id="serialQty" class="form-control text-end" readonly>
                         </div>
                         <div class="col-md-2">
                             <label class="fw-bold">{{ __('common.selected') }}</label>
                             <input type="text" id="serialSelected" class="form-control text-end" value="0"
-                                readonly disabled>
+                                readonly>
                         </div>
                         <div class="col-md-2">
                             <label class="fw-bold">{{ __('common.available') }}</label>
                             <input type="text" id="serialAvailable" class="form-control text-end" value="0"
-                                readonly disabled>
+                                readonly>
                         </div>
                     </div>
                     {{-- SEARCH --}}
@@ -379,7 +393,7 @@
                         data-code="{{ $product->product_code }}"
                         data-description="{{ $product->description }}">
                         {{ $product->product_code }} - {{ $product->name }}
-                        (Stock: {{ number_format($product->current_stock, 2) }})
+                        (Stock: {{ format_number($product->current_stock, 2) }})
                     </option>
                 @endforeach
             </select>
@@ -406,43 +420,43 @@
         </td>
 
         <td>
-            <input type="text" class="form-control stock text-end" readonly disabled>
+            <input type="text" class="form-control stock text-end" readonly>
         </td>
 
         <td>
-            <input type="number" min="1" name="qty[]"
-                value="1" class="form-control qty text-end" required>
+            <input type="text" inputmode="decimal" min="1" name="qty[]"
+                value="1" class="form-control qty text-end sales-number" required>
         </td>
 
         <td>
-            <input type="number" step="0.01" min="0"
-                name="po_value[]" class="form-control po_value text-end" required>
+            <input type="text" inputmode="decimal" step="0.01" min="0"
+                name="po_value[]" class="form-control po_value text-end sales-number" required>
         </td>
 
         <td>
-            <input type="number" step="0.01" min="0" max="100"
+            <input type="text" inputmode="decimal" step="0.01" min="0" max="100"
                 name="vat_percent[]" value="0"
-                class="form-control vat_percent text-end" required>
+                class="form-control vat_percent text-end sales-number" required>
         </td>
 
         <td>
             <input type="text" class="form-control base_price text-end"
-                value="0.00" readonly disabled>
+                value="0.00" readonly>
         </td>
 
         <td>
             <input type="text" class="form-control vat_amount text-end"
-                value="0.00" readonly disabled>
+                value="0.00" readonly>
         </td>
 
         <td>
             <input type="text" class="form-control unit_price text-end"
-                value="0.00" readonly disabled>
+                value="0.00" readonly>
         </td>
 
         <td>
             <input type="text" class="form-control total text-end"
-                value="0.00" readonly disabled>
+                value="0.00" readonly>
         </td>
 
         <td>

@@ -39,7 +39,7 @@
                                 <tr>
                                     <th>{{ __('common.amount') }}</th>
                                     <td>
-                                        {{ number_format($payment->amount, 2) }}
+                                        {{ format_number($payment->amount, 2) }}
                                         {{ $payment->currency }}
                                     </td>
                                 </tr>
@@ -114,7 +114,7 @@
                                 <tr>
                                     <th>{{ __('common.package_price') }}</th>
                                     <td>
-                                        {{ number_format($payment->package?->price ?? 0, 2) }}
+                                        {{ format_number($payment->package?->price ?? 0, 2) }}
                                         BDT
                                     </td>
                                 </tr>

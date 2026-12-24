@@ -29,7 +29,7 @@
                                                 </div>
                                                 <div class="col-8">
                                                     <input type="text" class="form-control" readonly
-                                                        value="{{ $receipt->receipt_no }}" disabled>
+                                                        value="{{ document_number($receipt->receipt_no, 'RC-') }}">
                                                 </div>
                                             </div>
                                             <div class="d-flex justify-content-center align-items-center gap-2">
@@ -38,7 +38,7 @@
                                                 </div>
                                                 <div class="col-8 mt-2">
                                                     <input type="date" name="receipt_date" class="form-control"
-                                                        value="{{ $receipt->receipt_date }}">
+                                                        value="{{ old('receipt_date', $receipt->receipt_date) }}">
                                                 </div>
                                             </div>
                                             <div class="d-flex justify-content-center align-items-center gap-2">
@@ -46,7 +46,7 @@
                                                     <b>{{ __('common.by_colon') }}</b>
                                                 </div>
                                                 <div class="col-8 mt-2">
-                                                    <input type="text" class="form-control" readonly disabled
+                                                    <input type="text" class="form-control" readonly
                                                         value="{{ $receipt->creator->name ?? auth()->user()->name }}">
                                                 </div>
                                             </div>
@@ -64,7 +64,7 @@
                                             <option value="">{{ __('common.select_company') }}</option>
                                             @foreach ($companies as $company)
                                                 <option value="{{ $company->id }}"
-                                                    {{ $receipt->company_id == $company->id ? 'selected' : '' }}>
+                                                    {{ old('company_id', $receipt->company_id) == $company->id ? 'selected' : '' }}>
                                                     {{ $company->name }}
                                                 </option>
                                             @endforeach
@@ -84,7 +84,7 @@
                                             <option value="">{{ __('common.select_branch') }}</option>
                                             @foreach ($branches as $branch)
                                                 <option value="{{ $branch->id }}"
-                                                    {{ $receipt->branch_id == $branch->id ? 'selected' : '' }}>
+                                                    {{ old('branch_id', $receipt->branch_id) == $branch->id ? 'selected' : '' }}>
                                                     {{ $branch->name }}
                                                 </option>
                                             @endforeach
@@ -127,7 +127,7 @@
                                         <div class="mb-2">
                                             <label class="form-label">{{ __('common.customer_name') }}</label>
                                             <input type="text" class="form-control" name="customer_name"
-                                                placeholder="{{ __('common.customer_name_placeholder') }}" value="{{ $receipt->customer_name }}">
+                                                placeholder="{{ __('common.customer_name_placeholder') }}" value="{{ old('customer_name', $receipt->customer_name) }}">
                                         </div>
 
                                         <div>
@@ -139,7 +139,7 @@
                                                 <option value="">{{ __('common.select_customer') }}</option>
                                                 @foreach ($customerCompanies as $company)
                                                     <option value="{{ $company->id }}"
-                                                        {{ $receipt->customer_company_id == $company->id ? 'selected' : '' }}>
+                                                        {{ old('customer_company_id', $receipt->customer_company_id) == $company->id ? 'selected' : '' }}>
                                                         {{ $company->name }}</option>
                                                 @endforeach
                                             </select>
@@ -160,7 +160,7 @@
                                         <div class="mb-2">
                                             <label class="form-label">{{ __('common.customer_phone') }}</label>
                                             <input type="text" class="form-control" name="customer_phone"
-                                                placeholder="{{ __('common.customer_phone_placeholder') }}" value="{{ $receipt->customer_phone }}">
+                                                placeholder="{{ __('common.customer_phone_placeholder') }}" value="{{ old('customer_phone', $receipt->customer_phone) }}">
                                         </div>
 
                                         <div>
@@ -171,7 +171,7 @@
                                                 <option value="">{{ __('common.select_contact') }}</option>
                                                 @foreach ($parties as $party)
                                                     <option value="{{ $party->id }}"
-                                                        {{ $receipt->party_id == $party->id ? 'selected' : '' }}>
+                                                        {{ old('party_id', $receipt->party_id) == $party->id ? 'selected' : '' }}>
                                                         {{ $party->name }}
                                                     </option>
                                                 @endforeach
@@ -251,25 +251,25 @@
                                                     </td>
 
                                                     <td>
-                                                        <textarea name="details[]" class="form-control details" rows="2" placeholder="{{ __('common.write_item_details') }}" required>{{ $item['details'] }}</textarea>
+                                                        <textarea name="details[]" class="form-control details" rows="2" placeholder="{{ __('common.write_item_details') }}" required>{{ old('details.' . $loop->index, $item['details']) }}</textarea>
                                                     </td>
 
                                                     <td>
                                                         <input type="number" name="qty[]"
                                                             class="form-control qty text-end" min="1"
-                                                            step="1" value="{{ $item['qty'] }}" required>
+                                                            step="1" value="{{ old('qty.' . $loop->index, $item['qty']) }}" required>
                                                     </td>
 
                                                     <td>
                                                         <input type="number" name="rate[]"
                                                             class="form-control rate text-end" min="0"
-                                                            step="1" value="{{ $item['rate'] }}" required>
+                                                            step="1" value="{{ old('rate.' . $loop->index, $item['rate']) }}" required>
                                                     </td>
 
                                                     <td>
                                                         <input type="text" class="form-control total text-end"
-                                                            value="{{ number_format($item['amount'], 2, '.', '') }}"
-                                                            readonly disabled>
+                                                            value="{{ format_number($item['amount'], 2, '.', '') }}"
+                                                            readonly>
                                                     </td>
 
                                                     <td class="text-center">
@@ -289,12 +289,12 @@
                                                 </th>
                                                 <th>
                                                     <input type="text" id="totalQty" class="form-control text-end"
-                                                        value="0" readonly disabled>
+                                                        value="0" readonly>
                                                 </th>
                                                 <th></th>
                                                 <th>
                                                     <input type="text" id="subTotal" class="form-control text-end"
-                                                        value="0.00" readonly disabled>
+                                                        value="0.00" readonly>
                                                 </th>
                                                 <th></th>
                                             </tr>
@@ -307,7 +307,7 @@
                         <div class="row mt-4">
                             <div class="col-md-8">
                                 <label>{{ __('common.remarks') }}</label>
-                                <textarea name="remarks" rows="5" class="form-control">{{ $receipt->remarks }}</textarea>
+                                <textarea name="remarks" rows="5" class="form-control">{{ old('remarks', $receipt->remarks) }}</textarea>
                             </div>
                             <div class="col-md-4">
                                 <table class="table table-bordered border">
@@ -326,12 +326,12 @@
                                     <tr>
                                         <th>{{ __('common.vat_amount') }}</th>
                                         <td><input type="text" id="vatAmount" class="form-control text-end"
-                                                value="0.00" readonly disabled></td>
+                                                value="0.00" readonly></td>
                                     </tr>
                                     <tr>
                                         <th>{{ __('common.total_amount') }}</th>
                                         <td><input type="text" id="totalAmount" class="form-control text-end fw-bold"
-                                                value="0.00" readonly disabled></td>
+                                                value="0.00" readonly></td>
                                     </tr>
                                     <tr>
                                         <th>{{ __('common.paid_amount_cash') }}</th>
@@ -342,7 +342,7 @@
                                     <tr>
                                         <th>{{ __('common.due_amount') }}</th>
                                         <td><input type="text" id="dueAmount" class="form-control text-end fw-bold"
-                                                value="0.00" readonly disabled></td>
+                                                value="0.00" readonly></td>
                                     </tr>
                                 </table>
 
@@ -409,7 +409,7 @@
                     type="text"
                     class="form-control total text-end"
                     value="0.00"
-                    readonly disabled>
+                    readonly>
             </td>
             <td class="text-center">
                 <button

@@ -29,7 +29,7 @@
                                                 </div>
                                                 <div class="col-8">
                                                     <input type="text" class="form-control" readonly
-                                                        value="{{ $receipt->receipt_no }}">
+                                                        value="{{ document_number($receipt->receipt_no, 'RC-') }}">
                                                 </div>
                                             </div>
                                             <div class="d-flex justify-content-center align-items-center gap-2">
@@ -38,7 +38,7 @@
                                                 </div>
                                                 <div class="col-8 mt-2">
                                                     <input type="date" name="receipt_date" class="form-control"
-                                                        value="{{ $receipt->receipt_date }}">
+                                                        value="{{ old('receipt_date', $receipt->receipt_date) }}">
                                                 </div>
                                             </div>
                                             <div class="d-flex justify-content-center align-items-center gap-2">
@@ -250,7 +250,7 @@
                                             {{ __('common.discount') }}
                                         </th>
                                         <td>
-                                            <input type="number" name="discount" id="discount" value="0"
+                                            <input type="number" name="discount" id="discount" value="{{ old('discount', $receipt->discount ?? 0) }}"
                                                 class="form-control text-end" min="0">
                                         </td>
                                     </tr>
@@ -260,7 +260,7 @@
                                             <i class="fa-solid fa-circle-info mt-1" title="{{ __('common.vat_count_percentage') }}"></i>
                                         </th>
                                         <td>
-                                            <input type="number" name="vat" id="vat" value="0"
+                                            <input type="number" name="vat" id="vat" value="{{ old('vat', $receipt->vat ?? 0) }}"
                                                 class="form-control text-end" min="0">
                                         </td>
                                     </tr>
@@ -288,7 +288,7 @@
                                 </strong>
                             </div>
                             <div class="card-body">
-                                <textarea name="remarks" rows="6" class="form-control">{{ $receipt->remarks }}</textarea>
+                                <textarea name="remarks" rows="6" class="form-control">{{ old('remarks', $receipt->remarks) }}</textarea>
                                 <button type="submit" class="btn btn-success w-100 mt-3">
                                     <i class="fa fa-save me-2"></i>
                                     {{ __('common.update_invoice') }}
@@ -301,6 +301,15 @@
         </div>
     </div>
 @endsection
+    <script>
+        window.expenseEditData = {
+            receiptItems: @json($receiptItems),
+            categories: @json($categories),
+            receiptBranchId: @json($receipt->branch_id),
+            receiptCompanyId: @json($receipt->company_id),
+            receiptPartyId: @json($receipt->party_id)
+        };
+    </script>
 @push('scripts')
-    @include('BackEnd.Script.editscript')
+    @include('BackEnd.Receipt.partials.edit-script')
 @endpush

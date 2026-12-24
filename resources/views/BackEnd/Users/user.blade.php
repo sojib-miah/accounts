@@ -264,7 +264,7 @@
                                     @foreach ($packages as $package)
                                         <option value="{{ $package->id }}">
                                             {{ $package->name }}
-                                            ({{ number_format($package->price, 2) }})
+                                            ({{ format_number($package->price, 2) }})
                                         </option>
                                     @endforeach
                                 </select>
@@ -362,7 +362,7 @@
                                             <option value="{{ $package->id }}"
                                                 {{ optional($user->companyPackage)->package_id == $package->id ? 'selected' : '' }}>
                                                 {{ $package->name }}
-                                                ({{ number_format($package->price, 2) }})
+                                                ({{ format_number($package->price, 2) }})
                                             </option>
                                         @endforeach
                                     </select>

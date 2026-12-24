@@ -63,7 +63,7 @@
                                     <small class="text-muted d-block mb-1">
                                         {{ __('common.receipt_no') }}
                                     </small>
-                                    <strong>{{ $purchase->receipt_no ?? '-' }}</strong>
+                                    <strong>{{ document_number($purchase->po_no ?? $purchase->receipt_no, 'PO-') }}</strong>
                                 </div>
                             </div>
 
@@ -208,15 +208,15 @@
                                     <td>{{ $item->product->unit ?? '-' }}</td>
 
                                     <td class="text-end fw-semibold">
-                                        {{ number_format($item->qty, 2) }}
+                                        {{ format_number($item->qty, 2) }}
                                     </td>
 
                                     <td class="text-end">
-                                        {{ number_format($item->rate, 2) }}
+                                        {{ format_number($item->rate, 2) }}
                                     </td>
 
                                     <td class="text-center fw-bold">
-                                        {{ number_format($item->amount, 2) }}
+                                        {{ format_number($item->amount, 2) }}
                                     </td>
                                 </tr>
                             @empty
@@ -270,44 +270,44 @@
 
                         <div class="summary-row">
                             <span>{{ __('common.total_qty') }}</span>
-                            <strong>{{ number_format($purchase->total_qty, 2) }}</strong>
+                            <strong>{{ format_number($purchase->total_qty, 2) }}</strong>
                         </div>
 
                         <div class="summary-row">
                             <span>{{ __('common.sub_total') }}</span>
-                            <strong>{{ number_format($purchase->sub_total, 2) }}</strong>
+                            <strong>{{ format_number($purchase->sub_total, 2) }}</strong>
                         </div>
 
                         <div class="summary-row">
                             <span>{{ __('common.discount') }}</span>
                             <strong class="text-danger">
-                                - {{ number_format($purchase->discount, 2) }}
+                                - {{ format_number($purchase->discount, 2) }}
                             </strong>
                         </div>
 
                         <div class="summary-row">
                             <span>{{ __('common.vat') }}</span>
-                            <strong>{{ number_format($purchase->vat, 2) }}</strong>
+                            <strong>{{ format_number($purchase->vat, 2) }}</strong>
                         </div>
 
                         <hr>
 
                         <div class="summary-row grand-total">
                             <span>{{ __('common.grand_total') }}</span>
-                            <strong>{{ number_format($purchase->total_amount, 2) }}</strong>
+                            <strong>{{ format_number($purchase->total_amount, 2) }}</strong>
                         </div>
 
                         <div class="summary-row mt-3">
                             <span>{{ __('common.paid') }}</span>
                             <strong class="text-success">
-                                {{ number_format($purchase->paid_amount, 2) }}
+                                {{ format_number($purchase->paid_amount, 2) }}
                             </strong>
                         </div>
 
                         <div class="summary-row">
                             <span>{{ __('common.due') }}</span>
                             <strong class="text-danger">
-                                {{ number_format($purchase->due_amount, 2) }}
+                                {{ format_number($purchase->due_amount, 2) }}
                             </strong>
                         </div>
 

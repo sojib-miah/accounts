@@ -30,7 +30,7 @@
                             {{ __('common.price') }}
                         </small>
                         <h3 class="text-primary mt-2">
-                            {{ number_format($package->price, 2) }}
+                            {{ format_number($package->price, 2) }}
                         </h3>
                     </div>
                 </div>
@@ -97,7 +97,7 @@
                             </tr>
                             <tr>
                                 <th>{{ __('common.price') }}</th>
-                                <td>{{ number_format($package->price, 2) }}</td>
+                                <td>{{ format_number($package->price, 2) }}</td>
                             </tr>
                             <tr>
                                 <th>{{ __('common.company_limit') }}</th>

@@ -19,7 +19,7 @@
                 <div class="card border-0 shadow-sm">
                     <div class="card-body">
                         <p class="text-muted mb-1">{{ __('common.total_return') }}</p>
-                        <h4 class="mb-0">{{ number_format($totalReturns) }}</h4>
+                        <h4 class="mb-0">{{ format_number($totalReturns) }}</h4>
                         <small class="text-muted">{{ __('common.return_transactions') }}</small>
                     </div>
                 </div>
@@ -29,7 +29,7 @@
                     <div class="card-body">
                         <p class="text-muted mb-1">{{ __('common.sales_return') }}</p>
                         <h4 class="text-danger mb-0">
-                            {{ number_format($salesReturnAmount, 2) }}
+                            {{ format_number($salesReturnAmount, 2) }}
                         </h4>
                         <small class="text-muted">{{ __('common.customer_returns') }}</small>
                     </div>
@@ -40,7 +40,7 @@
                     <div class="card-body">
                         <p class="text-muted mb-1">{{ __('common.purchase_return') }}</p>
                         <h4 class="text-warning mb-0">
-                            {{ number_format($purchaseReturnAmount, 2) }}
+                            {{ format_number($purchaseReturnAmount, 2) }}
                         </h4>
                         <small class="text-muted">{{ __('common.supplier_returns') }}</small>
                     </div>
@@ -50,7 +50,7 @@
                 <div class="card border-0 shadow-sm">
                     <div class="card-body">
                         <p class="text-muted mb-1">{{ __('common.total_return_qty') }}</p>
-                        <h4 class="mb-0">{{ number_format($totalReturnQty, 2) }}</h4>
+                        <h4 class="mb-0">{{ format_number($totalReturnQty, 2) }}</h4>
                         <small class="text-muted">{{ __('common.returned_quantities') }}</small>
                     </div>
                 </div>
@@ -177,14 +177,13 @@
                                         {{ $returns->firstItem() + $loop->index }}
                                     </td>
                                     <td>
-                                        <strong>{{ $return->receipt_no }}</strong>
+                                        <strong>{{ document_number($return->receipt_no, 'RC-') }}</strong>
                                     </td>
                                     <td>
-                                        {{ $return->originalReceipt?->receipt_no ?? '-' }}
+                                        {{ document_number($return->originalReceipt?->receipt_no, 'RC-') }}
                                         <br>
                                         <small class="text-muted">
-                                            {{ $return->originalReceipt?->so_no ??
-                                                ($return->originalReceipt?->po_no ?? ($return->originalReceipt?->inv_no ?? '')) }}
+                                            {{ document_number($return->originalReceipt?->inv_no, 'INV-', document_number($return->originalReceipt?->po_no, 'PO-', document_number($return->originalReceipt?->so_no, 'SO-', document_number($return->originalReceipt?->receipt_no, 'RC-', '')))) }}
                                         </small>
                                     </td>
                                     <td>
@@ -217,16 +216,16 @@
                                             <div>
                                                 {{ $item->product?->name ?? __('common.deleted_product') }}
                                                 <small class="text-muted">
-                                                    ({{ number_format($item->qty, 2) }})
+                                                    ({{ format_number($item->qty, 2) }})
                                                 </small>
                                             </div>
                                         @endforeach
                                     </td>
                                     <td class="text-center">
-                                        {{ number_format($return->total_qty, 2) }}
+                                        {{ format_number($return->total_qty, 2) }}
                                     </td>
                                     <td class="text-end fw-semibold">
-                                        {{ number_format($return->total_amount, 2) }}
+                                        {{ format_number($return->total_amount, 2) }}
                                     </td>
                                     <td class="text-center">
                                         {{ \Carbon\Carbon::parse($return->receipt_date)->format('d-m-Y') }}

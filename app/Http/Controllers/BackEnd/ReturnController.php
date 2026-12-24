@@ -10,9 +10,9 @@ use App\Models\Product;
 use App\Models\Receipt;
 use App\Models\ReceiptItem;
 use App\Models\StockTransaction;
+use App\Support\ReceiptNumberGenerator;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Maatwebsite\Excel\Facades\Excel;
 
@@ -267,7 +267,7 @@ class ReturnController extends Controller
                 }
 
                 $returnReceipt = Receipt::create([
-                    'receipt_no' => 'RET-'.now()->format('YmdHis').'-'.strtoupper(Str::random(4)),
+                    'receipt_no' => app(ReceiptNumberGenerator::class)->next('receipt_no'),
 
                     'type' => $returnType,
                     'original_receipt_id' => $originalReceipt->id,

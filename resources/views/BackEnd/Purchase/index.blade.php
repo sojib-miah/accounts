@@ -124,7 +124,7 @@
                                     <td>{{ $loop->iteration + ($purchases->firstItem() - 1) }}</td>
                                     <td>{{ $purchase->company->name ?? '-' }}</td>
                                     <td>{{ date('d-m-Y', strtotime($purchase->receipt_date)) }}</td>
-                                    <td>{{ $purchase->receipt_no ?? '-' }}</td>
+                                    <td>{{ document_number($purchase->po_no ?? $purchase->receipt_no, 'PO-') }}</td>
                                     <td>{{ $purchase->supplier->customerCompany->name ?? '-' }}</td>
                                     <td>
                                         @foreach ($purchase->items as $item)
@@ -156,18 +156,18 @@
                                             </div>
                                         @endforeach
                                     </td>
-                                    <td class="text-end">{{ $purchase->total_qty }}</td>
+                                    <td class="text-end">{{ format_number($purchase->total_qty) }}</td>
                                     <td class="text-end">
                                         @foreach ($purchase->items as $item)
                                             <div>
-                                                {{ $item->rate }}
+                                                {{ format_number($item->rate, 2) }}
                                                 @if (!$loop->last)
                                                     ,
                                                 @endif
                                             </div>
                                         @endforeach
                                     </td>
-                                    <td class="text-end">{{ number_format($purchase->total_amount, 2) }}</td>
+                                    <td class="text-end">{{ format_number($purchase->total_amount, 2) }}</td>
                                     <td class="text-center">
                                         @if ($purchase->status == 'Completed')
                                             <span class="badge bg-success">

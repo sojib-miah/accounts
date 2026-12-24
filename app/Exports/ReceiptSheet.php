@@ -3,22 +3,17 @@
 namespace App\Exports;
 
 use App\Models\Receipt;
+use Illuminate\Database\Eloquent\Collection;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\ShouldAutoSize;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\WithMapping;
 use Maatwebsite\Excel\Concerns\WithStyles;
 use Maatwebsite\Excel\Concerns\WithTitle;
+use PhpOffice\PhpSpreadsheet\Style\Fill;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
-use Illuminate\Database\Eloquent\Collection;
 
-class ReceiptSheet implements
-    FromCollection,
-    WithHeadings,
-    WithMapping,
-    WithTitle,
-    ShouldAutoSize,
-    WithStyles
+class ReceiptSheet implements FromCollection, ShouldAutoSize, WithHeadings, WithMapping, WithStyles, WithTitle
 {
     public function title(): string
     {
@@ -48,14 +43,14 @@ class ReceiptSheet implements
             'Payment Status',
             'Receipt Status',
             'Created By',
-            'Created At'
+            'Created At',
         ];
     }
 
     public function map($receipt): array
     {
         return [
-            $receipt->receipt_no,
+            document_number($receipt->receipt_no, 'RC-'),
             $receipt->type,
             optional($receipt->receipt_date)->format('d-m-Y'),
             $receipt->party->name ?? '',
@@ -70,16 +65,17 @@ class ReceiptSheet implements
             $receipt->payment_status,
             $receipt->status,
             $receipt->creator->name ?? '',
-            optional($receipt->created_at)->format('d-m-Y H:i')
+            optional($receipt->created_at)->format('d-m-Y H:i'),
         ];
     }
 
     public function styles(Worksheet $sheet)
     {
         $sheet->getStyle('A1:P1')->getFont()->setBold(true);
-        $sheet->getStyle('A1:P1')->getFill()->setFillType(\PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID)->getStartColor()->setARGB('4F46E5');
+        $sheet->getStyle('A1:P1')->getFill()->setFillType(Fill::FILL_SOLID)->getStartColor()->setARGB('4F46E5');
         $sheet->getStyle('A1:P1')->getFont()->getColor()->setARGB('FFFFFF');
         $sheet->freezePane('A2');
+
         return [];
     }
 }

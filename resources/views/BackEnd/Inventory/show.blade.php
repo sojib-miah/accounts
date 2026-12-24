@@ -49,7 +49,7 @@
                         <div class="card border-primary">
                             <div class="card-body">
                                 <small class="text-muted">{{ __('common.total_received_qty') }}</small>
-                                <h4>{{ number_format($totalQty) }}</h4>
+                                <h4>{{ format_number($totalQty) }}</h4>
                             </div>
                         </div>
                     </div>
@@ -57,7 +57,7 @@
                         <div class="card border-success">
                             <div class="card-body">
                                 <small class="text-muted">{{ __('common.current_stock') }}</small>
-                                <h4>{{ number_format($product->current_stock) }}</h4>
+                                <h4>{{ format_number($product->current_stock) }}</h4>
                             </div>
                         </div>
                     </div>
@@ -65,7 +65,7 @@
                         <div class="card border-info">
                             <div class="card-body">
                                 <small class="text-muted">{{ __('common.average_purchase_price') }}</small>
-                                <h4>{{ number_format($averageRate, 2) }}</h4>
+                                <h4>{{ format_number($averageRate, 2) }}</h4>
                             </div>
                         </div>
                     </div>
@@ -73,7 +73,7 @@
                         <div class="card border-warning">
                             <div class="card-body">
                                 <small class="text-muted">{{ __('common.serial_count') }}</small>
-                                <h4>{{ number_format($serialCount) }}</h4>
+                                <h4>{{ format_number($serialCount) }}</h4>
                             </div>
                         </div>
                     </div>
@@ -125,7 +125,7 @@
                             @forelse($items as $item)
                                 <tr>
                                     <td>{{ $items->firstItem() + $loop->index }}</td>
-                                    <td><strong>{{ $item->receipt->po_no ?? '-' }}</strong></td>
+                                    <td><strong>{{ document_number($item->receipt->po_no, 'PO-') ?? '-' }}</strong></td>
                                     <td>
                                         @if ($item->receipt->received_date)
                                             {{ \Carbon\Carbon::parse($item->receipt->received_date)->format('d-M-Y') }}
@@ -135,10 +135,10 @@
                                     </td>
                                     <td>{{ $item->receipt->customerCompany->name ?? '-' }}</td>
                                     <td>{{ $item->receipt->supplier->name ?? '-' }}</td>
-                                    <td class="text-end">{{ number_format($item->qty) }}</td>
-                                    <td class="text-end">{{ number_format($item->product->current_stock) }}</td>
-                                    <td class="text-end">{{ number_format($item->rate, 2) }}</td>
-                                    <td class="text-end"><strong>{{ number_format($item->amount, 2) }}</strong></td>
+                                    <td class="text-end">{{ format_number($item->qty) }}</td>
+                                    <td class="text-end">{{ format_number($item->product->current_stock) }}</td>
+                                    <td class="text-end">{{ format_number($item->rate, 2) }}</td>
+                                    <td class="text-end"><strong>{{ format_number($item->amount, 2) }}</strong></td>
                                     <td class="text-center">
                                         @if ($item->serialNumbers->count())
                                             <div style="max-width: 100%; white-space: normal; word-break: break-word;">
@@ -163,8 +163,8 @@
                         <tfoot>
                             <tr>
                                 <th colspan="4"></th>
-                                <th colspan="2" class="text-end">Total Qty : {{ number_format($totalQty) }}</th>
-                                <th colspan="3" class="text-end">Total Amount : {{ number_format($totalValue, 2) }}</th>
+                                <th colspan="2" class="text-end">Total Qty : {{ format_number($totalQty) }}</th>
+                                <th colspan="3" class="text-end">Total Amount : {{ format_number($totalValue, 2) }}</th>
                                 <th></th>
                             </tr>
                         </tfoot>

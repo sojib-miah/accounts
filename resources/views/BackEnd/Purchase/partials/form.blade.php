@@ -1,3 +1,7 @@
+@php
+    $rawPoNumber = old('po_no', $poNo ?? $receiptNo);
+    $poPreviewNumber = str_starts_with((string) $rawPoNumber, 'PO-') ? $rawPoNumber : 'PO-' . $rawPoNumber;
+@endphp
 <div class="card shadow-sm mb-3">
     <div class="card-header">
         <h5 class="mb-0"><i class="fa-solid fa-circle-info me-2"></i> {{ __('common.purchase_information') }}</h5>
@@ -7,9 +11,9 @@
             {{-- PO No --}}
             <div class="col-md-3 mb-3">
                 <label class="form-label">{{ __('common.po_no') }}</label>
-                <input type="text" class="form-control" value="{{ $receiptNo }}" readonly disabled>
-                <input type="hidden" name="receipt_no" value="{{ $receiptNo }}">
-                <input type="hidden" name="po_no" value="{{ $receiptNo }}">
+                <input type="text" class="form-control" value="{{ $poPreviewNumber }}" readonly>
+                <input type="hidden" name="receipt_no" value="{{ old('receipt_no', $receiptNo) }}">
+                <input type="hidden" name="po_no" value="{{ old('po_no', $poNo ?? $receiptNo) }}">
             </div>
             {{-- Purchase Date --}}
             <div class="col-md-3 mb-3">
@@ -30,7 +34,7 @@
                     class="form-select select2 @error('customer_company_id') is-invalid @enderror" required>
                     <option value="">{{ __('common.select_supplier_company') }}</option>
                     @foreach ($customerCompanies as $company)
-                        <option value="{{ $company->id }}">
+                        <option value="{{ $company->id }}" @selected(old('customer_company_id') == $company->id)>
                             {{ $company->name }}
                         </option>
                     @endforeach

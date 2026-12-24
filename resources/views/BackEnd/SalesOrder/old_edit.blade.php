@@ -29,7 +29,7 @@
                                                 </div>
                                                 <div class="col-8">
                                                     <input type="text" class="form-control" readonly
-                                                        value="{{ $receipt->receipt_no }}" disabled>
+                                                        value="{{ document_number($receipt->receipt_no, 'RC-') }}" disabled>
                                                 </div>
                                             </div>
                                             <div class="d-flex justify-content-center align-items-center gap-2">
@@ -370,7 +370,7 @@
                     <option value="">{{ __('common.select_product') }}</option>
                     @foreach($products as $product)
                         <option value="{{ $product->id }}" data-stock="{{ $product->current_stock }}" data-price="{{ $product->sale_price }}" data-unit="{{ $product->unit }}" data-code="{{ $product->product_code }}" data-description="{{ $product->description }}">
-                            {{ $product->product_code }} - {{ $product->name }} (Stock: {{ number_format($product->current_stock, 2) }})
+                            {{ $product->product_code }} - {{ $product->name }} (Stock: {{ format_number($product->current_stock, 2) }})
                         </option>
                     @endforeach
                 </select>

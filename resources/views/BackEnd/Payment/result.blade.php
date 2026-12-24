@@ -43,7 +43,7 @@
                     </p>
                     <p>
                         <strong>{{ __('common.amount_colon') }}</strong>
-                        BDT {{ number_format((float) $payment->amount, 2) }}
+                        BDT {{ format_number((float) $payment->amount, 2) }}
                     </p>
                     <p>
                         <strong>{{ __('common.payment_method_colon') }}</strong>

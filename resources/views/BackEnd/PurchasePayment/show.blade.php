@@ -22,7 +22,7 @@
                     <div class="row">
                         <div class="col-md-3 mb-3">
                             <strong>{{ __('common.po_no') }}</strong>
-                            <div>{{ $receipt->po_no ?? $receipt->receipt_no }}</div>
+                            <div>{{ document_number($receipt->po_no ?? $receipt->receipt_no, 'PO-') }}</div>
                         </div>
                         <div class="col-md-3 mb-3">
                             <strong>{{ __('common.purchase_date') }}</strong>
@@ -44,7 +44,7 @@
                                 <small>{{ __('common.total_amount') }}</small>
                                 <h4 class="mb-0">
                                     ৳
-                                    {{ number_format($receipt->total_amount, 2) }}
+                                    {{ format_number($receipt->total_amount, 2) }}
                                 </h4>
                             </div>
                         </div>
@@ -53,7 +53,7 @@
                                 <small>{{ __('common.total_paid') }}</small>
                                 <h4 class="text-success mb-0">
                                     ৳
-                                    {{ number_format($receipt->paid_amount, 2) }}
+                                    {{ format_number($receipt->paid_amount, 2) }}
                                 </h4>
                             </div>
                         </div>
@@ -62,7 +62,7 @@
                                 <small>{{ __('common.outstanding_due') }}</small>
                                 <h4 class="text-danger mb-0">
                                     ৳
-                                    {{ number_format($receipt->due_amount, 2) }}
+                                    {{ format_number($receipt->due_amount, 2) }}
                                 </h4>
                             </div>
                         </div>
@@ -95,9 +95,9 @@
                                     <tr>
                                         <td>{{ $loop->iteration }}</td>
                                         <td>{{ $item->product->name ?? '-' }}</td>
-                                        <td>{{ number_format($item->qty) }}</td>
-                                        <td>{{ number_format($item->rate, 2) }}</td>
-                                        <td>{{ number_format($item->amount, 2) }}</td>
+                                        <td>{{ format_number($item->qty) }}</td>
+                                        <td>{{ format_number($item->rate, 2) }}</td>
+                                        <td>{{ format_number($item->amount, 2) }}</td>
                                     </tr>
                                 @endforeach
                             </tbody>
@@ -110,7 +110,7 @@
                 <div class="card shadow-sm mb-4">
                     <div class="card-header d-flex justify-content-between">
                         <h5 class="mb-0"><i class="fa-regular fa-credit-card me-2"></i> {{ __('common.make_payment') }}</h5>
-                        <span class="badge bg-danger fs-6">Due: ৳ {{ number_format($receipt->due_amount, 2) }}</span>
+                        <span class="badge bg-danger fs-6">Due: ৳ {{ format_number($receipt->due_amount, 2) }}</span>
                     </div>
                     <div class="card-body">
                         <form action="{{ route('purchase.payment.store', $receipt->id) }}" method="POST" id="paymentForm">
@@ -166,7 +166,7 @@
                                         @enderror
                                     </div>
                                     <small class="text-muted">Maximum: ৳
-                                        {{ number_format($receipt->due_amount, 2) }}</small>
+                                        {{ format_number($receipt->due_amount, 2) }}</small>
                                 </div>
                                 {{-- Note --}}
                                 <div class="col-md-6 mb-3">
@@ -217,7 +217,7 @@
                                         <td>{{ $payment->payment_date->format('d-m-Y') }}</td>
                                         <td>{{ $payment->paymentType->name ?? '-' }}</td>
                                         <td>{{ $payment->account->account_name ?? '-' }}</td>
-                                        <td class="text-danger fw-bold">৳ {{ number_format($payment->amount, 2) }}</td>
+                                        <td class="text-danger fw-bold">৳ {{ format_number($payment->amount, 2) }}</td>
                                         <td>{{ $payment->note ?? '-' }}</td>
                                     </tr>
                                 @empty

@@ -27,7 +27,7 @@
                                                 </div>
                                                 <div class="col-8">
                                                     <input type="date" name="receipt_date" class="form-control"
-                                                        value="{{ date('Y-m-d') }}">
+                                                        value="{{ old('receipt_date', date('Y-m-d')) }}">
                                                 </div>
                                             </div>
                                             <div class="d-flex justify-content-center align-items-center gap-2">
@@ -35,7 +35,7 @@
                                                     <b>{{ __('common.by_colon') }}</b>
                                                 </div>
                                                 <div class="col-8 mt-2">
-                                                    <input type="text" class="form-control" readonly disabled
+                                                    <input type="text" class="form-control" readonly
                                                         value="{{ auth()->user()->name }}">
                                                 </div>
                                             </div>
@@ -54,7 +54,7 @@
                                         <select name="company_id" id="company_id" class="form-select select2" required>
                                             <option value="">{{ __('common.select_company') }}</option>
                                             @foreach ($companies as $company)
-                                                <option value="{{ $company->id }}" data-name="{{ $company->name }}"
+                                                <option value="{{ $company->id }}" @selected(old('company_id') == $company->id) data-name="{{ $company->name }}"
                                                     data-phone="{{ $company->phone ?? '' }}"
                                                     data-email="{{ $company->email ?? '' }}"
                                                     data-address="{{ $company->address ?? '' }}">
@@ -114,7 +114,7 @@
                                             class="form-select select2" required>
                                             <option value="">{{ __('common.select_customer') }}</option>
                                             @foreach ($customerCompanies as $company)
-                                                <option value="{{ $company->id }}">{{ $company->name }}</option>
+                                                <option value="{{ $company->id }}" @selected(old('customer_company_id') == $company->id)>{{ $company->name }}</option>
                                             @endforeach
                                         </select>
                                         <div class="mt-3">
@@ -205,28 +205,26 @@
                                     <tr>
                                         <th width="180">{{ __('common.total_qty') }}</th>
                                         <td>
-                                            <input type="text" id="total_qty" class="form-control text-end" readonly
-                                                disabled value="0">
+                                            <input type="text" id="total_qty" class="form-control text-end" readonly value="0">
                                         </td>
                                     </tr>
                                     <tr>
                                         <th>{{ __('common.sub_total') }}</th>
                                         <td>
-                                            <input type="text" id="sub_total" class="form-control text-end" readonly
-                                                disabled value="0.00">
+                                            <input type="text" id="sub_total" class="form-control text-end" readonly value="0.00">
                                         </td>
                                     </tr>
                                     <tr>
                                         <th>{{ __('common.discount') }}</th>
                                         <td>
-                                            <input type="number" name="discount" id="discount" value="0"
+                                            <input type="number" name="discount" id="discount" value="{{ old('discount', 0) }}"
                                                 class="form-control text-end">
                                         </td>
                                     </tr>
                                     <tr>
                                         <th>{{ __('common.vat') }} (%)</th>
                                         <td>
-                                            <input type="number" name="vat" id="vat" value="0"
+                                            <input type="number" name="vat" id="vat" value="{{ old('vat', 0) }}"
                                                 class="form-control text-end">
                                         </td>
                                     </tr>
@@ -234,7 +232,7 @@
                                         <th>{{ __('common.grand_total') }}</th>
                                         <td>
                                             <input type="text" id="grand_total" class="form-control text-end fw-bold"
-                                                readonly disabled value="0.00">
+                                                readonly value="0.00">
                                         </td>
                                     </tr>
                                 </table>
@@ -286,7 +284,7 @@
                 <input type="number" name="rate[]" class="form-control rate text-end" min="0" value="0" required>
             </td>
             <td>
-                <input type="text" class="form-control total text-end" value="0.00" readonly disabled>
+                <input type="text" class="form-control total text-end" value="0.00" readonly>
             </td>
             <td>
                 <input type="text" name="details[]" class="form-control details" placeholder="{{ __('common.enter_remarks') }}">

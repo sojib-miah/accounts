@@ -127,7 +127,7 @@
                     <div class="card-body">
                         <div class="text-muted small">{{ __('common.total_receivable') }}</div>
                         <h4 class="mb-0 text-danger">
-                            ৳{{ number_format($summary->total_receivable, 2) }}
+                            ৳{{ format_number($summary->total_receivable, 2) }}
                         </h4>
                         <small class="text-muted">{{ __('common.outstanding_amount') }}</small>
                     </div>
@@ -139,7 +139,7 @@
                     <div class="card-body">
                         <div class="text-muted small">{{ __('common.total_invoices') }}</div>
                         <h4 class="mb-0 text-primary">
-                            {{ number_format($summary->total_invoices) }}
+                            {{ format_number($summary->total_invoices) }}
                         </h4>
                         <small class="text-muted">{{ __('common.unpaid_partially_paid') }}</small>
                     </div>
@@ -151,7 +151,7 @@
                     <div class="card-body">
                         <div class="text-muted small">{{ __('common.invoice_amount') }}</div>
                         <h4 class="mb-0">
-                            ৳{{ number_format($summary->total_invoice_amount, 2) }}
+                            ৳{{ format_number($summary->total_invoice_amount, 2) }}
                         </h4>
                         <small class="text-muted">{{ __('common.total_sales_amount') }}</small>
                     </div>
@@ -163,7 +163,7 @@
                     <div class="card-body">
                         <div class="text-muted small">{{ __('common.total_received') }}</div>
                         <h4 class="mb-0 text-success">
-                            ৳{{ number_format($summary->total_received, 2) }}
+                            ৳{{ format_number($summary->total_received, 2) }}
                         </h4>
                         <small class="text-muted">{{ __('common.collected_against_these_invoices') }}</small>
                     </div>
@@ -190,7 +190,7 @@
                         <div class="p-3 rounded bg-light">
                             <div class="text-muted small">{{ __('common.days_0_30') }}</div>
                             <h5 class="mb-0 text-success">
-                                ৳{{ number_format($aging->days_0_30, 2) }}
+                                ৳{{ format_number($aging->days_0_30, 2) }}
                             </h5>
                         </div>
                     </div>
@@ -199,7 +199,7 @@
                         <div class="p-3 rounded bg-light">
                             <div class="text-muted small">{{ __('common.days_31_60') }}</div>
                             <h5 class="mb-0 text-primary">
-                                ৳{{ number_format($aging->days_31_60, 2) }}
+                                ৳{{ format_number($aging->days_31_60, 2) }}
                             </h5>
                         </div>
                     </div>
@@ -208,7 +208,7 @@
                         <div class="p-3 rounded bg-light">
                             <div class="text-muted small">{{ __('common.days_61_90') }}</div>
                             <h5 class="mb-0 text-warning">
-                                ৳{{ number_format($aging->days_61_90, 2) }}
+                                ৳{{ format_number($aging->days_61_90, 2) }}
                             </h5>
                         </div>
                     </div>
@@ -217,7 +217,7 @@
                         <div class="p-3 rounded bg-light">
                             <div class="text-muted small">{{ __('common.last_90_days') }}</div>
                             <h5 class="mb-0 text-danger">
-                                ৳{{ number_format($aging->days_over_90, 2) }}
+                                ৳{{ format_number($aging->days_over_90, 2) }}
                             </h5>
                         </div>
                     </div>
@@ -253,7 +253,7 @@
                         <div class="d-flex justify-content-between align-items-center mb-3">
                             <h5 class="mb-0">{{ __('common.invoice_wise_outstanding') }}</h5>
                             <span class="badge bg-danger">
-                                {{ __('common.invoices_count_label', ['count' => number_format($receivables->total())]) }}
+                                {{ __('common.invoices_count_label', ['count' => format_number($receivables->total())]) }}
                             </span>
                         </div>
                         <div class="table-responsive">
@@ -284,10 +284,10 @@
                                             </td>
                                             <td>
                                                 <strong>
-                                                    {{ $receipt->inv_no ?? $receipt->receipt_no }}
+                                                    {{ document_number($receipt->inv_no, 'INV-', document_number($receipt->receipt_no, 'RC-')) }}
                                                 </strong>
                                             </td>
-                                            <td>{{ $receipt->so_no ?? __('common.not_available') }}</td>
+                                            <td>{{ document_number($receipt->so_no, 'SO-') ?? __('common.not_available') }}</td>
                                             <td>{{ $receipt->company->name ?? __('common.not_available') }}</td>
                                             <td>
                                                 <strong>
@@ -300,13 +300,13 @@
                                             </td>
                                             <td>{{ $receipt->branch->name ?? __('common.not_available') }}</td>
                                             <td class="text-end">
-                                                {{ number_format($receipt->total_amount, 2) }}
+                                                {{ format_number($receipt->total_amount, 2) }}
                                             </td>
                                             <td class="text-end text-success">
-                                                {{ number_format($receipt->paid_amount, 2) }}
+                                                {{ format_number($receipt->paid_amount, 2) }}
                                             </td>
                                             <td class="text-end fw-bold text-danger">
-                                                {{ number_format($receipt->due_amount, 2) }}
+                                                {{ format_number($receipt->due_amount, 2) }}
                                             </td>
                                             <td class="text-center">
                                                 @if ($receipt->age_days <= 30)
@@ -355,13 +355,13 @@
                                                 {{ __('common.current_page_total_label') }}
                                             </th>
                                             <th class="text-end">
-                                                {{ number_format($receivables->sum('total_amount'), 2) }}
+                                                {{ format_number($receivables->sum('total_amount'), 2) }}
                                             </th>
                                             <th class="text-end text-success">
-                                                {{ number_format($receivables->sum('paid_amount'), 2) }}
+                                                {{ format_number($receivables->sum('paid_amount'), 2) }}
                                             </th>
                                             <th class="text-end text-danger">
-                                                {{ number_format($receivables->sum('due_amount'), 2) }}
+                                                {{ format_number($receivables->sum('due_amount'), 2) }}
                                             </th>
                                             <th colspan="3"></th>
                                         </tr>
@@ -381,7 +381,7 @@
                             <h5 class="mb-0">{{ __('common.customer_wise_outstanding') }}</h5>
 
                             <span class="badge bg-primary">
-                                {{ __('common.customers_count', ['count' => number_format($customerReceivables->total())]) }}
+                                {{ __('common.customers_count', ['count' => format_number($customerReceivables->total())]) }}
                             </span>
                         </div>
 
@@ -417,19 +417,19 @@
                                             <td>{{ $customer->customer_phone ?? __('common.not_available') }}</td>
 
                                             <td class="text-end">
-                                                {{ number_format($customer->total_invoices) }}
+                                                {{ format_number($customer->total_invoices) }}
                                             </td>
 
                                             <td class="text-end">
-                                                {{ number_format($customer->total_amount, 2) }}
+                                                {{ format_number($customer->total_amount, 2) }}
                                             </td>
 
                                             <td class="text-end text-success">
-                                                {{ number_format($customer->total_paid, 2) }}
+                                                {{ format_number($customer->total_paid, 2) }}
                                             </td>
 
                                             <td class="text-end fw-bold text-danger">
-                                                {{ number_format($customer->total_due, 2) }}
+                                                {{ format_number($customer->total_due, 2) }}
                                             </td>
 
                                         </tr>
@@ -453,15 +453,15 @@
                                             </th>
 
                                             <th class="text-end">
-                                                {{ number_format($customerReceivables->sum('total_amount'), 2) }}
+                                                {{ format_number($customerReceivables->sum('total_amount'), 2) }}
                                             </th>
 
                                             <th class="text-end text-success">
-                                                {{ number_format($customerReceivables->sum('total_paid'), 2) }}
+                                                {{ format_number($customerReceivables->sum('total_paid'), 2) }}
                                             </th>
 
                                             <th class="text-end text-danger">
-                                                {{ number_format($customerReceivables->sum('total_due'), 2) }}
+                                                {{ format_number($customerReceivables->sum('total_due'), 2) }}
                                             </th>
                                         </tr>
                                     </tfoot>

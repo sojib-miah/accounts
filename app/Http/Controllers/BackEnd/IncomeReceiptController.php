@@ -13,6 +13,7 @@ use App\Models\PaymentType;
 use App\Models\Receipt;
 use App\Models\ReceiptItem;
 use App\Models\ReceiptPayment;
+use App\Support\ReceiptNumberGenerator;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -79,11 +80,7 @@ class IncomeReceiptController extends Controller
 
     private function generateReceiptNo()
     {
-        $last = Receipt::orderByDesc('receipt_no')->first();
-
-        return $last
-            ? ((int) $last->receipt_no + 1)
-            : 10001;
+        return app(ReceiptNumberGenerator::class)->next('receipt_no');
     }
 
     public function store(Request $request)
@@ -471,7 +468,7 @@ class IncomeReceiptController extends Controller
             }
             if ($amount > $dueAmount) {
                 throw new \Exception(
-                    'Payment amount cannot be greater than due amount. '.'Remaining Due: '.number_format($dueAmount, 2)
+                    'Payment amount cannot be greater than due amount. '.'Remaining Due: '.format_number($dueAmount, 2)
                 );
             }
             $paymentType = PaymentType::where('id', $request->payment_type_id)
