@@ -12,11 +12,13 @@
             </div>
 
             <div class="d-flex flex-wrap gap-2">
-            <a class="btn btn-outline-success" href="{{ route('report.received', array_merge(request()->query(), ['export' => 'xlsx'])) }}">{{ __('common.export_excel') }}</a>
-            <a class="btn btn-outline-secondary" href="{{ route('report.received', array_merge(request()->query(), ['export' => 'csv'])) }}">{{ __('common.export_csv') }}</a>
-            <button type="button" onclick="window.print()" class="btn btn-primary">
+                <a class="btn btn-outline-success"
+                    href="{{ route('report.received', array_merge(request()->query(), ['export' => 'xlsx'])) }}">{{ __('common.export_excel') }}</a>
+                <a class="btn btn-outline-secondary"
+                    href="{{ route('report.received', array_merge(request()->query(), ['export' => 'csv'])) }}">{{ __('common.export_csv') }}</a>
+                {{-- <button type="button" onclick="window.print()" class="btn btn-primary">
                 <i class="fa fa-print"></i> {{ __('common.print_report') }}
-            </button>
+            </button> --}}
             </div>
         </div>
 
@@ -33,18 +35,28 @@
                         <div class="col-md-2">
                             <label class="form-label">{{ __('common.payment_date_range') }}</label>
                             <select name="period" id="period" class="form-select select2">
-                                <option value="all" {{ $period == 'all' ? 'selected' : '' }}>{{ __('common.all_dates') }}</option>
-                                <option value="today" {{ $period == 'today' ? 'selected' : '' }}>{{ __('common.today') }}</option>
-                                <option value="yesterday" {{ $period == 'yesterday' ? 'selected' : '' }}>{{ __('common.yesterday') }}</option>
-                                <option value="last7" {{ $period == 'last7' ? 'selected' : '' }}>{{ __('common.last_7_days') }}</option>
-                                <option value="last15" {{ $period == 'last15' ? 'selected' : '' }}>{{ __('common.last_15_days') }}</option>
-                                <option value="last30" {{ $period == 'last30' ? 'selected' : '' }}>{{ __('common.last_30_days') }}</option>
-                                <option value="this_month" {{ $period == 'this_month' ? 'selected' : '' }}>{{ __('common.this_month') }}
+                                <option value="all" {{ $period == 'all' ? 'selected' : '' }}>
+                                    {{ __('common.all_dates') }}</option>
+                                <option value="today" {{ $period == 'today' ? 'selected' : '' }}>{{ __('common.today') }}
                                 </option>
-                                <option value="last_month" {{ $period == 'last_month' ? 'selected' : '' }}>{{ __('common.last_month') }}
+                                <option value="yesterday" {{ $period == 'yesterday' ? 'selected' : '' }}>
+                                    {{ __('common.yesterday') }}</option>
+                                <option value="last7" {{ $period == 'last7' ? 'selected' : '' }}>
+                                    {{ __('common.last_7_days') }}</option>
+                                <option value="last15" {{ $period == 'last15' ? 'selected' : '' }}>
+                                    {{ __('common.last_15_days') }}</option>
+                                <option value="last30" {{ $period == 'last30' ? 'selected' : '' }}>
+                                    {{ __('common.last_30_days') }}</option>
+                                <option value="this_month" {{ $period == 'this_month' ? 'selected' : '' }}>
+                                    {{ __('common.this_month') }}
                                 </option>
-                                <option value="this_year" {{ $period == 'this_year' ? 'selected' : '' }}>{{ __('common.this_year') }}</option>
-                                <option value="custom" {{ $period == 'custom' ? 'selected' : '' }}>{{ __('common.custom_date') }}</option>
+                                <option value="last_month" {{ $period == 'last_month' ? 'selected' : '' }}>
+                                    {{ __('common.last_month') }}
+                                </option>
+                                <option value="this_year" {{ $period == 'this_year' ? 'selected' : '' }}>
+                                    {{ __('common.this_year') }}</option>
+                                <option value="custom" {{ $period == 'custom' ? 'selected' : '' }}>
+                                    {{ __('common.custom_date') }}</option>
                             </select>
                         </div>
 
@@ -190,7 +202,11 @@
                 <div class="card h-100">
                     <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
                         <h5 class="mb-0">{{ __('common.payment_type_wise_summary') }}</h5>
-                        <div class="d-flex gap-2"><a class="btn btn-sm btn-outline-success" href="{{ route('report.received', array_merge(request()->query(), ['export' => 'xlsx', 'dataset' => 'payment_types'])) }}">{{ __('common.export_excel') }}</a><a class="btn btn-sm btn-outline-secondary" href="{{ route('report.received', array_merge(request()->query(), ['export' => 'csv', 'dataset' => 'payment_types'])) }}">{{ __('common.export_csv') }}</a></div>
+                        <div class="d-flex gap-2"><a class="btn btn-sm btn-outline-success"
+                                href="{{ route('report.received', array_merge(request()->query(), ['export' => 'xlsx', 'dataset' => 'payment_types'])) }}">{{ __('common.export_excel') }}</a><a
+                                class="btn btn-sm btn-outline-secondary"
+                                href="{{ route('report.received', array_merge(request()->query(), ['export' => 'csv', 'dataset' => 'payment_types'])) }}">{{ __('common.export_csv') }}</a>
+                        </div>
                     </div>
 
                     <div class="card-body table-responsive">
@@ -216,7 +232,8 @@
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="3" class="text-center">{{ __('common.no_payment_data_found') }}</td>
+                                        <td colspan="3" class="text-center">{{ __('common.no_payment_data_found') }}
+                                        </td>
                                     </tr>
                                 @endforelse
                             </tbody>
@@ -240,7 +257,11 @@
                 <div class="card h-100">
                     <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
                         <h5 class="mb-0">{{ __('common.account_wise_summary') }}</h5>
-                        <div class="d-flex gap-2"><a class="btn btn-sm btn-outline-success" href="{{ route('report.received', array_merge(request()->query(), ['export' => 'xlsx', 'dataset' => 'accounts'])) }}">{{ __('common.export_excel') }}</a><a class="btn btn-sm btn-outline-secondary" href="{{ route('report.received', array_merge(request()->query(), ['export' => 'csv', 'dataset' => 'accounts'])) }}">{{ __('common.export_csv') }}</a></div>
+                        <div class="d-flex gap-2"><a class="btn btn-sm btn-outline-success"
+                                href="{{ route('report.received', array_merge(request()->query(), ['export' => 'xlsx', 'dataset' => 'accounts'])) }}">{{ __('common.export_excel') }}</a><a
+                                class="btn btn-sm btn-outline-secondary"
+                                href="{{ route('report.received', array_merge(request()->query(), ['export' => 'csv', 'dataset' => 'accounts'])) }}">{{ __('common.export_csv') }}</a>
+                        </div>
                     </div>
 
                     <div class="card-body table-responsive">
@@ -266,7 +287,8 @@
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="3" class="text-center">{{ __('common.no_account_data_found') }}</td>
+                                        <td colspan="3" class="text-center">{{ __('common.no_account_data_found') }}
+                                        </td>
                                     </tr>
                                 @endforelse
                             </tbody>
@@ -320,7 +342,11 @@
 
                     {{-- {{ __('common.transaction_wise') }} --}}
                     <div class="tab-pane fade show active" id="transactionWise">
-                        <div class="d-flex justify-content-end gap-2 mb-3"><a class="btn btn-sm btn-outline-success" href="{{ route('report.received', array_merge(request()->query(), ['export' => 'xlsx', 'dataset' => 'transactions'])) }}">{{ __('common.export_excel') }}</a><a class="btn btn-sm btn-outline-secondary" href="{{ route('report.received', array_merge(request()->query(), ['export' => 'csv', 'dataset' => 'transactions'])) }}">{{ __('common.export_csv') }}</a></div>
+                        <div class="d-flex justify-content-end gap-2 mb-3"><a class="btn btn-sm btn-outline-success"
+                                href="{{ route('report.received', array_merge(request()->query(), ['export' => 'xlsx', 'dataset' => 'transactions'])) }}">{{ __('common.export_excel') }}</a><a
+                                class="btn btn-sm btn-outline-secondary"
+                                href="{{ route('report.received', array_merge(request()->query(), ['export' => 'csv', 'dataset' => 'transactions'])) }}">{{ __('common.export_csv') }}</a>
+                        </div>
 
                         <div class="table-responsive">
                             <table class="table table-bordered table-hover align-middle">
@@ -390,7 +416,8 @@
                                 @if ($transactions->count())
                                     <tfoot>
                                         <tr>
-                                            <th colspan="9" class="text-end">{{ __('common.current_page_total') }}</th>
+                                            <th colspan="9" class="text-end">{{ __('common.current_page_total') }}
+                                            </th>
                                             <th class="text-end">
                                                 {{ number_format($transactions->sum('amount'), 2) }}
                                             </th>
@@ -407,7 +434,11 @@
 
                     {{-- Invoice Wise --}}
                     <div class="tab-pane fade" id="invoiceWise">
-                        <div class="d-flex justify-content-end gap-2 mb-3"><a class="btn btn-sm btn-outline-success" href="{{ route('report.received', array_merge(request()->query(), ['export' => 'xlsx', 'dataset' => 'invoices'])) }}">{{ __('common.export_excel') }}</a><a class="btn btn-sm btn-outline-secondary" href="{{ route('report.received', array_merge(request()->query(), ['export' => 'csv', 'dataset' => 'invoices'])) }}">{{ __('common.export_csv') }}</a></div>
+                        <div class="d-flex justify-content-end gap-2 mb-3"><a class="btn btn-sm btn-outline-success"
+                                href="{{ route('report.received', array_merge(request()->query(), ['export' => 'xlsx', 'dataset' => 'invoices'])) }}">{{ __('common.export_excel') }}</a><a
+                                class="btn btn-sm btn-outline-secondary"
+                                href="{{ route('report.received', array_merge(request()->query(), ['export' => 'csv', 'dataset' => 'invoices'])) }}">{{ __('common.export_csv') }}</a>
+                        </div>
 
                         <div class="table-responsive">
                             <table class="table table-bordered table-hover align-middle">
@@ -483,7 +514,11 @@
 
                     {{-- Customer Wise --}}
                     <div class="tab-pane fade" id="customerWise">
-                        <div class="d-flex justify-content-end gap-2 mb-3"><a class="btn btn-sm btn-outline-success" href="{{ route('report.received', array_merge(request()->query(), ['export' => 'xlsx', 'dataset' => 'customers'])) }}">{{ __('common.export_excel') }}</a><a class="btn btn-sm btn-outline-secondary" href="{{ route('report.received', array_merge(request()->query(), ['export' => 'csv', 'dataset' => 'customers'])) }}">{{ __('common.export_csv') }}</a></div>
+                        <div class="d-flex justify-content-end gap-2 mb-3"><a class="btn btn-sm btn-outline-success"
+                                href="{{ route('report.received', array_merge(request()->query(), ['export' => 'xlsx', 'dataset' => 'customers'])) }}">{{ __('common.export_excel') }}</a><a
+                                class="btn btn-sm btn-outline-secondary"
+                                href="{{ route('report.received', array_merge(request()->query(), ['export' => 'csv', 'dataset' => 'customers'])) }}">{{ __('common.export_csv') }}</a>
+                        </div>
 
                         <div class="table-responsive">
                             <table class="table table-bordered table-hover align-middle">
@@ -589,7 +624,10 @@
     {{-- Print Style --}}
     <style>
         @media print {
-            @page { margin: 20mm 12mm 24mm; }
+            @page {
+                margin: 20mm 12mm 24mm;
+            }
+
             body {
                 background: #fff !important;
             }

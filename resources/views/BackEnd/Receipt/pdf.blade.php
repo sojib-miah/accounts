@@ -17,59 +17,30 @@
                 box-sizing: border-box;
             }
 
+            html,
             body {
                 margin: 0;
                 padding: 0;
                 background: #fff;
                 color: #263445;
-                font: 11px "Noto Sans Bengali", "Nirmala UI", DejaVu Sans, sans-serif;
+                font-family: "Noto Sans Bengali", "Nirmala UI", DejaVu Sans, sans-serif;
+                font-size: 11px;
             }
 
-            .toolbar {
-                max-width: 1000px;
-                margin: 0 auto 15px;
-                display: flex;
-                align-items: center;
-                flex-wrap: wrap;
-                gap: 10px;
-                background: #fff;
-                padding: 12px 15px;
-                border-radius: 8px;
-                box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
-            }
-
-            .toolbar select,
-            .toolbar button,
-            .toolbar a {
-                padding: 8px 12px;
-                border: 1px solid #24598b;
-                border-radius: 5px;
-                background: #fff;
-                color: #263445;
-                font-size: 12px;
-                text-decoration: none;
-                cursor: pointer;
-            }
-
-            .toolbar button {
-                background: #24598b;
-                color: #fff;
-                border-color: #24598b;
-            }
-
-            .toolbar a.pdf-btn {
-                background: #b42318;
-                color: #fff;
-                border-color: #b42318;
+            body {
+                padding: 0;
             }
 
             .sheet {
                 width: 190mm;
                 max-width: 190mm;
+                min-height: 297mm;
                 margin: 0 auto;
-                padding: 120px 0 0;
+                padding: 25px 0;
                 background: #fff;
-                box-sizing: border-box;
+                color: #263445;
+                display: block;
+                position: relative;
             }
 
             .company-header {
@@ -82,7 +53,12 @@
             }
 
             .header-hidden .company-header {
-                display: none !important;
+                display: none;
+            }
+
+            .header-hidden.sheet {
+                padding-top: 120px;
+                padding-bottom: 70px;
             }
 
             .company-logo-cell {
@@ -94,7 +70,6 @@
             .company-logo {
                 width: 58px;
                 height: 58px;
-                object-fit: contain;
             }
 
             .logo-placeholder {
@@ -137,6 +112,12 @@
                 text-transform: uppercase;
             }
 
+            #invoice-copy-label {
+                text-align: center;
+                font-size: 11px;
+                margin: 0 0 12px;
+            }
+
             .information-grid {
                 display: table;
                 width: 100%;
@@ -157,41 +138,51 @@
                 border: 1px solid #24598b;
                 border-radius: 5px;
                 padding: 10px 12px;
-                min-height: 160px;
+                min-height: 150px;
+                height: auto;
             }
 
             .information-card h4 {
                 margin: 0 0 9px;
                 color: #24598b;
                 font-size: 11px;
-                font-weight: 700;
+                font-weight: bold;
                 text-transform: uppercase;
             }
 
             .information-row {
+                display: table;
                 width: 100%;
+                table-layout: auto;
                 margin-bottom: 5px;
                 font-size: 10px;
-                line-height: 1.5;
+                line-height: 1.45;
             }
 
             .information-row span,
             .information-row strong {
+                display: table-cell;
                 vertical-align: top;
             }
 
+            /* Keep the value close to the colon in DomPDF. */
             .information-row span:first-child {
-                display: inline-block;
-                width: 105px;
+                width: 70px;
+                min-width: 70px;
+                white-space: normal;
             }
 
             .information-row span:nth-child(2) {
-                display: inline-block;
-                width: 10px;
+                width: 7px;
+                min-width: 7px;
+                padding-right: 1px;
+                white-space: nowrap;
             }
 
             .information-row strong {
-                font-weight: 600;
+                width: auto;
+                font-weight: bold;
+                word-wrap: break-word;
                 overflow-wrap: break-word;
             }
 
@@ -203,19 +194,14 @@
                 text-transform: uppercase;
             }
 
-            .payment-status {
-                margin-top: 12px;
-                font-size: 10px;
-            }
-
             table {
                 width: 100%;
                 border-collapse: collapse;
             }
 
             .items {
-                width: 100%;
-                max-width: 100%;
+                width: 190mm;
+                max-width: 190mm;
                 table-layout: fixed;
                 border-collapse: collapse;
                 margin: 2px 0 0;
@@ -226,7 +212,7 @@
                 border: 1px solid #24598b;
                 padding: 8px 6px;
                 vertical-align: top;
-                overflow-wrap: break-word;
+                word-wrap: break-word;
             }
 
             .items th {
@@ -243,17 +229,18 @@
             }
 
             .number {
-                text-align: right !important;
+                text-align: right;
                 white-space: nowrap;
             }
 
             .center {
-                text-align: center !important;
+                text-align: center;
             }
 
             .summary-grid {
                 display: table;
-                width: 100%;
+                width: 190mm;
+                max-width: 190mm;
                 table-layout: fixed;
                 margin-top: 14px;
             }
@@ -286,6 +273,11 @@
                 line-height: 1.6;
             }
 
+            .payment-status {
+                margin-top: 12px;
+                font-size: 10px;
+            }
+
             .totals {
                 width: 100%;
                 border-collapse: collapse;
@@ -312,7 +304,8 @@
             }
 
             .payment-table {
-                width: 100%;
+                width: 190mm;
+                max-width: 190mm;
                 table-layout: fixed;
                 border-collapse: collapse;
                 margin-top: 8px;
@@ -324,7 +317,7 @@
                 border: 1px solid #24598b;
                 text-align: left;
                 font-size: 9px;
-                overflow-wrap: break-word;
+                word-wrap: break-word;
             }
 
             .payment-table th {
@@ -365,7 +358,7 @@
                 min-height: 42px;
                 font-size: 10px;
                 line-height: 1.6;
-                overflow-wrap: break-word;
+                word-wrap: break-word;
             }
 
             .remarks-box strong {
@@ -376,10 +369,8 @@
                 display: table;
                 width: 100%;
                 table-layout: fixed;
-                margin-top: 95px;
-                padding-top: 0;
+                margin-top: 55px;
                 page-break-inside: avoid;
-                break-inside: avoid;
             }
 
             .signature {
@@ -442,8 +433,228 @@
             }
 
             .design-compact .signature-section {
-                margin-top: 70px;
-                padding-top: 0;
+                margin-top: 35px;
+            }
+
+            /* 80mm thermal receipt: use the same selected thermal layout, not a narrow A4 column. */
+            @page thermal {
+                size: 80mm auto;
+                margin: 3mm;
+            }
+
+            .design-thermal.sheet {
+                page: thermal;
+                width: 74mm;
+                min-width: 74mm;
+                max-width: 74mm;
+                min-height: 0;
+                margin: 0 auto;
+                padding: 5mm 0 7mm;
+                display: block;
+                font-size: 8px;
+            }
+
+            .design-thermal .information-grid,
+            .design-thermal .items,
+            .design-thermal .summary-grid,
+            .design-thermal .payment-table {
+                width: 100%;
+                max-width: 100%;
+            }
+
+            .design-thermal .company-header {
+                display: block;
+                width: 100%;
+                text-align: center;
+                padding-bottom: 7px;
+                margin-bottom: 8px;
+                border-bottom: 1px dashed #8795a5;
+            }
+
+            .design-thermal .company-logo-cell,
+            .design-thermal .company-info {
+                display: block;
+                width: 100%;
+                text-align: center;
+            }
+
+            .design-thermal .company-logo {
+                width: 38px;
+                height: 38px;
+            }
+
+            .design-thermal .company-info h1 {
+                font-size: 13px;
+            }
+
+            .design-thermal .company-info p {
+                font-size: 6px;
+                line-height: 1.4;
+            }
+
+            .design-thermal .document-title {
+                font-size: 15px;
+                margin: 7px 0 2px;
+            }
+
+            .design-thermal #invoice-copy-label {
+                font-size: 8px;
+                margin-bottom: 8px;
+            }
+
+            .design-thermal .information-grid,
+            .design-thermal .information-cell {
+                display: block;
+                width: 100%;
+                padding: 0;
+            }
+
+            .design-thermal .information-cell {
+                margin-bottom: 6px;
+            }
+
+            .design-thermal .information-card {
+                min-height: 0;
+                padding: 6px;
+                border: 1px solid #cbd5e1;
+                border-radius: 3px;
+            }
+
+            .design-thermal .information-card h4 {
+                font-size: 7px;
+                margin: 0 0 5px;
+            }
+
+            .design-thermal .information-row {
+                display: table;
+                width: 100%;
+                table-layout: auto;
+                margin-bottom: 3px;
+                font-size: 6px;
+                line-height: 1.4;
+            }
+
+            .design-thermal .information-row span,
+            .design-thermal .information-row strong {
+                display: table-cell;
+                vertical-align: top;
+            }
+
+            .design-thermal .information-row span:first-child {
+                width: 22%;
+            }
+
+            .design-thermal .information-row span:nth-child(2) {
+                width: 2%;
+                padding-right: 0;
+            }
+
+            .design-thermal .information-row strong {
+                width: 76%;
+                text-align: left;
+                word-wrap: break-word;
+            }
+
+            .design-thermal .section-title {
+                font-size: 7px;
+                margin: 8px 0 4px;
+            }
+
+            .design-thermal .items {
+                width: 100%;
+                min-width: 0;
+                table-layout: fixed;
+            }
+
+            .design-thermal .items th,
+            .design-thermal .items td {
+                padding: 4px 2px;
+                font-size: 6px;
+                line-height: 1.35;
+                white-space: normal;
+                word-wrap: break-word;
+            }
+
+            .design-thermal .number {
+                white-space: normal;
+            }
+
+            .design-thermal .summary-grid,
+            .design-thermal .summary-left,
+            .design-thermal .summary-right {
+                display: block;
+                width: 100%;
+            }
+
+            .design-thermal .summary-left {
+                padding: 0;
+                margin-bottom: 7px;
+            }
+
+            .design-thermal .amount-words {
+                font-size: 7px;
+                margin-bottom: 5px;
+            }
+
+            .design-thermal .amount-words-value,
+            .design-thermal .payment-status {
+                font-size: 6px;
+            }
+
+            .design-thermal .totals td {
+                padding: 4px 3px;
+                font-size: 6.5px;
+                border-bottom: 1px dashed #aeb9c6;
+            }
+
+            .design-thermal .totals .grand td {
+                font-size: 9px;
+                padding: 6px 3px;
+            }
+
+            .design-thermal .payment-section {
+                margin-top: 9px;
+            }
+
+            .design-thermal .payment-table th,
+            .design-thermal .payment-table td {
+                padding: 3px 2px;
+                font-size: 5.5px;
+            }
+
+            .design-thermal .payment-summary {
+                width: 100%;
+            }
+
+            .design-thermal .payment-summary td {
+                padding: 4px 3px;
+                font-size: 6px;
+            }
+
+            .design-thermal .remarks-box {
+                min-height: 0;
+                margin-top: 9px;
+                padding: 6px;
+                font-size: 6px;
+                border: 1px dashed #9aa8b8;
+            }
+
+            .design-thermal .signature-section {
+                margin-top: 22px;
+            }
+
+            .design-thermal .signature {
+                padding: 4px 2px 0;
+                font-size: 5.5px;
+            }
+
+            .design-thermal .signature-line {
+                margin-top: 18px;
+            }
+
+            .design-thermal.header-hidden.sheet {
+                padding-top: 120px;
+                padding-bottom: 70px;
             }
         </style>
     </head>

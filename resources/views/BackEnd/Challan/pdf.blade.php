@@ -76,51 +76,61 @@
             }
 
             .company-header {
-                display: flex;
-                align-items: center;
-                gap: 12px;
-                padding-bottom: 10px;
+                width: 100%;
+                margin: 0 0 12px;
+                padding: 0 0 10px;
                 border-bottom: 3px solid #24598b;
-                margin-bottom: 12px;
+            }
+
+            .company-header table {
+                width: 100%;
+                border-collapse: collapse;
+                table-layout: fixed;
+            }
+
+            .company-header td {
+                border: 0;
+                padding: 0;
+                vertical-align: middle;
             }
 
             .company-logo {
-                width: 58px;
-                height: 58px;
                 object-fit: contain;
-                flex-shrink: 0;
             }
 
+            .company-header td.logo-cell {
+                width: 70px;
+            }
+
+            .company-logo,
             .logo-placeholder {
                 width: 58px;
                 height: 58px;
-                border: 2px solid #24598b;
-                border-radius: 10px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                color: #24598b;
-                font-weight: 700;
-                font-size: 15px;
-                flex-shrink: 0;
+                display: block;
             }
 
-            .company-info {
-                flex: 1;
-                min-width: 0;
+            .logo-placeholder {
+                border: 2px solid #24598b;
+                border-radius: 8px;
+                color: #24598b;
+                font-weight: bold;
+                font-size: 15px;
+                text-align: center;
+                padding-top: 18px;
             }
 
             .company-info h1 {
                 margin: 0 0 3px;
                 font-size: 20px;
-                color: #24598b;
-                font-weight: 700;
+                color: #102f4d;
+                font-weight: bold;
             }
 
             .company-info p {
                 margin: 2px 0;
                 font-size: 9px;
-                color: #465466;
+                color: #172334;
+                font-weight: bold;
             }
 
             .document-title {
@@ -161,7 +171,7 @@
             .information-row {
                 display: table;
                 width: 100%;
-                table-layout: fixed;
+                table-layout: auto;
                 margin-bottom: 5px;
                 font-size: 10px;
                 line-height: 1.5;
@@ -173,17 +183,25 @@
                 vertical-align: top;
             }
 
+            /* Keep the value immediately after the colon in DomPDF. */
             .information-row span:first-child {
-                width: 105px;
+                width: 70px;
+                min-width: 70px;
+                white-space: normal;
             }
 
             .information-row span:nth-child(2) {
                 width: 10px;
+                min-width: 10px;
+                padding-right: 2px;
+                white-space: nowrap;
             }
 
             .information-row strong {
+                width: auto;
                 font-weight: 600;
                 overflow-wrap: break-word;
+                word-wrap: break-word;
             }
 
             .information-row span {
@@ -663,31 +681,50 @@
         $branchAddress = data_get($branch, 'address', '');
         $partyPhone = data_get($party, 'phone', data_get($party, 'phone_one', ''));
         $formatQty = fn($qty) => rtrim(rtrim(number_format((float) $qty, 2, '.', ''), '0'), '.');
+
+        // Embed the local logo for DomPDF; remote/asset URLs may not load in PDF.
+        $companyLogoData = null;
+        $companyLogoFile = optional(setting())->logo;
+        if ($companyLogoFile) {
+            $companyLogoPath = public_path('uploads/settings/' . $companyLogoFile);
+            if (is_file($companyLogoPath) && is_readable($companyLogoPath)) {
+                $companyLogoMime = mime_content_type($companyLogoPath) ?: 'image/png';
+                $companyLogoData =
+                    'data:' . $companyLogoMime . ';base64,' . base64_encode(file_get_contents($companyLogoPath));
+            }
+        }
     @endphp
 
     <body>
         <main class="sheet design-{{ $design }} {{ $header === 'no' ? 'without-header' : '' }}">
             <header class="company-header">
-                @if (optional(setting())->logo)
-                    <img class="company-logo" src="{{ asset('uploads/settings/' . setting()->logo) }}"
-                        alt="Company Logo">
-                @else
-                    <div class="logo-placeholder">BIMS</div>
-                @endif
+                <table>
+                    <tr>
+                        <td class="logo-cell">
+                            @if (optional(setting())->logo)
+                                <img class="company-logo"
+                                    src="{{ $companyLogoData ?: asset('uploads/settings/' . setting()->logo) }}"
+                                    alt="Company Logo">
+                            @else
+                                <div class="logo-placeholder">BIMS</div>
+                            @endif
 
-                <div class="company-info">
-                    <h1>{{ $companyName }}</h1>
-                    <p>{{ data_get($company, 'address', $branchAddress) }}</p>
-                    <p>
-                        Phone: {{ data_get($company, 'phone', data_get($branch, 'phone_one', '')) }}
-                        · Email: {{ data_get($company, 'email', data_get($branch, 'email', '')) }}
-                        · Web: {{ data_get($company, 'website', '') }}
-                    </p>
-                    <p>
-                        BIN: {{ data_get($company, 'bin', '—') }}
-                        · Trade License: {{ data_get($company, 'trade_license', '—') }}
-                    </p>
-                </div>
+                        </td>
+                        <td class="company-info">
+                            <h1>{{ $companyName }}</h1>
+                            <p>{{ data_get($company, 'address', $branchAddress) }}</p>
+                            <p>
+                                Phone: {{ data_get($company, 'phone', data_get($branch, 'phone_one', '')) }}
+                                · Email: {{ data_get($company, 'email', data_get($branch, 'email', '')) }}
+                                · Web: {{ data_get($company, 'website', '') }}
+                            </p>
+                            <p>
+                                BIN: {{ data_get($company, 'bin', '—') }}
+                                · Trade License: {{ data_get($company, 'trade_license', '—') }}
+                            </p>
+                        </td>
+                    </tr>
+                </table>
             </header>
 
             <div>

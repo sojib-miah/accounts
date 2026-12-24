@@ -14,11 +14,13 @@
             </div>
 
             <div class="d-flex flex-wrap gap-2">
-            <a class="btn btn-outline-success" href="{{ route('report.purchase', array_merge(request()->query(), ['export' => 'xlsx'])) }}">{{ __('common.export_excel') }}</a>
-            <a class="btn btn-outline-secondary" href="{{ route('report.purchase', array_merge(request()->query(), ['export' => 'csv'])) }}">{{ __('common.export_csv') }}</a>
-            <button type="button" onclick="window.print()" class="btn btn-primary">
+                <a class="btn btn-outline-success"
+                    href="{{ route('report.purchase', array_merge(request()->query(), ['export' => 'xlsx'])) }}">{{ __('common.export_excel') }}</a>
+                <a class="btn btn-outline-secondary"
+                    href="{{ route('report.purchase', array_merge(request()->query(), ['export' => 'csv'])) }}">{{ __('common.export_csv') }}</a>
+                {{-- <button type="button" onclick="window.print()" class="btn btn-primary">
                 <i class="fa fa-print me-1"></i> {{ __('common.print_report') }}
-            </button>
+            </button> --}}
             </div>
         </div>
 
@@ -39,13 +41,20 @@
                             <label class="form-label">{{ __('common.date_range') }}</label>
                             <select name="period" id="period" class="form-select select2">
                                 <option value="today" @selected($period == 'today')>{{ __('common.today') }}</option>
-                                <option value="yesterday" @selected($period == 'yesterday')>{{ __('common.yesterday') }}</option>
-                                <option value="last_7_days" @selected($period == 'last_7_days')>{{ __('common.last_7_days') }}</option>
-                                <option value="last_15_days" @selected($period == 'last_15_days')>{{ __('common.last_15_days') }}</option>
-                                <option value="last_30_days" @selected($period == 'last_30_days')>{{ __('common.last_30_days') }}</option>
-                                <option value="this_month" @selected($period == 'this_month')>{{ __('common.this_month') }}</option>
-                                <option value="last_month" @selected($period == 'last_month')>{{ __('common.last_month') }}</option>
-                                <option value="this_year" @selected($period == 'this_year')>{{ __('common.this_year') }}</option>
+                                <option value="yesterday" @selected($period == 'yesterday')>{{ __('common.yesterday') }}
+                                </option>
+                                <option value="last_7_days" @selected($period == 'last_7_days')>{{ __('common.last_7_days') }}
+                                </option>
+                                <option value="last_15_days" @selected($period == 'last_15_days')>{{ __('common.last_15_days') }}
+                                </option>
+                                <option value="last_30_days" @selected($period == 'last_30_days')>{{ __('common.last_30_days') }}
+                                </option>
+                                <option value="this_month" @selected($period == 'this_month')>{{ __('common.this_month') }}
+                                </option>
+                                <option value="last_month" @selected($period == 'last_month')>{{ __('common.last_month') }}
+                                </option>
+                                <option value="this_year" @selected($period == 'this_year')>{{ __('common.this_year') }}
+                                </option>
                                 <option value="custom" @selected($period == 'custom')>{{ __('common.custom_date') }}</option>
                                 <option value="all" @selected($period == 'all')>{{ __('common.all_time') }}</option>
                             </select>
@@ -100,8 +109,10 @@
                             <select name="status" class="form-select select2">
                                 <option value="">{{ __('common.all') }}</option>
                                 <option value="Draft" @selected($status == 'Draft')>{{ __('common.draft') }}</option>
-                                <option value="Completed" @selected($status == 'Completed')>{{ __('common.completed') }}</option>
-                                <option value="Cancelled" @selected($status == 'Cancelled')>{{ __('common.cancelled') }}</option>
+                                <option value="Completed" @selected($status == 'Completed')>{{ __('common.completed') }}
+                                </option>
+                                <option value="Cancelled" @selected($status == 'Cancelled')>{{ __('common.cancelled') }}
+                                </option>
                             </select>
                         </div>
 
@@ -366,7 +377,10 @@
 @push('styles')
     <style>
         @media print {
-            @page { margin: 20mm 12mm 24mm; }
+            @page {
+                margin: 20mm 12mm 24mm;
+            }
+
             body {
                 background: #fff !important;
             }
