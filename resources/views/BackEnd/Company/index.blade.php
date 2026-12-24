@@ -4,35 +4,38 @@
 
 @section('content')
     <div class="p-5">
-        <div class="container-p-y">
-            <div class="d-flex justify-content-between align-items-center mb-4">
-                <h4 class="mb-0"><i class="fa-solid fa-list-ul me-2"></i> {{ __('company.company_list') }}</h4>
-                <div class="d-flex justify-content-center align-items-center gap-2">
-                    <form action="{{ route('company.index') }}" method="GET"
-                        class="d-flex justify-content-center align-items-center gap-2">
-                        <input type="search" name="search" value="{{ request('search') }}" class="form-control"
-                            placeholder="{{ __('company.search_company') }}">
-                        <button type="submit" class="btn btn-primary">
-                            <i class="fa fa-search me-1"></i>
-                            {{ __('common.search') }}
-                        </button>
-                        @if (request('search'))
-                            <a href="{{ route('company.index') }}" class="btn btn-secondary">
-                                <i class="fa-solid fa-rotate-left me-1"></i>
-                                {{ __('common.reset') }}
-                            </a>
-                        @endif
-                    </form>
-                    @can('company-create')
-                        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addCompanyModal">
-                            <i class="fa fa-plus me-2"></i> {{ __('company.add_company') }}
-                        </button>
-                    @endcan
+        <div class="card">
+            <div class="card-header">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h4 class="mb-0"><i class="fa-solid fa-list-ul me-2"></i> {{ __('company.company_list') }}</h4>
+                    <div class="d-flex justify-content-center align-items-center gap-2">
+                        <form action="{{ route('company.index') }}" method="GET"
+                            class="d-flex justify-content-center align-items-center gap-2">
+                            <input type="search" name="search" value="{{ request('search') }}" class="form-control"
+                                placeholder="{{ __('company.search_company') }}">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fa fa-search me-1"></i>
+                                {{ __('common.search') }}
+                            </button>
+                            @if (request('search'))
+                                <a href="{{ route('company.index') }}" class="btn btn-secondary">
+                                    <i class="fa-solid fa-rotate-left me-1"></i>
+                                    {{ __('common.reset') }}
+                                </a>
+                            @endif
+                        </form>
+                        @can('company-create')
+                            <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                                data-bs-target="#addCompanyModal">
+                                <i class="fa fa-plus me-2"></i> {{ __('company.add_company') }}
+                            </button>
+                        @endcan
+                    </div>
                 </div>
             </div>
 
-            <div class="card">
-                <div class="card-datatable table-responsive">
+            <div class="card-body">
+                <div class="table-responsive">
                     <table class="table table-bordered table-hover align-middle">
                         <thead>
                             <tr>
@@ -42,7 +45,7 @@
                                 <th>{{ __('company.hologram') }}</th>
                                 <th>{{ __('company.seal') }}</th>
                                 <th>{{ __('company.signature') }}</th>
-                                <th>{{ __('common.action') }}</th>
+                                <th class="text-center">{{ __('common.action') }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -123,9 +126,9 @@
                             @endforelse
                         </tbody>
                     </table>
-                </div>
-                <div class="p-3">
-                    {{ $companies->links() }}
+                    <div class="p-3">
+                        {{ $companies->links() }}
+                    </div>
                 </div>
             </div>
         </div>

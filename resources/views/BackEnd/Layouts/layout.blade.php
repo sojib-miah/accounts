@@ -55,6 +55,15 @@
                 color: #ddd !important;
             }
 
+            .table> :not(caption)>*>* {
+                padding: 5px 3px;
+            }
+
+            .table thead tr th {
+                padding-block: 7px;
+                padding-inline-end: 0rem;
+            }
+
             .custome .select2-container--default {
                 width: 180px !important;
             }

@@ -11,9 +11,9 @@
                 <p class="text-muted mb-0">{{ __('common.current_account_balance_inventory_details') }}</p>
             </div>
             <div class="d-flex flex-wrap gap-2">
-            <button onclick="window.print()" class="btn btn-primary">
-                <i class="fa fa-print me-1"></i> {{ __('common.print_report') }}
-            </button>
+                <button onclick="window.print()" class="btn btn-primary">
+                    <i class="fa fa-print me-1"></i> {{ __('common.print_report') }}
+                </button>
             </div>
         </div>
 
@@ -81,7 +81,8 @@
                             <select name="company_id" class="form-select select2">
                                 <option value="">{{ __('common.all_companies') }}</option>
                                 @foreach ($companies as $company)
-                                    <option value="{{ $company->id }}" {{ $companyId == $company->id ? 'selected' : '' }}>
+                                    <option value="{{ $company->id }}"
+                                        {{ $companyId == $company->id ? 'selected' : '' }}>
                                         {{ $company->name }}
                                     </option>
                                 @endforeach
@@ -161,23 +162,26 @@
 
                     {{-- {{ __('common.current_account_balance_details') }} --}}
                     <div class="tab-pane fade show active" id="accountBalance">
-
-                        <div class="d-flex justify-content-between mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
                             <h5>{{ __('common.current_account_balance_details') }}</h5>
-                            <div class="d-flex flex-wrap gap-2">
-                                <a class="btn btn-sm btn-outline-success" href="{{ route('report.balance', array_merge(request()->query(), ['export' => 'xlsx', 'dataset' => 'accounts'])) }}">{{ __('common.export_excel') }}</a>
-                                <a class="btn btn-sm btn-outline-secondary" href="{{ route('report.balance', array_merge(request()->query(), ['export' => 'csv', 'dataset' => 'accounts'])) }}">{{ __('common.export_csv') }}</a>
+                            <div class="d-flex flex-wrap align-items-center gap-2">
+                                <a class="btn btn-sm btn-outline-success"
+                                    href="{{ route('report.balance', array_merge(request()->query(), ['export' => 'xlsx', 'dataset' => 'accounts'])) }}">{{ __('common.export_excel') }}</a>
+                                <a class="btn btn-sm btn-outline-secondary"
+                                    href="{{ route('report.balance', array_merge(request()->query(), ['export' => 'csv', 'dataset' => 'accounts'])) }}">{{ __('common.export_csv') }}</a>
                             </div>
-                            <span class="badge bg-success">
-                                {{ __('common.accounts_count', ['count' => $accounts->total()]) }}
-                            </span>
+                            <div>
+                                <span class="badge bg-success">
+                                    {{ __('common.accounts_count', ['count' => $accounts->total()]) }}
+                                </span>
+                            </div>
                         </div>
 
                         <div class="table-responsive">
                             <table class="table table-bordered table-hover align-middle">
                                 <thead>
                                     <tr>
-                                        <th width="50">{{ __('common.sl') }}</th>
+                                        <th>{{ __('common.sl') }}</th>
                                         <th>{{ __('common.account_name') }}</th>
                                         <th>{{ __('common.account_number') }}</th>
                                         <th>{{ __('common.account_holder') }}</th>
@@ -186,7 +190,7 @@
                                         <th>{{ __('common.payment_type') }}</th>
                                         <th class="text-end">{{ __('common.opening_balance') }}</th>
                                         <th class="text-end">{{ __('common.current_balance') }}</th>
-                                        <th>{{ __('common.status_label') }}</th>
+                                        <th class="text-center">{{ __('common.status_label') }}</th>
                                     </tr>
                                 </thead>
 
@@ -208,7 +212,7 @@
                                             <td class="text-end fw-bold text-success">
                                                 {{ number_format($account->current_balance, 2) }}
                                             </td>
-                                            <td>
+                                            <td class="text-center">
                                                 <span
                                                     class="badge {{ $account->status == 'Active' ? 'bg-success' : 'bg-secondary' }}">
                                                     {{ __('common.' . strtolower($account->status)) }}
@@ -224,29 +228,32 @@
                                     @endforelse
                                 </tbody>
                             </table>
+                            <div class="p-3">
+                                {{ $accounts->links() }}
+                            </div>
                         </div>
-
-                        {{ $accounts->links() }}
-
                     </div>
 
                     {{-- {{ __('common.stock_details') }} --}}
                     <div class="tab-pane fade" id="stockDetails">
-
-                        <div class="d-flex justify-content-between mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
                             <div>
-                                <h5>{{ __('common.product_stock_details') }}</h5>
+                                <h5 class="mb-0">{{ __('common.product_stock_details') }}</h5>
                                 <small class="text-muted">
                                     {{ __('common.total_stock') }}: {{ number_format($totalStock, 2) }}
                                 </small>
                             </div>
-                            <div class="d-flex flex-wrap gap-2">
-                                <a class="btn btn-sm btn-outline-success" href="{{ route('report.balance', array_merge(request()->query(), ['export' => 'xlsx', 'dataset' => 'products'])) }}">{{ __('common.export_excel') }}</a>
-                                <a class="btn btn-sm btn-outline-secondary" href="{{ route('report.balance', array_merge(request()->query(), ['export' => 'csv', 'dataset' => 'products'])) }}">{{ __('common.export_csv') }}</a>
+                            <div class="d-flex flex-wrap align-items-center gap-2">
+                                <a class="btn btn-sm btn-outline-success"
+                                    href="{{ route('report.balance', array_merge(request()->query(), ['export' => 'xlsx', 'dataset' => 'products'])) }}">{{ __('common.export_excel') }}</a>
+                                <a class="btn btn-sm btn-outline-secondary"
+                                    href="{{ route('report.balance', array_merge(request()->query(), ['export' => 'csv', 'dataset' => 'products'])) }}">{{ __('common.export_csv') }}</a>
                             </div>
-                            <span class="badge bg-info">
-                                {{ __('common.products_count', ['count' => $products->total()]) }}
-                            </span>
+                            <div>
+                                <span class="badge bg-info">
+                                    {{ __('common.products_count', ['count' => $products->total()]) }}
+                                </span>
+                            </div>
                         </div>
 
                         <div class="table-responsive">
@@ -301,7 +308,8 @@
                                                 @if ($product->current_stock <= 0)
                                                     <span class="badge bg-danger">{{ __('common.out_of_stock') }}</span>
                                                 @elseif($product->current_stock <= $product->minimum_stock)
-                                                    <span class="badge bg-warning text-dark">{{ __('common.low_stock') }}</span>
+                                                    <span
+                                                        class="badge bg-warning text-dark">{{ __('common.low_stock') }}</span>
                                                 @else
                                                     <span class="badge bg-success">{{ __('common.available') }}</span>
                                                 @endif
@@ -316,16 +324,22 @@
                                     @endforelse
                                 </tbody>
                             </table>
+                            <div class="p-3">
+                                {{ $products->links() }}
+                            </div>
                         </div>
-
-                        {{ $products->links() }}
-
                     </div>
 
                     {{-- {{ __('common.stock_transactions') }} --}}
                     <div class="tab-pane fade" id="stockTransactions">
-
-                        <div class="d-flex justify-content-between align-items-center mb-3"><h5 class="mb-0">{{ __('common.stock_transaction_history') }}</h5><div class="d-flex flex-wrap gap-2"><a class="btn btn-sm btn-outline-success" href="{{ route('report.balance', array_merge(request()->query(), ['export' => 'xlsx', 'dataset' => 'stock'])) }}">{{ __('common.export_excel') }}</a><a class="btn btn-sm btn-outline-secondary" href="{{ route('report.balance', array_merge(request()->query(), ['export' => 'csv', 'dataset' => 'stock'])) }}">{{ __('common.export_csv') }}</a></div></div>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="mb-0">{{ __('common.stock_transaction_history') }}</h5>
+                            <div class="d-flex flex-wrap gap-2"><a class="btn btn-sm btn-outline-success"
+                                    href="{{ route('report.balance', array_merge(request()->query(), ['export' => 'xlsx', 'dataset' => 'stock'])) }}">{{ __('common.export_excel') }}</a><a
+                                    class="btn btn-sm btn-outline-secondary"
+                                    href="{{ route('report.balance', array_merge(request()->query(), ['export' => 'csv', 'dataset' => 'stock'])) }}">{{ __('common.export_csv') }}</a>
+                            </div>
+                        </div>
 
                         <div class="table-responsive">
                             <table class="table table-bordered table-hover align-middle">
@@ -337,12 +351,12 @@
                                         <th>{{ __('common.product_code') }}</th>
                                         <th>{{ __('common.branch') }}</th>
                                         <th>{{ __('common.voucher_no') }}</th>
-                                        <th>{{ __('common.transaction_type') }}</th>
+                                        <th class="text-center">{{ __('common.transaction_type') }}</th>
                                         <th class="text-end">{{ __('common.stock_in') }}</th>
                                         <th class="text-end">{{ __('common.stock_out') }}</th>
                                         <th class="text-end">{{ __('common.balance') }}</th>
-                                        <th>{{ __('common.remarks') }}</th>
-                                        <th>{{ __('common.created_by') }}</th>
+                                        <th class="text-center">{{ __('common.remarks') }}</th>
+                                        <th class="text-center">{{ __('common.created_by') }}</th>
                                     </tr>
                                 </thead>
 
@@ -354,12 +368,13 @@
                                                 {{ \Carbon\Carbon::parse($transaction->transaction_date)->format('d M Y') }}
                                             </td>
                                             <td>{{ $transaction->product->name ?? __('common.not_available') }}</td>
-                                            <td>{{ $transaction->product->product_code ?? __('common.not_available') }}</td>
+                                            <td>{{ $transaction->product->product_code ?? __('common.not_available') }}
+                                            </td>
                                             <td>{{ $transaction->branch->name ?? __('common.not_available') }}</td>
                                             <td>
                                                 {{ $transaction->receipt->receipt_no ?? __('common.not_available') }}
                                             </td>
-                                            <td>
+                                            <td class="text-center">
                                                 <span class="badge bg-primary">
                                                     {{ $transaction->transaction_type }}
                                                 </span>
@@ -373,8 +388,10 @@
                                             <td class="text-end fw-bold">
                                                 {{ number_format($transaction->balance, 2) }}
                                             </td>
-                                            <td>{{ $transaction->remarks ?? __('common.not_available') }}</td>
-                                            <td>{{ $transaction->creator->name ?? __('common.not_available') }}</td>
+                                            <td class="text-center">
+                                                {{ $transaction->remarks ?? __('common.not_available') }}</td>
+                                            <td class="text-center">
+                                                {{ $transaction->creator->name ?? __('common.not_available') }}</td>
                                         </tr>
                                     @empty
                                         <tr>
@@ -385,16 +402,23 @@
                                     @endforelse
                                 </tbody>
                             </table>
+                            <div class="p-3">
+                                {{ $stockTransactions->links() }}
+                            </div>
                         </div>
-
-                        {{ $stockTransactions->links() }}
-
                     </div>
 
                     {{-- {{ __('common.account_transactions') }} --}}
                     <div class="tab-pane fade" id="accountTransactions">
 
-                        <div class="d-flex justify-content-between align-items-center mb-3"><h5 class="mb-0">{{ __('common.account_transaction_history') }}</h5><div class="d-flex flex-wrap gap-2"><a class="btn btn-sm btn-outline-success" href="{{ route('report.balance', array_merge(request()->query(), ['export' => 'xlsx', 'dataset' => 'transactions'])) }}">{{ __('common.export_excel') }}</a><a class="btn btn-sm btn-outline-secondary" href="{{ route('report.balance', array_merge(request()->query(), ['export' => 'csv', 'dataset' => 'transactions'])) }}">{{ __('common.export_csv') }}</a></div></div>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="mb-0">{{ __('common.account_transaction_history') }}</h5>
+                            <div class="d-flex flex-wrap gap-2"><a class="btn btn-sm btn-outline-success"
+                                    href="{{ route('report.balance', array_merge(request()->query(), ['export' => 'xlsx', 'dataset' => 'transactions'])) }}">{{ __('common.export_excel') }}</a><a
+                                    class="btn btn-sm btn-outline-secondary"
+                                    href="{{ route('report.balance', array_merge(request()->query(), ['export' => 'csv', 'dataset' => 'transactions'])) }}">{{ __('common.export_csv') }}</a>
+                            </div>
+                        </div>
 
                         <div class="table-responsive">
                             <table class="table table-bordered table-hover align-middle">
@@ -406,12 +430,12 @@
                                         <th>{{ __('common.account_number') }}</th>
                                         <th>{{ __('common.company') }}</th>
                                         <th>{{ __('common.branch') }}</th>
-                                        <th>{{ __('common.transaction_type') }}</th>
+                                        <th class="text-center">{{ __('common.transaction_type') }}</th>
                                         <th class="text-end">{{ __('common.debit_bdt') }}</th>
                                         <th class="text-end">{{ __('common.credit_bdt') }}</th>
                                         <th class="text-end">{{ __('common.balance_bdt') }}</th>
-                                        <th>{{ __('common.remarks') }}</th>
-                                        <th>{{ __('common.created_by') }}</th>
+                                        <th class="text-center">{{ __('common.remarks') }}</th>
+                                        <th class="text-center">{{ __('common.created_by') }}</th>
                                     </tr>
                                 </thead>
 
@@ -422,11 +446,15 @@
                                             <td>
                                                 {{ \Carbon\Carbon::parse($transaction->transaction_date)->format('d M Y') }}
                                             </td>
-                                            <td>{{ $transaction->account->account_name ?? __('common.not_available') }}</td>
-                                            <td>{{ $transaction->account->account_number ?? __('common.not_available') }}</td>
-                                            <td>{{ $transaction->account->company->name ?? __('common.not_available') }}</td>
-                                            <td>{{ $transaction->account->branch->name ?? __('common.not_available') }}</td>
-                                            <td>
+                                            <td>{{ $transaction->account->account_name ?? __('common.not_available') }}
+                                            </td>
+                                            <td>{{ $transaction->account->account_number ?? __('common.not_available') }}
+                                            </td>
+                                            <td>{{ $transaction->account->company->name ?? __('common.not_available') }}
+                                            </td>
+                                            <td>{{ $transaction->account->branch->name ?? __('common.not_available') }}
+                                            </td>
+                                            <td class="text-center">
                                                 <span class="badge bg-primary">
                                                     {{ $transaction->transaction_type }}
                                                 </span>
@@ -440,8 +468,10 @@
                                             <td class="text-end fw-bold">
                                                 {{ number_format($transaction->balance, 2) }}
                                             </td>
-                                            <td>{{ $transaction->remarks ?? __('common.not_available') }}</td>
-                                            <td>{{ $transaction->creator->name ?? __('common.not_available') }}</td>
+                                            <td class="text-center">
+                                                {{ $transaction->remarks ?? __('common.not_available') }}</td>
+                                            <td class="text-center">
+                                                {{ $transaction->creator->name ?? __('common.not_available') }}</td>
                                         </tr>
                                     @empty
                                         <tr>
@@ -452,26 +482,33 @@
                                     @endforelse
                                 </tbody>
                             </table>
+                            <div class="p-3">
+                                {{ $stockTransactions->links() }}
+                            </div>
                         </div>
-
-                        {{ $stockTransactions->links() }}
-
                     </div>
-
                 </div>
             </div>
         </div>
-
     </div>
-
 @endsection
 
 @push('styles')
     <style>
-        @media print { @page { margin: 20mm 12mm 24mm; } }
+        @media print {
+            @page {
+                margin: 20mm 12mm 24mm;
+            }
+        }
+
         @media (max-width: 767.98px) {
-            .report-balance-page { padding: 1rem !important; }
-            .report-balance-page .table-responsive { overflow-x: auto; }
+            .report-balance-page {
+                padding: 1rem !important;
+            }
+
+            .report-balance-page .table-responsive {
+                overflow-x: auto;
+            }
         }
     </style>
 @endpush

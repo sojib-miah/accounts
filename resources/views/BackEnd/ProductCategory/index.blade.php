@@ -43,69 +43,70 @@
                 </div>
             </div>
             <div class="card-body">
-                    <div class="table-responsive">
-                        <table class="table table-bordered table-hover">
-                    <thead>
-                        <tr>
-                            <th>{{ __('common.sn') }}</th>
-                            <th>{{ __('common.company_name') }}</th>
-                            <th>{{ __('common.category') }}</th>
-                            <th>{{ __('common.status_label') }}</th>
-                            <th>{{ __('common.action') }}</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @forelse ($categories as $category)
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover">
+                        <thead>
                             <tr>
-                                <td>{{ $loop->iteration }}</td>
-                                <td>{{ $category->company->name ?? '-' }}</td>
-                                <td>{{ $category->name ?? '-' }}</td>
-                                <td>
-                                    @if ($category->status == 'Active')
-                                        <span class="badge bg-success">
-                                            {{ __('common.active') }}
-                                        </span>
-                                    @else
-                                        <span class="badge bg-danger">
-                                            {{ __('common.inactive') }}
-                                        </span>
-                                    @endif
-                                </td>
-                                <td class="text-center">
-                                    <div class="dropdown">
-                                        <button class="btn btn-sm btn-light border-0" data-bs-toggle="dropdown">
-                                            <i class="fa fa-ellipsis-v"></i>
-                                        </button>
-                                        <ul class="dropdown-menu dropdown-menu-end shadow">
-                                            <li class="mb-2">
-                                                <button type="button" class="dropdown-item" data-bs-toggle="modal"
-                                                    data-bs-target="#editModal{{ $category->id }}">
-                                                    <i class="fa fa-edit"></i> {{ __('common.edit') }}
-                                                </button>
-                                            </li>
-                                            <li>
-                                                <form action="{{ route('product-category.destroy', $category) }}"
-                                                    method="POST">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="submit" class="dropdown-item text-danger" type="submit"
-                                                        onclick="return confirm(@json(__('messages.delete_category')))">
-                                                        <i class="fa fa-trash"></i> {{ __('common.delete') }}
+                                <th>{{ __('common.sn') }}</th>
+                                <th>{{ __('common.company_name') }}</th>
+                                <th>{{ __('common.category') }}</th>
+                                <th>{{ __('common.status_label') }}</th>
+                                <th class="text-center">{{ __('common.action') }}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @forelse ($categories as $category)
+                                <tr>
+                                    <td>{{ $loop->iteration }}</td>
+                                    <td>{{ $category->company->name ?? '-' }}</td>
+                                    <td>{{ $category->name ?? '-' }}</td>
+                                    <td>
+                                        @if ($category->status == 'Active')
+                                            <span class="badge bg-success">
+                                                {{ __('common.active') }}
+                                            </span>
+                                        @else
+                                            <span class="badge bg-danger">
+                                                {{ __('common.inactive') }}
+                                            </span>
+                                        @endif
+                                    </td>
+                                    <td class="text-center">
+                                        <div class="dropdown">
+                                            <button class="btn btn-sm btn-light border-0" data-bs-toggle="dropdown">
+                                                <i class="fa fa-ellipsis-v"></i>
+                                            </button>
+                                            <ul class="dropdown-menu dropdown-menu-end shadow">
+                                                <li class="mb-2">
+                                                    <button type="button" class="dropdown-item" data-bs-toggle="modal"
+                                                        data-bs-target="#editModal{{ $category->id }}">
+                                                        <i class="fa fa-edit"></i> {{ __('common.edit') }}
                                                     </button>
-                                                </form>
-                                            </li>
-                                        </ul>
-                                    </div>
-                                </td>
-                            </tr>
-                        @empty
-                            <tr>
-                                <td colspan="5" class="text-center">{{ __('common.no_categories_found') }}</td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                        </table>
-                    </div>
+                                                </li>
+                                                <li>
+                                                    <form action="{{ route('product-category.destroy', $category) }}"
+                                                        method="POST">
+                                                        @csrf
+                                                        @method('DELETE')
+                                                        <button type="submit" class="dropdown-item text-danger"
+                                                            type="submit"
+                                                            onclick="return confirm(@json(__('messages.delete_category')))">
+                                                            <i class="fa fa-trash"></i> {{ __('common.delete') }}
+                                                        </button>
+                                                    </form>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="5" class="text-center">{{ __('common.no_categories_found') }}</td>
+                                </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
                 <div class="p-3">
                     {{ $categories->links() }}
                 </div>
@@ -137,7 +138,8 @@
                             <label>{{ __('common.status_label') }} <span class="text-danger">*</span></label>
                             <select name="status" class="form-select select2 @error('status', 'add') is-invalid @enderror"
                                 required>
-                                <option value="Active" {{ old('status', 'Active') == 'Active' ? 'selected' : '' }}>{{ __('common.active') }}
+                                <option value="Active" {{ old('status', 'Active') == 'Active' ? 'selected' : '' }}>
+                                    {{ __('common.active') }}
                                 </option>
                                 <option value="Inactive" {{ old('status', 'Active') == 'Inactive' ? 'selected' : '' }}>
                                     {{ __('common.inactive') }}</option>
@@ -188,10 +190,12 @@
                                 <select name="status"
                                     class="form-select select2  @error('status', 'edit') is-invalid @enderror" required>
                                     <option value="Active"
-                                        {{ old('status', $category->status) == 'Active' ? 'selected' : '' }}>{{ __('common.active') }}
+                                        {{ old('status', $category->status) == 'Active' ? 'selected' : '' }}>
+                                        {{ __('common.active') }}
                                     </option>
                                     <option value="Inactive"
-                                        {{ old('status', $category->status) == 'Inactive' ? 'selected' : '' }}>{{ __('common.inactive') }}
+                                        {{ old('status', $category->status) == 'Inactive' ? 'selected' : '' }}>
+                                        {{ __('common.inactive') }}
                                     </option>
                                 </select>
                                 @error('status', 'edit')

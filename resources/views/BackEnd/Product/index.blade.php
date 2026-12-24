@@ -42,7 +42,7 @@
             </div>
         </div>
         <div class="card shadow mb-4">
-            <div class="card-body">
+            <div class="card-header">
                 <form>
                     <div class="row">
                         <div class="col-md-2">
@@ -105,100 +105,103 @@
                     </div>
                 </form>
             </div>
-        </div>
-        <div class="card shadow">
-            <div class="table-responsive">
-                <table class="table table-hover align-middle">
-                    <thead>
-                        <tr>
-                            <th>{{ __('common.sn') }}</th>
-                            <th>{{ __('common.company_name') }}</th>
-                            <th>{{ __('product.product_code') }}</th>
-                            <th>{{ __('common.part_no') }}</th>
-                            <th>{{ __('common.category') }}</th>
-                            <th>{{ __('common.item_name') }}</th>
-                            <th>{{ __('common.warranty') }}</th>
-                            <th>{{ __('product.description') }}</th>
-                            <th>{{ __('common.stock') }}</th>
-                            <th>{{ __('common.status_label') }}</th>
-                            <th width="80">{{ __('common.action') }}</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @forelse($products as $product)
+
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead>
                             <tr>
-                                <td>{{ $loop->iteration }}</td>
-                                <td>{{ $product->company->name ?? '-' }}</td>
-                                <td>{{ $product->product_code ?? '-' }}</td>
-                                <td>{{ $product->sku ?? '-' }}</td>
-                                <td>{{ $product->category->name ?? '-' }}</td>
-                                <td>{{ $product->name ?? '-' }}</td>
-                                <td>
-                                    {{ $product->warranty_days }} Days
-                                </td>
-                                <td>{{ $product->description ?? '-' }}</td>
-                                <td>
-                                    @if ($product->current_stock <= $product->minimum_stock)
-                                        <span class="badge bg-danger">
-                                            {{ number_format($product->current_stock) }}
-                                        </span>
-                                    @else
-                                        <span class="badge bg-success">
-                                            {{ number_format($product->current_stock) }}
-                                        </span>
-                                    @endif
-                                </td>
-                                <td>
-                                    @if ($product->status == 'Active')
-                                        <span class="badge bg-success">{{ __('common.active') }}</span>
-                                    @else
-                                        <span class="badge bg-danger">{{ __('common.inactive') }}</span>
-                                    @endif
-                                </td>
-                                <td>
-                                    <div class="dropdown">
-                                        <button class="btn btn-light btn-sm" data-bs-toggle="dropdown">
-                                            <i class="fa fa-ellipsis-v"></i>
-                                        </button>
-                                        <ul class="dropdown-menu">
-                                            <li>
-                                                <a class="dropdown-item" href="{{ route('product.show', $product->id) }}">
-                                                    <i class="fa fa-eye"></i> {{ __('common.view') }}
-                                                </a>
-                                            </li>
-                                            @can('product-edit')
+                                <th>{{ __('common.sn') }}</th>
+                                <th>{{ __('common.company_name') }}</th>
+                                <th>{{ __('product.product_code') }}</th>
+                                <th>{{ __('common.part_no') }}</th>
+                                <th>{{ __('common.category') }}</th>
+                                <th>{{ __('common.item_name') }}</th>
+                                <th>{{ __('common.warranty') }}</th>
+                                <th>{{ __('product.description') }}</th>
+                                <th class="text-center">{{ __('common.stock') }}</th>
+                                <th class="text-center">{{ __('common.status_label') }}</th>
+                                <th class="text-center">{{ __('common.action') }}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @forelse($products as $product)
+                                <tr>
+                                    <td>{{ $loop->iteration }}</td>
+                                    <td>{{ $product->company->name ?? '-' }}</td>
+                                    <td>{{ $product->product_code ?? '-' }}</td>
+                                    <td>{{ $product->sku ?? '-' }}</td>
+                                    <td>{{ $product->category->name ?? '-' }}</td>
+                                    <td>{{ $product->name ?? '-' }}</td>
+                                    <td>
+                                        {{ $product->warranty_days }} Days
+                                    </td>
+                                    <td>{{ $product->description ?? '-' }}</td>
+                                    <td class="text-center">
+                                        @if ($product->current_stock <= $product->minimum_stock)
+                                            <span class="badge bg-danger">
+                                                {{ number_format($product->current_stock) }}
+                                            </span>
+                                        @else
+                                            <span class="badge bg-success">
+                                                {{ number_format($product->current_stock) }}
+                                            </span>
+                                        @endif
+                                    </td>
+                                    <td class="text-center">
+                                        @if ($product->status == 'Active')
+                                            <span class="badge bg-success">{{ __('common.active') }}</span>
+                                        @else
+                                            <span class="badge bg-danger">{{ __('common.inactive') }}</span>
+                                        @endif
+                                    </td>
+                                    <td class="text-center">
+                                        <div class="dropdown">
+                                            <button class="btn btn-light btn-sm" data-bs-toggle="dropdown">
+                                                <i class="fa fa-ellipsis-v"></i>
+                                            </button>
+                                            <ul class="dropdown-menu">
                                                 <li>
-                                                    <button type="button" class="dropdown-item" data-bs-toggle="modal"
-                                                        data-bs-target="#editProductModal{{ $product->id }}">
-                                                        <i class="fa fa-edit"></i> {{ __('common.edit') }}
-                                                    </button>
+                                                    <a class="dropdown-item"
+                                                        href="{{ route('product.show', $product->id) }}">
+                                                        <i class="fa fa-eye"></i> {{ __('common.view') }}
+                                                    </a>
                                                 </li>
-                                            @endcan
-                                            @can('product-delete')
-                                                <li>
-                                                    <form action="{{ route('product.destroy', $product->id) }}" method="POST">
-                                                        @csrf
-                                                        @method('DELETE')
-                                                        <button type="submit" class="dropdown-item text-danger delete-btn">
-                                                            <i class="fa fa-trash"></i> {{ __('common.delete') }}
+                                                @can('product-edit')
+                                                    <li>
+                                                        <button type="button" class="dropdown-item" data-bs-toggle="modal"
+                                                            data-bs-target="#editProductModal{{ $product->id }}">
+                                                            <i class="fa fa-edit"></i> {{ __('common.edit') }}
                                                         </button>
-                                                    </form>
-                                                </li>
-                                            @endcan
-                                        </ul>
-                                    </div>
-                                </td>
-                            </tr>
-                        @empty
-                            <tr>
-                                <td colspan="10" class="text-center">{{ __('common.no_product_found') }}</td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                </table>
-            </div>
-            <div class="card-footer">
-                {{ $products->links() }}
+                                                    </li>
+                                                @endcan
+                                                @can('product-delete')
+                                                    <li>
+                                                        <form action="{{ route('product.destroy', $product->id) }}"
+                                                            method="POST">
+                                                            @csrf
+                                                            @method('DELETE')
+                                                            <button type="submit" class="dropdown-item text-danger delete-btn">
+                                                                <i class="fa fa-trash"></i> {{ __('common.delete') }}
+                                                            </button>
+                                                        </form>
+                                                    </li>
+                                                @endcan
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="10" class="text-center">{{ __('common.no_product_found') }}</td>
+                                </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                    <div class="p-3">
+                        {{ $products->links() }}
+                    </div>
+                </div>
             </div>
         </div>
     </div>

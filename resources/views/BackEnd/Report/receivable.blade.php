@@ -14,11 +14,13 @@
             </div>
 
             <div class="d-flex flex-wrap gap-2">
-            <a class="btn btn-outline-success" href="{{ route('report.receivable', array_merge(request()->query(), ['export' => 'xlsx'])) }}">{{ __('common.export_excel') }}</a>
-            <a class="btn btn-outline-secondary" href="{{ route('report.receivable', array_merge(request()->query(), ['export' => 'csv'])) }}">{{ __('common.export_csv') }}</a>
-            <button type="button" onclick="window.print()" class="btn btn-primary">
-                <i class="fa fa-print me-1"></i> {{ __('common.print_report') }}
-            </button>
+                <a class="btn btn-outline-success"
+                    href="{{ route('report.receivable', array_merge(request()->query(), ['export' => 'xlsx'])) }}">{{ __('common.export_excel') }}</a>
+                <a class="btn btn-outline-secondary"
+                    href="{{ route('report.receivable', array_merge(request()->query(), ['export' => 'csv'])) }}">{{ __('common.export_csv') }}</a>
+                <button type="button" onclick="window.print()" class="btn btn-primary">
+                    <i class="fa fa-print me-1"></i> {{ __('common.print_report') }}
+                </button>
             </div>
         </div>
 
@@ -40,13 +42,20 @@
                             <select name="period" id="period" class="form-select select2">
                                 <option value="all" @selected($period == 'all')>{{ __('common.all_time') }}</option>
                                 <option value="today" @selected($period == 'today')>{{ __('common.today') }}</option>
-                                <option value="yesterday" @selected($period == 'yesterday')>{{ __('common.yesterday') }}</option>
-                                <option value="last_7_days" @selected($period == 'last_7_days')>{{ __('common.last_7_days') }}</option>
-                                <option value="last_15_days" @selected($period == 'last_15_days')>{{ __('common.last_15_days') }}</option>
-                                <option value="last_30_days" @selected($period == 'last_30_days')>{{ __('common.last_30_days') }}</option>
-                                <option value="this_month" @selected($period == 'this_month')>{{ __('common.this_month') }}</option>
-                                <option value="last_month" @selected($period == 'last_month')>{{ __('common.last_month') }}</option>
-                                <option value="this_year" @selected($period == 'this_year')>{{ __('common.this_year') }}</option>
+                                <option value="yesterday" @selected($period == 'yesterday')>{{ __('common.yesterday') }}
+                                </option>
+                                <option value="last_7_days" @selected($period == 'last_7_days')>{{ __('common.last_7_days') }}
+                                </option>
+                                <option value="last_15_days" @selected($period == 'last_15_days')>{{ __('common.last_15_days') }}
+                                </option>
+                                <option value="last_30_days" @selected($period == 'last_30_days')>{{ __('common.last_30_days') }}
+                                </option>
+                                <option value="this_month" @selected($period == 'this_month')>{{ __('common.this_month') }}
+                                </option>
+                                <option value="last_month" @selected($period == 'last_month')>{{ __('common.last_month') }}
+                                </option>
+                                <option value="this_year" @selected($period == 'this_year')>{{ __('common.this_year') }}
+                                </option>
                                 <option value="custom" @selected($period == 'custom')>{{ __('common.custom_date') }}</option>
                             </select>
                         </div>
@@ -219,10 +228,8 @@
 
         {{-- Receivable Tabs --}}
         <div class="card shadow-sm border-0">
-
             <div class="card-header bg-white">
                 <ul class="nav nav-tabs card-header-tabs">
-
                     <li class="nav-item">
                         <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#invoiceReceivable"
                             type="button">
@@ -230,7 +237,6 @@
                             {{ __('common.invoice_wise_receivable') }}
                         </button>
                     </li>
-
                     <li class="nav-item">
                         <button class="nav-link" data-bs-toggle="tab" data-bs-target="#customerReceivable"
                             type="button">
@@ -238,28 +244,20 @@
                             {{ __('common.customer_wise_receivable') }}
                         </button>
                     </li>
-
                 </ul>
             </div>
-
             <div class="card-body">
-
                 <div class="tab-content">
-
                     {{-- {{ __('common.invoice_wise_receivable') }} --}}
                     <div class="tab-pane fade show active" id="invoiceReceivable">
-
                         <div class="d-flex justify-content-between align-items-center mb-3">
                             <h5 class="mb-0">{{ __('common.invoice_wise_outstanding') }}</h5>
                             <span class="badge bg-danger">
                                 {{ __('common.invoices_count_label', ['count' => number_format($receivables->total())]) }}
                             </span>
                         </div>
-
                         <div class="table-responsive">
-
                             <table class="table table-bordered table-hover align-middle">
-
                                 <thead>
                                     <tr>
                                         <th>{{ __('common.sl') }}</th>
@@ -272,33 +270,25 @@
                                         <th class="text-end">{{ __('common.invoice_amount') }}</th>
                                         <th class="text-end">{{ __('common.received') }}</th>
                                         <th class="text-end">{{ __('common.due_amount') }}</th>
-                                        <th>{{ __('common.age') }}</th>
-                                        <th>{{ __('common.payment_status') }}</th>
-                                        <th>{{ __('common.created_by') }}</th>
+                                        <th class="text-center">{{ __('common.age') }}</th>
+                                        <th class="text-center">{{ __('common.payment_status') }}</th>
+                                        <th class="text-center">{{ __('common.created_by') }}</th>
                                     </tr>
                                 </thead>
-
                                 <tbody>
-
                                     @forelse($receivables as $key => $receipt)
                                         <tr>
-
                                             <td>{{ $receivables->firstItem() + $key }}</td>
-
                                             <td>
                                                 {{ \Carbon\Carbon::parse($receipt->receipt_date)->format('d M Y') }}
                                             </td>
-
                                             <td>
                                                 <strong>
                                                     {{ $receipt->inv_no ?? $receipt->receipt_no }}
                                                 </strong>
                                             </td>
-
                                             <td>{{ $receipt->so_no ?? __('common.not_available') }}</td>
-
                                             <td>{{ $receipt->company->name ?? __('common.not_available') }}</td>
-
                                             <td>
                                                 <strong>
                                                     {{ $receipt->customer_name ?? ($receipt->party->name ?? __('common.not_available')) }}
@@ -308,22 +298,17 @@
                                                     {{ $receipt->customer_phone ?? ($receipt->party->phone ?? '') }}
                                                 </small>
                                             </td>
-
                                             <td>{{ $receipt->branch->name ?? __('common.not_available') }}</td>
-
                                             <td class="text-end">
                                                 {{ number_format($receipt->total_amount, 2) }}
                                             </td>
-
                                             <td class="text-end text-success">
                                                 {{ number_format($receipt->paid_amount, 2) }}
                                             </td>
-
                                             <td class="text-end fw-bold text-danger">
                                                 {{ number_format($receipt->due_amount, 2) }}
                                             </td>
-
-                                            <td>
+                                            <td class="text-center">
                                                 @if ($receipt->age_days <= 30)
                                                     <span class="badge bg-success">
                                                         {{ $receipt->age_days }} {{ __('common.days') }}
@@ -342,21 +327,18 @@
                                                     </span>
                                                 @endif
                                             </td>
-
-                                            <td>
+                                            <td class="text-center">
                                                 @if ($receipt->payment_status == 'Partial')
-                                                    <span class="badge bg-warning text-dark">{{ __('common.partial') }}</span>
+                                                    <span
+                                                        class="badge bg-warning text-dark">{{ __('common.partial') }}</span>
                                                 @else
                                                     <span class="badge bg-danger">{{ __('common.pending') }}</span>
                                                 @endif
                                             </td>
-
-                                            <td>{{ $receipt->creator->name ?? __('common.not_available') }}</td>
-
+                                            <td class="text-center">
+                                                {{ $receipt->creator->name ?? __('common.not_available') }}</td>
                                         </tr>
-
                                     @empty
-
                                         <tr>
                                             <td colspan="13" class="text-center text-muted py-4">
                                                 <i class="fa fa-folder-open fa-2x mb-2"></i>
@@ -365,28 +347,22 @@
                                             </td>
                                         </tr>
                                     @endforelse
-
                                 </tbody>
-
                                 @if ($receivables->count())
                                     <tfoot>
                                         <tr>
                                             <th colspan="7" class="text-end">
                                                 {{ __('common.current_page_total_label') }}
                                             </th>
-
                                             <th class="text-end">
                                                 {{ number_format($receivables->sum('total_amount'), 2) }}
                                             </th>
-
                                             <th class="text-end text-success">
                                                 {{ number_format($receivables->sum('paid_amount'), 2) }}
                                             </th>
-
                                             <th class="text-end text-danger">
                                                 {{ number_format($receivables->sum('due_amount'), 2) }}
                                             </th>
-
                                             <th colspan="3"></th>
                                         </tr>
                                     </tfoot>
@@ -543,7 +519,9 @@
 @push('styles')
     <style>
         @media print {
-            @page { margin: 20mm 12mm 24mm; }
+            @page {
+                margin: 20mm 12mm 24mm;
+            }
 
             .sidebar,
             .main-sidebar,

@@ -107,7 +107,7 @@
                 width: 210mm;
                 min-height: 297mm;
                 margin: auto;
-                padding: 120px 10mm 70px;
+                padding: 20px 10mm;
                 background: #fff;
                 display: flex;
                 flex-direction: column;
@@ -417,8 +417,250 @@
                 display: none;
             }
 
+            .without-header.sheet {
+                padding-top: 120px;
+                padding-bottom: 70px;
+            }
+
             .without-header .document-title {
                 margin-top: 0;
+            }
+
+
+
+            /* POS Receipt Design - 80mm thermal receipt */
+            .design-pos.sheet {
+                page: pos;
+                width: 80mm;
+                max-width: 80mm;
+                min-height: 0;
+                height: auto;
+                margin: 0 auto;
+                padding: 7mm 5mm;
+                display: block;
+                color: #202a35;
+                font-size: 9px;
+                border-top: 3px solid #24598b;
+            }
+
+            .design-pos .company-header {
+                display: block;
+                text-align: center;
+                padding-bottom: 8px;
+                margin-bottom: 10px;
+                border-bottom: 1px dashed #8795a5;
+            }
+
+            .design-pos .company-logo {
+                display: block;
+                width: 42px;
+                height: 42px;
+                margin: 0 auto 6px;
+            }
+
+            .design-pos .logo-placeholder {
+                margin: 0 auto 6px;
+            }
+
+            .design-pos .company-info h1 {
+                color: #24598b;
+                font-size: 15px;
+                margin-bottom: 4px;
+            }
+
+            .design-pos .company-info p {
+                font-size: 8px;
+                line-height: 1.45;
+                margin: 2px 0;
+                overflow-wrap: anywhere;
+            }
+
+            .design-pos .document-title {
+                font-size: 17px;
+                margin: 8px 0 2px;
+                letter-spacing: 1px;
+            }
+
+            .design-pos #purchase-copy-label {
+                font-size: 9px;
+                margin: 0 0 10px;
+            }
+
+            .design-pos .information-grid {
+                display: block;
+                margin-bottom: 10px;
+            }
+
+            .design-pos .information-card {
+                min-height: 0;
+                margin-bottom: 7px;
+                padding: 7px;
+                border: 1px solid #d6dee8;
+                border-radius: 4px;
+            }
+
+            .design-pos .information-card h4 {
+                font-size: 9px;
+                margin-bottom: 5px;
+            }
+
+            .design-pos .information-row {
+                display: block;
+                margin-bottom: 3px;
+                font-size: 8px;
+                line-height: 1.4;
+                overflow-wrap: anywhere;
+            }
+
+            .design-pos .information-row span:first-child {
+                display: inline;
+                width: auto;
+                font-weight: 600;
+            }
+
+            .design-pos .information-row span:nth-child(2) {
+                display: inline;
+                width: auto;
+                margin: 0 3px;
+            }
+
+            .design-pos .information-row strong {
+                display: inline;
+                overflow-wrap: anywhere;
+            }
+
+            .design-pos .items {
+                table-layout: fixed;
+                margin-top: 6px;
+            }
+
+            .design-pos .items th,
+            .design-pos .items td {
+                padding: 5px 3px;
+                font-size: 7.5px;
+                white-space: normal;
+                overflow-wrap: anywhere;
+            }
+
+            .design-pos .items th:nth-child(2),
+            .design-pos .items td:nth-child(2) {
+                width: 42% !important;
+            }
+
+            .design-pos .items th:nth-child(3),
+            .design-pos .items td:nth-child(3),
+            .design-pos .items th:nth-child(4),
+            .design-pos .items td:nth-child(4),
+            .design-pos .items th:nth-child(6),
+            .design-pos .items td:nth-child(6) {
+                display: none;
+            }
+
+            .design-pos .items th:nth-child(1),
+            .design-pos .items td:nth-child(1) {
+                width: 8% !important;
+            }
+
+            .design-pos .items th:nth-child(2),
+            .design-pos .items td:nth-child(2) {
+                width: 40% !important;
+            }
+
+            .design-pos .items th:nth-child(5),
+            .design-pos .items td:nth-child(5) {
+                width: 14% !important;
+            }
+
+            .design-pos .items th:nth-child(7),
+            .design-pos .items td:nth-child(7),
+            .design-pos .items th:nth-child(8),
+            .design-pos .items td:nth-child(8) {
+                width: 19% !important;
+            }
+
+            .design-pos .product-details {
+                font-size: 7px;
+            }
+
+            .design-pos .summary-section {
+                display: block;
+                margin-top: 10px;
+            }
+
+            .design-pos .amount-words {
+                padding: 0 0 7px;
+                border-bottom: 1px dashed #aab4c0;
+                margin-bottom: 7px;
+            }
+
+            .design-pos .amount-words strong,
+            .design-pos .amount-words p,
+            .design-pos .payment-status {
+                font-size: 8px;
+            }
+
+            .design-pos .totals {
+                width: 100%;
+            }
+
+            .design-pos .totals td {
+                padding: 5px 3px;
+                font-size: 8px;
+                border-bottom: 1px solid #dce3ec;
+            }
+
+            .design-pos .totals .grand-total td {
+                background: #edf2fa;
+                color: #173f65;
+                font-size: 10px;
+                border-bottom: 2px solid #24598b;
+            }
+
+            .design-pos .payment-section {
+                margin-top: 10px;
+            }
+
+            .design-pos .section-title {
+                font-size: 9px;
+                margin-bottom: 5px;
+            }
+
+            .design-pos .payment-table th,
+            .design-pos .payment-table td {
+                padding: 4px 2px;
+                font-size: 7px;
+                overflow-wrap: anywhere;
+            }
+
+            .design-pos .remarks-box {
+                min-height: 0;
+                margin-top: 10px;
+                padding: 7px;
+                font-size: 8px;
+            }
+
+            .design-pos .signature-section {
+                display: block;
+                margin-top: 18px;
+                padding-top: 0;
+            }
+
+            .design-pos .signature {
+                width: 100%;
+                margin: 16px 0 0;
+                padding: 6px 0 0;
+                border-top: 1px solid #687586;
+                font-size: 8px;
+            }
+
+            .design-pos.without-header.sheet {
+                padding-top: 120px;
+                padding-bottom: 70px;
+            }
+
+            @page pos {
+                size: 80mm auto;
+                margin: 3mm;
             }
 
             @media screen and (max-width: 800px) {
@@ -435,6 +677,18 @@
 
                 .items {
                     min-width: 750px;
+                }
+
+                .design-pos.sheet {
+                    width: 80mm;
+                    max-width: 80mm;
+                    min-height: 0;
+                    padding: 7mm 5mm;
+                    overflow: visible;
+                }
+
+                .design-pos .items {
+                    min-width: 0;
                 }
 
                 .information-grid {
@@ -469,11 +723,28 @@
                     height: 297mm;
                     min-height: 297mm;
                     margin: 0;
-                    padding: 120px 10mm 70px;
+                    padding: 20px 10mm;
                     box-sizing: border-box;
                     display: flex;
                     flex-direction: column;
                     box-shadow: none;
+                }
+
+                .without-header.sheet {
+                    padding-top: 120px;
+                    padding-bottom: 70px;
+                }
+
+                .design-pos.sheet {
+                    page: pos;
+                    width: 80mm;
+                    max-width: 80mm;
+                    height: auto;
+                    min-height: 0;
+                    margin: 0 auto;
+                    padding: 7mm 5mm;
+                    display: block;
+                    overflow: visible;
                 }
 
                 .company-header {
@@ -506,7 +777,7 @@
         $design = $design ?? request('design', 'modern');
         $header = request('header', 'yes');
 
-        $design = in_array($design, ['modern', 'classic', 'compact']) ? $design : 'modern';
+        $design = in_array($design, ['modern', 'classic', 'compact', 'pos'], true) ? $design : 'modern';
 
         $header = in_array($header, ['yes', 'no']) ? $header : 'yes';
 
@@ -535,6 +806,7 @@
                 <option value="modern" @selected($design === 'modern')>Modern</option>
                 <option value="classic" @selected($design === 'classic')>Classic</option>
                 <option value="compact" @selected($design === 'compact')>Compact</option>
+                <option value="pos" @selected($design === 'pos')>POS Receipt (80mm)</option>
             </select>
 
             <label for="header"><strong>Company Header:</strong></label>
@@ -732,17 +1004,11 @@
                                 {{ $product->unit ?? '—' }}
                             </td>
                             <td class="number">
-                                ৳ {{ number_format($item->rate, 2) }}
+                                {{ number_format($item->rate, 2) }}
                             </td>
                             <td class="number">
-                                ৳ {{ number_format($item->amount, 2) }}
+                                {{ number_format($item->amount, 2) }}
                             </td>
-                        </tr>
-                        <tr>
-                            <td colspan="3"></td>
-                            <td colspan="2" align="right">Total Qty:
-                                {{ number_format($purchase->items->sum('qty'), 2) }}</td>
-                            <td colspan="3"></td>
                         </tr>
                     @empty
                         <tr>
@@ -751,6 +1017,14 @@
                             </td>
                         </tr>
                     @endforelse
+                    @if ($purchase->items->isNotEmpty())
+                        <tr>
+                            <td colspan="3"></td>
+                            <td colspan="2" align="right">Total Qty:
+                                {{ number_format($purchase->items->sum('qty'), 2) }}</td>
+                            <td colspan="3"></td>
+                        </tr>
+                    @endif
                 </tbody>
             </table>
             {{-- Summary --}}
@@ -769,37 +1043,37 @@
                     <tr>
                         <td>Sub Total</td>
                         <td class="number">
-                            ৳ {{ number_format($purchase->sub_total, 2) }}
+                            {{ number_format($purchase->sub_total, 2) }}
                         </td>
                     </tr>
                     <tr>
                         <td>Discount</td>
                         <td class="number">
-                            ৳ {{ number_format($purchase->discount, 2) }}
+                            {{ number_format($purchase->discount, 2) }}
                         </td>
                     </tr>
                     <tr>
                         <td>VAT</td>
                         <td class="number">
-                            ৳ {{ number_format($purchase->vat, 2) }}
+                            {{ number_format($purchase->vat, 2) }}
                         </td>
                     </tr>
                     <tr class="grand-total">
                         <td>Grand Total</td>
                         <td class="number">
-                            ৳ {{ number_format($purchase->total_amount, 2) }}
+                            {{ number_format($purchase->total_amount, 2) }}
                         </td>
                     </tr>
                     <tr class="paid">
                         <td>Paid Amount</td>
                         <td class="number">
-                            ৳ {{ number_format($purchase->paid_amount, 2) }}
+                            {{ number_format($purchase->paid_amount, 2) }}
                         </td>
                     </tr>
                     <tr class="due">
                         <td>Due Amount</td>
                         <td class="number">
-                            ৳ {{ number_format($purchase->due_amount, 2) }}
+                            {{ number_format($purchase->due_amount, 2) }}
                         </td>
                     </tr>
                 </table>
@@ -881,6 +1155,7 @@
                     'design-modern',
                     'design-classic',
                     'design-compact',
+                    'design-pos',
                     'without-header'
                 );
 

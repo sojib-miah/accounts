@@ -211,7 +211,7 @@
                                         <th width="120" class="text-end">
                                             {{ __('common.unit_price') }}
                                         </th>
-                                        <th width="140" class="text-end">
+                                        <th width="140" class="text-center">
                                             {{ __('common.total_price') }}
                                         </th>
                                     </tr>
@@ -237,7 +237,7 @@
                                             <td class="text-end">
                                                 {{ number_format($item->rate, 2) }}
                                             </td>
-                                            <td class="text-end fw-bold">
+                                            <td class="text-center fw-bold">
                                                 {{ number_format($item->amount, 2) }}
                                             </td>
                                         </tr>
@@ -260,64 +260,66 @@
                     </div>
                     <div class="col-md-5">
                         <div class="card shadow-sm border-0">
-                            <table class="table table-bordered mb-0">
-                                <tr>
-                                    <th>
-                                        {{ __('common.total_qty') }}
-                                    </th>
-                                    <td class="text-end fw-bold">
-                                        {{ number_format($totalQty) }}
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <th>
-                                        {{ __('common.sub_total') }}
-                                    </th>
-                                    <td class="text-end">
-                                        {{ number_format($receipt->sub_total, 2) }}
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <th>
-                                        {{ __('common.discount') }}
-                                    </th>
-                                    <td class="text-end text-danger">
-                                        {{ number_format($receipt->discount, 2) }}
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <th>
-                                        {{ __('common.vat') }}
-                                    </th>
-                                    <td class="text-end">
-                                        {{ number_format($receipt->vat, 2) }}
-                                    </td>
-                                </tr>
-                                <tr class="table-primary">
-                                    <th>
-                                        {{ __('common.grand_total') }}
-                                    </th>
-                                    <td class="text-end fw-bold">
-                                        {{ number_format($receipt->total_amount, 2) }}
-                                    </td>
-                                </tr>
-                                <tr class="table-success">
-                                    <th>
-                                        {{ __('common.paid_amount') }}
-                                    </th>
-                                    <td class="text-end fw-bold">
-                                        {{ number_format($receipt->paid_amount, 2) }}
-                                    </td>
-                                </tr>
-                                <tr class="table-danger">
-                                    <th>
-                                        {{ __('common.due_amount') }}
-                                    </th>
-                                    <td class="text-end fw-bold">
-                                        {{ number_format($receipt->due_amount, 2) }}
-                                    </td>
-                                </tr>
-                            </table>
+                            <div class="card-body">
+                                <table class="table table-bordered mb-0">
+                                    <tr>
+                                        <th>
+                                            {{ __('common.total_qty') }}
+                                        </th>
+                                        <td class="text-end fw-bold">
+                                            {{ number_format($totalQty) }}
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th>
+                                            {{ __('common.sub_total') }}
+                                        </th>
+                                        <td class="text-end">
+                                            {{ number_format($receipt->sub_total, 2) }}
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th>
+                                            {{ __('common.discount') }}
+                                        </th>
+                                        <td class="text-end text-danger">
+                                            {{ number_format($receipt->discount, 2) }}
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th>
+                                            {{ __('common.vat') }}
+                                        </th>
+                                        <td class="text-end">
+                                            {{ number_format($receipt->vat, 2) }}
+                                        </td>
+                                    </tr>
+                                    <tr class="table-primary">
+                                        <th>
+                                            {{ __('common.grand_total') }}
+                                        </th>
+                                        <td class="text-end fw-bold">
+                                            {{ number_format($receipt->total_amount, 2) }}
+                                        </td>
+                                    </tr>
+                                    <tr class="table-success">
+                                        <th>
+                                            {{ __('common.paid_amount') }}
+                                        </th>
+                                        <td class="text-end fw-bold">
+                                            {{ number_format($receipt->paid_amount, 2) }}
+                                        </td>
+                                    </tr>
+                                    <tr class="table-danger">
+                                        <th>
+                                            {{ __('common.due_amount') }}
+                                        </th>
+                                        <td class="text-end fw-bold">
+                                            {{ number_format($receipt->due_amount, 2) }}
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -371,7 +373,7 @@
                         {{ __('common.print') }}
                     </a>
                     <a href="{{ route('direct.income.pdf', $receipt->id) }}" target="_blank"
-                        class="btn btn-secondary btn-lg">
+                        class="btn btn-info btn-lg">
                         <i class="fa fa-file-pdf me-2"></i>
                         {{ __('dashboard.pdf') }}
                     </a>
@@ -386,9 +388,13 @@
                             </button>
                         </form>
                     @endif
+                    <a href="{{ route('direct.income.index') }}" class="btn btn-secondary btn-lg w-100">
+                        <i class="fa-solid fa-arrow-left me-3"></i>
+                        {{ __('common.back') }}
+                    </a>
                 </div>
                 {{-- PAYMENT SUMMARY --}}
-                <div class="card shadow-sm border-0 mt-3">
+                {{-- <div class="card shadow-sm border-0 mt-3">
                     <div class="card-header py-2">
                         <strong>
                             {{ __('common.payment_summary') }}
@@ -422,13 +428,7 @@
                             </tr>
                         </table>
                     </div>
-                </div>
-                <div>
-                    <a href="{{ route('direct.income.index') }}" class="btn d-block w-100 btn-secondary mt-3">
-                        <i class="fa-solid fa-arrow-left me-3"></i>
-                        {{ __('common.back') }}
-                    </a>
-                </div>
+                </div> --}}
             </div>
         </div>
     </div>

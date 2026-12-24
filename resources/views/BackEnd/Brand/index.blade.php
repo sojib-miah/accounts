@@ -22,8 +22,8 @@
                             </select>
                         </div>
                         <div>
-                            <input type="text" name="search" class="form-control" placeholder="{{ __('common.search_brand') }}"
-                                value="{{ request('search') }}">
+                            <input type="text" name="search" class="form-control"
+                                placeholder="{{ __('common.search_brand') }}" value="{{ request('search') }}">
                         </div>
                         <button type="submit" class="btn btn-success">
                             <i class="fa fa-search me-2"></i>
@@ -53,7 +53,7 @@
                                 <th>{{ __('common.brand_name') }}</th>
                                 <th>{{ __('product.description') }}</th>
                                 <th>{{ __('common.status_label') }}</th>
-                                <th>{{ __('common.action') }}</th>
+                                <th class="text-center">{{ __('common.action') }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -98,7 +98,8 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="6" class="text-center text-danger">{{ __('common.no_brand_found') }}</td>
+                                    <td colspan="6" class="text-center text-danger">{{ __('common.no_brand_found') }}
+                                    </td>
                                 </tr>
                             @endforelse
                         </tbody>

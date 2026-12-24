@@ -46,7 +46,7 @@
                 </div>
             </div>
 
-            <div class="card-body p-0">
+            <div class="card-body">
                 <div class="table-responsive">
                     <table class="table table-bordered table-hover align-middle mb-0">
                         <thead>
@@ -65,7 +65,7 @@
                                 <th>{{ __('common.sales_order') }}</th>
                                 <th>{{ __('common.storage') }}</th>
                                 <th>{{ __('common.status_label') }}</th>
-                                <th>{{ __('common.action') }}</th>
+                                <th class="text-center">{{ __('common.action') }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -123,7 +123,8 @@
                                             <ul class="dropdown-menu dropdown-menu-end shadow">
                                                 <li>
                                                     <a href="{{ route('package.show', $package->id) }}"
-                                                        class="dropdown-item" title="{{ __('common.view_package_details') }}">
+                                                        class="dropdown-item"
+                                                        title="{{ __('common.view_package_details') }}">
                                                         <i class="fa fa-eye"></i> {{ __('common.view') }}
                                                     </a>
                                                 </li>
@@ -173,9 +174,9 @@
                             @endforelse
                         </tbody>
                     </table>
-                </div>
-                <div class="p-3">
-                    {{ $packages->links() }}
+                    <div class="p-3">
+                        {{ $packages->links() }}
+                    </div>
                 </div>
             </div>
         </div>
@@ -191,13 +192,13 @@
 @push('styles')
     <style>
         @media (max-width: 767.98px) {
-            .package-index-page .card-header form > .d-flex {
+            .package-index-page .card-header form>.d-flex {
                 display: grid !important;
                 grid-template-columns: minmax(0, 1fr);
                 gap: .75rem !important;
             }
 
-            .package-index-page .card-header form > .d-flex > div {
+            .package-index-page .card-header form>.d-flex>div {
                 width: 100%;
                 min-width: 0;
             }

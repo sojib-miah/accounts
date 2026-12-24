@@ -4,61 +4,66 @@
 
 @section('content')
     <div class="p-5 mt-5 sales-customer-index-page">
-        {{-- HEADER --}}
-        <div class="d-flex justify-content-between align-items-center mb-3">
-            <div>
-                <h4 class="mb-0"><i class="fa-solid fa-list-ul me-2"></i> {{ __('party.customer_company_list') }}</h4>
-                <small class="text-muted">{{ __('party.manage_customer_companies') }}</small>
-            </div>
-            <div class="d-flex gap-3 align-items-center">
-                <form action="{{ route('customer-company.index') }}" method="GET" class="d-flex gap-2">
-                    <div style="width: 200px;">
-                        <select name="company_id" class="form-select select2 w-100">
-                            <option value="">{{ __('party.select_company') }}</option>
-                            @foreach ($companies as $company)
-                                <option value="{{ $company->id }}"
-                                    {{ request('company_id') == $company->id ? 'selected' : '' }}>
-                                    {{ $company->name }}
-                                </option>
-                            @endforeach
-                        </select>
-                    </div>
-                    <div>
-                        <input type="search" name="search" value="{{ request('search') }}" class="form-control"
-                            placeholder="{{ __('party.search_customer') }}">
-                    </div>
-                    <button type="submit" class="btn btn-primary">
-                        <i class="fa fa-search me-1"></i>
-                        {{ __('common.search') }}
-                    </button>
-                    @if (request('search') || request('company_id'))
-                        <a href="{{ route('customer-company.index') }}" class="btn btn-secondary">
-                            <i class="fa fa-refresh me-1"></i>
-                            {{ __('common.reset') }}
-                        </a>
-                    @endif
-                </form>
-                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addCustomerModal">
-                    <i class="fa fa-plus me-1"></i>
-                    {{ __('party.add_customer_company') }}
-                </button>
-            </div>
-        </div>
-        {{-- TABLE --}}
         <div class="card">
+            {{-- HEADER --}}
+            <div class="card-header">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <h4 class="mb-0"><i class="fa-solid fa-list-ul me-2"></i> {{ __('party.customer_company_list') }}
+                        </h4>
+                        <small class="text-muted">{{ __('party.manage_customer_companies') }}</small>
+                    </div>
+                    <div class="d-flex gap-3 align-items-center">
+                        <form action="{{ route('customer-company.index') }}" method="GET" class="d-flex gap-2">
+                            <div style="width: 200px;">
+                                <select name="company_id" class="form-select select2 w-100">
+                                    <option value="">{{ __('party.select_company') }}</option>
+                                    @foreach ($companies as $company)
+                                        <option value="{{ $company->id }}"
+                                            {{ request('company_id') == $company->id ? 'selected' : '' }}>
+                                            {{ $company->name }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div>
+                                <input type="search" name="search" value="{{ request('search') }}" class="form-control"
+                                    placeholder="{{ __('party.search_customer') }}">
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fa fa-search me-1"></i>
+                                {{ __('common.search') }}
+                            </button>
+                            @if (request('search') || request('company_id'))
+                                <a href="{{ route('customer-company.index') }}" class="btn btn-secondary">
+                                    <i class="fa fa-refresh me-1"></i>
+                                    {{ __('common.reset') }}
+                                </a>
+                            @endif
+                        </form>
+                        <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                            data-bs-target="#addCustomerModal">
+                            <i class="fa fa-plus me-1"></i>
+                            {{ __('party.add_customer_company') }}
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            {{-- TABLE --}}
             <div class="card-body">
                 <div class="table-responsive">
                     <table class="table table-bordered table-hover align-middle" id="customerCompanyTable">
                         <thead>
                             <tr>
-                                <th width="60">{{ __('common.sn') }}</th>
+                                <th>{{ __('common.sn') }}</th>
                                 <th>{{ __('party.company') }}</th>
                                 <th>{{ __('party.customer_company') }}</th>
                                 <th>{{ __('common.email') }}</th>
                                 <th>{{ __('common.phone') }}</th>
                                 <th>{{ __('common.address') }}</th>
-                                <th width="100">{{ __('common.status') }}</th>
-                                <th width="130">{{ __('common.action') }}</th>
+                                <th>{{ __('common.status') }}</th>
+                                <th class="text-center">{{ __('common.action') }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -284,16 +289,38 @@
 @push('styles')
     <style>
         @media (max-width: 767.98px) {
-            .sales-customer-index-page { padding: 1rem !important; }
-            .sales-customer-index-page > .d-flex { align-items: stretch !important; flex-direction: column; gap: 1rem; }
-            .sales-customer-index-page > .d-flex > div:last-child,
-            .sales-customer-index-page > .d-flex > div:last-child > form,
-            .sales-customer-index-page > .d-flex > div:last-child > button { width: 100%; }
-            .sales-customer-index-page > .d-flex > div:last-child { align-items: stretch !important; flex-direction: column; }
-            .sales-customer-index-page > .d-flex form { flex-wrap: wrap; }
-            .sales-customer-index-page > .d-flex form > div,
-            .sales-customer-index-page > .d-flex form > button,
-            .sales-customer-index-page > .d-flex form > a { flex: 1 1 100%; width: 100% !important; min-width: 0; }
+            .sales-customer-index-page {
+                padding: 1rem !important;
+            }
+
+            .sales-customer-index-page>.d-flex {
+                align-items: stretch !important;
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .sales-customer-index-page>.d-flex>div:last-child,
+            .sales-customer-index-page>.d-flex>div:last-child>form,
+            .sales-customer-index-page>.d-flex>div:last-child>button {
+                width: 100%;
+            }
+
+            .sales-customer-index-page>.d-flex>div:last-child {
+                align-items: stretch !important;
+                flex-direction: column;
+            }
+
+            .sales-customer-index-page>.d-flex form {
+                flex-wrap: wrap;
+            }
+
+            .sales-customer-index-page>.d-flex form>div,
+            .sales-customer-index-page>.d-flex form>button,
+            .sales-customer-index-page>.d-flex form>a {
+                flex: 1 1 100%;
+                width: 100% !important;
+                min-width: 0;
+            }
         }
     </style>
 @endpush

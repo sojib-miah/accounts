@@ -61,7 +61,7 @@
                             <th>{{ __('party.created_by') }}</th>
                             <th>{{ __('party.create_date') }}</th>
                             <th>{{ __('common.status') }}</th>
-                            <th width="150">{{ __('common.action') }}</th>
+                            <th class="text-center">{{ __('common.action') }}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -96,8 +96,7 @@
                                             <li>
                                                 @can('supplier-delete')
                                                     <form action="{{ route('supplier.destroy', $supplier->id) }}"
-                                                        method="POST"
-                                                        onsubmit="return confirm(@json(__('messages.are_you_sure_delete_supplier')));">
+                                                        method="POST" onsubmit="return confirm(@json(__('messages.are_you_sure_delete_supplier')));">
                                                         @csrf
                                                         @method('DELETE')
 

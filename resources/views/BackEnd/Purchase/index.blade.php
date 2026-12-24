@@ -94,8 +94,10 @@
             </div>
             <div class="card-body">
                 <div class="d-flex flex-wrap justify-content-end gap-2 mb-3">
-                    <a class="btn btn-outline-success btn-sm" href="{{ route('purchase.index', array_merge(request()->query(), ['export' => 'xlsx'])) }}">{{ __('common.export_excel') }}</a>
-                    <a class="btn btn-outline-secondary btn-sm" href="{{ route('purchase.index', array_merge(request()->query(), ['export' => 'csv'])) }}">{{ __('common.export_csv') }}</a>
+                    <a class="btn btn-outline-success btn-sm"
+                        href="{{ route('purchase.index', array_merge(request()->query(), ['export' => 'xlsx'])) }}">{{ __('common.export_excel') }}</a>
+                    <a class="btn btn-outline-secondary btn-sm"
+                        href="{{ route('purchase.index', array_merge(request()->query(), ['export' => 'csv'])) }}">{{ __('common.export_csv') }}</a>
                 </div>
                 <div class="table-responsive">
                     <table class="table table-bordered table-hover align-middle">
@@ -112,8 +114,8 @@
                                 <th class="text-end">{{ __('common.qty') }}</th>
                                 <th class="text-end">{{ __('common.unit_price') }}</th>
                                 <th class="text-end">{{ __('common.total_price') }}</th>
-                                <th>{{ __('common.status_label') }}</th>
-                                <th>{{ __('common.action') }}</th>
+                                <th class="text-center">{{ __('common.status_label') }}</th>
+                                <th class="text-center">{{ __('common.action') }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -155,7 +157,7 @@
                                         @endforeach
                                     </td>
                                     <td class="text-end">{{ $purchase->total_qty }}</td>
-                                    <td>
+                                    <td class="text-end">
                                         @foreach ($purchase->items as $item)
                                             <div>
                                                 {{ $item->rate }}
@@ -166,7 +168,7 @@
                                         @endforeach
                                     </td>
                                     <td class="text-end">{{ number_format($purchase->total_amount, 2) }}</td>
-                                    <td>
+                                    <td class="text-center">
                                         @if ($purchase->status == 'Completed')
                                             <span class="badge bg-success">
                                                 {{ __('common.completed') }}
@@ -181,7 +183,7 @@
                                             </span>
                                         @endif
                                     </td>
-                                    <td>
+                                    <td class="text-center">
                                         <div class="dropdown">
                                             <button class="btn btn-light btn-sm" data-bs-toggle="dropdown">
                                                 <i class="fa fa-ellipsis-v"></i>
@@ -280,14 +282,14 @@
                 padding: 1rem !important;
             }
 
-            .purchase-index-page > .card > .card-header {
+            .purchase-index-page>.card>.card-header {
                 align-items: stretch !important;
                 flex-direction: column;
                 gap: .75rem;
             }
 
-            .purchase-index-page > .card > .card-header > div,
-            .purchase-index-page > .card > .card-header .btn {
+            .purchase-index-page>.card>.card-header>div,
+            .purchase-index-page>.card>.card-header .btn {
                 width: 100%;
             }
 
@@ -296,7 +298,7 @@
                 row-gap: .75rem !important;
             }
 
-            .purchase-index-page .purchase-filter-grid > div {
+            .purchase-index-page .purchase-filter-grid>div {
                 width: 100% !important;
                 min-width: 0 !important;
                 max-width: 100%;

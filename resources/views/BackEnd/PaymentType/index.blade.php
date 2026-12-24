@@ -4,49 +4,51 @@
 
 @section('content')
     <div class="p-5">
-        <div class="container-p-y">
-            <div class="d-flex justify-content-between align-items-center mb-4">
-                <h4 class="mb-0">
-                    <i class="fa-solid fa-list-ul me-2"></i> {{ __('account.payment_type_list') }}
-                </h4>
-                <div class="d-flex justify-content-center align-items-center gap-2">
-                    <form action="{{ route('payment-type.index') }}" method="GET"
-                        class="d-flex justify-content-center align-items-center gap-2">
-                        <div style="width: 200px;">
-                            <select name="company_id" class="form-select select2 w-100">
-                                <option value="">{{ __('account.select_company') }}</option>
-                                @foreach ($companies as $company)
-                                    <option value="{{ $company->id }}"
-                                        {{ request('company_id') == $company->id ? 'selected' : '' }}>
-                                        {{ $company->name }}
-                                    </option>
-                                @endforeach
-                            </select>
-                        </div>
-                        <div>
-                            <input type="search" name="search" value="{{ request('search') }}" class="form-control"
-                                placeholder="{{ __('account.search_payment_type') }}">
-                        </div>
-                        <button type="submit" class="btn btn-primary">
-                            <i class="fa fa-search me-1"></i>
-                            {{ __('common.search') }}
-                        </button>
-                        @if (request('search') || request('company_id'))
-                            <a href="{{ route('payment-type.index') }}" class="btn btn-secondary">
-                                <i class="fa-solid fa-rotate-left me-1"></i> {{ __('common.reset') }}
-                            </a>
-                        @endif
-                    </form>
-                    @can('payment-type-create')
-                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addModal">
-                            <i class="fa fa-plus me-2"></i>
-                            {{ __('account.add_payment_type') }}
-                        </button>
-                    @endcan
+        <div class="card">
+            <div class="card-header">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h4 class="mb-0">
+                        <i class="fa-solid fa-list-ul me-2"></i> {{ __('account.payment_type_list') }}
+                    </h4>
+                    <div class="d-flex justify-content-center align-items-center gap-2">
+                        <form action="{{ route('payment-type.index') }}" method="GET"
+                            class="d-flex justify-content-center align-items-center gap-2">
+                            <div style="width: 200px;">
+                                <select name="company_id" class="form-select select2 w-100">
+                                    <option value="">{{ __('account.select_company') }}</option>
+                                    @foreach ($companies as $company)
+                                        <option value="{{ $company->id }}"
+                                            {{ request('company_id') == $company->id ? 'selected' : '' }}>
+                                            {{ $company->name }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div>
+                                <input type="search" name="search" value="{{ request('search') }}" class="form-control"
+                                    placeholder="{{ __('account.search_payment_type') }}">
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fa fa-search me-1"></i>
+                                {{ __('common.search') }}
+                            </button>
+                            @if (request('search') || request('company_id'))
+                                <a href="{{ route('payment-type.index') }}" class="btn btn-secondary">
+                                    <i class="fa-solid fa-rotate-left me-1"></i> {{ __('common.reset') }}
+                                </a>
+                            @endif
+                        </form>
+                        @can('payment-type-create')
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addModal">
+                                <i class="fa fa-plus me-2"></i>
+                                {{ __('account.add_payment_type') }}
+                            </button>
+                        @endcan
+                    </div>
                 </div>
             </div>
 
-            <div class="card">
+            <div class="card-body">
                 <div class="table-responsive">
                     <table class="table table-bordered table-hover align-middle">
                         <thead>
@@ -55,7 +57,7 @@
                                 <th>{{ __('account.company_name') }}</th>
                                 <th>{{ __('account.payment_type') }}</th>
                                 <th>{{ __('common.status') }}</th>
-                                <th>{{ __('common.action') }}</th>
+                                <th class="text-center">{{ __('common.action') }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -111,9 +113,9 @@
                             @endforelse
                         </tbody>
                     </table>
-                </div>
-                <div class="p-3">
-                    {{ $paymentTypes->links() }}
+                    <div class="p-3">
+                        {{ $paymentTypes->links() }}
+                    </div>
                 </div>
             </div>
         </div>

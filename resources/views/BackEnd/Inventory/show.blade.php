@@ -93,7 +93,8 @@
                     <div class="row">
                         <div class="col-md-5">
                             <input type="text" name="search" class="form-control"
-                                placeholder="{{ __('common.search_po_receipt_supplier') }}" value="{{ request('search') }}">
+                                placeholder="{{ __('common.search_po_receipt_supplier') }}"
+                                value="{{ request('search') }}">
                         </div>
                         <div class="col-md-2">
                             <button type="submit" class="btn btn-primary">
@@ -117,7 +118,7 @@
                                 <th class="text-end">{{ __('common.stock') }}</th>
                                 <th class="text-end">{{ __('common.rate') }}</th>
                                 <th class="text-end">{{ __('common.amount') }}</th>
-                                <th>{{ __('common.serial') }}</th>
+                                <th class="text-center">{{ __('common.serial') }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -138,9 +139,9 @@
                                     <td class="text-end">{{ number_format($item->product->current_stock) }}</td>
                                     <td class="text-end">{{ number_format($item->rate, 2) }}</td>
                                     <td class="text-end"><strong>{{ number_format($item->amount, 2) }}</strong></td>
-                                    <td>
+                                    <td class="text-center">
                                         @if ($item->serialNumbers->count())
-                                            <div style="max-width: 350px; white-space: normal; word-break: break-word;">
+                                            <div style="max-width: 100%; white-space: normal; word-break: break-word;">
                                                 @foreach ($item->serialNumbers as $serial)
                                                     <span class="badge bg-light text-dark border me-1 mb-1">
                                                         {{ $serial->serial_no }}
@@ -154,24 +155,24 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="8" class="text-center py-5">{{ __('common.no_purchase_history_found') }}</td>
+                                    <td colspan="10" class="text-center py-5">
+                                        {{ __('common.no_purchase_history_found') }}</td>
                                 </tr>
                             @endforelse
                         </tbody>
                         <tfoot>
                             <tr>
-                                <th colspan="4" class="text-end">{{ __('common.total') }}</th>
-                                <th class="text-end">{{ number_format($totalQty) }}</th>
-                                <th></th>
-                                <th class="text-end">{{ number_format($totalValue, 2) }}</th>
+                                <th colspan="4"></th>
+                                <th colspan="2" class="text-end">Total Qty : {{ number_format($totalQty) }}</th>
+                                <th colspan="3" class="text-end">Total Amount : {{ number_format($totalValue, 2) }}</th>
                                 <th></th>
                             </tr>
                         </tfoot>
                     </table>
-                </div>
-                {{-- Pagination --}}
-                <div class="mt-3">
-                    {{ $items->links() }}
+                    {{-- Pagination --}}
+                    <div class="p-3">
+                        {{ $items->links() }}
+                    </div>
                 </div>
             </div>
         </div>
