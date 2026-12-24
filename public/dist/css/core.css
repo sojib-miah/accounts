@@ -2380,7 +2380,7 @@ progress {
     border-color: var(--bs-table-border-color);
 }
 .table > :not(caption) > * > * {
-    padding: 0.782rem 1.25rem;
+    padding: 5px 0px;
     color: var(
         --bs-table-color-state,
         var(--bs-table-color-type, var(--bs-table-color))
@@ -8980,8 +8980,8 @@ img[data-app-light-img][data-app-dark-img] {
     padding-block: 1.114rem;
 }
 .table thead tr th {
-    padding-block: 1rem;
-    padding-inline-end: 1rem;
+    padding-block: 7px;
+    /* padding-inline-end: 1rem; */
 }
 
 /* class for to remove table border bottom */

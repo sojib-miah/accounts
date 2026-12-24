@@ -13,11 +13,13 @@
             </div>
 
             <div class="d-flex flex-wrap gap-2">
-            <a class="btn btn-outline-success" href="{{ route('report.payable', array_merge(request()->query(), ['export' => 'xlsx'])) }}">{{ __('common.export_excel') }}</a>
-            <a class="btn btn-outline-secondary" href="{{ route('report.payable', array_merge(request()->query(), ['export' => 'csv'])) }}">{{ __('common.export_csv') }}</a>
-            <button type="button" onclick="window.print()" class="btn btn-primary">
-                <i class="fa fa-print"></i> {{ __('common.print_report') }}
-            </button>
+                <a class="btn btn-outline-success"
+                    href="{{ route('report.payable', array_merge(request()->query(), ['export' => 'xlsx'])) }}">{{ __('common.export_excel') }}</a>
+                <a class="btn btn-outline-secondary"
+                    href="{{ route('report.payable', array_merge(request()->query(), ['export' => 'csv'])) }}">{{ __('common.export_csv') }}</a>
+                <button type="button" onclick="window.print()" class="btn btn-primary">
+                    <i class="fa fa-print"></i> {{ __('common.print_report') }}
+                </button>
             </div>
         </div>
 
@@ -34,18 +36,28 @@
                         <div class="col-md-2">
                             <label class="form-label">{{ __('common.date_range') }}</label>
                             <select name="period" id="period" class="form-select select2">
-                                <option value="all" {{ $period == 'all' ? 'selected' : '' }}>{{ __('common.all_dates') }}</option>
-                                <option value="today" {{ $period == 'today' ? 'selected' : '' }}>{{ __('common.today') }}</option>
-                                <option value="yesterday" {{ $period == 'yesterday' ? 'selected' : '' }}>{{ __('common.yesterday') }}</option>
-                                <option value="last7" {{ $period == 'last7' ? 'selected' : '' }}>{{ __('common.last_7_days') }}</option>
-                                <option value="last15" {{ $period == 'last15' ? 'selected' : '' }}>{{ __('common.last_15_days') }}</option>
-                                <option value="last30" {{ $period == 'last30' ? 'selected' : '' }}>{{ __('common.last_30_days') }}</option>
-                                <option value="this_month" {{ $period == 'this_month' ? 'selected' : '' }}>{{ __('common.this_month') }}
+                                <option value="all" {{ $period == 'all' ? 'selected' : '' }}>
+                                    {{ __('common.all_dates') }}</option>
+                                <option value="today" {{ $period == 'today' ? 'selected' : '' }}>{{ __('common.today') }}
                                 </option>
-                                <option value="last_month" {{ $period == 'last_month' ? 'selected' : '' }}>{{ __('common.last_month') }}
+                                <option value="yesterday" {{ $period == 'yesterday' ? 'selected' : '' }}>
+                                    {{ __('common.yesterday') }}</option>
+                                <option value="last7" {{ $period == 'last7' ? 'selected' : '' }}>
+                                    {{ __('common.last_7_days') }}</option>
+                                <option value="last15" {{ $period == 'last15' ? 'selected' : '' }}>
+                                    {{ __('common.last_15_days') }}</option>
+                                <option value="last30" {{ $period == 'last30' ? 'selected' : '' }}>
+                                    {{ __('common.last_30_days') }}</option>
+                                <option value="this_month" {{ $period == 'this_month' ? 'selected' : '' }}>
+                                    {{ __('common.this_month') }}
                                 </option>
-                                <option value="this_year" {{ $period == 'this_year' ? 'selected' : '' }}>{{ __('common.this_year') }}</option>
-                                <option value="custom" {{ $period == 'custom' ? 'selected' : '' }}>{{ __('common.custom_date') }}</option>
+                                <option value="last_month" {{ $period == 'last_month' ? 'selected' : '' }}>
+                                    {{ __('common.last_month') }}
+                                </option>
+                                <option value="this_year" {{ $period == 'this_year' ? 'selected' : '' }}>
+                                    {{ __('common.this_year') }}</option>
+                                <option value="custom" {{ $period == 'custom' ? 'selected' : '' }}>
+                                    {{ __('common.custom_date') }}</option>
                             </select>
                         </div>
 
@@ -92,11 +104,14 @@
                             <label class="form-label">{{ __('common.payment_status') }}</label>
                             <select name="payment_status" class="form-select select2">
                                 <option value="">{{ __('common.all_status') }}</option>
-                                <option value="Pending" {{ $paymentStatus == 'Pending' ? 'selected' : '' }}>{{ __('common.pending') }}
+                                <option value="Pending" {{ $paymentStatus == 'Pending' ? 'selected' : '' }}>
+                                    {{ __('common.pending') }}
                                 </option>
-                                <option value="Partial" {{ $paymentStatus == 'Partial' ? 'selected' : '' }}>{{ __('common.partial') }}
+                                <option value="Partial" {{ $paymentStatus == 'Partial' ? 'selected' : '' }}>
+                                    {{ __('common.partial') }}
                                 </option>
-                                <option value="Paid" {{ $paymentStatus == 'Paid' ? 'selected' : '' }}>{{ __('common.paid') }}</option>
+                                <option value="Paid" {{ $paymentStatus == 'Paid' ? 'selected' : '' }}>
+                                    {{ __('common.paid') }}</option>
                             </select>
                         </div>
 
@@ -266,10 +281,10 @@
                                         <th class="text-end">{{ __('common.total') }}</th>
                                         <th class="text-end">{{ __('common.paid') }}</th>
                                         <th class="text-end">{{ __('common.due') }}</th>
-                                        <th>{{ __('common.age') }}</th>
-                                        <th>{{ __('common.status_label') }}</th>
-                                        <th>{{ __('common.created_by') }}</th>
-                                        <th>{{ __('common.payment_details') }}</th>
+                                        <th class="text-center">{{ __('common.age') }}</th>
+                                        <th class="text-center">{{ __('common.status_label') }}</th>
+                                        <th class="text-center">{{ __('common.created_by') }}</th>
+                                        <th class="text-center">{{ __('common.payment_details') }}</th>
                                     </tr>
                                 </thead>
 
@@ -316,23 +331,24 @@
                                                 {{ number_format($invoice->due_amount, 2) }}
                                             </td>
 
-                                            <td>
+                                            <td class="text-center">
                                                 {{ max(0, (int) $invoice->age_days) }} {{ __('common.days') }}
                                             </td>
 
-                                            <td>
+                                            <td class="text-center">
                                                 @if ($invoice->payment_status == 'Paid')
                                                     <span class="badge bg-success">{{ __('common.paid') }}</span>
                                                 @elseif($invoice->payment_status == 'Partial')
-                                                    <span class="badge bg-warning text-dark">{{ __('common.partial') }}</span>
+                                                    <span
+                                                        class="badge bg-warning text-dark">{{ __('common.partial') }}</span>
                                                 @else
                                                     <span class="badge bg-danger">{{ __('common.pending') }}</span>
                                                 @endif
                                             </td>
 
-                                            <td>{{ $invoice->creator->name ?? '-' }}</td>
+                                            <td class="text-center">{{ $invoice->creator->name ?? '-' }}</td>
 
-                                            <td>
+                                            <td class="text-center">
                                                 @if ($invoice->payments->count())
                                                     <button class="btn btn-sm btn-outline-primary" type="button"
                                                         data-bs-toggle="collapse"
@@ -403,7 +419,8 @@
                                 @if ($invoices->count())
                                     <tfoot>
                                         <tr>
-                                            <th colspan="7" class="text-end">{{ __('common.current_page_total') }}</th>
+                                            <th colspan="7" class="text-end">{{ __('common.current_page_total') }}
+                                            </th>
                                             <th class="text-end">
                                                 {{ number_format($invoices->sum('total_amount'), 2) }}
                                             </th>
@@ -507,7 +524,10 @@
     {{-- Print Style --}}
     <style>
         @media print {
-            @page { margin: 20mm 12mm 24mm; }
+            @page {
+                margin: 20mm 12mm 24mm;
+            }
+
             body {
                 background: #fff !important;
             }

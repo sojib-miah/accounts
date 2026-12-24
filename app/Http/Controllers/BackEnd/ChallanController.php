@@ -301,9 +301,22 @@ class ChallanController extends Controller
             'payments.user',
         ]);
 
-        $design = $request->validate(['design' => 'nullable|in:modern,classic,compact,delivery'])['design'] ?? 'modern';
+        $validated = $request->validate([
+            'design' => 'nullable|in:modern,classic,compact,pos',
+            'header' => 'nullable|in:yes,no',
+            'copy' => 'nullable|in:ORIGINAL,DUPLICATE',
+        ]);
 
-        return view('BackEnd.Challan.print', compact('receipt', 'design'));
+        $design = $validated['design'] ?? 'modern';
+        $header = $validated['header'] ?? 'yes';
+        $copyType = $validated['copy'] ?? 'ORIGINAL';
+
+        return view('BackEnd.Challan.print', compact(
+            'receipt',
+            'design',
+            'header',
+            'copyType'
+        ));
     }
 
     public function pdf(Request $request, $id)
@@ -312,21 +325,48 @@ class ChallanController extends Controller
             'company',
             'branch',
             'party',
-            'items.product',
             'creator',
+            'items.product',
+            'items.category',
+            'items.accountHead',
+            'payments.paymentType',
+            'payments.account',
+            'payments.user',
         ])->findOrFail($id);
 
-        $design = $request->get('design', 'modern');
-        $header = $request->get('header', 'yes');
+        $validated = $request->validate([
+            'design' => 'nullable|in:modern,classic,compact,pos',
+            'header' => 'nullable|in:yes,no',
+            'copy' => 'nullable|in:ORIGINAL,DUPLICATE',
+        ]);
+
+        $design = $validated['design'] ?? 'modern';
+        $header = $validated['header'] ?? 'yes';
+        $copyType = $validated['copy'] ?? 'ORIGINAL';
 
         $pdf = Pdf::loadView('BackEnd.Challan.pdf', compact(
             'receipt',
             'design',
-            'header'
+            'header',
+            'copyType'
         ));
 
-        $pdf->setPaper('a4', 'portrait');
+        if ($design === 'pos') {
+            // 80mm thermal printer page with height based on item count.
+            $heightMm = max(160, 120 + ($receipt->items->count() * 14));
 
-        return $pdf->stream('Challan-' . ($receipt->dm_no ?? $receipt->receipt_no) . '.pdf');
+            $pdf->setPaper([
+                0,
+                0,
+                80 * 2.83465,
+                $heightMm * 2.83465,
+            ]);
+        } else {
+            $pdf->setPaper('a4', 'portrait');
+        }
+
+        return $pdf->stream(
+            'Challan-' . ($receipt->dm_no ?? $receipt->receipt_no) . '.pdf'
+        );
     }
 }

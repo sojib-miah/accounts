@@ -310,7 +310,7 @@ class PurchaseController extends Controller
             'payments.user',
         ]);
 
-        $design = $request->validate(['design' => 'nullable|in:modern,classic,compact'])['design'] ?? 'modern';
+        $design = $request->validate(['design' => 'nullable|in:modern,classic,compact,pos'])['design'] ?? 'modern';
 
         return view('BackEnd.Purchase.print', compact('purchase', 'design'));
     }
@@ -322,6 +322,7 @@ class PurchaseController extends Controller
             'branch',
             'supplier',
             'customerCompany',
+            'creator',
             'items.product',
             'items.serialNumbers',
             'payments.paymentType',
@@ -329,15 +330,42 @@ class PurchaseController extends Controller
             'payments.user',
         ])->findOrFail($id);
 
-        $pdf = Pdf::loadView('BackEnd.Purchase.pdf', [
-            'purchase' => $purchase,
-            'design' => $request->get('design', 'modern'),
-            'header' => $request->get('header', 'yes'),
+        $validated = $request->validate([
+            'design' => 'nullable|in:modern,classic,compact,pos',
+            'header' => 'nullable|in:yes,no',
+            'copy' => 'nullable|in:ORIGINAL,DUPLICATE',
         ]);
 
-        $pdf->setPaper('a4', 'portrait');
+        $design = $validated['design'] ?? 'modern';
+        $header = $validated['header'] ?? 'yes';
+        $copyType = $validated['copy'] ?? 'ORIGINAL';
 
-        return $pdf->stream('Purchase-' . $purchase->receipt_no . '.pdf');
+        $pdf = Pdf::loadView('BackEnd.Purchase.pdf', compact(
+            'purchase',
+            'design',
+            'header',
+            'copyType'
+        ));
+
+        if ($design === 'pos') {
+            $itemCount = $purchase->items->count();
+            $paymentCount = $purchase->payments->count();
+
+            $height = max(180, 140 + ($itemCount * 16) + ($paymentCount * 12));
+
+            $pdf->setPaper([
+                0,
+                0,
+                80 * 2.83465,
+                $height * 2.83465,
+            ]);
+        } else {
+            $pdf->setPaper('a4', 'portrait');
+        }
+
+        return $pdf->stream(
+            'Purchase-' . $purchase->receipt_no . '.pdf'
+        );
     }
 
     /**

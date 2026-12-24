@@ -68,7 +68,7 @@
                 width: 210mm;
                 min-height: 297mm;
                 margin: auto;
-                padding: 120px 10mm 70px;
+                padding: 20px 10mm;
                 background: #fff;
                 display: flex;
                 flex-direction: column;
@@ -248,30 +248,6 @@
                 text-align: center !important;
             }
 
-            .quantity-summary {
-                text-align: right;
-                margin-top: 13px;
-            }
-
-            .quantity-box {
-                display: inline-table;
-                min-width: 220px;
-                padding: 9px 12px;
-                background: #edf2fa;
-                border: 1px solid #24598b;
-            }
-
-            .quantity-box span,
-            .quantity-box strong {
-                display: table-cell;
-            }
-
-            .quantity-box strong {
-                padding-left: 25px;
-                text-align: right;
-                color: #24598b;
-            }
-
             .remarks-box {
                 border: 1px solid #24598b;
                 padding: 10px;
@@ -341,11 +317,6 @@
                 border-radius: 0;
             }
 
-            .design-classic .quantity-box {
-                background: #fff;
-                border-color: #24598b;
-            }
-
             .design-compact {
                 font-size: 9px;
             }
@@ -372,8 +343,237 @@
                 display: none;
             }
 
+            .without-header.sheet {
+                padding-top: 120px;
+                padding-bottom: 70px;
+            }
+
             .without-header .document-title {
                 margin-top: 0;
+            }
+
+
+            /* POS Machine Receipt - 80mm thermal printer */
+            .design-pos.sheet {
+                page: pos;
+                box-sizing: border-box !important;
+                width: 80mm;
+                min-width: 80mm;
+                max-width: 80mm;
+                height: auto;
+                min-height: 0;
+                margin: 0 auto;
+                padding: 6mm 4mm 8mm;
+                display: block;
+                background: #fff;
+                color: #202a35;
+                font-size: 8px;
+                border-top: 3px solid #24598b;
+            }
+
+            .design-pos .company-header {
+                display: block;
+                text-align: center;
+                padding: 0 0 7px;
+                margin: 0 0 8px;
+                border-bottom: 1px dashed #8795a5;
+            }
+
+            .design-pos .company-logo,
+            .design-pos .logo-placeholder {
+                display: block;
+                width: 38px;
+                height: 38px;
+                margin: 0 auto 5px;
+            }
+
+            .design-pos .logo-placeholder {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 50%;
+                font-size: 12px;
+            }
+
+            .design-pos .company-info {
+                width: 100%;
+                text-align: center;
+            }
+
+            .design-pos .company-info h1 {
+                font-size: 14px;
+                line-height: 1.25;
+                margin: 0 0 4px;
+            }
+
+            .design-pos .company-info p {
+                margin: 2px 0;
+                font-size: 7px;
+                line-height: 1.4;
+                color: #465466;
+                overflow-wrap: anywhere;
+            }
+
+            .design-pos .document-title {
+                margin: 8px 0 2px;
+                font-size: 15px;
+                line-height: 1.25;
+            }
+
+            .design-pos #challan-copy-label {
+                margin: 0 0 8px;
+                font-size: 8px;
+            }
+
+            .design-pos .information-grid {
+                display: block;
+                width: 100%;
+                border-spacing: 0;
+                margin: 0 0 8px;
+            }
+
+            .design-pos .information-card {
+                display: block;
+                width: 100%;
+                min-height: 0;
+                margin: 0 0 6px;
+                padding: 6px;
+                border: 1px solid #d6dee8;
+                border-radius: 3px;
+            }
+
+            .design-pos .information-card h4 {
+                margin: 0 0 4px;
+                padding-bottom: 3px;
+                border-bottom: 1px solid #e2e8f0;
+                font-size: 8px;
+            }
+
+            .design-pos .information-row {
+                display: table;
+                width: 100%;
+                margin: 2px 0;
+                font-size: 7px;
+                line-height: 1.35;
+                table-layout: fixed;
+            }
+
+            .design-pos .information-row span,
+            .design-pos .information-row strong {
+                display: table-cell;
+            }
+
+            .design-pos .information-row span:first-child {
+                width: 27%;
+            }
+
+            .design-pos .information-row span:nth-child(2) {
+                width: 5%;
+            }
+
+            .design-pos .information-row strong {
+                width: 68%;
+                overflow-wrap: anywhere;
+            }
+
+            .design-pos .section-title {
+                margin: 8px 0 5px;
+                padding-bottom: 3px;
+                border-bottom: 1px solid #24598b;
+                font-size: 8px;
+            }
+
+            .design-pos .items {
+                width: 100%;
+                min-width: 0;
+                table-layout: fixed;
+                margin-top: 3px;
+            }
+
+            .design-pos .items th,
+            .design-pos .items td {
+                padding: 4px 2px;
+                font-size: 6.5px;
+                line-height: 1.35;
+                white-space: normal;
+                overflow-wrap: anywhere;
+            }
+
+            .design-pos .items th:nth-child(2),
+            .design-pos .items td:nth-child(2),
+            .design-pos .items th:nth-child(4),
+            .design-pos .items td:nth-child(4),
+            .design-pos .items th:nth-child(6),
+            .design-pos .items td:nth-child(6),
+            .design-pos .items th:nth-child(7),
+            .design-pos .items td:nth-child(7) {
+                display: none;
+            }
+
+            .design-pos .items th:nth-child(1),
+            .design-pos .items td:nth-child(1) {
+                width: 10% !important;
+            }
+
+            .design-pos .items th:nth-child(3),
+            .design-pos .items td:nth-child(3) {
+                width: 70% !important;
+            }
+
+            .design-pos .items th:nth-child(5),
+            .design-pos .items td:nth-child(5) {
+                width: 20% !important;
+            }
+
+            .design-pos .product-name {
+                font-size: 7px;
+            }
+
+            .design-pos .product-details {
+                margin-top: 2px;
+                font-size: 6px;
+                line-height: 1.3;
+            }
+
+            .design-pos .remarks-box {
+                min-height: 0;
+                margin-top: 8px;
+                padding: 6px;
+                border: 1px dashed #9aa8b8;
+                font-size: 7px;
+                line-height: 1.4;
+            }
+
+            .design-pos .signature-section {
+                display: table;
+                width: 100%;
+                margin-top: 18px;
+                padding-top: 0;
+                border-spacing: 5px 0;
+            }
+
+            .design-pos .signature {
+                display: table-cell;
+                width: 33.33%;
+                padding: 5px 1px 0;
+                border-top: 1px solid #687586;
+                font-size: 6.5px;
+                line-height: 1.3;
+            }
+
+            .design-pos .signature small {
+                margin-top: 3px;
+                font-size: 6px;
+            }
+
+            .design-pos.without-header.sheet {
+                padding-top: 120px;
+                padding-bottom: 70px;
+            }
+
+            @page pos {
+                size: 80mm auto;
+                margin: 3mm;
             }
 
             @media screen and (max-width: 800px) {
@@ -384,12 +584,24 @@
                 .sheet {
                     width: 100%;
                     min-height: 0;
-                    padding: 120px 15px 70px;
+                    padding: 15px;
                     overflow-x: auto;
                 }
 
                 .items {
                     min-width: 650px;
+                }
+
+                .design-pos.sheet {
+                    width: 80mm;
+                    min-width: 80mm;
+                    max-width: 80mm;
+                    min-height: 0;
+                    padding: 6mm 4mm 8mm;
+                }
+
+                .design-pos .items {
+                    min-width: 0;
                 }
 
                 .information-grid {
@@ -437,10 +649,28 @@
                     height: 297mm;
                     min-height: 297mm;
                     margin: 0;
-                    padding: 120px 10mm 70px;
+                    padding: 20px 10mm;
                     box-sizing: border-box;
                     display: flex;
                     flex-direction: column;
+                    box-shadow: none;
+                }
+
+                .without-header.sheet {
+                    padding-top: 120px;
+                    padding-bottom: 70px;
+                }
+
+                .design-pos.sheet {
+                    page: pos;
+                    width: 80mm;
+                    min-width: 80mm;
+                    max-width: 80mm;
+                    height: auto;
+                    min-height: 0;
+                    margin: 0 auto;
+                    padding: 6mm 4mm 8mm;
+                    display: block;
                     box-shadow: none;
                 }
 
@@ -467,6 +697,26 @@
                     break-inside: avoid;
                     page-break-inside: avoid;
                 }
+
+                .design-pos.sheet {
+                    page: pos;
+                    width: 80mm !important;
+                    min-width: 80mm !important;
+                    max-width: 80mm !important;
+                    height: auto !important;
+                    min-height: 0 !important;
+                    margin: 0 auto !important;
+                    padding: 6mm 4mm 8mm !important;
+                    display: block !important;
+                    overflow: visible !important;
+                    box-shadow: none !important;
+                }
+
+                .design-pos .items {
+                    width: 100% !important;
+                    min-width: 0 !important;
+                    table-layout: fixed !important;
+                }
             }
         </style>
     </head>
@@ -476,8 +726,10 @@
         $header = $header ?? request('header', 'yes');
         $copyType = strtoupper($copyType ?? request('copy', 'ORIGINAL'));
 
-        $design = in_array($design, ['modern', 'classic', 'compact'], true) ? $design : 'modern';
+        $design = in_array($design, ['modern', 'classic', 'compact', 'pos'], true) ? $design : 'modern';
+
         $header = in_array($header, ['yes', 'no'], true) ? $header : 'yes';
+
         $copyType = in_array($copyType, ['ORIGINAL', 'DUPLICATE'], true) ? $copyType : 'ORIGINAL';
 
         $company = $receipt->company;
@@ -506,6 +758,7 @@
                 <option value="modern" @selected($design === 'modern')>Modern</option>
                 <option value="classic" @selected($design === 'classic')>Classic</option>
                 <option value="compact" @selected($design === 'compact')>Compact</option>
+                <option value="pos" @selected($design === 'pos')>POS Machine (80mm)</option>
             </select>
 
             <label for="header"><strong>Company Header:</strong></label>
@@ -559,7 +812,7 @@
 
             <section class="information-grid">
                 <div class="information-card">
-                    <h4>Delivery To / Receiver Information</h4>
+                    <h4>Receiver Information</h4>
                     <div class="information-row">
                         <span>Receiver</span><span>:</span><strong>{{ $partyName }}</strong>
                     </div>
@@ -638,15 +891,16 @@
                                 <td colspan="5" class="center">No challan items found</td>
                             </tr>
                         @endforelse
+                        @if ($items->isNotEmpty())
+                            <tr>
+                                <td colspan="3"></td>
+                                <td colspan="2" align="right">Total Qty:
+                                    {{ $formatQty($totalQty) }}</td>
+                                <td colspan="2"></td>
+                            </tr>
+                        @endif
                     </tbody>
                 </table>
-
-                <div class="quantity-summary">
-                    <div class="quantity-box">
-                        <span>Total Quantity</span>
-                        <strong>{{ $formatQty($totalQty) }}</strong>
-                    </div>
-                </div>
             </section>
 
             <div class="remarks-box">
@@ -656,13 +910,10 @@
 
             <section class="signature-section">
                 <div class="signature">
-                    Prepared By
-                    <small>Name, Signature & Seal</small>
-                </div>
-                <div class="signature">
                     Delivered By
                     <small>Name, Signature & Seal</small>
                 </div>
+                <div></div>
                 <div class="signature">
                     Received By
                     <small>Name, Signature & Seal</small>
@@ -671,45 +922,46 @@
         </main>
 
         <script>
-            const designSelect = document.getElementById('design');
-            const headerSelect = document.getElementById('header');
-            const copyTypeSelect = document.getElementById('copyType');
-            const copyLabel = document.getElementById('challan-copy-label');
-            const pdfLink = document.getElementById('challan-pdf-link');
+            document.addEventListener('DOMContentLoaded', function() {
 
-            function updateChallanView() {
-                const design = designSelect.value;
-                const header = headerSelect.value;
-                const copyType = copyTypeSelect.value;
+                const designSelect = document.getElementById('design');
+                const headerSelect = document.getElementById('header');
+                const copyTypeSelect = document.getElementById('copyType');
+                const pdfLink = document.getElementById('challan-pdf-link');
 
-                // Update Original / Duplicate label immediately.
-                copyLabel.textContent = copyType;
+                if (!designSelect || !headerSelect || !copyTypeSelect || !pdfLink) {
+                    return;
+                }
 
-                // Keep all selected options in the PDF URL.
-                const pdfUrl = new URL(pdfLink.href, window.location.origin);
-                pdfUrl.searchParams.set('design', design);
-                pdfUrl.searchParams.set('header', header);
-                pdfUrl.searchParams.set('copy', copyType);
-                pdfLink.href = pdfUrl.toString();
+                function updateChallanView() {
 
-                // Preserve all selections when reloading the print view.
-                const url = new URL(window.location.href);
-                url.searchParams.set('design', design);
-                url.searchParams.set('header', header);
-                url.searchParams.set('copy', copyType);
+                    const design = designSelect.value;
+                    const header = headerSelect.value;
+                    const copyType = copyTypeSelect.value;
 
-                if (
-                    url.searchParams.get('design') !== new URL(window.location.href).searchParams.get('design') ||
-                    url.searchParams.get('header') !== new URL(window.location.href).searchParams.get('header') ||
-                    url.searchParams.get('copy') !== new URL(window.location.href).searchParams.get('copy')
-                ) {
+                    const url = new URL(window.location.href);
+
+                    url.searchParams.set('design', design);
+                    url.searchParams.set('header', header);
+                    url.searchParams.set('copy', copyType);
+
+                    // Update PDF URL
+                    const pdfUrl = new URL(pdfLink.href);
+
+                    pdfUrl.searchParams.set('design', design);
+                    pdfUrl.searchParams.set('header', header);
+                    pdfUrl.searchParams.set('copy', copyType);
+
+                    pdfLink.href = pdfUrl.toString();
+
+                    // Reload with selected design
                     window.location.href = url.toString();
                 }
-            }
 
-            designSelect.addEventListener('change', updateChallanView);
-            headerSelect.addEventListener('change', updateChallanView);
-            copyTypeSelect.addEventListener('change', updateChallanView);
+                designSelect.addEventListener('change', updateChallanView);
+                headerSelect.addEventListener('change', updateChallanView);
+                copyTypeSelect.addEventListener('change', updateChallanView);
+            });
         </script>
     </body>
 

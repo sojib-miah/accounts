@@ -121,7 +121,7 @@
                     <table class="table table-bordered table-hover align-middle">
                         <thead>
                             <tr>
-                                <th width="60">{{ __('common.sn') }}</th>
+                                <th>{{ __('common.sn') }}</th>
                                 <th>{{ __('common.company_name') }}</th>
                                 <th>{{ __('common.product_code') }}</th>
                                 <th>{{ __('common.part_no') }}</th>
@@ -134,7 +134,7 @@
                                 <th class="text-end">{{ __('common.purchase_price') }}</th>
                                 <th class="text-end">{{ __('common.sale_price') }}</th>
                                 <th class="text-end">{{ __('common.stock_value') }}</th>
-                                <th width="130">{{ __('common.status_label') }}</th>
+                                <th class="text-center">{{ __('common.status_label') }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -174,7 +174,7 @@
                                     <td class="text-end">
                                         <strong>{{ number_format($stockValue, 2) }}</strong>
                                     </td>
-                                    <td>
+                                    <td class="text-center">
                                         @if ($product->current_stock <= 0)
                                             <span class="badge bg-danger">
                                                 <i class="fa fa-circle-xmark me-1"></i>
@@ -195,7 +195,8 @@
                                         <br>
                                         <strong>{{ __('common.no_low_stock_products_found') }}</strong>
                                         <br>
-                                        <small class="text-muted">{{ __('common.received_products_above_minimum') }}</small>
+                                        <small
+                                            class="text-muted">{{ __('common.received_products_above_minimum') }}</small>
                                     </td>
                                 </tr>
                             @endforelse

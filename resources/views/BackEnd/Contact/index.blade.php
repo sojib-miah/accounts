@@ -32,25 +32,25 @@
                         </span>
                     </div>
                 </div>
-                <div class="card-body p-0">
+                <div class="card-body">
                     @if ($contacts->count() > 0)
                         <div class="table-responsive">
                             <table class="table table-hover align-middle mb-0">
                                 <thead>
                                     <tr>
-                                        <th class="px-4">{{ __('common.sn') }}</th>
+                                        <th>{{ __('common.sn') }}</th>
                                         <th>{{ __('common.name') }}</th>
                                         <th>{{ __('common.email') }}</th>
                                         <th>{{ __('common.phone') }}</th>
                                         <th>{{ __('common.submitted') }}</th>
-                                        <th class="text-end px-4">{{ __('common.action') }}</th>
+                                        <th class="text-center">{{ __('common.action') }}</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     @foreach ($contacts as $contact)
                                         <tr>
                                             {{-- ID --}}
-                                            <td class="px-4">
+                                            <td>
                                                 <span class="text-muted">
                                                     {{ $contact->id }}
                                                 </span>
@@ -110,14 +110,16 @@
                                                             <button type="button" class="dropdown-item"
                                                                 data-bs-toggle="modal"
                                                                 data-bs-target="#contactModal{{ $contact->id }}">
-                                                                <i class="fa fa-eye me-1"></i> {{ __('common.view_details') }}
+                                                                <i class="fa fa-eye me-1"></i>
+                                                                {{ __('common.view_details') }}
                                                             </button>
                                                         </li>
                                                         <li>
                                                             <button type="button" class="dropdown-item text-danger"
                                                                 data-bs-toggle="modal"
                                                                 data-bs-target="#deleteModal{{ $contact->id }}">
-                                                                <i class="fa fa-trash me-1"></i> {{ __('common.delete_contact') }}
+                                                                <i class="fa fa-trash me-1"></i>
+                                                                {{ __('common.delete_contact') }}
                                                             </button>
                                                         </li>
                                                     </ul>
@@ -240,8 +242,7 @@
                                                             data-bs-dismiss="modal">
                                                             <i class="fa-solid fa-xmark me-1"></i> {{ __('common.close') }}
                                                         </button>
-                                                        <button type="button" class="btn btn-danger"
-                                                            data-bs-toggle="modal"
+                                                        <button type="button" class="btn btn-danger" data-bs-toggle="modal"
                                                             data-bs-target="#deleteModal{{ $contact->id }}"
                                                             data-bs-dismiss="modal">
                                                             <i class="fa fa-trash me-1"></i>
@@ -286,7 +287,8 @@
                                                     <div class="modal-footer">
                                                         <button type="button" class="btn btn-secondary"
                                                             data-bs-dismiss="modal">
-                                                            <i class="fa-solid fa-xmark me-1"></i> {{ __('common.cancel') }}
+                                                            <i class="fa-solid fa-xmark me-1"></i>
+                                                            {{ __('common.cancel') }}
                                                         </button>
                                                         {{-- Delete Form --}}
                                                         <form action="{{ route('contact.destroy', $contact->id) }}"
@@ -305,9 +307,9 @@
                                     @endforeach
                                 </tbody>
                             </table>
-                        </div>
-                        <div class="p-3">
-                            {{ $contacts->links() }}
+                            <div class="p-3">
+                                {{ $contacts->links() }}
+                            </div>
                         </div>
                     @else
                         {{-- Empty State --}}

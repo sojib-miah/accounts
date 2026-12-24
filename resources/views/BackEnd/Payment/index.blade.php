@@ -12,8 +12,10 @@
                     <p class="text-muted mb-0">{{ __('common.manage_package_payments') }}</p>
                 </div>
                 <div class="d-flex flex-wrap gap-2">
-                    <a class="btn btn-outline-success" href="{{ route('admin.payment.index', array_merge(request()->query(), ['export' => 'xlsx'])) }}">{{ __('common.export_excel') }}</a>
-                    <a class="btn btn-outline-secondary" href="{{ route('admin.payment.index', array_merge(request()->query(), ['export' => 'csv'])) }}">{{ __('common.export_csv') }}</a>
+                    <a class="btn btn-outline-success"
+                        href="{{ route('admin.payment.index', array_merge(request()->query(), ['export' => 'xlsx'])) }}">{{ __('common.export_excel') }}</a>
+                    <a class="btn btn-outline-secondary"
+                        href="{{ route('admin.payment.index', array_merge(request()->query(), ['export' => 'csv'])) }}">{{ __('common.export_csv') }}</a>
                 </div>
             </div>
             {{-- Filter --}}
@@ -75,12 +77,12 @@
             </div>
             {{-- Payment Table --}}
             <div class="card shadow-sm">
-                <div class="card-body p-0">
+                <div class="card-body">
                     <div class="table-responsive">
                         <table class="table table-hover table-bordered align-middle mb-0">
                             <thead>
                                 <tr>
-                                    <th width="60">{{ __('common.sn') }}</th>
+                                    <th>{{ __('common.sn') }}</th>
                                     <th>{{ __('common.user') }}</th>
                                     <th>{{ __('common.package') }}</th>
                                     <th>{{ __('common.company') }}</th>
@@ -89,7 +91,7 @@
                                     <th>{{ __('common.payment_method') }}</th>
                                     <th>{{ __('common.status_label') }}</th>
                                     <th>{{ __('common.paid_at') }}</th>
-                                    <th width="120">{{ __('common.action') }}</th>
+                                    <th class="text-center">{{ __('common.action') }}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -155,7 +157,7 @@
                                                 -
                                             @endif
                                         </td>
-                                        <td>
+                                        <td class="text-center">
                                             <div class="dropdown">
                                                 <button class="btn btn-sm btn-light border-0" data-bs-toggle="dropdown">
                                                     <i class="fa fa-ellipsis-v"></i>

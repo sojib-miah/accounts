@@ -17,8 +17,10 @@
                     </small>
                 </div>
                 <div class="d-flex flex-wrap gap-2">
-                    <a class="btn btn-outline-success" href="{{ route('income.invoice', array_merge(request()->query(), ['export' => 'xlsx'])) }}">{{ __('common.export_excel') }}</a>
-                    <a class="btn btn-outline-secondary" href="{{ route('income.invoice', array_merge(request()->query(), ['export' => 'csv'])) }}">{{ __('common.export_csv') }}</a>
+                    <a class="btn btn-outline-success"
+                        href="{{ route('income.invoice', array_merge(request()->query(), ['export' => 'xlsx'])) }}">{{ __('common.export_excel') }}</a>
+                    <a class="btn btn-outline-secondary"
+                        href="{{ route('income.invoice', array_merge(request()->query(), ['export' => 'csv'])) }}">{{ __('common.export_csv') }}</a>
                 </div>
                 {{-- <div>
                     <a href="{{ route('income.receipt.create') }}" class="btn btn-primary">
@@ -212,17 +214,17 @@
                         <table class="table table-hover table-bordered align-middle mb-0">
                             <thead class="text-center">
                                 <tr>
-                                    <th width="60">{{ __('common.sn') }}</th>
+                                    <th>{{ __('common.sn') }}</th>
                                     <th>{{ __('common.company_name') }}</th>
-                                    <th width="110">{{ __('common.date') }}</th>
-                                    <th width="120">{{ __('common.receipt_no') }}</th>
-                                    <th width="180">{{ __('common.customer_party') }}</th>
+                                    <th>{{ __('common.date') }}</th>
+                                    <th>{{ __('common.receipt_no') }}</th>
+                                    <th>{{ __('common.customer_party') }}</th>
                                     <th>{{ __('common.invoice_details') }}</th>
-                                    <th width="120">{{ __('common.amount') }}</th>
-                                    <th width="120">{{ __('common.paid') }}</th>
-                                    <th width="120">{{ __('common.due') }}</th>
-                                    <th width="120">{{ __('common.status_label') }}</th>
-                                    <th width="120">{{ __('common.action') }}</th>
+                                    <th>{{ __('common.amount') }}</th>
+                                    <th>{{ __('common.paid') }}</th>
+                                    <th>{{ __('common.due') }}</th>
+                                    <th>{{ __('common.status_label') }}</th>
+                                    <th>{{ __('common.action') }}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -312,7 +314,8 @@
                                                 <ul class="dropdown-menu dropdown-menu-end shadow">
                                                     <li class="mb-2">
                                                         <a href="{{ route('receipt.show', $receipt->id) }}"
-                                                            class="dropdown-item" title="{{ __('common.view_invoice_details') }}">
+                                                            class="dropdown-item"
+                                                            title="{{ __('common.view_invoice_details') }}">
                                                             <i class="fas fa-eye"></i> {{ __('common.view') }}
                                                         </a>
                                                     </li>
@@ -339,7 +342,7 @@
                             </tbody>
                             <tfoot>
                                 <tr>
-                                    <th colspan="5" class="text-end">
+                                    <th colspan="6" class="text-end">
                                         {{ __('common.grand_total') }}
                                     </th>
                                     <th class="text-end text-danger">

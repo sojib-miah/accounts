@@ -18,10 +18,10 @@
                     {{ __('common.print_receipt') }}
                 </a>
 
-                <a href="{{ route('purchase.pdf', $purchase) }}" class="btn btn-outline-danger px-3" target="_blank">
+                {{-- <a href="{{ route('purchase.pdf', $purchase) }}" class="btn btn-outline-danger px-3" target="_blank">
                     <i class="fa fa-file-pdf me-2"></i>
                     {{ __('common.download_pdf') }}
-                </a>
+                </a> --}}
 
                 <a href="{{ route('purchase.index') }}" class="btn btn-dark px-3">
                     <i class="fa-solid fa-arrow-left me-2"></i>
@@ -159,7 +159,7 @@
                                 <th>{{ __('common.unit') }}</th>
                                 <th class="text-end">{{ __('common.qty') }}</th>
                                 <th class="text-end">{{ __('common.rate') }}</th>
-                                <th class="text-end">{{ __('common.amount') }}</th>
+                                <th class="text-center">{{ __('common.amount') }}</th>
                             </tr>
                         </thead>
 
@@ -215,7 +215,7 @@
                                         {{ number_format($item->rate, 2) }}
                                     </td>
 
-                                    <td class="text-end fw-bold">
+                                    <td class="text-center fw-bold">
                                         {{ number_format($item->amount, 2) }}
                                     </td>
                                 </tr>

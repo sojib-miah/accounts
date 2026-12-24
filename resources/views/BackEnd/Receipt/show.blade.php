@@ -177,7 +177,7 @@
                                         <th width="90" class="text-center">{{ __('common.qty') }}</th>
                                         <th width="120" class="text-end">{{ __('common.unit_price') }}</th>
                                         <th width="120" class="text-end">{{ __('common.amount') }}</th>
-                                        <th>{{ __('common.remarks') }}</th>
+                                        <th class="text-center">{{ __('common.remarks') }}</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -219,36 +219,40 @@
                     </div>
 
                     <div class="col-md-4">
-                        <table class="table border">
-                            <tr>
-                                <th width="180">{{ __('common.total_qty') }}</th>
-                                <td class="text-end">{{ number_format($totalQty) }}</td>
-                            </tr>
-                            <tr>
-                                <th>{{ __('common.sub_total') }}</th>
-                                <td class="text-end">{{ number_format($receipt->sub_total, 2) }}</td>
-                            </tr>
-                            <tr>
-                                <th>{{ __('common.discount') }}</th>
-                                <td class="text-end text-danger">{{ number_format($receipt->discount, 2) }}</td>
-                            </tr>
-                            <tr>
-                                <th>{{ __('common.vat') }}</th>
-                                <td class="text-end">{{ number_format($receipt->vat, 2) }}</td>
-                            </tr>
-                            <tr class="table-primary">
-                                <th>{{ __('common.grand_total') }}</th>
-                                <td class="text-end fw-bold">{{ number_format($receipt->total_amount, 2) }}</td>
-                            </tr>
-                            <tr class="table-success">
-                                <th>{{ __('common.paid_amount') }}</th>
-                                <td class="text-end fw-bold">{{ number_format($receipt->paid_amount, 2) }}</td>
-                            </tr>
-                            <tr class="table-danger">
-                                <th>{{ __('common.due_amount') }}</th>
-                                <td class="text-end fw-bold">{{ number_format($receipt->due_amount, 2) }}</td>
-                            </tr>
-                        </table>
+                        <div class="card">
+                            <div class="card-body">
+                                <table class="table">
+                                    <tr>
+                                        <th width="180">{{ __('common.total_qty') }}</th>
+                                        <td class="text-end">{{ number_format($totalQty) }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th>{{ __('common.sub_total') }}</th>
+                                        <td class="text-end">{{ number_format($receipt->sub_total, 2) }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th>{{ __('common.discount') }}</th>
+                                        <td class="text-end text-danger">{{ number_format($receipt->discount, 2) }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th>{{ __('common.vat') }}</th>
+                                        <td class="text-end">{{ number_format($receipt->vat, 2) }}</td>
+                                    </tr>
+                                    <tr class="table-primary">
+                                        <th>{{ __('common.grand_total') }}</th>
+                                        <td class="text-end fw-bold">{{ number_format($receipt->total_amount, 2) }}</td>
+                                    </tr>
+                                    <tr class="table-success">
+                                        <th>{{ __('common.paid_amount') }}</th>
+                                        <td class="text-end fw-bold">{{ number_format($receipt->paid_amount, 2) }}</td>
+                                    </tr>
+                                    <tr class="table-danger">
+                                        <th>{{ __('common.due_amount') }}</th>
+                                        <td class="text-end fw-bold">{{ number_format($receipt->due_amount, 2) }}</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -329,7 +333,7 @@
                     </a>
                 </div>
                 {{-- Payment Summary --}}
-                <div class="card shadow-sm border-0 mt-3">
+                {{-- <div class="card shadow-sm border-0 mt-3">
                     <div class="card-header">
                         <strong>{{ __('common.payment_summary') }}</strong>
                     </div>
@@ -355,12 +359,12 @@
                             </tr>
                         </table>
                     </div>
-                </div>
+                </div> --}}
             </div>
         </div>
     </div>
 
-    <!-- {{ __('common.expense_payment') }} Modal -->
+    <!-- expense payment Modal -->
     <div class="modal fade" id="expensePaymentModal" tabindex="-1" aria-labelledby="expensePaymentModalLabel"
         aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
         <div class="modal-dialog modal-lg modal-dialog-centered">
