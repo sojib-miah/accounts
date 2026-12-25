@@ -115,7 +115,7 @@
                 </div>
                 <div class="card shadow-sm mt-5">
                     <div class="card-header" style="padding: 8px !important;">
-                        <div class="d-flex justify-content-between align-items-center">
+                        <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
                             <h5 class="mb-0">
                                 {{ __('common.expense_receipt_details') }}
                             </h5>
@@ -126,7 +126,7 @@
                     </div>
                     <div class="">
                         <ul class="list-group list-group-flush">
-                            <li class="list-group-item d-flex justify-content-between">
+                            <li class="list-group-item d-flex flex-wrap gap-2 justify-content-between">
                                 <span>
                                     <i class="fa fa-circle text-secondary me-2"></i>
                                     {{ __('common.total_receipts') }}
@@ -136,7 +136,7 @@
                                     (Qty)
                                 </strong>
                             </li>
-                            <li class="list-group-item d-flex justify-content-between">
+                            <li class="list-group-item d-flex flex-wrap gap-2 justify-content-between">
                                 <span>
                                     <i class="fa fa-circle text-secondary me-2"></i>
                                     {{ __('common.net_amount') }}
@@ -146,7 +146,7 @@
                                     TK
                                 </strong>
                             </li>
-                            <li class="list-group-item d-flex justify-content-between">
+                            <li class="list-group-item d-flex flex-wrap gap-2 justify-content-between">
                                 <span>
                                     <i class="fa fa-circle text-secondary me-2"></i>
                                     {{ __('common.paid_amount') }}
@@ -156,7 +156,7 @@
                                     TK
                                 </strong>
                             </li>
-                            <li class="list-group-item d-flex justify-content-between">
+                            <li class="list-group-item d-flex flex-wrap gap-2 justify-content-between">
                                 <span>
                                     <i class="fa fa-circle text-secondary me-2"></i>
                                     {{ __('common.due_amount') }}
@@ -189,11 +189,11 @@
             <div class="col-lg-9">
                 <div class="card shadow-sm">
                     <div class="card-header" style="padding: 8px !important;">
-                        <div class="d-flex justify-content-between align-items-center">
+                        <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
                             <h3 class="fw-bold mb-0">
                                 {{ __('common.expense_receipt_label') }}
                             </h3>
-                            <div class="d-flex">
+                            <div class="d-flex flex-wrap gap-2">
                                 <form method="GET">
                                     <div class="input-group">
                                         <input type="hidden" name="payment_search"
@@ -347,11 +347,11 @@
 
                 <div class="card shadow-sm mt-5">
                     <div class="card-header" style="padding: 8px !important;">
-                        <div class="d-flex justify-content-between align-items-center">
+                        <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
                             <h3 class="fw-bold mb-0">
                                 {{ __('common.receipt_due_payment') }}
                             </h3>
-                            <div class="d-flex align-items-center gap-2">
+                            <div class="d-flex flex-wrap align-items-center gap-2">
                                 <form method="GET">
                                     <div class="input-group">
                                         <input type="hidden" name="search" value="{{ request('search') }}">
@@ -500,7 +500,7 @@
                             <div class="card-body">
                                 <div class="row align-items-center">
                                     <div class="col-md-6">
-                                        <div class="d-flex align-items-center">
+                                        <div class="d-flex flex-wrap gap-2 align-items-center">
                                             <div class="rounded-circle bg-primary text-white
                                             d-flex align-items-center justify-content-center
                                             me-3"
@@ -594,7 +594,7 @@
                         <!-- REMAINING -->
                         <div class="card border-0 mb-3">
                             <div class="card-body py-3">
-                                <div class="d-flex justify-content-between">
+                                <div class="d-flex flex-wrap gap-2 justify-content-between">
                                     <span class="fw-semibold">
                                         {{ __('common.remaining_due') }}
                                     </span>

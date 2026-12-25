@@ -6,7 +6,7 @@
     <div class="p-5">
         <div class="mt-3">
             {{-- Header --}}
-            <div class="d-flex justify-content-between align-items-center mb-4">
+            <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-4">
                 <h4><i class="fa-regular fa-credit-card me-2"></i> {{ __('common.purchase_payment_title') }}</h4>
                 <a href="{{ route('purchase.payment.index') }}" class="btn btn-secondary btn-sm">
                     <i class="fa fa-arrow-left me-2"></i>
@@ -16,7 +16,8 @@
             {{-- Purchase Summary --}}
             <div class="card shadow-sm mb-4">
                 <div class="card-header">
-                    <h5 class="mb-0"><i class="fa-solid fa-circle-info me-2"></i> {{ __('common.purchase_information') }}</h5>
+                    <h5 class="mb-0"><i class="fa-solid fa-circle-info me-2"></i> {{ __('common.purchase_information') }}
+                    </h5>
                 </div>
                 <div class="card-body">
                     <div class="row">
@@ -73,9 +74,11 @@
             <div class="card shadow-sm mb-4">
                 <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
                     <h5 class="mb-0"><i class="fa-solid fa-tag me-2"></i> {{ __('common.purchase_items') }}</h5>
-                    <div class="d-flex gap-2">
-                        <a class="btn btn-sm btn-outline-success" href="{{ route('purchase.payment.show', array_merge(['receipt' => $receipt->id], request()->query(), ['export' => 'xlsx', 'dataset' => 'items'])) }}">{{ __('common.export_excel') }}</a>
-                        <a class="btn btn-sm btn-outline-secondary" href="{{ route('purchase.payment.show', array_merge(['receipt' => $receipt->id], request()->query(), ['export' => 'csv', 'dataset' => 'items'])) }}">{{ __('common.export_csv') }}</a>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a class="btn btn-sm btn-outline-success"
+                            href="{{ route('purchase.payment.show', array_merge(['receipt' => $receipt->id], request()->query(), ['export' => 'xlsx', 'dataset' => 'items'])) }}">{{ __('common.export_excel') }}</a>
+                        <a class="btn btn-sm btn-outline-secondary"
+                            href="{{ route('purchase.payment.show', array_merge(['receipt' => $receipt->id], request()->query(), ['export' => 'csv', 'dataset' => 'items'])) }}">{{ __('common.export_csv') }}</a>
                     </div>
                 </div>
                 <div class="card-body">
@@ -108,8 +111,9 @@
             {{-- Make Payment --}}
             @if ($receipt->due_amount > 0)
                 <div class="card shadow-sm mb-4">
-                    <div class="card-header d-flex justify-content-between">
-                        <h5 class="mb-0"><i class="fa-regular fa-credit-card me-2"></i> {{ __('common.make_payment') }}</h5>
+                    <div class="card-header d-flex flex-wrap gap-2 justify-content-between">
+                        <h5 class="mb-0"><i class="fa-regular fa-credit-card me-2"></i> {{ __('common.make_payment') }}
+                        </h5>
                         <span class="badge bg-danger fs-6">Due: ৳ {{ format_number($receipt->due_amount, 2) }}</span>
                     </div>
                     <div class="card-body">
@@ -118,7 +122,8 @@
                             <div class="row">
                                 {{-- Payment Type --}}
                                 <div class="col-md-4 mb-3">
-                                    <label class="form-label">{{ __('common.payment_type') }} <span class="text-danger">*</span></label>
+                                    <label class="form-label">{{ __('common.payment_type') }} <span
+                                            class="text-danger">*</span></label>
                                     <select name="payment_type_id" id="payment_type_id"
                                         class="form-select select2 @error('payment_type_id') is-invalid @enderror" required>
                                         <option value="">{{ __('common.select_payment_type') }}</option>
@@ -132,7 +137,8 @@
                                 </div>
                                 {{-- Account --}}
                                 <div class="col-md-4 mb-3">
-                                    <label class="form-label">{{ __('common.account') }} <span class="text-danger">*</span></label>
+                                    <label class="form-label">{{ __('common.account') }} <span
+                                            class="text-danger">*</span></label>
                                     <select name="account_id" id="account_id"
                                         class="form-select select2 @error('account_id') is-invalid @enderror" required>
                                         <option value="">{{ __('common.select_account') }}</option>
@@ -144,7 +150,8 @@
                                 </div>
                                 {{-- Payment Date --}}
                                 <div class="col-md-4 mb-3">
-                                    <label class="form-label">{{ __('common.payment_date') }} <span class="text-danger">*</span></label>
+                                    <label class="form-label">{{ __('common.payment_date') }} <span
+                                            class="text-danger">*</span></label>
                                     <input type="date" name="payment_date"
                                         class="form-control @error('payment_date') is-invalid @enderror"
                                         value="{{ date('Y-m-d') }}" required>
@@ -154,7 +161,8 @@
                                 </div>
                                 {{-- Amount --}}
                                 <div class="col-md-6 mb-3">
-                                    <label class="form-label">{{ __('common.payment_amount') }} <span class="text-danger">*</span></label>
+                                    <label class="form-label">{{ __('common.payment_amount') }} <span
+                                            class="text-danger">*</span></label>
                                     <div class="input-group">
                                         <span class="input-group-text">৳</span>
                                         <input type="number" name="amount" id="payment_amount"
@@ -191,10 +199,13 @@
             {{-- Payment History --}}
             <div class="card shadow-sm">
                 <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
-                    <h5 class="mb-0"><i class="fa-solid fa-clock-rotate-left me-2"></i> {{ __('common.payment_history') }}</h5>
-                    <div class="d-flex gap-2">
-                        <a class="btn btn-sm btn-outline-success" href="{{ route('purchase.payment.show', array_merge(['receipt' => $receipt->id], request()->query(), ['export' => 'xlsx', 'dataset' => 'payments'])) }}">{{ __('common.export_excel') }}</a>
-                        <a class="btn btn-sm btn-outline-secondary" href="{{ route('purchase.payment.show', array_merge(['receipt' => $receipt->id], request()->query(), ['export' => 'csv', 'dataset' => 'payments'])) }}">{{ __('common.export_csv') }}</a>
+                    <h5 class="mb-0"><i class="fa-solid fa-clock-rotate-left me-2"></i>
+                        {{ __('common.payment_history') }}</h5>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a class="btn btn-sm btn-outline-success"
+                            href="{{ route('purchase.payment.show', array_merge(['receipt' => $receipt->id], request()->query(), ['export' => 'xlsx', 'dataset' => 'payments'])) }}">{{ __('common.export_excel') }}</a>
+                        <a class="btn btn-sm btn-outline-secondary"
+                            href="{{ route('purchase.payment.show', array_merge(['receipt' => $receipt->id], request()->query(), ['export' => 'csv', 'dataset' => 'payments'])) }}">{{ __('common.export_csv') }}</a>
                     </div>
                 </div>
                 <div class="card-body">
@@ -222,7 +233,8 @@
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="6" class="text-center">{{ __('common.no_payment_history_found') }}</td>
+                                        <td colspan="6" class="text-center">
+                                            {{ __('common.no_payment_history_found') }}</td>
                                     </tr>
                                 @endforelse
                             </tbody>
@@ -277,7 +289,9 @@
                             );
                             accountSelect.prop('disabled', false).prop('required', true);
                         } else {
-                            accountSelect.append(`<option value="">{{ __('common.no_account_found') }}</option>`);
+                            accountSelect.append(
+                                `<option value="">{{ __('common.no_account_found') }}</option>`
+                                );
                             accountBalance.html(`
                                 <div class="alert alert-warning py-2 mb-0">
                                     <i class="fa fa-exclamation-triangle me-1"></i>
@@ -289,7 +303,9 @@
                     },
                     error: function() {
                         accountSelect
-                            .html(`<option value="">{{ __('common.unable_to_load_account') }}</option>`)
+                            .html(
+                                `<option value="">{{ __('common.unable_to_load_account') }}</option>`
+                                )
                             .prop('disabled', true)
                             .trigger('change.select2');
                         accountBalance.html(`
@@ -389,24 +405,29 @@
                     Swal.fire({
                         icon: 'error',
                         title: @json(__('messages.insufficient_balance')),
-                        html: @json(__('common.account_balance_colon')) + ' ' + '<strong>৳ ' + balance.toFixed(2) +
+                        html: @json(__('common.account_balance_colon')) + ' ' + '<strong>৳ ' + balance.toFixed(
+                                2) +
                             '</strong><br>' +
-                            @json(__('common.payment_amount_colon')) + ' ' + '<strong>৳ ' + amount.toFixed(2) + '</strong>',
+                            @json(__('common.payment_amount_colon')) + ' ' + '<strong>৳ ' + amount.toFixed(2) +
+                            '</strong>',
                         confirmButtonText: @json(__('messages.ok'))
                     });
                     return false;
                 }
                 Swal.fire({
                     title: @json(__('common.confirm_payment')),
-                    html: @json(__('common.payment_type_colon')) + ' ' + '<strong>' + paymentType.find(':selected').text()
+                    html: @json(__('common.payment_type_colon')) + ' ' + '<strong>' + paymentType.find(
+                            ':selected').text()
                         .trim() + '</strong><br>' +
-                        @json(__('common.account_colon')) + ' ' + '<strong>' + account.text().trim() + '</strong><br>' +
+                        @json(__('common.account_colon')) + ' ' + '<strong>' + account.text().trim() +
+                        '</strong><br>' +
                         @json(__('common.payment_amount_colon')) + ' ' + '<strong>৳ ' + amount.toFixed(2) +
                         '</strong><br><br>' +
                         @json(__('common.are_you_sure_make_payment')),
                     icon: 'question',
                     showCancelButton: true,
-                    confirmButtonText: '<i class="fa fa-check me-1"></i> ' + @json(__('common.yes_make_payment_label')) + '',
+                    confirmButtonText: '<i class="fa fa-check me-1"></i> ' +
+                        @json(__('common.yes_make_payment_label')) + '',
                     cancelButtonText: @json(__('messages.cancel_button')),
                     reverseButtons: true
                 }).then(function(result) {

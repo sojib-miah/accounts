@@ -8,7 +8,7 @@
                 <div class="col-sm-6 col-xl-3">
                     <div class="card">
                         <div class="card-body">
-                            <div class="d-flex align-items-start justify-content-between">
+                            <div class="d-flex flex-wrap gap-2 align-items-start justify-content-between">
                                 <div class="content-left">
                                     <span class="text-heading">{{ __('common.session') }}</span>
                                     <div class="d-flex align-items-center my-1">
@@ -28,7 +28,7 @@
                  <div class="col-sm-6 col-xl-3">
                     <div class="card">
                         <div class="card-body">
-                            <div class="d-flex align-items-start justify-content-between">
+                            <div class="d-flex flex-wrap gap-2 align-items-start justify-content-between">
                                 <div class="content-left">
                                     <span class="text-heading">{{ __('common.active_users') }}</span>
                                     <div class="d-flex align-items-center my-1">
@@ -49,11 +49,11 @@
         <!-- Users List Table -->
         <div class="card">
             <div class="card-header border-bottom">
-                <div class="d-flex justify-content-between align-items-center">
+                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
                     <h4 class="mb-0"><i class="fa-solid fa-list-ul me-2"></i> {{ __('common.all_users_list') }}</h4>
-                    <div class="d-flex align-items-center gap-2">
+                    <div class="d-flex flex-wrap align-items-center gap-2">
                         <form action="{{ route('users.index') }}" method="GET"
-                            class="d-flex justify-content-center align-items-center gap-2">
+                            class="d-flex flex-wrap justify-content-center align-items-center gap-2">
                             <div style="width: 200px;">
                                 <select name="company_id" class="form-select select2 w-100">
                                     <option value="">{{ __('common.select_company') }}</option>
@@ -86,7 +86,7 @@
                         @endcan
                     </div>
                 </div>
-                <div class="d-flex justify-content-between align-items-center row pt-4 gap-4 gap-md-0">
+                <div class="d-flex flex-wrap justify-content-between align-items-center row pt-4 gap-4 gap-md-0">
                     <div class="col-md-4 user_role"></div>
                     <div class="col-md-4 user_plan"></div>
                     <div class="col-md-4 user_status"></div>
@@ -115,7 +115,7 @@
                                 <td>{{ $user->id }}</td>
                                 <td>{{ $user->company->name ?? '-' }}</td>
                                 <td>
-                                    <div class="d-flex align-items-center">
+                                    <div class="d-flex flex-wrap gap-2 align-items-center">
 
                                         <div class="avatar avatar-sm me-3">
                                             <span class="avatar-initial rounded-circle bg-label-primary">

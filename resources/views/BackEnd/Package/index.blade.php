@@ -15,7 +15,7 @@
                     </div>
                     <div class="col-md-8">
                         <form method="GET">
-                            <div class="d-flex justify-content-end align-items-center gap-2">
+                            <div class="d-flex flex-wrap justify-content-end align-items-center gap-2">
                                 <div>
                                     <input type="text" name="search" class="form-control"
                                         placeholder="{{ __('common.search_package') }}" value="{{ request('search') }}">

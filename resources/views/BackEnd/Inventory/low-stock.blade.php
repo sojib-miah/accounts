@@ -28,7 +28,7 @@
                     <div class="col-xl-3 col-md-6">
                         <div class="card border-warning shadow-sm h-100">
                             <div class="card-body">
-                                <div class="d-flex justify-content-between align-items-center">
+                                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
                                     <div>
                                         <div class="text-muted small">{{ __('common.low_stock_products') }}</div>
                                         <h3 class="mb-0 text-warning">{{ format_number($lowStockCount) }}</h3>
@@ -44,7 +44,7 @@
                     <div class="col-xl-3 col-md-6">
                         <div class="card border-danger shadow-sm h-100">
                             <div class="card-body">
-                                <div class="d-flex justify-content-between align-items-center">
+                                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
                                     <div>
                                         <div class="text-muted small">{{ __('common.out_of_stock') }}</div>
                                         <h3 class="mb-0 text-danger">{{ format_number($outOfStockCount) }}</h3>
@@ -58,7 +58,7 @@
                     <div class="col-xl-3 col-md-6">
                         <div class="card border-primary shadow-sm h-100">
                             <div class="card-body">
-                                <div class="d-flex justify-content-between align-items-center">
+                                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
                                     <div>
                                         <div class="text-muted small">{{ __('common.current_low_stock_qty') }}</div>
                                         <h3 class="mb-0 text-primary">{{ format_number($lowStockQty) }}</h3>
@@ -72,7 +72,7 @@
                     <div class="col-xl-3 col-md-6">
                         <div class="card border-success shadow-sm h-100">
                             <div class="card-body">
-                                <div class="d-flex justify-content-between align-items-center">
+                                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
                                     <div>
                                         <div class="text-muted small">{{ __('common.low_stock_value') }}</div>
                                         <h3 class="mb-0 text-success">{{ format_number($lowStockValue, 2) }}</h3>

@@ -7,7 +7,7 @@
     <div class="p-5 mt-5">
 
         {{-- Header --}}
-        <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-4">
             <div>
                 <h4 class="mb-1">{{ __('common.accounts_receivable_report') }}</h4>
                 <p class="text-muted mb-0">{{ __('common.outstanding_customer_invoices_collection_details') }}</p>
@@ -104,7 +104,7 @@
                             </select>
                         </div>
 
-                        <div class="col-md-4 d-flex align-items-end gap-2">
+                        <div class="col-md-4 d-flex flex-wrap align-items-end gap-2">
                             <button type="submit" class="btn btn-primary">
                                 <i class="fa fa-search me-1"></i> {{ __('common.apply_filter') }}
                             </button>
@@ -250,7 +250,7 @@
                 <div class="tab-content">
                     {{-- {{ __('common.invoice_wise_receivable') }} --}}
                     <div class="tab-pane fade show active" id="invoiceReceivable">
-                        <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
                             <h5 class="mb-0">{{ __('common.invoice_wise_outstanding') }}</h5>
                             <span class="badge bg-danger">
                                 {{ __('common.invoices_count_label', ['count' => format_number($receivables->total())]) }}
@@ -287,7 +287,8 @@
                                                     {{ document_number($receipt->inv_no, 'INV-', document_number($receipt->receipt_no, 'RC-')) }}
                                                 </strong>
                                             </td>
-                                            <td>{{ document_number($receipt->so_no, 'SO-') ?? __('common.not_available') }}</td>
+                                            <td>{{ document_number($receipt->so_no, 'SO-') ?? __('common.not_available') }}
+                                            </td>
                                             <td>{{ $receipt->company->name ?? __('common.not_available') }}</td>
                                             <td>
                                                 <strong>
@@ -377,7 +378,7 @@
                     {{-- {{ __('common.customer_wise_receivable') }} --}}
                     <div class="tab-pane fade" id="customerReceivable">
 
-                        <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
                             <h5 class="mb-0">{{ __('common.customer_wise_outstanding') }}</h5>
 
                             <span class="badge bg-primary">

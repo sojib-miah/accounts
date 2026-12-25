@@ -46,7 +46,7 @@
         </div>
         <div class="card shadow-sm">
             <div class="card-header">
-                <div class="d-flex justify-content-between align-items-center">
+                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
                     <h5 class="mb-0">
                         <i class="fa fa-boxes me-2"></i>
                         {{ __('common.product_details') }}
@@ -139,7 +139,8 @@
                                 </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="10" class="text-center text-danger">{{ __('common.no_product_found') }}.</td>
+                                        <td colspan="10" class="text-center text-danger">{{ __('common.no_product_found') }}.
+                                        </td>
                                     </tr>
                                 @endforelse
                             </tbody>
@@ -243,7 +244,8 @@
                         </div>
                         {{-- Add / {{ __('common.edit_serial') }} --}}
                         <div class="input-group mb-3">
-                            <input type="text" id="serialInput" class="form-control" placeholder="{{ __('common.enter_serial_number') }}">
+                            <input type="text" id="serialInput" class="form-control"
+                                placeholder="{{ __('common.enter_serial_number') }}">
                             <button type="button" class="btn btn-primary" id="addSerial">
                                 <i class="fa fa-plus me-1"></i>
                                 <span id="serialActionText">{{ __('common.add') }}</span>
@@ -516,7 +518,7 @@
                                 .prop('disabled', false)
                                 .html(oldButtonHtml);
                             let message =
-                            @json(__('messages.unable_to_check_serial_number_please_try_again'));
+                                @json(__('messages.unable_to_check_serial_number_please_try_again'));
                             if (
                                 xhr.responseJSON &&
                                 xhr.responseJSON.message
@@ -604,7 +606,8 @@
                             icon: 'warning',
                             title: @json(__('messages.serial_number_required')),
                             text: @json(__('messages.serial_number_must_match_product_quantity')) +
-                                @json(__('messages.product_qty_serial_count_prefix')) + currentQty + @json(__('messages.serial_count_label')) + serialArray.length,
+                                @json(__('messages.product_qty_serial_count_prefix')) + currentQty +
+                                @json(__('messages.serial_count_label')) + serialArray.length,
                             confirmButtonText: @json(__('messages.ok'))
                         });
                         return;

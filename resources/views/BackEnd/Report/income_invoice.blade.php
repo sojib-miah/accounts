@@ -6,7 +6,7 @@
     <div class="p-5">
         <div class="mt-3">
             <!-- Page Header -->
-            <div class="d-flex justify-content-between align-items-center mb-4">
+            <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-4">
                 <div>
                     <h3 class="fw-bold mb-1">
                         <i class="fas fa-file-invoice-dollar text-danger"></i>
@@ -34,7 +34,7 @@
                 <div class="col-lg-3 col-md-6 mb-3">
                     <div class="card border-0 shadow-sm bg-primary text-white">
                         <div class="card-body">
-                            <div class="d-flex justify-content-between">
+                            <div class="d-flex flex-wrap gap-2 justify-content-between">
                                 <div>
                                     <h6 class="text-white-50">{{ __('common.todays_invoice') }}</h6>
                                     <h3 class="fw-bold">
@@ -52,7 +52,7 @@
                 <div class="col-lg-3 col-md-6 mb-3">
                     <div class="card border-0 shadow-sm bg-success text-white">
                         <div class="card-body">
-                            <div class="d-flex justify-content-between">
+                            <div class="d-flex flex-wrap gap-2 justify-content-between">
                                 <div>
                                     <h6 class="text-white-50">
                                         {{ __('common.this_month') }}
@@ -72,7 +72,7 @@
                 <div class="col-lg-3 col-md-6 mb-3">
                     <div class="card border-0 shadow-sm bg-danger text-white">
                         <div class="card-body">
-                            <div class="d-flex justify-content-between">
+                            <div class="d-flex flex-wrap gap-2 justify-content-between">
                                 <div>
                                     <h6 class="text-white-50">
                                         {{ __('common.this_year') }}
@@ -92,7 +92,7 @@
                 <div class="col-lg-3 col-md-6 mb-3">
                     <div class="card border-0 shadow-sm bg-dark text-white">
                         <div class="card-body">
-                            <div class="d-flex justify-content-between">
+                            <div class="d-flex flex-wrap gap-2 justify-content-between">
                                 <div>
                                     <h6 class="text-white-50">
                                         {{ __('common.total_records') }}
@@ -174,7 +174,7 @@
                                 </label>
                                 <input type="date" name="to_date" value="{{ request('to_date') }}" class="form-control">
                             </div>
-                            <div class="col-lg-2 d-flex align-items-end gap-3">
+                            <div class="col-lg-2 d-flex flex-wrap align-items-end gap-3">
                                 <button class="btn btn-primary">
                                     <i class="fas fa-search me-1"></i>
                                     {{ __('common.search') }}
@@ -200,7 +200,7 @@
             </div>
 
             <div class="card shadow-sm border-0">
-                <div class="card-header d-flex justify-content-between align-items-center">
+                <div class="card-header d-flex flex-wrap gap-2 justify-content-between align-items-center">
                     <h5 class="mb-0">
                         <i class="fas fa-table text-primary"></i>
                         {{ __('common.income_invoice_list') }}

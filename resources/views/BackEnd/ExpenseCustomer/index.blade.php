@@ -6,7 +6,7 @@
     <div class="p-5 expense-customer-index-page">
         <div class="mt-3">
             {{-- HEADER --}}
-            <div class="d-flex justify-content-between align-items-center mb-3">
+            <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
                 <div>
                     <h4 class="mb-0">
                         {{ __('party.customer_company') }}
@@ -15,8 +15,8 @@
                         {{ __('party.manage_customer_companies') }}
                     </small>
                 </div>
-                <div class="d-flex gap-3 align-items-center">
-                    <form action="{{ route('customer-expense.index') }}" method="GET" class="d-flex gap-2">
+                <div class="d-flex flex-wrap gap-3 align-items-center">
+                    <form action="{{ route('customer-expense.index') }}" method="GET" class="d-flex flex-wrap gap-2">
                         <input type="search" name="search" value="{{ request('search') }}" class="form-control"
                             placeholder="{{ __('common.search_customer_company') }}">
                         <button type="submit" class="btn btn-primary">
@@ -36,21 +36,12 @@
             </div>
             {{-- TABLE --}}
             <div class="card">
-
                 <div class="card-body">
-
                     <div class="table-responsive">
-
                         <table class="table table-bordered table-hover align-middle" id="customerCompanyTable">
-
                             <thead>
-
                                 <tr>
-
-                                    <th width="60">
-                                        SL
-                                    </th>
-
+                                    <th width="60">SL</th>
                                     <th>
                                         {{ __('party.company_name') }}
                                     </th>
@@ -148,18 +139,12 @@
                                         <td colspan="7" class="text-center text-muted py-4">
                                             {{ __('party.no_customer_company_found') }}
                                         </td>
-
                                     </tr>
                                 @endforelse
-
                             </tbody>
-
                         </table>
-
                     </div>
-
                 </div>
-
             </div>
         </div>
     </div>
@@ -211,7 +196,8 @@
                                 <label class="form-label">
                                     {{ __('party.address') }}
                                 </label>
-                                <textarea name="address" id="company_address" class="form-control" rows="3" placeholder="{{ __('common.enter_company_address') }}"></textarea>
+                                <textarea name="address" id="company_address" class="form-control" rows="3"
+                                    placeholder="{{ __('common.enter_company_address') }}"></textarea>
                                 <div class="invalid-feedback" id="error-address"></div>
                             </div>
                         </div>
@@ -550,15 +536,36 @@
 @push('styles')
     <style>
         @media (max-width: 767.98px) {
-            .expense-customer-index-page { padding: 1rem !important; }
-            .expense-customer-index-page .mt-3 > .d-flex { align-items: stretch !important; flex-direction: column; gap: 1rem; }
-            .expense-customer-index-page .mt-3 > .d-flex > div:last-child,
-            .expense-customer-index-page .mt-3 > .d-flex > div:last-child > form,
-            .expense-customer-index-page .mt-3 > .d-flex > div:last-child > button { width: 100%; }
-            .expense-customer-index-page .mt-3 > .d-flex > div:last-child { align-items: stretch !important; flex-direction: column; }
-            .expense-customer-index-page .mt-3 > .d-flex form { flex-wrap: wrap; }
-            .expense-customer-index-page .mt-3 > .d-flex form > button,
-            .expense-customer-index-page .mt-3 > .d-flex form > a { flex: 1 1 100%; width: 100%; }
+            .expense-customer-index-page {
+                padding: 1rem !important;
+            }
+
+            .expense-customer-index-page .mt-3>.d-flex {
+                align-items: stretch !important;
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .expense-customer-index-page .mt-3>.d-flex>div:last-child,
+            .expense-customer-index-page .mt-3>.d-flex>div:last-child>form,
+            .expense-customer-index-page .mt-3>.d-flex>div:last-child>button {
+                width: 100%;
+            }
+
+            .expense-customer-index-page .mt-3>.d-flex>div:last-child {
+                align-items: stretch !important;
+                flex-direction: column;
+            }
+
+            .expense-customer-index-page .mt-3>.d-flex form {
+                flex-wrap: wrap;
+            }
+
+            .expense-customer-index-page .mt-3>.d-flex form>button,
+            .expense-customer-index-page .mt-3>.d-flex form>a {
+                flex: 1 1 100%;
+                width: 100%;
+            }
         }
     </style>
 @endpush

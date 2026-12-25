@@ -185,7 +185,7 @@
                 <div
                     class="d-flex flex-wrap justify-content-center
                             align-items-center gap-4 text-muted">
-                    <div class="d-flex align-items-center gap-2">
+                    <div class="d-flex flex-wrap align-items-center gap-2">
                         <span class="benefit-icon">
                             <i class="fas fa-shield-alt"></i>
                         </span>
@@ -193,7 +193,7 @@
                             {{ __('common.secure_reliable') }}
                         </small>
                     </div>
-                    <div class="d-flex align-items-center gap-2">
+                    <div class="d-flex flex-wrap align-items-center gap-2">
                         <span class="benefit-icon">
                             <i class="fas fa-headset"></i>
                         </span>
@@ -201,7 +201,7 @@
                             24/7 Support
                         </small>
                     </div>
-                    <div class="d-flex align-items-center gap-2">
+                    <div class="d-flex flex-wrap align-items-center gap-2">
                         <span class="benefit-icon">
                             <i class="fas fa-sync-alt"></i>
                         </span>

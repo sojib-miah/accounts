@@ -83,7 +83,7 @@
                             </select>
                         </div>
                         <div class="col-md-4">
-                            <div class="d-flex justify-content-between align-items-center">
+                            <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
                                 <div>
                                     <button type="submit" class="btn btn-primary"><i class="fa fa-search me-1"></i>
                                         {{ __('common.search') }}</button>

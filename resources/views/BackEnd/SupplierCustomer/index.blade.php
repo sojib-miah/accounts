@@ -7,14 +7,14 @@
         <div class="mt-3 card">
             {{-- HEADER --}}
             <div class="card-header">
-                <div class="d-flex justify-content-between align-items-center mb-3">
+                <div class="d-flex flex-wrap gap-3 justify-content-between align-items-center mb-3">
                     <div>
                         <h4 class="mb-0"><i class="fa-solid fa-list-ul me-2"></i> {{ __('party.supplier_company_list') }}
                         </h4>
                         <small class="text-muted">{{ __('party.manage_supplier_companies') }}</small>
                     </div>
-                    <div class="d-flex gap-3 align-items-center">
-                        <form action="{{ route('supplier-company.index') }}" method="GET" class="d-flex gap-2">
+                    <div class="d-flex flex-wrap gap-3 align-items-center">
+                        <form action="{{ route('supplier-company.index') }}" method="GET" class="d-flex flex-wrap gap-2">
                             <div style="width: 200px;">
                                 <select name="company_id" class="form-select select2 w-100">
                                     <option value="">{{ __('party.select_company') }}</option>

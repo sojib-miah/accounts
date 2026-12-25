@@ -10,7 +10,7 @@
                 @method('PUT')
                 @include('BackEnd.Purchase.partials.edit-form')
                 <div class="card shadow-sm mt-3">
-                    <div class="card-header d-flex justify-content-between align-items-center">
+                    <div class="card-header d-flex flex-wrap gap-2 justify-content-between align-items-center">
                         <h5 class="mb-0">
                             {{ __('common.purchase_items') }}
                         </h5>
@@ -28,7 +28,8 @@
                         <label class="form-label">
                             {{ __('common.remarks') }}
                         </label>
-                        <textarea name="remarks" rows="5" class="form-control" placeholder="{{ __('common.write_remarks_if_necessary') }}">{{ old('remarks', $purchase->remarks) }}</textarea>
+                        <textarea name="remarks" rows="5" class="form-control"
+                            placeholder="{{ __('common.write_remarks_if_necessary') }}">{{ old('remarks', $purchase->remarks) }}</textarea>
                     </div>
                     <div class="col-md-4">
                         <table class="table border">
@@ -43,7 +44,8 @@
                                 <th>{{ __('common.sub_total') }}</th>
                                 <td>
                                     <input type="text" id="subTotal" name="sub_total" class="form-control text-end"
-                                        value="{{ old('sub_total', format_number($purchase->sub_total, 2, '.', '')) }}" readonly>
+                                        value="{{ old('sub_total', format_number($purchase->sub_total, 2, '.', '')) }}"
+                                        readonly>
                                 </td>
                             </tr>
                             <tr>
@@ -64,26 +66,29 @@
                                 <th>{{ __('common.grand_total') }}</th>
                                 <td>
                                     <input type="text" id="grandTotal" class="form-control text-end"
-                                        value="{{ old('total_amount', format_number($purchase->total_amount, 2, '.', '')) }}" readonly>
+                                        value="{{ old('total_amount', format_number($purchase->total_amount, 2, '.', '')) }}"
+                                        readonly>
                                 </td>
                             </tr>
                             <tr class="d-none">
                                 <th>{{ __('common.paid_amount') }}</th>
                                 <td>
                                     <input type="number" step="1" id="paidAmount" name="paid_amount"
-                                        class="form-control text-end" value="{{ old('paid_amount', $purchase->paid_amount) }}">
+                                        class="form-control text-end"
+                                        value="{{ old('paid_amount', $purchase->paid_amount) }}">
                                 </td>
                             </tr>
                             <tr>
                                 <th>{{ __('common.due_amount') }}</th>
                                 <td>
                                     <input type="text" id="dueAmount" class="form-control text-end"
-                                        value="{{ old('due_amount', format_number($purchase->due_amount, 2, '.', '')) }}" readonly>
+                                        value="{{ old('due_amount', format_number($purchase->due_amount, 2, '.', '')) }}"
+                                        readonly>
                                 </td>
                             </tr>
                         </table>
 
-                        <div class="d-flex gap-3 mt-3">
+                        <div class="d-flex flex-wrap gap-3 mt-3">
                             <a href="{{ route('purchase.index') }}" class="btn btn-secondary w-100">
                                 <i class="fa-solid fa-arrow-left me-2"></i>
                                 {{ __('common.back') }}
@@ -125,8 +130,8 @@
                             {{ __('common.serial_number') }}
                         </label>
                         <div class="input-group">
-                            <input type="text" id="serialInput" class="form-control" placeholder="{{ __('common.enter_serial_number') }}"
-                                autocomplete="off">
+                            <input type="text" id="serialInput" class="form-control"
+                                placeholder="{{ __('common.enter_serial_number') }}" autocomplete="off">
                             <button type="button" class="btn btn-primary" id="addSerial">
                                 <i class="fa fa-plus"></i>
                                 {{ __('common.add') }}

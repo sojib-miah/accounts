@@ -6,7 +6,7 @@
     <div class="p-5">
         <div class="card">
             <div class="card-header">
-                <div class="d-flex justify-content-between align-items-center mb-4">
+                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-4">
                     <div>
                         <h4 class="mb-1">
                             {{ __('common.user_packages') }}
@@ -15,7 +15,7 @@
                             {{ __('common.manage_package_subscriptions') }}
                         </small>
                     </div>
-                    <div class="d-flex justify-content-center align-items-center gap-2">
+                    <div class="d-flex flex-wrap justify-content-center align-items-center gap-2">
                         <form action="{{ route('admin.company-package.index') }}" method="GET"
                             class="d-flex justify-content-center align-items-center gap-2 flex-wrap">
 
@@ -203,7 +203,8 @@
                                             <div class="collapse" id="{{ $historyId }}">
                                                 <div class="bg-light p-3">
                                                     <div class="border rounded bg-white p-3">
-                                                        <div class="d-flex justify-content-between align-items-center mb-3">
+                                                        <div
+                                                            class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
                                                             <h6 class="mb-0">
                                                                 <i class="fa fa-history me-2 text-primary"></i>
                                                                 {{ __('common.previous_package_assignments') }}

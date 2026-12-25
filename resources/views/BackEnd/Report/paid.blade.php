@@ -3,7 +3,7 @@
 @section('content')
     <div class="p-5 mt-5">
         {{-- Header --}}
-        <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
             <div>
                 <h4 class="mb-1">{{ __('common.paid_report') }}</h4>
                 <small class="text-muted">
@@ -115,7 +115,7 @@
                                 placeholder="{{ __('common.invoice_po_so_customer_supplier_phone') }}">
                         </div>
 
-                        <div class="col-md-4 d-flex gap-2 align-items-end">
+                        <div class="col-md-4 d-flex flex-wrap gap-2 align-items-end">
                             <button type="submit" class="btn btn-primary">
                                 <i class="fa fa-search me-1"></i> {{ __('common.filter') }}
                             </button>
@@ -137,7 +137,7 @@
                 <div class="card border-start border-primary border-4 shadow-sm">
                     <div class="card-body">
                         <small class="text-muted">{{ __('common.customer_paid_invoices') }}</small>
-                        <div class="d-flex gap-2 align-items-center">
+                        <div class="d-flex flex-wrap gap-2 align-items-center">
                             <h4 class="mb-0">
                                 {{ format_number($customerSummary->total_invoices ?? 0) }}
                             </h4>
@@ -164,7 +164,7 @@
                 <div class="card border-start border-info border-4 shadow-sm">
                     <div class="card-body">
                         <small class="text-muted">{{ __('common.supplier_paid_invoices') }}</small>
-                        <div class="d-flex gap-2 align-items-center">
+                        <div class="d-flex flex-wrap gap-2 align-items-center">
                             <h4 class="mb-0">
                                 {{ format_number($supplierSummary->total_invoices ?? 0) }}
                             </h4>
@@ -219,7 +219,7 @@
                     {{-- ================================================= --}}
                     <div class="tab-pane fade show active" id="customerPaid">
 
-                        <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
                             <h5 class="mb-0">{{ __('common.customer_paid_report') }}</h5>
                             <span class="badge bg-success">{{ __('common.fully_paid_sales_invoices') }}</span>
                         </div>
@@ -491,7 +491,7 @@
                     {{-- ================================================= --}}
                     <div class="tab-pane fade" id="supplierPaid">
 
-                        <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
                             <h5 class="mb-0">{{ __('common.supplier_paid_report') }}</h5>
                             <span class="badge bg-success">{{ __('common.fully_paid_purchase_invoices') }}</span>
                         </div>

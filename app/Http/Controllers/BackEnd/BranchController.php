@@ -36,14 +36,14 @@ class BranchController extends Controller
                         });
                 });
             })
-            ->when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
+            ->when(!$user->hasRole('Super-Admin'), function ($query) use ($user) {
                 $query->where(function ($q) use ($user) {
                     $q->where('company_id', $user->company_id)->orWhere('created_by', $user->id);
                 });
             })->latest()->paginate(10)->withQueryString();
 
         $companies = Company::orderBy('name')
-            ->when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
+            ->when(!$user->hasRole('Super-Admin'), function ($query) use ($user) {
                 $query->where(function ($q) use ($user) {
                     $q->where('id', $user->company_id)->orWhere('created_by', $user->id);
                 });
@@ -61,7 +61,7 @@ class BranchController extends Controller
                 'string',
                 'max:100',
                 Rule::unique('branches', 'name')
-                    ->where('company_id', Auth::user()->company_id),
+                    ->where('company_id', $request->company_id),
             ],
             'phone_one' => 'required|max:30',
             'phone_two' => 'nullable|max:30',
@@ -70,7 +70,7 @@ class BranchController extends Controller
         ]);
 
         // package limit check
-        if (! Auth::user()->hasRole('Super-Admin')) {
+        if (!Auth::user()->hasRole('Super-Admin')) {
             $totalCompany = Company::where(function ($q) {
                 $q->where('created_by', Auth::id())
                     ->orWhere('id', Auth::user()->company_id);
@@ -116,7 +116,7 @@ class BranchController extends Controller
                 'string',
                 'max:100',
                 Rule::unique('branches', 'name')
-                    ->where('company_id', Auth::user()->company_id)
+                    ->where('company_id', $request->company_id)
                     ->ignore($branch->id),
             ],
             'phone_one' => 'required|max:30',

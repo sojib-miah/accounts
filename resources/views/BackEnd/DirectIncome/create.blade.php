@@ -22,7 +22,8 @@
                                         </div>
                                         <div class="col-md-6">
                                             <div class="row">
-                                                <div class="d-flex justify-content-center align-items-center gap-2">
+                                                <div
+                                                    class="d-flex flex-wrap justify-content-center align-items-center gap-2">
                                                     <div class="col-4 text-end">
                                                         <b>{{ __('common.date_space_colon') }}</b>
                                                     </div>
@@ -31,7 +32,8 @@
                                                             value="{{ old('receipt_date', date('Y-m-d')) }}">
                                                     </div>
                                                 </div>
-                                                <div class="d-flex justify-content-center align-items-center gap-2">
+                                                <div
+                                                    class="d-flex flex-wrap justify-content-center align-items-center gap-2">
                                                     <div class="col-4 text-end mt-2">
                                                         <b>{{ __('common.by_colon') }}</b>
                                                     </div>
@@ -58,21 +60,28 @@
                                                 @endforeach
                                             </select>
                                             <div class="mt-3">
-                                                <p><b>{{ __('common.company_name_space_colon') }}</b> <span id="name"></span></p>
+                                                <p><b>{{ __('common.company_name_space_colon') }}</b> <span
+                                                        id="name"></span></p>
                                             </div>
                                         </div>
                                         <!-- Branch -->
                                         <div class="col-md-3">
-                                            <label class="form-label">{{ __('common.branch_name') }} <span class="text-danger">*</span></label>
+                                            <label class="form-label">{{ __('common.branch_name') }} <span
+                                                    class="text-danger">*</span></label>
                                             <select name="branch_id" id="branch_id" class="form-select select2" required>
                                                 <option value="">{{ __('common.select_branch') }}</option>
                                             </select>
                                             <div class="mt-3">
-                                                <p class="mb-1"><b>{{ __('common.company_name_space_colon') }}</b> <span id="company_name"></span></p>
-                                                <p class="mb-1"><b>{{ __('common.branch_name_space_colon') }}</b> <span id="branch_name"></span></p>
-                                                <p class="mb-1"><b>{{ __('common.mobile_space_colon') }}</b> <span id="branch_phone"></span></p>
-                                                <p class="mb-1"><b>{{ __('common.email_space_colon') }}</b> <span id="branch_email"></span></p>
-                                                <p class="mb-1"><b>{{ __('common.address_space_colon') }}</b> <span id="branch_address"></span></p>
+                                                <p class="mb-1"><b>{{ __('common.company_name_space_colon') }}</b> <span
+                                                        id="company_name"></span></p>
+                                                <p class="mb-1"><b>{{ __('common.branch_name_space_colon') }}</b> <span
+                                                        id="branch_name"></span></p>
+                                                <p class="mb-1"><b>{{ __('common.mobile_space_colon') }}</b> <span
+                                                        id="branch_phone"></span></p>
+                                                <p class="mb-1"><b>{{ __('common.email_space_colon') }}</b> <span
+                                                        id="branch_email"></span></p>
+                                                <p class="mb-1"><b>{{ __('common.address_space_colon') }}</b> <span
+                                                        id="branch_address"></span></p>
                                             </div>
                                         </div>
                                         <!-- customer company-->
@@ -80,7 +89,8 @@
                                             <div class="mb-2">
                                                 <label class="form-label">{{ __('common.customer_name') }}</label>
                                                 <input type="text" class="form-control" name="customer_name"
-                                                    placeholder="{{ __('common.customer_name_placeholder') }}" value="{{ old('customer_name') }}">
+                                                    placeholder="{{ __('common.customer_name_placeholder') }}"
+                                                    value="{{ old('customer_name') }}">
                                             </div>
 
                                             <div>
@@ -91,11 +101,13 @@
                                                     class="form-select select2">
                                                     <option value="">{{ __('common.select_customer') }}</option>
                                                     @foreach ($customerCompanies as $company)
-                                                        <option value="{{ $company->id }}" @selected(old('customer_company_id') == $company->id)>{{ $company->name }}</option>
+                                                        <option value="{{ $company->id }}" @selected(old('customer_company_id') == $company->id)>
+                                                            {{ $company->name }}</option>
                                                     @endforeach
                                                 </select>
                                                 <div class="mt-3">
-                                                    <p class="mb-1"><b>{{ __('common.name_space_colon') }}</b> <span id="customer_company_name"></span>
+                                                    <p class="mb-1"><b>{{ __('common.name_space_colon') }}</b> <span
+                                                            id="customer_company_name"></span>
                                                     </p>
                                                     <p class="mb-1"><b>{{ __('common.mobile_space_colon') }}</b> <span
                                                             id="customer_company_phone"></span>
@@ -113,7 +125,8 @@
                                             <div class="mb-2">
                                                 <label class="form-label">{{ __('common.customer_phone') }}</label>
                                                 <input type="text" class="form-control" name="customer_phone"
-                                                    placeholder="{{ __('common.customer_phone_placeholder') }}" value="{{ old('customer_phone') }}">
+                                                    placeholder="{{ __('common.customer_phone_placeholder') }}"
+                                                    value="{{ old('customer_phone') }}">
                                             </div>
 
                                             <div>
@@ -124,13 +137,17 @@
                                                     <option value="">{{ __('common.select_customer') }}</option>
                                                 </select>
                                                 <div class="mt-3">
-                                                    <p class="mb-1"><b>{{ __('common.name_space_colon') }}</b> <span id="party_name"></span></p>
-                                                    <p class="mb-1"><b>{{ __('common.designation_space_colon') }}</b> <span
-                                                            id="party_designation"></span>
+                                                    <p class="mb-1"><b>{{ __('common.name_space_colon') }}</b> <span
+                                                            id="party_name"></span></p>
+                                                    <p class="mb-1"><b>{{ __('common.designation_space_colon') }}</b>
+                                                        <span id="party_designation"></span>
                                                     </p>
-                                                    <p class="mb-1"><b>{{ __('common.mobile_space_colon') }}</b> <span id="party_phone"></span></p>
-                                                    <p class="mb-1"><b>{{ __('common.email_space_colon') }}</b> <span id="party_email"></span></p>
-                                                    <p class="mb-1"><b>{{ __('common.address_space_colon') }}</b> <span id="party_address"></span>
+                                                    <p class="mb-1"><b>{{ __('common.mobile_space_colon') }}</b> <span
+                                                            id="party_phone"></span></p>
+                                                    <p class="mb-1"><b>{{ __('common.email_space_colon') }}</b> <span
+                                                            id="party_email"></span></p>
+                                                    <p class="mb-1"><b>{{ __('common.address_space_colon') }}</b> <span
+                                                            id="party_address"></span>
                                                     </p>
                                                 </div>
                                             </div>
@@ -140,8 +157,9 @@
                             </div>
                             {{-- Income Item List --}}
                             <div class="card mt-3">
-                                <div class="card-header d-flex justify-content-between align-items-center">
-                                    <h4 class="mb-0"><i class="fa-solid fa-tag me-2"></i> {{ __('common.direct_income_items') }}</h4>
+                                <div class="card-header d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                                    <h4 class="mb-0"><i class="fa-solid fa-tag me-2"></i>
+                                        {{ __('common.direct_income_items') }}</h4>
                                     <button type="button" class="btn btn-primary btn-sm" id="addRow">
                                         <i class="fa fa-plus"></i>
                                         {{ __('product.add_product') }}
@@ -239,7 +257,7 @@
                                         </tr>
                                     </table>
 
-                                    <div class="d-flex gap-3">
+                                    <div class="d-flex flex-wrap gap-3">
                                         <a href="{{ route('direct.income.index') }}"
                                             class="btn w-100 btn-secondary mt-3">
                                             <i class="fa-solid fa-arrow-left me-1"></i>
@@ -665,10 +683,14 @@
         const oldCustomerCompanyId = @json(old('customer_company_id'));
         const oldPartyId = @json(old('party_id'));
         if ($('#company_id').val()) {
-            $('#company_id').trigger('change', [{ oldBranchId: oldBranchId }]);
+            $('#company_id').trigger('change', [{
+                oldBranchId: oldBranchId
+            }]);
         }
         if (oldCustomerCompanyId) {
-            $('#customer_company_id').trigger('change', [{ oldPartyId: oldPartyId }]);
+            $('#customer_company_id').trigger('change', [{
+                oldPartyId: oldPartyId
+            }]);
         }
     </script>
 @endpush

@@ -5,7 +5,7 @@
 @section('content')
 
     <div class="p-5 mt-3 report-balance-page">
-        <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-4">
             <div>
                 <h4 class="mb-1">{{ __('common.balance_stock_report') }}</h4>
                 <p class="text-muted mb-0">{{ __('common.current_account_balance_inventory_details') }}</p>
@@ -107,7 +107,7 @@
                                 placeholder="{{ __('common.search_account_product_code') }}">
                         </div>
 
-                        <div class="col-md-2 d-flex align-items-end gap-2">
+                        <div class="col-md-2 d-flex flex-wrap gap-2 align-items-end gap-2">
                             <button type="submit" class="btn btn-primary w-100">
                                 <i class="fa fa-search me-1"></i> {{ __('common.filter') }}
                             </button>
@@ -162,7 +162,7 @@
 
                     {{-- {{ __('common.current_account_balance_details') }} --}}
                     <div class="tab-pane fade show active" id="accountBalance">
-                        <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
                             <h5>{{ __('common.current_account_balance_details') }}</h5>
                             <div class="d-flex flex-wrap align-items-center gap-2">
                                 <a class="btn btn-sm btn-outline-success"
@@ -236,7 +236,7 @@
 
                     {{-- {{ __('common.stock_details') }} --}}
                     <div class="tab-pane fade" id="stockDetails">
-                        <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
                             <div>
                                 <h5 class="mb-0">{{ __('common.product_stock_details') }}</h5>
                                 <small class="text-muted">
@@ -332,7 +332,7 @@
 
                     {{-- {{ __('common.stock_transactions') }} --}}
                     <div class="tab-pane fade" id="stockTransactions">
-                        <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
                             <h5 class="mb-0">{{ __('common.stock_transaction_history') }}</h5>
                             <div class="d-flex flex-wrap gap-2"><a class="btn btn-sm btn-outline-success"
                                     href="{{ route('report.balance', array_merge(request()->query(), ['export' => 'xlsx', 'dataset' => 'stock'])) }}">{{ __('common.export_excel') }}</a><a
@@ -411,7 +411,7 @@
                     {{-- {{ __('common.account_transactions') }} --}}
                     <div class="tab-pane fade" id="accountTransactions">
 
-                        <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
                             <h5 class="mb-0">{{ __('common.account_transaction_history') }}</h5>
                             <div class="d-flex flex-wrap gap-2"><a class="btn btn-sm btn-outline-success"
                                     href="{{ route('report.balance', array_merge(request()->query(), ['export' => 'xlsx', 'dataset' => 'transactions'])) }}">{{ __('common.export_excel') }}</a><a

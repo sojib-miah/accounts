@@ -6,7 +6,7 @@
     <div class="p-4">
         <div class="mt-5">
             {{-- Header --}}
-            <div class="d-flex justify-content-between align-items-center mb-4">
+            <div class="d-flex flex-wrap gap-3 justify-content-between align-items-center mb-4">
                 <div>
                     <h4 class="mb-1"><i class="fa-solid fa-user-check me-2"></i> {{ __('common.activity_logs') }}</h4>
                     <small class="text-muted">
@@ -111,7 +111,7 @@
                             </div>
 
                             {{-- Buttons --}}
-                            <div class="col-md-3 d-flex align-items-end gap-2">
+                            <div class="col-md-3 d-flex flex-wrap align-items-end gap-2">
                                 <button type="submit" class="btn btn-primary">
                                     <i class="fa fa-search me-1"></i>
                                     {{ __('common.filter') }}
@@ -207,7 +207,8 @@
 
                                                 <div class="modal-header">
                                                     <h5 class="modal-title">
-                                                        <i class="fa-solid fa-user-check me-2"></i> {{ __('common.activity_details') }}
+                                                        <i class="fa-solid fa-user-check me-2"></i>
+                                                        {{ __('common.activity_details') }}
                                                         #{{ $activity->id }}
                                                     </h5>
                                                     <button type="button" class="btn-close" data-bs-dismiss="modal">

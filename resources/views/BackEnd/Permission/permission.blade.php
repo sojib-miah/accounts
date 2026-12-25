@@ -5,11 +5,11 @@
 @section('content')
     <div class="p-5">
         <div class="card">
-            <div class="card-header d-flex justify-content-between align-items-center mb-4">
+            <div class="card-header d-flex flex-wrap gap-2 justify-content-between align-items-center mb-4">
                 <h4 class="mb-0"><i class="fa-solid fa-list-ul me-2"></i> {{ __('common.permissions_list') }}</h4>
-                <div class="d-flex align-items-center gap-2">
+                <div class="d-flex flex-wrap align-items-center gap-2">
                     <form action="{{ route('permissions.index') }}" method="GET"
-                        class="d-flex justify-content-center align-items-center gap-2">
+                        class="d-flex flex-wrap justify-content-center align-items-center gap-2">
 
                         <input type="search" name="search" value="{{ request('search') }}" class="form-control"
                             placeholder="{{ __('common.search_permission') }}">

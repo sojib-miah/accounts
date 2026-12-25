@@ -6,15 +6,15 @@
     <div class="p-5">
         <div class="card">
             <div class="card-header">
-                <div class="d-flex justify-content-between align-items-center mb-4">
+                <div class="d-flex flex-wrap gap-3 justify-content-between align-items-center mb-4">
                     <div>
                         <h4 class="mb-0 fw-bold"><i class="fa-solid fa-list-ul me-2"></i>
                             {{ __('common.account_management_list') }}</h4>
                         <small class="text-muted">{{ __('common.cash_bank_mobile_other_accounts') }}</small>
                     </div>
-                    <div class="d-flex justify-content-center align-items-center gap-2">
+                    <div class="d-flex flex-wrap justify-content-center align-items-center gap-2">
                         <form action="{{ route('accounts.index') }}" method="GET"
-                            class="d-flex justify-content-center align-items-center gap-2">
+                            class="d-flex flex-wrap justify-content-center align-items-center gap-2">
                             <div style="width: 200px;">
                                 <select name="company_id" class="form-select select2 w-100">
                                     <option value="">{{ __('account.select_company') }}</option>

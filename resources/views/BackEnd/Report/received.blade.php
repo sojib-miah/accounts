@@ -5,7 +5,7 @@
     <div class="p-5 mt-5">
 
         {{-- Header --}}
-        <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
             <div>
                 <h4 class="mb-1">{{ __('common.money_received_report') }}</h4>
                 <small class="text-muted">{{ __('common.customer_payment_collection_report') }}</small>
@@ -131,7 +131,7 @@
                                 placeholder="{{ __('common.invoice_so_customer_phone_account') }}">
                         </div>
 
-                        <div class="col-md-2 gap-2 d-flex align-items-end">
+                        <div class="col-md-2 gap-2 d-flex flex-wrap gap-2 align-items-end">
                             <button type="submit" class="btn btn-primary">
                                 <i class="fa fa-search me-1"></i> {{ __('common.filter') }}
                             </button>
@@ -202,7 +202,7 @@
                 <div class="card h-100">
                     <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
                         <h5 class="mb-0">{{ __('common.payment_type_wise_summary') }}</h5>
-                        <div class="d-flex gap-2"><a class="btn btn-sm btn-outline-success"
+                        <div class="d-flex flex-wrap gap-2"><a class="btn btn-sm btn-outline-success"
                                 href="{{ route('report.received', array_merge(request()->query(), ['export' => 'xlsx', 'dataset' => 'payment_types'])) }}">{{ __('common.export_excel') }}</a><a
                                 class="btn btn-sm btn-outline-secondary"
                                 href="{{ route('report.received', array_merge(request()->query(), ['export' => 'csv', 'dataset' => 'payment_types'])) }}">{{ __('common.export_csv') }}</a>
@@ -257,7 +257,7 @@
                 <div class="card h-100">
                     <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
                         <h5 class="mb-0">{{ __('common.account_wise_summary') }}</h5>
-                        <div class="d-flex gap-2"><a class="btn btn-sm btn-outline-success"
+                        <div class="d-flex flex-wrap gap-2"><a class="btn btn-sm btn-outline-success"
                                 href="{{ route('report.received', array_merge(request()->query(), ['export' => 'xlsx', 'dataset' => 'accounts'])) }}">{{ __('common.export_excel') }}</a><a
                                 class="btn btn-sm btn-outline-secondary"
                                 href="{{ route('report.received', array_merge(request()->query(), ['export' => 'csv', 'dataset' => 'accounts'])) }}">{{ __('common.export_csv') }}</a>
@@ -342,7 +342,8 @@
 
                     {{-- {{ __('common.transaction_wise') }} --}}
                     <div class="tab-pane fade show active" id="transactionWise">
-                        <div class="d-flex justify-content-end gap-2 mb-3"><a class="btn btn-sm btn-outline-success"
+                        <div class="d-flex flex-wrap justify-content-end gap-2 mb-3"><a
+                                class="btn btn-sm btn-outline-success"
                                 href="{{ route('report.received', array_merge(request()->query(), ['export' => 'xlsx', 'dataset' => 'transactions'])) }}">{{ __('common.export_excel') }}</a><a
                                 class="btn btn-sm btn-outline-secondary"
                                 href="{{ route('report.received', array_merge(request()->query(), ['export' => 'csv', 'dataset' => 'transactions'])) }}">{{ __('common.export_csv') }}</a>
@@ -434,7 +435,8 @@
 
                     {{-- Invoice Wise --}}
                     <div class="tab-pane fade" id="invoiceWise">
-                        <div class="d-flex justify-content-end gap-2 mb-3"><a class="btn btn-sm btn-outline-success"
+                        <div class="d-flex flex-wrap justify-content-end gap-2 mb-3"><a
+                                class="btn btn-sm btn-outline-success"
                                 href="{{ route('report.received', array_merge(request()->query(), ['export' => 'xlsx', 'dataset' => 'invoices'])) }}">{{ __('common.export_excel') }}</a><a
                                 class="btn btn-sm btn-outline-secondary"
                                 href="{{ route('report.received', array_merge(request()->query(), ['export' => 'csv', 'dataset' => 'invoices'])) }}">{{ __('common.export_csv') }}</a>
@@ -514,7 +516,8 @@
 
                     {{-- Customer Wise --}}
                     <div class="tab-pane fade" id="customerWise">
-                        <div class="d-flex justify-content-end gap-2 mb-3"><a class="btn btn-sm btn-outline-success"
+                        <div class="d-flex flex-wrap justify-content-end gap-2 mb-3"><a
+                                class="btn btn-sm btn-outline-success"
                                 href="{{ route('report.received', array_merge(request()->query(), ['export' => 'xlsx', 'dataset' => 'customers'])) }}">{{ __('common.export_excel') }}</a><a
                                 class="btn btn-sm btn-outline-secondary"
                                 href="{{ route('report.received', array_merge(request()->query(), ['export' => 'csv', 'dataset' => 'customers'])) }}">{{ __('common.export_csv') }}</a>

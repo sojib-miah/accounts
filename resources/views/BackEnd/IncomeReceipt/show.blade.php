@@ -19,7 +19,7 @@
                                 <!-- Receipt Info -->
                                 <div class="col-md-6">
                                     <div class="row">
-                                        <div class="d-flex justify-content-center align-items-center gap-2">
+                                        <div class="d-flex flex-wrap justify-content-center align-items-center gap-2">
                                             <div class="col-4 text-end">
                                                 <b>{{ __('common.invoice_no_colon_short') }}</b>
                                             </div>
@@ -28,7 +28,7 @@
                                                     value="{{ document_number($receipt->inv_no, 'INV-') }}">
                                             </div>
                                         </div>
-                                        <div class="d-flex justify-content-center align-items-center gap-2">
+                                        <div class="d-flex flex-wrap justify-content-center align-items-center gap-2">
                                             <div class="col-4 text-end mt-2">
                                                 <b>{{ __('common.date_colon') }}</b>
                                             </div>
@@ -37,7 +37,7 @@
                                                     value="{{ \Carbon\Carbon::parse($receipt->receipt_date)->format('d-m-Y') }}">
                                             </div>
                                         </div>
-                                        <div class="d-flex justify-content-center align-items-center gap-2">
+                                        <div class="d-flex flex-wrap justify-content-center align-items-center gap-2">
                                             <div class="col-4 text-end mt-2">
                                                 <b>{{ __('common.by_colon') }}</b>
                                             </div>
@@ -437,7 +437,7 @@
                             <!-- Total -->
                             <div class="col-md-4">
                                 <div class="payment-summary-card border shadow rounded-3 p-3 h-100">
-                                    <div class="d-flex align-items-center mb-2">
+                                    <div class="d-flex flex-wrap gap-2 align-items-center mb-2">
                                         <div class="icon-box bg-primary-subtle text-primary">
                                             <i class="fa fa-file-invoice-dollar"></i>
                                         </div>
@@ -454,7 +454,7 @@
                             <!-- Paid -->
                             <div class="col-md-4">
                                 <div class="payment-summary-card shadow border rounded-3 p-3 h-100">
-                                    <div class="d-flex align-items-center mb-2">
+                                    <div class="d-flex flex-wrap gap-2 align-items-center mb-2">
                                         <div class="icon-box bg-success-subtle text-success">
                                             <i class="fa fa-check-circle"></i>
                                         </div>
@@ -471,7 +471,7 @@
                             <!-- Due -->
                             <div class="col-md-4">
                                 <div class="payment-summary-card shadow border border-danger rounded-3 p-3 h-100">
-                                    <div class="d-flex align-items-center mb-2">
+                                    <div class="d-flex flex-wrap gap-2 align-items-center mb-2">
                                         <div class="icon-box bg-danger-subtle text-danger">
                                             <i class="fa fa-exclamation-circle"></i>
                                         </div>
@@ -579,7 +579,7 @@
                             </div>
                         </div>
                         <!-- Payment Warning -->
-                        <div class="alert alert-warning d-flex align-items-start mt-4 mb-0">
+                        <div class="alert alert-warning d-flex flex-wrap gap-2 align-items-start mt-4 mb-0">
                             <i class="fa fa-info-circle fs-5 me-3 mt-1"></i>
                             <div>
                                 <strong>{{ __('common.payment_information') }}</strong>
