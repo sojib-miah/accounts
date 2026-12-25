@@ -6,7 +6,7 @@
     <div class="p-5">
         <div class="card shadow-sm mb-4">
             <div class="card-header">
-                <div class="d-flex justify-content-between align-items-center">
+                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
                     <h4 class="mb-0">
                         <i class="fa fa-box me-2"></i>
                         {{ __('common.product_details') }}

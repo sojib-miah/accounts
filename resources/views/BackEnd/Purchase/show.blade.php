@@ -37,7 +37,7 @@
 
                     {{-- Company --}}
                     <div class="col-lg-5">
-                        <div class="d-flex align-items-start gap-3">
+                        <div class="d-flex flex-wrap align-items-start gap-3">
                             <div class="purchase-icon bg-primary-subtle text-primary">
                                 <i class="fa fa-building"></i>
                             </div>
@@ -97,7 +97,7 @@
                             </div>
 
                             <div class="col-12">
-                                <div class="info-box d-flex align-items-center justify-content-between">
+                                <div class="info-box d-flex flex-wrap gap-2 align-items-center justify-content-between">
                                     <span class="text-muted">
                                         {{ __('common.payment_status') }}
                                     </span>

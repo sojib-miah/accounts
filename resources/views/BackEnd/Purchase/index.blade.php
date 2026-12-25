@@ -5,7 +5,7 @@
 @section('content')
     <div class="p-5 purchase-index-page">
         <div class="card shadow-sm mt-3">
-            <div class="card-header d-flex justify-content-between align-items-center">
+            <div class="card-header d-flex flex-wrap gap-2 justify-content-between align-items-center">
                 <h4 class="mb-0"><i class="fa-solid fa-list-ul me-2"></i> {{ __('common.purchase_list') }}</h4>
                 <div>
                     @can('purchase-create')

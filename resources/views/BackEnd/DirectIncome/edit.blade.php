@@ -23,7 +23,7 @@
                                     </div>
                                     <div class="col-md-6">
                                         <div class="row">
-                                            <div class="d-flex justify-content-center align-items-center gap-2">
+                                            <div class="d-flex flex-wrap justify-content-center align-items-center gap-2">
                                                 <div class="col-4 text-end">
                                                     <b>{{ __('common.receipt_no_colon') }}</b>
                                                 </div>
@@ -32,7 +32,7 @@
                                                         value="{{ document_number($receipt->receipt_no, 'RC-') }}">
                                                 </div>
                                             </div>
-                                            <div class="d-flex justify-content-center align-items-center gap-2">
+                                            <div class="d-flex flex-wrap justify-content-center align-items-center gap-2">
                                                 <div class="col-4 text-end mt-2">
                                                     <b>{{ __('common.date_space_colon') }}</b>
                                                 </div>
@@ -41,7 +41,7 @@
                                                         value="{{ old('receipt_date', $receipt->receipt_date) }}">
                                                 </div>
                                             </div>
-                                            <div class="d-flex justify-content-center align-items-center gap-2">
+                                            <div class="d-flex flex-wrap justify-content-center align-items-center gap-2">
                                                 <div class="col-4 text-end mt-2">
                                                     <b>{{ __('common.by_colon') }}</b>
                                                 </div>
@@ -127,7 +127,8 @@
                                         <div class="mb-2">
                                             <label class="form-label">{{ __('common.customer_name') }}</label>
                                             <input type="text" class="form-control" name="customer_name"
-                                                placeholder="{{ __('common.customer_name_placeholder') }}" value="{{ old('customer_name', $receipt->customer_name) }}">
+                                                placeholder="{{ __('common.customer_name_placeholder') }}"
+                                                value="{{ old('customer_name', $receipt->customer_name) }}">
                                         </div>
 
                                         <div>
@@ -144,10 +145,13 @@
                                                 @endforeach
                                             </select>
                                             <div class="mt-3">
-                                                <p class="mb-1"><b>{{ __('common.name_space_colon') }}</b> <span id="customer_company_name"></span></p>
-                                                <p class="mb-1"><b>{{ __('common.mobile_space_colon') }}</b> <span id="customer_company_phone"></span>
+                                                <p class="mb-1"><b>{{ __('common.name_space_colon') }}</b> <span
+                                                        id="customer_company_name"></span></p>
+                                                <p class="mb-1"><b>{{ __('common.mobile_space_colon') }}</b> <span
+                                                        id="customer_company_phone"></span>
                                                 </p>
-                                                <p class="mb-1"><b>{{ __('common.email_space_colon') }}</b> <span id="customer_company_email"></span>
+                                                <p class="mb-1"><b>{{ __('common.email_space_colon') }}</b> <span
+                                                        id="customer_company_email"></span>
                                                 </p>
                                                 <p class="mb-1"><b>{{ __('common.address_space_colon') }}</b> <span
                                                         id="customer_company_address"></span>
@@ -160,7 +164,8 @@
                                         <div class="mb-2">
                                             <label class="form-label">{{ __('common.customer_phone') }}</label>
                                             <input type="text" class="form-control" name="customer_phone"
-                                                placeholder="{{ __('common.customer_phone_placeholder') }}" value="{{ old('customer_phone', $receipt->customer_phone) }}">
+                                                placeholder="{{ __('common.customer_phone_placeholder') }}"
+                                                value="{{ old('customer_phone', $receipt->customer_phone) }}">
                                         </div>
 
                                         <div>
@@ -211,7 +216,7 @@
                         </div>
                         {{-- Income Item List --}}
                         <div class="card mt-3">
-                            <div class="card-header d-flex justify-content-between align-items-center">
+                            <div class="card-header d-flex flex-wrap gap-2 justify-content-between align-items-center">
                                 <h5 class="mb-0">{{ __('common.purchase_order_items') }}</h5>
                                 <button type="button" class="btn btn-primary btn-sm" id="addRow">
                                     <i class="fa fa-plus"></i>
@@ -251,19 +256,24 @@
                                                     </td>
 
                                                     <td>
-                                                        <textarea name="details[]" class="form-control details" rows="2" placeholder="{{ __('common.write_item_details') }}" required>{{ old('details.' . $loop->index, $item['details']) }}</textarea>
+                                                        <textarea name="details[]" class="form-control details" rows="2"
+                                                            placeholder="{{ __('common.write_item_details') }}" required>{{ old('details.' . $loop->index, $item['details']) }}</textarea>
                                                     </td>
 
                                                     <td>
                                                         <input type="number" name="qty[]"
                                                             class="form-control qty text-end" min="1"
-                                                            step="1" value="{{ old('qty.' . $loop->index, $item['qty']) }}" required>
+                                                            step="1"
+                                                            value="{{ old('qty.' . $loop->index, $item['qty']) }}"
+                                                            required>
                                                     </td>
 
                                                     <td>
                                                         <input type="number" name="rate[]"
                                                             class="form-control rate text-end" min="0"
-                                                            step="1" value="{{ old('rate.' . $loop->index, $item['rate']) }}" required>
+                                                            step="1"
+                                                            value="{{ old('rate.' . $loop->index, $item['rate']) }}"
+                                                            required>
                                                     </td>
 
                                                     <td>
@@ -346,7 +356,7 @@
                                     </tr>
                                 </table>
 
-                                <div class="d-flex gap-3">
+                                <div class="d-flex flex-wrap gap-3">
                                     <a href="{{ route('direct.income.index') }}" class="btn w-100 btn-secondary mt-3">
                                         <i class="fa-solid fa-arrow-left me-1"></i>
                                         {{ __('common.back') }}

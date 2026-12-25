@@ -7,7 +7,7 @@
     <div class="p-5 mt-5">
 
         {{-- Header --}}
-        <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-4">
             <div>
                 <h4 class="mb-1">{{ __('common.profit_loss_report') }}</h4>
                 <p class="text-muted mb-0">{{ __('common.sales_revenue_analysis') }}</p>
@@ -94,7 +94,7 @@
                                 placeholder="{{ __('common.invoice_so_product') }}">
                         </div>
 
-                        <div class="col-md-3 d-flex align-items-end gap-2">
+                        <div class="col-md-3 d-flex flex-wrap align-items-end gap-2">
                             <button type="submit" class="btn btn-primary">
                                 <i class="fa fa-search me-1"></i> {{ __('common.apply_filter') }}
                             </button>
@@ -215,7 +215,7 @@
                     {{-- {{ __('common.invoice_wise_profit') }} --}}
                     <div class="tab-pane fade show active" id="invoiceProfit">
 
-                        <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
                             <h5 class="mb-0">{{ __('common.invoice_wise_profit') }} {{ __('common.details') }}</h5>
                             <span class="badge bg-primary">
                                 {{ format_number($sales->total()) }} {{ __('common.invoices_count') }}
@@ -337,9 +337,10 @@
 
                     {{-- Product Wise Profit --}}
                     <div class="tab-pane fade" id="productProfit">
-                        <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
                             <h5 class="mb-0">{{ __('common.product_wise_profit_details') }}</h5>
-                            <div class="d-flex align-items-center gap-2"><a class="btn btn-sm btn-outline-success"
+                            <div class="d-flex flex-wrap align-items-center gap-2"><a
+                                    class="btn btn-sm btn-outline-success"
                                     href="{{ route('report.profit', array_merge(request()->query(), ['export' => 'xlsx', 'dataset' => 'products'])) }}">{{ __('common.export_excel') }}</a><a
                                     class="btn btn-sm btn-outline-secondary"
                                     href="{{ route('report.profit', array_merge(request()->query(), ['export' => 'csv', 'dataset' => 'products'])) }}">{{ __('common.export_csv') }}</a><span

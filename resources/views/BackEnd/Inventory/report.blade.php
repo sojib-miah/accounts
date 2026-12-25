@@ -15,13 +15,16 @@
                         </h4>
                     </div>
                     <div class="col-md-6 text-md-end mt-2 mt-md-0">
-                        <a href="{{ route('inventory.report', array_merge(request()->query(), ['export' => 'xlsx'])) }}" class="btn btn-outline-success">
+                        <a href="{{ route('inventory.report', array_merge(request()->query(), ['export' => 'xlsx'])) }}"
+                            class="btn btn-outline-success">
                             {{ __('common.export_excel') }}
                         </a>
-                        <a href="{{ route('inventory.report', array_merge(request()->query(), ['export' => 'csv'])) }}" class="btn btn-outline-secondary">
+                        <a href="{{ route('inventory.report', array_merge(request()->query(), ['export' => 'csv'])) }}"
+                            class="btn btn-outline-secondary">
                             {{ __('common.export_csv') }}
                         </a>
-                        <a href="{{ route('inventory.print', request()->query()) }}" target="_blank" class="btn btn-success">
+                        <a href="{{ route('inventory.print', request()->query()) }}" target="_blank"
+                            class="btn btn-success">
                             <i class="fa fa-print me-1"></i>
                             {{ __('common.print') }}
                         </a>
@@ -76,7 +79,7 @@
                     <div class="col-xl-3 col-md-6">
                         <div class="card border-primary shadow-sm">
                             <div class="card-body">
-                                <div class="d-flex justify-content-between">
+                                <div class="d-flex flex-wrap gap-2 justify-content-between">
                                     <div>
                                         <small class="text-muted">{{ __('common.total_products') }}</small>
                                         <h4 class="mb-0 text-primary">{{ format_number($totalProducts) }}</h4>
@@ -90,7 +93,7 @@
                     <div class="col-xl-3 col-md-6">
                         <div class="card border-info shadow-sm">
                             <div class="card-body">
-                                <div class="d-flex justify-content-between">
+                                <div class="d-flex flex-wrap gap-2 justify-content-between">
                                     <div>
                                         <small class="text-muted">{{ __('common.received_qty') }}</small>
                                         <h4 class="mb-0 text-info">{{ format_number($totalReceivedQty) }}</h4>
@@ -104,7 +107,7 @@
                     <div class="col-xl-3 col-md-6">
                         <div class="card border-warning shadow-sm">
                             <div class="card-body">
-                                <div class="d-flex justify-content-between">
+                                <div class="d-flex flex-wrap gap-2 justify-content-between">
                                     <div>
                                         <small class="text-muted">{{ __('common.current_stock') }}</small>
                                         <h4 class="mb-0 text-warning">{{ format_number($totalCurrentStock) }}</h4>
@@ -118,7 +121,7 @@
                     <div class="col-xl-3 col-md-6">
                         <div class="card border-success shadow-sm">
                             <div class="card-body">
-                                <div class="d-flex justify-content-between">
+                                <div class="d-flex flex-wrap gap-2 justify-content-between">
                                     <div>
                                         <small class="text-muted">{{ __('common.current_stock_value') }}</small>
                                         <h4 class="mb-0 text-success">{{ format_number($totalStockValue, 2) }}</h4>

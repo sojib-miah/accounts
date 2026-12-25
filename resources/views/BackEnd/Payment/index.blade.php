@@ -6,7 +6,7 @@
     <div class="mt-5">
         <div class="p-5">
             {{-- Header --}}
-            <div class="d-flex justify-content-between align-items-center mb-3">
+            <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
                 <div>
                     <h4 class="mb-1"><i class="fa-solid fa-list-ul me-2"></i> {{ __('common.payment_list') }}</h4>
                     <p class="text-muted mb-0">{{ __('common.manage_package_payments') }}</p>

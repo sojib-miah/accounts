@@ -23,7 +23,7 @@
                                     </div>
                                     <div class="col-md-6">
                                         <div class="row">
-                                            <div class="d-flex justify-content-center align-items-center gap-2">
+                                            <div class="d-flex flex-wrap justify-content-center align-items-center gap-2">
                                                 <div class="col-4 text-end">
                                                     <b>{{ __('common.receipt_no_colon') }}</b>
                                                 </div>
@@ -32,7 +32,7 @@
                                                         value="{{ document_number($receipt->receipt_no, 'RC-') }}">
                                                 </div>
                                             </div>
-                                            <div class="d-flex justify-content-center align-items-center gap-2">
+                                            <div class="d-flex flex-wrap justify-content-center align-items-center gap-2">
                                                 <div class="col-4 text-end mt-2">
                                                     <b>{{ __('common.date_space_colon') }}</b>
                                                 </div>
@@ -41,7 +41,7 @@
                                                         value="{{ old('receipt_date', $receipt->receipt_date) }}">
                                                 </div>
                                             </div>
-                                            <div class="d-flex justify-content-center align-items-center gap-2">
+                                            <div class="d-flex flex-wrap justify-content-center align-items-center gap-2">
                                                 <div class="col-4 text-end mt-2">
                                                     <b>{{ __('common.by_colon') }}</b>
                                                 </div>
@@ -173,7 +173,7 @@
                         {{-- Income Item List --}}
                         {{-- ========================================= --}}
                         <div class="card shadow-sm mt-3">
-                            <div class="card-header d-flex justify-content-between align-items-center">
+                            <div class="card-header d-flex flex-wrap gap-2 justify-content-between align-items-center">
                                 <h4 class="mb-0">
                                     {{ __('common.invoice_items') }}
                                 </h4>
@@ -250,17 +250,20 @@
                                             {{ __('common.discount') }}
                                         </th>
                                         <td>
-                                            <input type="number" name="discount" id="discount" value="{{ old('discount', $receipt->discount ?? 0) }}"
+                                            <input type="number" name="discount" id="discount"
+                                                value="{{ old('discount', $receipt->discount ?? 0) }}"
                                                 class="form-control text-end" min="0">
                                         </td>
                                     </tr>
                                     <tr>
-                                        <th class="d-flex align-items-center gap-2">
+                                        <th class="d-flex flex-wrap align-items-center gap-2">
                                             <span>{{ __('common.vat') }}</span>
-                                            <i class="fa-solid fa-circle-info mt-1" title="{{ __('common.vat_count_percentage') }}"></i>
+                                            <i class="fa-solid fa-circle-info mt-1"
+                                                title="{{ __('common.vat_count_percentage') }}"></i>
                                         </th>
                                         <td>
-                                            <input type="number" name="vat" id="vat" value="{{ old('vat', $receipt->vat ?? 0) }}"
+                                            <input type="number" name="vat" id="vat"
+                                                value="{{ old('vat', $receipt->vat ?? 0) }}"
                                                 class="form-control text-end" min="0">
                                         </td>
                                     </tr>
@@ -301,15 +304,15 @@
         </div>
     </div>
 @endsection
-    <script>
-        window.expenseEditData = {
-            receiptItems: @json($receiptItems),
-            categories: @json($categories),
-            receiptBranchId: @json($receipt->branch_id),
-            receiptCompanyId: @json($receipt->company_id),
-            receiptPartyId: @json($receipt->party_id)
-        };
-    </script>
+<script>
+    window.expenseEditData = {
+        receiptItems: @json($receiptItems),
+        categories: @json($categories),
+        receiptBranchId: @json($receipt->branch_id),
+        receiptCompanyId: @json($receipt->company_id),
+        receiptPartyId: @json($receipt->party_id)
+    };
+</script>
 @push('scripts')
     @include('BackEnd.Receipt.partials.edit-script')
 @endpush

@@ -12,7 +12,8 @@
                             <li>{{ $error }}</li>
                         @endforeach
                     </ul>
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="{{ __('common.close') }}"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"
+                        aria-label="{{ __('common.close') }}"></button>
                 </div>
             @endif
             <form action="{{ route('income.receipt.store') }}" method="POST" id="receiptForm">
@@ -33,7 +34,8 @@
                                         </div>
                                         <div class="col-md-6">
                                             <div class="row">
-                                                <div class="d-flex justify-content-center align-items-center gap-2">
+                                                <div
+                                                    class="d-flex flex-wrap justify-content-center align-items-center gap-2">
                                                     <div class="col-4 text-end">
                                                         <b>{{ __('common.date_space_colon') }}</b>
                                                     </div>
@@ -42,7 +44,8 @@
                                                             value="{{ old('receipt_date', date('Y-m-d')) }}">
                                                     </div>
                                                 </div>
-                                                <div class="d-flex justify-content-center align-items-center gap-2">
+                                                <div
+                                                    class="d-flex flex-wrap justify-content-center align-items-center gap-2">
                                                     <div class="col-4 text-end mt-2">
                                                         <b>{{ __('common.by_colon') }}</b>
                                                     </div>
@@ -72,7 +75,8 @@
                                                 @endforeach
                                             </select>
                                             <div class="mt-3">
-                                                <p><b>{{ __('common.company_name_space_colon') }}</b> <span id="name"></span></p>
+                                                <p><b>{{ __('common.company_name_space_colon') }}</b> <span
+                                                        id="name"></span></p>
                                             </div>
                                         </div>
                                         <!-- Branch -->
@@ -91,11 +95,16 @@
                                                 @endforeach --}}
                                             </select>
                                             <div class="mt-3">
-                                                <p class="mb-1"><b>{{ __('common.company_name_space_colon') }}</b> <span id="company_name"></span></p>
-                                                <p class="mb-1"><b>{{ __('common.branch_name_space_colon') }}</b> <span id="branch_name"></span></p>
-                                                <p class="mb-1"><b>{{ __('common.mobile_space_colon') }}</b> <span id="branch_phone"></span></p>
-                                                <p class="mb-1"><b>{{ __('common.email_space_colon') }}</b> <span id="branch_email"></span></p>
-                                                <p class="mb-1"><b>{{ __('common.address_space_colon') }}</b> <span id="branch_address"></span></p>
+                                                <p class="mb-1"><b>{{ __('common.company_name_space_colon') }}</b> <span
+                                                        id="company_name"></span></p>
+                                                <p class="mb-1"><b>{{ __('common.branch_name_space_colon') }}</b> <span
+                                                        id="branch_name"></span></p>
+                                                <p class="mb-1"><b>{{ __('common.mobile_space_colon') }}</b> <span
+                                                        id="branch_phone"></span></p>
+                                                <p class="mb-1"><b>{{ __('common.email_space_colon') }}</b> <span
+                                                        id="branch_email"></span></p>
+                                                <p class="mb-1"><b>{{ __('common.address_space_colon') }}</b> <span
+                                                        id="branch_address"></span></p>
                                             </div>
                                         </div>
                                         <!-- Party -->
@@ -114,12 +123,17 @@
                                                 @endforeach
                                             </select>
                                             <div class="mt-3">
-                                                <p class="mb-1"><b>{{ __('common.name_space_colon') }}</b> <span id="party_name"></span></p>
-                                                <p class="mb-1"><b>{{ __('common.designation_space_colon') }}</b> <span id="party_designation"></span>
+                                                <p class="mb-1"><b>{{ __('common.name_space_colon') }}</b> <span
+                                                        id="party_name"></span></p>
+                                                <p class="mb-1"><b>{{ __('common.designation_space_colon') }}</b> <span
+                                                        id="party_designation"></span>
                                                 </p>
-                                                <p class="mb-1"><b>{{ __('common.mobile_space_colon') }}</b> <span id="party_phone"></span></p>
-                                                <p class="mb-1"><b>{{ __('common.email_space_colon') }}</b> <span id="party_email"></span></p>
-                                                <p class="mb-1"><b>{{ __('common.address_space_colon') }}</b> <span id="party_address"></span></p>
+                                                <p class="mb-1"><b>{{ __('common.mobile_space_colon') }}</b> <span
+                                                        id="party_phone"></span></p>
+                                                <p class="mb-1"><b>{{ __('common.email_space_colon') }}</b> <span
+                                                        id="party_email"></span></p>
+                                                <p class="mb-1"><b>{{ __('common.address_space_colon') }}</b> <span
+                                                        id="party_address"></span></p>
                                             </div>
                                         </div>
                                     </div>
@@ -129,7 +143,7 @@
                             {{-- Income Item List --}}
                             {{-- ========================= --}}
                             <div class="card shadow-sm mt-3">
-                                <div class="card-header d-flex justify-content-between align-items-center">
+                                <div class="card-header d-flex flex-wrap gap-2 justify-content-between align-items-center">
                                     <h4 class="mb-0">
                                         {{ __('common.invoice_items') }}
                                     </h4>
@@ -206,18 +220,21 @@
                                                 {{ __('common.discount') }}
                                             </th>
                                             <td>
-                                                <input type="number" name="discount" id="discount" value="{{ old('discount', 0) }}"
-                                                    class="form-control text-end" min="0">
+                                                <input type="number" name="discount" id="discount"
+                                                    value="{{ old('discount', 0) }}" class="form-control text-end"
+                                                    min="0">
                                             </td>
                                         </tr>
                                         <tr>
-                                            <th class="d-flex align-items-center gap-2">
+                                            <th class="d-flex flex-wrap align-items-center gap-2">
                                                 <span>{{ __('common.vat') }}</span>
-                                                <i class="fa-solid fa-circle-info mt-1" title="{{ __('common.vat_count_percentage') }}"></i>
+                                                <i class="fa-solid fa-circle-info mt-1"
+                                                    title="{{ __('common.vat_count_percentage') }}"></i>
                                             </th>
                                             <td>
-                                                <input type="number" name="vat" id="vat" value="{{ old('vat', 0) }}"
-                                                    class="form-control text-end" min="0">
+                                                <input type="number" name="vat" id="vat"
+                                                    value="{{ old('vat', 0) }}" class="form-control text-end"
+                                                    min="0">
                                             </td>
                                         </tr>
                                         <tr class="table-primary">
@@ -258,7 +275,7 @@
     </div>
 @endsection
 
-    <script type="text/template" id="expenseRowTemplate">
+<script type="text/template" id="expenseRowTemplate">
         <tr class="expense-row">
             <td class="serial-no text-center">1</td>
             <td>

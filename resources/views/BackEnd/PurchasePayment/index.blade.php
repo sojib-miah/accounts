@@ -7,7 +7,7 @@
         <div class="mt-3 card">
             {{-- Header --}}
             <div class="card-header">
-                <div class="d-flex justify-content-between align-items-center mb-4">
+                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-4">
                     <h4 class="mb-0"><i class="fa-solid fa-list-ul me-2"></i> {{ __('common.make_payment_list') }}</h4>
                     <div class="d-flex flex-wrap gap-2">
                         <a class="btn btn-outline-success"
@@ -15,7 +15,7 @@
                         <a class="btn btn-outline-secondary"
                             href="{{ route('purchase.payment.index', array_merge(request()->query(), ['export' => 'csv'])) }}">{{ __('common.export_csv') }}</a>
                     </div>
-                    <form action="{{ route('purchase.payment.index') }}" method="GET" class="d-flex gap-2">
+                    <form action="{{ route('purchase.payment.index') }}" method="GET" class="d-flex flex-wrap gap-2">
                         <div style="width: 200px;">
                             <select name="company_id" class="form-select select2 w-100">
                                 <option value="">{{ __('common.select_company') }}</option>

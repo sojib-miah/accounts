@@ -5,7 +5,7 @@
 @section('content')
     <div class="container-p-y mx-5">
         {{-- Page Header --}}
-        <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="d-flex flex-wrap gap-3 justify-content-between align-items-center mb-4">
             <div>
                 <h3 class="fw-bold mb-1">
                     {{ $account->account_name }}
@@ -138,7 +138,7 @@
                             </label>
                             <input type="date" name="to_date" value="{{ request('to_date') }}" class="form-control">
                         </div>
-                        <div class="col-md-3 d-flex align-items-end">
+                        <div class="col-md-3 d-flex flex-wrap gap-2 align-items-end">
                             <button class="btn btn-primary me-2">
                                 <i class="fa fa-search"></i>
                                 {{ __('common.search') }}
@@ -153,12 +153,13 @@
         </div>
         {{-- Ledger --}}
         <div class="card shadow">
-            <div class="card-header d-flex justify-content-between">
+            <div class="card-header d-flex flex-wrap gap-2 justify-content-between">
                 <h5 class="mb-0">
                     {{ __('common.transaction_history') }}
                 </h5>
                 <div>
-                    <input type="text" id="ledgerSearch" class="form-control" placeholder="{{ __('common.search_voucher_purpose') }}">
+                    <input type="text" id="ledgerSearch" class="form-control"
+                        placeholder="{{ __('common.search_voucher_purpose') }}">
                 </div>
             </div>
             <div class="card-body">

@@ -5,11 +5,11 @@
 @section('content')
     <div class="p-5">
         <div class="card mt-3">
-            <div class="card-header d-flex justify-content-between">
+            <div class="card-header d-flex flex-wrap gap-2 justify-content-between">
                 <h4><i class="fa-solid fa-list-ul me-2"></i> {{ __('product.product_category') }}</h4>
-                <div class="d-flex justify-content-center align-items-center gap-2">
+                <div class="d-flex flex-wrap justify-content-center align-items-center gap-2">
                     <form action="{{ route('product-category.index') }}" method="GET"
-                        class="d-flex justify-content-center align-items-center gap-2">
+                        class="d-flex flex-wrap justify-content-center align-items-center gap-2">
                         <div style="width: 200px;">
                             <select name="company_id" class="form-select select2 w-100">
                                 <option value="">{{ __('common.select_company') }}</option>

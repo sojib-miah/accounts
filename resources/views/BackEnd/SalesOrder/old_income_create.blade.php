@@ -22,7 +22,8 @@
                                         </div>
                                         <div class="col-md-6">
                                             <div class="row">
-                                                <div class="d-flex justify-content-center align-items-center gap-2">
+                                                <div
+                                                    class="d-flex flex-wrap justify-content-center align-items-center gap-2">
                                                     <div class="col-4 text-end">
                                                         <b>{{ __('common.date_space_colon') }}</b>
                                                     </div>
@@ -31,7 +32,8 @@
                                                             value="{{ date('Y-m-d') }}">
                                                     </div>
                                                 </div>
-                                                <div class="d-flex justify-content-center align-items-center gap-2">
+                                                <div
+                                                    class="d-flex flex-wrap justify-content-center align-items-center gap-2">
                                                     <div class="col-4 text-end mt-2">
                                                         <b>{{ __('common.by_colon') }}</b>
                                                     </div>
@@ -134,7 +136,7 @@
                             </div>
                             {{-- Income Item List --}}
                             <div class="card shadow-sm mt-3">
-                                <div class="card-header d-flex justify-content-between">
+                                <div class="card-header d-flex flex-wrap gap-2 justify-content-between">
                                     <h4><i class="fa-brands fa-product-hunt me-2"></i> {{ __('common.products') }}</h4>
                                     <div>
                                         <button type="button" class="btn btn-primary" id="addRow">
@@ -211,7 +213,7 @@
                                         </table>
                                     </div>
 
-                                    <div class="d-flex gap-2">
+                                    <div class="d-flex flex-wrap gap-2">
                                         <a href="{{ route('sales.order.index') }}" class="btn w-100 btn-secondary mt-3">
                                             <i class="fa-solid fa-arrow-left me-1"></i>
                                             {{ __('common.back') }}
@@ -272,7 +274,7 @@
                             placeholder="{{ __('common.search_serial_number') }}">
                     </div>
                     {{-- Select all --}}
-                    <div class="d-flex justify-content-between align-items-center mb-2">
+                    <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-2">
                         <div>
                             <label class="form-check-label">
                                 <input type="checkbox" id="selectAllSerial" class="form-check-input me-1">

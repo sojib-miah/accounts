@@ -7,7 +7,7 @@
         <div class="mt-3 card">
             {{-- Page Header --}}
             <div class="card-header">
-                <div class="mb-3 d-flex flex-wrap justify-content-between align-items-center">
+                <div class="mb-3 d-flex flex-wrap gap-2 justify-content-between align-items-center">
                     <div>
                         <h2 class="fw-bold"><i class="fa-solid fa-list-ul me-2"></i> {{ __('common.sales_order_list') }}</h2>
                     </div>

@@ -4,7 +4,7 @@
     <div class="p-5 mt-5">
 
         {{-- Page Header --}}
-        <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
             <div>
                 <h4 class="mb-1">{{ __('common.payable_report_title') }}</h4>
                 <small class="text-muted">
@@ -121,7 +121,7 @@
                                 placeholder="{{ __('common.po_invoice_receipt_supplier_phone') }}">
                         </div>
 
-                        <div class="col-md-4 d-flex align-items-end gap-2">
+                        <div class="col-md-4 d-flex flex-wrap align-items-end gap-2">
                             <button type="submit" class="btn btn-primary">
                                 <i class="fa fa-search me-1"></i> {{ __('common.filter') }}
                             </button>
@@ -142,7 +142,7 @@
                 <div class="card border-start border-primary border-4 shadow-sm">
                     <div class="card-body">
                         <small class="text-muted">{{ __('common.total_purchase_invoices') }}</small>
-                        <div class="d-flex gap-3 align-items-center">
+                        <div class="d-flex flex-wrap gap-3 align-items-center">
                             <h4 class="mb-0">{{ format_number($summary->total_invoices ?? 0) }}</h4>
                             <small class="text-muted">
                                 {{ __('common.qty_colon') }} {{ format_number($summary->total_qty ?? 0, 2) }}

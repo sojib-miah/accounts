@@ -3,14 +3,16 @@
 @section('content')
     <div class="p-5 mt-5">
         {{-- Page Header --}}
-        <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-4">
             <div>
                 <h4 class="mb-1">{{ __('common.return_list') }}</h4>
                 <p class="text-muted mb-0">{{ __('common.all_sales_purchase_returns') }}</p>
             </div>
             <div class="d-flex flex-wrap gap-2">
-                <a class="btn btn-outline-success" href="{{ route('receipt.return.index', array_merge(request()->query(), ['export' => 'xlsx'])) }}">{{ __('common.export_excel') }}</a>
-                <a class="btn btn-outline-secondary" href="{{ route('receipt.return.index', array_merge(request()->query(), ['export' => 'csv'])) }}">{{ __('common.export_csv') }}</a>
+                <a class="btn btn-outline-success"
+                    href="{{ route('receipt.return.index', array_merge(request()->query(), ['export' => 'xlsx'])) }}">{{ __('common.export_excel') }}</a>
+                <a class="btn btn-outline-secondary"
+                    href="{{ route('receipt.return.index', array_merge(request()->query(), ['export' => 'csv'])) }}">{{ __('common.export_csv') }}</a>
             </div>
         </div>
         {{-- Summary Cards --}}
@@ -130,7 +132,7 @@
                                 @endforeach
                             </select>
                         </div>
-                        <div class="col-md-6 d-flex align-items-end gap-2">
+                        <div class="col-md-6 d-flex flex-wrap align-items-end gap-2">
                             <button type="submit" class="btn btn-primary">
                                 <i class="fa fa-filter me-1"></i> {{ __('common.filter') }}
                             </button>
@@ -145,7 +147,7 @@
 
         {{-- Return Table --}}
         <div class="card border-0 shadow-sm">
-            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+            <div class="card-header bg-white d-flex flex-wrap gap-2 justify-content-between align-items-center">
                 <h5 class="mb-0">{{ __('common.return_transactions') }}</h5>
                 <span class="badge bg-secondary">
                     {{ __('common.records_count', ['count' => $returns->total()]) }}

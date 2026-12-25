@@ -6,7 +6,7 @@
     <div class="mt-5">
         <div class="p-5">
             {{-- Page Header --}}
-            <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+            <div class="d-flex flex-wrap gap-3 justify-content-between align-items-center mb-4">
                 <div>
                     <h4 class="mb-1"><i class="fa-solid fa-list-ul me-2"></i> {{ __('common.contact_requests_list') }}</h4>
                     <p class="text-muted mb-0">
@@ -23,7 +23,7 @@
             {{-- Contact Table Card --}}
             <div class="card border-0 shadow-sm">
                 <div class="card-header py-3">
-                    <div class="d-flex justify-content-between align-items-center">
+                    <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
                         <h5 class="mb-0">
                             {{ __('common.contact_requests') }}
                         </h5>
@@ -57,7 +57,7 @@
                                             </td>
                                             {{-- Name --}}
                                             <td>
-                                                <div class="d-flex align-items-center">
+                                                <div class="d-flex flex-wrap gap-2 align-items-center">
                                                     {{-- Avatar --}}
                                                     <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3"
                                                         style="width: 42px; height: 42px;">

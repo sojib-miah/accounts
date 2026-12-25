@@ -4,11 +4,34 @@
 
 @push('styles')
     <style>
-        .sales-order-table-scroll { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-        .sales-order-items-table { width: 100%; min-width: 2030px; table-layout: fixed; }
-        .sales-order-items-table th, .sales-order-items-table td { white-space: nowrap; vertical-align: middle; }
-        .sales-order-items-table .form-control, .sales-order-items-table .form-select, .sales-order-items-table .select2-container { min-width: 100%; }
-        .sales-order-items-table .details, .sales-order-items-table .description { min-width: 220px; }
+        .sales-order-table-scroll {
+            max-width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .sales-order-items-table {
+            width: 100%;
+            min-width: 2030px;
+            table-layout: fixed;
+        }
+
+        .sales-order-items-table th,
+        .sales-order-items-table td {
+            white-space: nowrap;
+            vertical-align: middle;
+        }
+
+        .sales-order-items-table .form-control,
+        .sales-order-items-table .form-select,
+        .sales-order-items-table .select2-container {
+            min-width: 100%;
+        }
+
+        .sales-order-items-table .details,
+        .sales-order-items-table .description {
+            min-width: 220px;
+        }
     </style>
 @endpush
 
@@ -32,7 +55,8 @@
                                         </div>
                                         <div class="col-md-6">
                                             <div class="row">
-                                                <div class="d-flex justify-content-center align-items-center gap-2">
+                                                <div
+                                                    class="d-flex flex-wrap justify-content-center align-items-center gap-2">
                                                     <div class="col-4 text-end">
                                                         <b>{{ __('common.date_space_colon') }}</b>
                                                     </div>
@@ -41,7 +65,8 @@
                                                             value="{{ old('receipt_date', date('Y-m-d')) }}">
                                                     </div>
                                                 </div>
-                                                <div class="d-flex justify-content-center align-items-center gap-2">
+                                                <div
+                                                    class="d-flex flex-wrap justify-content-center align-items-center gap-2">
                                                     <div class="col-4 text-end mt-2">
                                                         <b>{{ __('common.by_colon') }}</b>
                                                     </div>
@@ -62,7 +87,7 @@
                                             <select name="company_id" id="company_id" class="form-select select2" required>
                                                 <option value="">{{ __('common.select_company') }}</option>
                                                 @foreach ($companies as $company)
-                                                <option value="{{ $company->id }}" @selected(old('company_id') == $company->id)>
+                                                    <option value="{{ $company->id }}" @selected(old('company_id') == $company->id)>
                                                         {{ $company->name }}
                                                     </option>
                                                 @endforeach
@@ -101,7 +126,8 @@
                                                 class="form-select select2" required>
                                                 <option value="">{{ __('common.select_customer') }}</option>
                                                 @foreach ($customerCompanies as $company)
-                                                    <option value="{{ $company->id }}" @selected(old('customer_company_id') == $company->id)>{{ $company->name }}</option>
+                                                    <option value="{{ $company->id }}" @selected(old('customer_company_id') == $company->id)>
+                                                        {{ $company->name }}</option>
                                                 @endforeach
                                             </select>
                                             <div class="mt-3">
@@ -144,7 +170,7 @@
                             </div>
                             {{-- Income Item List --}}
                             <div class="card shadow-sm mt-3">
-                                <div class="card-header d-flex justify-content-between">
+                                <div class="card-header d-flex flex-wrap gap-2 justify-content-between">
                                     <h4><i class="fa-brands fa-product-hunt me-2"></i> {{ __('common.products') }}</h4>
                                     <div>
                                         <button type="button" class="btn btn-primary" id="addRow">
@@ -157,10 +183,20 @@
                                     <div class="table-responsive sales-order-table-scroll">
                                         <table class="table table-bordered mb-0 sales-order-items-table">
                                             <colgroup>
-                                                <col style="width:70px"><col style="width:260px"><col style="width:230px"><col style="width:175px">
-                                                <col style="width:115px"><col style="width:115px"><col style="width:160px"><col style="width:120px">
-                                                <col style="width:150px"><col style="width:150px"><col style="width:150px"><col style="width:160px">
-                                                <col style="width:240px"><col style="width:85px">
+                                                <col style="width:70px">
+                                                <col style="width:260px">
+                                                <col style="width:230px">
+                                                <col style="width:175px">
+                                                <col style="width:115px">
+                                                <col style="width:115px">
+                                                <col style="width:160px">
+                                                <col style="width:120px">
+                                                <col style="width:150px">
+                                                <col style="width:150px">
+                                                <col style="width:150px">
+                                                <col style="width:160px">
+                                                <col style="width:240px">
+                                                <col style="width:85px">
                                             </colgroup>
                                             <thead>
                                                 <tr>
@@ -210,7 +246,8 @@
                                             <tr>
                                                 <th>{{ __('common.discount') }}</th>
                                                 <td>
-                                                    <input type="text" inputmode="decimal" name="discount" id="discount" value="{{ old('discount', 0) }}"
+                                                    <input type="text" inputmode="decimal" name="discount"
+                                                        id="discount" value="{{ old('discount', 0) }}"
                                                         class="form-control text-end sales-number">
                                                 </td>
                                             </tr>
@@ -231,7 +268,7 @@
                                         </table>
                                     </div>
 
-                                    <div class="d-flex gap-2">
+                                    <div class="d-flex flex-wrap gap-2">
                                         <a href="{{ route('sales.order.index') }}" class="btn w-100 btn-secondary mt-3">
                                             <i class="fa-solid fa-arrow-left me-1"></i>
                                             {{ __('common.back') }}
@@ -292,7 +329,7 @@
                             placeholder="{{ __('common.search_serial_number') }}">
                     </div>
                     {{-- Select all --}}
-                    <div class="d-flex justify-content-between align-items-center mb-2">
+                    <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-2">
                         <div>
                             <label class="form-check-label">
                                 <input type="checkbox" id="selectAllSerial" class="form-check-input me-1">

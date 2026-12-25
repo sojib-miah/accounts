@@ -6,12 +6,14 @@
     <div class="p-5">
         <div class="card shadow-sm mt-5">
             <div class="card-header">
-                <div class="d-flex justify-content-between align-items-center">
+                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
                     <h4 class="mb-0"><i class="fa fa-boxes me-2"></i> {{ __('common.inventory_list') }}</h4>
                     <div>
                         <div class="d-flex flex-wrap gap-2 justify-content-end mb-2">
-                            <a class="btn btn-sm btn-outline-success" href="{{ route('inventory.index', array_merge(request()->query(), ['export' => 'xlsx'])) }}">{{ __('common.export_excel') }}</a>
-                            <a class="btn btn-sm btn-outline-secondary" href="{{ route('inventory.index', array_merge(request()->query(), ['export' => 'csv'])) }}">{{ __('common.export_csv') }}</a>
+                            <a class="btn btn-sm btn-outline-success"
+                                href="{{ route('inventory.index', array_merge(request()->query(), ['export' => 'xlsx'])) }}">{{ __('common.export_excel') }}</a>
+                            <a class="btn btn-sm btn-outline-secondary"
+                                href="{{ route('inventory.index', array_merge(request()->query(), ['export' => 'csv'])) }}">{{ __('common.export_csv') }}</a>
                         </div>
                         <span class="badge bg-primary me-2">
                             {{ __('common.products') }}: {{ format_number($totalProducts) }}
@@ -131,7 +133,8 @@
                                             <ul class="dropdown-menu dropdown-menu-end shadow">
                                                 <li class="mb-2">
                                                     <a href="{{ route('inventory.product.show', $product) }}"
-                                                        class="dropdown-item" title="{{ __('common.view_product_details') }}">
+                                                        class="dropdown-item"
+                                                        title="{{ __('common.view_product_details') }}">
                                                         <i class="fa fa-eye me-1"></i>
                                                         {{ __('common.view') }}
                                                     </a>

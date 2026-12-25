@@ -4,7 +4,7 @@
 
 @section('content')
     <div class="p-5">
-        <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-4">
             <h3 class="fw-bold">{{ __('common.product_details') }}</h3>
             <div>
                 <a href="{{ route('product.index') }}" class="btn btn-secondary">

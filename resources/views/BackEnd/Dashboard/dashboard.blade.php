@@ -107,7 +107,7 @@
             $packageExpiryDays <= 3)
         <div id="packageExpiryAlert" class="package-expiry-alert shadow-lg">
             <a href="{{ route('upgrade.index') }}" class="text-decoration-none text-dark flex-grow-1">
-                <div class="d-flex align-items-start gap-3">
+                <div class="d-flex flex-wrap align-items-start gap-3">
                     <div class="expiry-icon">
                         <i class="fas fa-exclamation-triangle"></i>
                     </div>
@@ -133,7 +133,8 @@
                     </div>
                 </div>
             </a>
-            <button type="button" class="btn-close expiry-close" id="closePackageExpiryAlert" aria-label="{{ __('common.close') }}"></button>
+            <button type="button" class="btn-close expiry-close" id="closePackageExpiryAlert"
+                aria-label="{{ __('common.close') }}"></button>
         </div>
     @endif
 
@@ -143,7 +144,7 @@
             <div class="dashboard-header mb-4">
                 <div class="row align-items-center">
                     <div class="col-md-7">
-                        <div class="d-flex align-items-center">
+                        <div class="d-flex flex-wrap gap-2 align-items-center">
                             <div class="header-icon me-3">
                                 <i class="fa fa-chart-line"></i>
                             </div>
@@ -158,7 +159,7 @@
                         </div>
                     </div>
                     <div class="col-md-5 mt-3 mt-md-0">
-                        <div class="d-flex justify-content-md-end align-items-center gap-2">
+                        <div class="d-flex flex-wrap justify-content-md-end align-items-center gap-2">
                             @if ($package)
                                 <div class="package-box">
                                     <div>
@@ -386,7 +387,7 @@
                 {{-- CUSTOMERS --}}
                 <div class="col-xl-3 col-lg-3 col-md-6">
                     <div class="small-stat customer-stat shadow-lg">
-                        <div class="d-flex justify-content-between align-items-center">
+                        <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
                             <div>
                                 <span>{{ __('common.customers') }}</span>
                                 <h4>{{ format_number($customers) }}</h4>
@@ -401,7 +402,7 @@
                 {{-- SUPPLIERS --}}
                 <div class="col-xl-3 col-lg-3 col-md-6">
                     <div class="small-stat supplier-stat shadow-lg">
-                        <div class="d-flex justify-content-between align-items-center">
+                        <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
                             <div>
                                 <span>{{ __('common.suppliers') }}</span>
                                 <h4>{{ format_number($suppliers) }}</h4>
@@ -416,7 +417,7 @@
                 {{-- BRANCHES --}}
                 <div class="col-xl-3 col-lg-3 col-md-6">
                     <div class="small-stat branch-stat shadow-lg">
-                        <div class="d-flex justify-content-between align-items-center">
+                        <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
                             <div>
                                 <span>{{ __('common.branches') }}</span>
                                 <h4>{{ format_number($branches) }}</h4>
@@ -431,7 +432,7 @@
                 {{-- ACCOUNTS --}}
                 <div class="col-xl-3 col-lg-3 col-md-6">
                     <div class="small-stat account-stat shadow-lg">
-                        <div class="d-flex justify-content-between align-items-center">
+                        <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
                             <div>
                                 <span>{{ __('dashboard.accounts') }}</span>
                                 <h4>{{ format_number($accounts->count()) }}</h4>
@@ -459,7 +460,7 @@
                 {{-- TOTAL BALANCE --}}
                 <div class="col-xl-3 col-lg-3">
                     <div class="account-total-card shadow-lg">
-                        <div class="d-flex justify-content-between align-items-center">
+                        <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
                             <div>
                                 <span>
                                     {{ __('dashboard.total_account') }}
@@ -477,7 +478,7 @@
                 {{-- TODAY CREDIT --}}
                 <div class="col-xl-3 col-lg-3">
                     <div class="account-credit-card shadow-lg">
-                        <div class="d-flex justify-content-between align-items-center">
+                        <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
                             <div>
                                 <span>
                                     {{ __('dashboard.todays_credit') }}
@@ -495,7 +496,7 @@
                 {{-- TODAY DEBIT --}}
                 <div class="col-xl-3 col-lg-3">
                     <div class="account-debit-card shadow-lg">
-                        <div class="d-flex justify-content-between align-items-center">
+                        <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
                             <div>
                                 <span>
                                     {{ __('dashboard.todays_debit') }}
@@ -513,7 +514,7 @@
                 {{-- Current Stock --}}
                 <div class="col-xl-3 col-lg-3">
                     <div class="small-stat account-stat shadow-lg">
-                        <div class="d-flex justify-content-between align-items-center">
+                        <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
                             <div>
                                 <span>
                                     {{ __('dashboard.total_stock') }}
@@ -544,7 +545,7 @@
             {{-- SALES, PURCHASE, EXPENSE & DIRECT INCOME CHART --}}
             <div class="card dashboard-panel mt-4">
                 <div class="card-header">
-                    <div class="d-flex justify-content-between align-items-center">
+                    <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
                         <div>
                             <h5 class="fw-bold mb-0">
                                 <i class="fa fa-chart-line text-primary me-2"></i>
@@ -572,7 +573,7 @@
                 <div class="col-lg-6">
                     <div class="card dashboard-panel h-100">
                         <div class="card-header">
-                            <div class="d-flex justify-content-between">
+                            <div class="d-flex flex-wrap gap-2 justify-content-between">
                                 <h5 class="fw-bold mb-0">
                                     <i class="fa fa-users text-success me-2"></i>
                                     {{ __('dashboard.top_customers') }}
@@ -588,7 +589,7 @@
                                     $percentage = $totalIncome > 0 ? ($customer->total / $totalIncome) * 100 : 0;
                                 @endphp
                                 <div class="customer-row mb-4">
-                                    <div class="d-flex justify-content-between">
+                                    <div class="d-flex flex-wrap gap-2 justify-content-between">
                                         <strong>
                                             {{ $customer->name }}
                                         </strong>
@@ -613,7 +614,7 @@
                 <div class="col-lg-6">
                     <div class="card dashboard-panel h-100">
                         <div class="card-header">
-                            <div class="d-flex justify-content-between">
+                            <div class="d-flex flex-wrap gap-2 justify-content-between">
                                 <h5 class="fw-bold mb-0">
                                     <i class="fa fa-truck text-danger me-2"></i>
                                     {{ __('dashboard.top_suppliers') }}
@@ -629,7 +630,7 @@
                                     $percentage = $totalExpense > 0 ? ($supplier->total / $totalExpense) * 100 : 0;
                                 @endphp
                                 <div class="supplier-row mb-4">
-                                    <div class="d-flex justify-content-between">
+                                    <div class="d-flex flex-wrap gap-2 justify-content-between">
                                         <strong>
                                             {{ $supplier->name }}
                                         </strong>

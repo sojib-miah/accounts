@@ -6,9 +6,9 @@
     <div class="p-5">
         <div class="card">
             <div class="card-header">
-                <div class="d-flex justify-content-between align-items-center mb-4">
+                <div class="d-flex flex-wrap gap-3 justify-content-between align-items-center mb-4">
                     <h4 class="mb-0"><i class="fa-solid fa-list-ul me-2"></i> {{ __('company.company_list') }}</h4>
-                    <div class="d-flex justify-content-center align-items-center gap-2">
+                    <div class="d-flex flex-wrap justify-content-center align-items-center gap-2">
                         <form action="{{ route('company.index') }}" method="GET"
                             class="d-flex justify-content-center align-items-center gap-2">
                             <input type="search" name="search" value="{{ request('search') }}" class="form-control"

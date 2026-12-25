@@ -5,7 +5,7 @@
 @section('content')
     <div class="mt-5">
         <div class="p-5">
-            <div class="d-flex justify-content-between align-items-center mb-3">
+            <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
                 <div>
                     <h4 class="mb-1">{{ __('common.payment_details') }}</h4>
                     <p class="text-muted mb-0">Transaction #{{ $payment->id }}</p>

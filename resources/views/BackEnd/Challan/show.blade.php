@@ -19,7 +19,7 @@
                                 <!-- Receipt Info -->
                                 <div class="col-md-6">
                                     <div class="row">
-                                        <div class="d-flex justify-content-center align-items-center gap-2">
+                                        <div class="d-flex flex-wrap justify-content-center align-items-center gap-2">
                                             <div class="col-4 text-end">
                                                 <b>{{ __('common.challan_no_colon') }}</b>
                                             </div>
@@ -28,7 +28,7 @@
                                                     value="{{ document_number($receipt->dm_no, 'DM-') }}">
                                             </div>
                                         </div>
-                                        <div class="d-flex justify-content-center align-items-center gap-2">
+                                        <div class="d-flex flex-wrap justify-content-center align-items-center gap-2">
                                             <div class="col-4 text-end mt-2">
                                                 <b>{{ __('common.date_colon') }}</b>
                                             </div>
@@ -37,7 +37,7 @@
                                                     value="{{ \Carbon\Carbon::parse($receipt->receipt_date)->format('d-m-Y') }}">
                                             </div>
                                         </div>
-                                        <div class="d-flex justify-content-center align-items-center gap-2">
+                                        <div class="d-flex flex-wrap justify-content-center align-items-center gap-2">
                                             <div class="col-4 text-end mt-2">
                                                 <b>{{ __('common.by_colon') }}</b>
                                             </div>

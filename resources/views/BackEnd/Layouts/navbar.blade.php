@@ -6,11 +6,12 @@
         </a>
     </div>
 
-    <div class="navbar-nav-right d-flex align-items-center justify-content-end" id="navbar-collapse">
+    <div class="navbar-nav-right d-flex flex-wrap gap-2 align-items-center justify-content-end" id="navbar-collapse">
         <!-- Search -->
         <div class="navbar-nav align-items-center">
             <div class="nav-item navbar-search-wrapper px-md-0 px-2 mb-0">
-                <a class="nav-item nav-link search-toggler d-flex align-items-center px-0" href="javascript:void(0);">
+                <a class="nav-item nav-link search-toggler d-flex flex-wrap gap-2 align-items-center px-0"
+                    href="javascript:void(0);">
                     <span class="d-inline-block text-body-secondary fw-normal" id="autocomplete"></span>
                     {{ __('common.welcome') }} {{ Auth::user()->name ?? '' }}
                 </a>
@@ -65,7 +66,8 @@
                     <li>
                         <button type="button" class="dropdown-item align-items-center active"
                             data-bs-theme-value="light" aria-pressed="false">
-                            <span><i class="icon-base ti tabler-sun icon-22px me-3" data-icon="sun"></i>{{ __('common.light') }}</span>
+                            <span><i class="icon-base ti tabler-sun icon-22px me-3"
+                                    data-icon="sun"></i>{{ __('common.light') }}</span>
                         </button>
                     </li>
                     <li>
@@ -98,9 +100,9 @@
                 </a>
                 <ul class="dropdown-menu dropdown-menu-end p-0">
                     <li class="dropdown-menu-header border-bottom">
-                        <div class="dropdown-header d-flex align-items-center py-3">
+                        <div class="dropdown-header d-flex flex-wrap gap-2 align-items-center py-3">
                             <h6 class="mb-0 me-auto">{{ __('common.notification') }}</h6>
-                            <div class="d-flex align-items-center h6 mb-0">
+                            <div class="d-flex flex-wrap gap-2 align-items-center h6 mb-0">
                                 <span class="badge bg-label-primary me-2">8 New</span>
                                 <a href="javascript:void(0)" class="dropdown-notifications-all p-2 btn btn-icon"
                                     data-bs-toggle="tooltip" data-bs-placement="top" title="{{ __('common.mark_all_as_read') }}"><i
@@ -111,7 +113,7 @@
                     <li class="dropdown-notifications-list scrollable-container">
                         <ul class="list-group list-group-flush">
                             <li class="list-group-item list-group-item-action dropdown-notifications-item">
-                                <div class="d-flex">
+                                <div class="d-flex flex-wrap gap-2">
                                     <div class="flex-shrink-0 me-3">
                                         <div class="avatar">
                                             <img src="../../assets/img/avatars/1.png" alt class="rounded-circle" />
@@ -131,7 +133,7 @@
                                 </div>
                             </li>
                             <li class="list-group-item list-group-item-action dropdown-notifications-item">
-                                <div class="d-flex">
+                                <div class="d-flex flex-wrap gap-2">
                                     <div class="flex-shrink-0 me-3">
                                         <div class="avatar">
                                             <span class="avatar-initial rounded-circle bg-label-danger">CF</span>
@@ -152,7 +154,7 @@
                             </li>
                             <li
                                 class="list-group-item list-group-item-action dropdown-notifications-item marked-as-read">
-                                <div class="d-flex">
+                                <div class="d-flex flex-wrap gap-2">
                                     <div class="flex-shrink-0 me-3">
                                         <div class="avatar">
                                             <img src="../../assets/img/avatars/2.png" alt class="rounded-circle" />
@@ -172,7 +174,7 @@
                                 </div>
                             </li>
                             <li class="list-group-item list-group-item-action dropdown-notifications-item">
-                                <div class="d-flex">
+                                <div class="d-flex flex-wrap gap-2">
                                     <div class="flex-shrink-0 me-3">
                                         <div class="avatar">
                                             <span class="avatar-initial rounded-circle bg-label-success"><i
@@ -194,7 +196,7 @@
                             </li>
                             <li
                                 class="list-group-item list-group-item-action dropdown-notifications-item marked-as-read">
-                                <div class="d-flex">
+                                <div class="d-flex flex-wrap gap-2">
                                     <div class="flex-shrink-0 me-3">
                                         <div class="avatar">
                                             <img src="../../assets/img/avatars/9.png" alt class="rounded-circle" />
@@ -216,7 +218,7 @@
                             </li>
                             <li
                                 class="list-group-item list-group-item-action dropdown-notifications-item marked-as-read">
-                                <div class="d-flex">
+                                <div class="d-flex flex-wrap gap-2">
                                     <div class="flex-shrink-0 me-3">
                                         <div class="avatar">
                                             <span class="avatar-initial rounded-circle bg-label-success"><i
@@ -238,7 +240,7 @@
                             </li>
                             <li
                                 class="list-group-item list-group-item-action dropdown-notifications-item marked-as-read">
-                                <div class="d-flex">
+                                <div class="d-flex flex-wrap gap-2">
                                     <div class="flex-shrink-0 me-3">
                                         <div class="avatar">
                                             <img src="../../assets/img/avatars/5.png" alt class="rounded-circle" />
@@ -258,7 +260,7 @@
                                 </div>
                             </li>
                             <li class="list-group-item list-group-item-action dropdown-notifications-item">
-                                <div class="d-flex">
+                                <div class="d-flex flex-wrap gap-2">
                                     <div class="flex-shrink-0 me-3">
                                         <div class="avatar">
                                             <img src="../../assets/img/avatars/6.png" alt class="rounded-circle" />
@@ -279,7 +281,7 @@
                             </li>
                             <li
                                 class="list-group-item list-group-item-action dropdown-notifications-item marked-as-read">
-                                <div class="d-flex">
+                                <div class="d-flex flex-wrap gap-2">
                                     <div class="flex-shrink-0 me-3">
                                         <div class="avatar">
                                             <span class="avatar-initial rounded-circle bg-label-warning"><i
@@ -317,16 +319,18 @@
                 <a class="nav-link dropdown-toggle hide-arrow p-0" href="javascript:void(0);" data-bs-toggle="dropdown">
                     <div class="avatar avatar-online">
                         @if (Auth::user()->image)
-                            <img src="{{ asset('uploads/users/' . Auth::user()->image) }}" alt class="rounded-circle" />
+                            <img src="{{ asset('uploads/users/' . Auth::user()->image) }}" alt
+                                class="rounded-circle" />
                         @else
-                            <img src="https://ui-avatars.com/api/?name={{ Auth::user()->name }}" class="rounded-circle">
+                            <img src="https://ui-avatars.com/api/?name={{ Auth::user()->name }}"
+                                class="rounded-circle">
                         @endif
                     </div>
                 </a>
                 <ul class="dropdown-menu dropdown-menu-end">
                     <li>
                         <a class="dropdown-item mt-0" href="{{ route('profile') }}">
-                            <div class="d-flex align-items-center">
+                            <div class="d-flex flex-wrap gap-2 align-items-center">
                                 <div class="flex-shrink-0 me-2">
                                     <div class="avatar avatar-online">
                                         @if (Auth::user()->image)
@@ -354,14 +358,15 @@
                     </li>
                     <li>
                         <a class="dropdown-item" href="{{ route('profile') }}">
-                            <i class="icon-base ti tabler-user me-3 icon-md"></i><span class="align-middle">{{ __('common.my_profile') }}</span>
+                            <i class="icon-base ti tabler-user me-3 icon-md"></i><span
+                                class="align-middle">{{ __('common.my_profile') }}</span>
                         </a>
                     </li>
                     <li>
                         <div class="d-grid px-2 pt-2 pb-1">
                             <form action="{{ route('admin.logout') }}" method="POST">
                                 @csrf
-                                <button type="submit" class="btn btn-sm btn-danger d-flex w-100">
+                                <button type="submit" class="btn btn-sm btn-danger d-flex flex-wrap gap-2 w-100">
                                     <small class="align-middle">{{ __('common.logout_button') }}</small>
                                     <i class="icon-base ti tabler-logout ms-2 icon-14px"></i>
                                 </button>
@@ -376,7 +381,8 @@
 </nav>
 
 @if (session()->has('impersonator_id'))
-    <div class="alert alert-danger mt-5 rounded-0 mb-0 d-flex justify-content-between align-items-center">
+    <div
+        class="alert alert-danger mt-5 rounded-0 mb-0 d-flex flex-wrap gap-2 justify-content-between align-items-center">
         <div>
             <i class="fa fa-user-secret me-2"></i>
             {{ __('common.currently_logged_in_as') }}

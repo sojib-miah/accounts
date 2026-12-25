@@ -7,7 +7,7 @@
     <div class="p-5 mt-5">
 
         {{-- Header --}}
-        <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-4">
             <div>
                 <h4 class="mb-1">{{ __('common.purchase_report') }}</h4>
                 <p class="text-muted mb-0">{{ __('common.purchase_performance_payment_details') }}</p>
@@ -116,7 +116,7 @@
                             </select>
                         </div>
 
-                        <div class="col-md-4 d-flex align-items-end gap-2">
+                        <div class="col-md-4 d-flex flex-wrap align-items-end gap-2">
                             <button type="submit" class="btn btn-primary">
                                 <i class="fa fa-search me-1"></i> {{ __('common.apply_filter') }}
                             </button>
@@ -210,7 +210,7 @@
         {{-- Purchase Table --}}
         <div class="card shadow-sm border-0">
 
-            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+            <div class="card-header bg-white d-flex flex-wrap gap-2 justify-content-between align-items-center">
                 <h5 class="mb-0">{{ __('common.purchase_details') }}</h5>
                 <span class="badge bg-primary">
                     {{ __('common.records_count', ['count' => format_number($sales->total())]) }}

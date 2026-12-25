@@ -5,13 +5,13 @@
 @section('content')
     <div class="p-5">
         <div class="container-p-y">
-            <div class="d-flex justify-content-between align-items-center mb-4">
+            <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-4">
                 <h4 class="mb-0">
                     {{ __('common.item_list') }}
                 </h4>
-                <div class="d-flex align-items-center gap-2">
+                <div class="d-flex flex-wrap align-items-center gap-2">
                     <form action="{{ route('income.index') }}" method="GET"
-                        class="d-flex justify-content-center align-items-center gap-2">
+                        class="d-flex flex-wrap justify-content-center align-items-center gap-2">
 
                         <input type="search" name="search" value="{{ request('search') }}" class="form-control"
                             placeholder="{{ __('common.search_income_list') }}">

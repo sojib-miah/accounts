@@ -14,12 +14,12 @@
                     <div class="col-xl-4 col-lg-6 col-md-6">
                         <div class="card">
                             <div class="card-body">
-                                <div class="d-flex justify-content-between align-items-center mb-4">
+                                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-4">
                                     <h6 class="fw-normal mb-0 text-body">
-{{ __('common.total') }} {{ $role->users->count() }} {{ __('common.users') }}
+                                        {{ __('common.total') }} {{ $role->users->count() }} {{ __('common.users') }}
                                     </h6>
 
-                                    <ul class="list-unstyled d-flex align-items-center avatar-group mb-0">
+                                    <ul class="list-unstyled d-flex flex-wrap gap-2 align-items-center avatar-group mb-0">
                                         @foreach ($role->users->take(4) as $user)
                                             <li class="avatar pull-up">
                                                 @if ($user->image)
@@ -34,7 +34,7 @@
                                     </ul>
                                 </div>
 
-                                <div class="d-flex justify-content-between align-items-end">
+                                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-end">
                                     <div class="role-heading">
                                         <h5 class="mb-1">{{ $role->name }}</h5>
                                         @can('role-edit')
@@ -48,7 +48,8 @@
                                         <form action="{{ route('roles.destroy', $role->id) }}" method="POST">
                                             @csrf
                                             @method('DELETE')
-                                            <button class="btn btn-sm btn-danger" onclick="return confirm(@json(__('messages.delete_role')))">
+                                            <button class="btn btn-sm btn-danger"
+                                                onclick="return confirm(@json(__('messages.delete_role')))">
                                                 {{ __('common.delete') }}
                                             </button>
                                         </form>
@@ -89,15 +90,16 @@
 
                 <div class="col-12">
                     <div class="card">
-                        <div class="card-header d-flex justify-content-between align-items-center gap-2">
+                        <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
                             <div>
-                                <h4 class="mb-1"><i class="fa fa-users"></i> {{ __('common.total_users_with_roles') }}</h4>
+                                <h4 class="mb-1"><i class="fa fa-users"></i> {{ __('common.total_users_with_roles') }}
+                                </h4>
                                 <p class="mb-0">
                                     {{ __('common.company_admin_roles_description') }}
                                 </p>
                             </div>
                             <form action="{{ route('roles.index') }}" method="GET"
-                                class="d-flex justify-content-center align-items-center gap-2">
+                                class="d-flex flex-wrap justify-content-center align-items-center gap-2">
                                 <input type="search" name="search" value="{{ request('search') }}" class="form-control"
                                     placeholder="{{ __('common.search_user') }}">
                                 <button type="submit" class="btn btn-primary">

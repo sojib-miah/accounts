@@ -4,11 +4,34 @@
 
 @push('styles')
     <style>
-        .sales-order-table-scroll { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-        .sales-order-items-table { width: 100%; min-width: 2030px; table-layout: fixed; }
-        .sales-order-items-table th, .sales-order-items-table td { white-space: nowrap; vertical-align: middle; }
-        .sales-order-items-table .form-control, .sales-order-items-table .form-select, .sales-order-items-table .select2-container { min-width: 100%; }
-        .sales-order-items-table .details, .sales-order-items-table .description { min-width: 220px; }
+        .sales-order-table-scroll {
+            max-width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .sales-order-items-table {
+            width: 100%;
+            min-width: 2030px;
+            table-layout: fixed;
+        }
+
+        .sales-order-items-table th,
+        .sales-order-items-table td {
+            white-space: nowrap;
+            vertical-align: middle;
+        }
+
+        .sales-order-items-table .form-control,
+        .sales-order-items-table .form-select,
+        .sales-order-items-table .select2-container {
+            min-width: 100%;
+        }
+
+        .sales-order-items-table .details,
+        .sales-order-items-table .description {
+            min-width: 220px;
+        }
     </style>
 @endpush
 
@@ -31,7 +54,7 @@
                                     </div>
                                     <div class="col-md-6">
                                         <div class="row">
-                                            <div class="d-flex justify-content-center align-items-center gap-2">
+                                            <div class="d-flex flex-wrap justify-content-center align-items-center gap-2">
                                                 <div class="col-4 text-end">
                                                     <b>{{ __('common.receipt_no_colon') }}</b>
                                                 </div>
@@ -40,7 +63,7 @@
                                                         value="{{ document_number($receipt->receipt_no, 'RC-') }}" disabled>
                                                 </div>
                                             </div>
-                                            <div class="d-flex justify-content-center align-items-center gap-2">
+                                            <div class="d-flex flex-wrap justify-content-center align-items-center gap-2">
                                                 <div class="col-4 text-end mt-2">
                                                     <b>{{ __('common.date_space_colon') }}</b>
                                                 </div>
@@ -49,7 +72,7 @@
                                                         value="{{ old('receipt_date', $receipt->receipt_date) }}">
                                                 </div>
                                             </div>
-                                            <div class="d-flex justify-content-center align-items-center gap-2">
+                                            <div class="d-flex flex-wrap justify-content-center align-items-center gap-2">
                                                 <div class="col-4 text-end mt-2">
                                                     <b>{{ __('common.by_colon') }}</b>
                                                 </div>
@@ -206,7 +229,7 @@
                         </div>
                         {{-- Income Item List --}}
                         <div class="card shadow-sm mt-3">
-                            <div class="card-header d-flex justify-content-between">
+                            <div class="card-header d-flex flex-wrap gap-2 justify-content-between">
                                 <h4><i class="fa-brands fa-product-hunt me-2"></i> {{ __('common.products') }}</h4>
                                 <div>
                                     <button type="button" id="addRow" class="btn btn-primary">
@@ -219,10 +242,20 @@
                                 <div class="table-responsive sales-order-table-scroll">
                                     <table class="table table-bordered mb-0 sales-order-items-table">
                                         <colgroup>
-                                            <col style="width:70px"><col style="width:260px"><col style="width:230px"><col style="width:175px">
-                                            <col style="width:115px"><col style="width:115px"><col style="width:160px"><col style="width:120px">
-                                            <col style="width:150px"><col style="width:150px"><col style="width:150px"><col style="width:160px">
-                                            <col style="width:240px"><col style="width:85px">
+                                            <col style="width:70px">
+                                            <col style="width:260px">
+                                            <col style="width:230px">
+                                            <col style="width:175px">
+                                            <col style="width:115px">
+                                            <col style="width:115px">
+                                            <col style="width:160px">
+                                            <col style="width:120px">
+                                            <col style="width:150px">
+                                            <col style="width:150px">
+                                            <col style="width:150px">
+                                            <col style="width:160px">
+                                            <col style="width:240px">
+                                            <col style="width:85px">
                                         </colgroup>
                                         <thead>
                                             <tr>
@@ -271,7 +304,8 @@
                                         <th>{{ __('common.discount') }}</th>
                                         <td>
                                             <input type="text" inputmode="decimal" id="discount" name="discount"
-                                                value="{{ old('discount', $receipt->discount) }}" class="form-control text-end sales-number">
+                                                value="{{ old('discount', $receipt->discount) }}"
+                                                class="form-control text-end sales-number">
                                         </td>
                                     </tr>
                                     <tr>
@@ -288,7 +322,7 @@
                                     </tr>
                                 </table>
 
-                                <div class="d-flex gap-2">
+                                <div class="d-flex flex-wrap gap-2 gap-2">
                                     <a href="{{ route('sales.order.index') }}" class="btn w-100 btn-secondary mt-3">
                                         <i class="fa-solid fa-arrow-left me-1"></i>
                                         {{ __('common.back') }}
@@ -405,7 +439,7 @@
         </td>
 
         <td>
-            <div class="d-flex align-items-center gap-2">
+            <div class="d-flex flex-wrap align-items-center gap-2">
                 <button type="button" class="btn btn-info btn-sm serialBtn">
                     <i class="fa fa-barcode me-1"></i>
                     Serial

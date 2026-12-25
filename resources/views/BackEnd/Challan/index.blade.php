@@ -14,7 +14,7 @@
             <div class="card-body">
                 <form method="GET" action="{{ route('challan.index') }}">
                     <div class="mb-3">
-                        <div class="d-flex justify-content-end align-items-center gap-2">
+                        <div class="d-flex flex-wrap justify-content-end align-items-center gap-2">
                             <div style="width: 200px;">
                                 <select name="company_id" class="form-select select2 w-100">
                                     <option value="">{{ __('common.select_company') }}</option>
