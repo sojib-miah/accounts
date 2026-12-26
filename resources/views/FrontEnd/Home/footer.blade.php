@@ -198,22 +198,22 @@
 </footer>
 <!-- FOOTER END -->
 
-<div class="fixed left-0 top-1/2 -translate-y-1/2 z-50 flex flex-col space-y-1">
+<div class="fixed bottom-4 left-4 z-50 flex gap-2 lg:bottom-auto lg:left-0 lg:top-1/2 lg:-translate-y-1/2 lg:flex-col lg:gap-1">
     <!-- Facebook Icon -->
     <a href="https://facebook.com" target="_blank" rel="noopener noreferrer"
-        class="bg-[#1877F2] text-white p-3 rounded-r-md flex items-center justify-center shadow-md transition-transform duration-300 -translate-x-2 hover:translate-x-0">
+        class="bg-[#1877F2] text-white h-11 w-11 rounded-full flex items-center justify-center shadow-md transition-transform duration-300 lg:rounded-none lg:rounded-r-md lg:-translate-x-2 lg:hover:translate-x-0">
         <i class="fa-brands fa-facebook-f text-lg"></i>
     </a>
 
     <!-- WhatsApp Icon -->
     <a href="https://wa.me/8801711257224" target="_blank" rel="noopener noreferrer"
-        class="bg-[#25D366] text-white p-3 rounded-r-md flex items-center justify-center shadow-md transition-transform duration-300 -translate-x-2 hover:translate-x-0">
+        class="bg-[#25D366] text-white h-11 w-11 rounded-full flex items-center justify-center shadow-md transition-transform duration-300 lg:rounded-none lg:rounded-r-md lg:-translate-x-2 lg:hover:translate-x-0">
         <i class="fa-brands fa-whatsapp text-lg"></i>
     </a>
 
     <!-- Email Icon -->
     <a href="mailto:sales@bims.bd"
-        class="bg-slate-600 text-white p-3 rounded-r-md flex items-center justify-center shadow-md transition-transform duration-300 -translate-x-2 hover:translate-x-0">
+        class="bg-slate-600 text-white h-11 w-11 rounded-full flex items-center justify-center shadow-md transition-transform duration-300 lg:rounded-none lg:rounded-r-md lg:-translate-x-2 lg:hover:translate-x-0">
         <i class="fa-solid fa-envelope text-lg"></i>
     </a>
 </div>

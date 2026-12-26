@@ -18,6 +18,8 @@ class RoleController extends Controller
             $roles = Role::with(['users', 'permissions'])->whereNotIn('name', ['Super-Admin'])->latest()->get();
         } elseif (auth()->user()->hasRole('Manager')) {
             $roles = Role::with(['users', 'permissions'])->whereNotIn('name', ['Super-Admin', 'Admin'])->latest()->get();
+        } else {
+            abort(403);
         }
         $permissions = Permission::orderBy('name')->get();
         $users = User::with('roles')

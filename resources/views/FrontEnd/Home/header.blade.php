@@ -29,7 +29,7 @@
     <div id="mainNav" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 transition-all duration-300">
         <div class="flex items-center justify-between py-2 sm:py-3">
             <!-- Logo -->
-            <a href="#" class="flex-shrink-0">
+            <a href="#" class="min-w-0 lg:flex-shrink-0">
                 @if (optional(setting())->logo)
                     <img src="{{ optional(setting())->logo ? asset('uploads/settings/' . setting()->logo) : '' }}"
                         class="h-12 sm:h-11 md:h-12 w-full object-contain" alt="COMITS">

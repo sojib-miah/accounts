@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Models\Package;
 use App\Models\Visitor;
 use Carbon\Carbon;
-use Illuminate\Http\Request;
 
 class HomeController extends Controller
 {

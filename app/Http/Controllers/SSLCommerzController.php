@@ -43,15 +43,6 @@ class SSLCommerzController extends Controller
             return back()->with('error', __('messages.payment_gateway_is_not_configured_please_contact_support'));
         }
 
-        // $existingPayment = Payment::where('user_id', $user->id)->where('package_id', $package->id)
-        //     ->where('status', 'Pending')->where('created_at', '>=', now()->subMinutes(30))->latest('id')->first();
-
-        // if ($existingPayment) {
-        //     return redirect()->route('payment.result', $existingPayment->id)
-        //         ->with('info', 'A pending payment already exists. Please check its status before paying again.');
-        // }
-
-        // $payment = null;
         $payment = Payment::where('user_id', $user->id)
             ->where('package_id', $package->id)
             ->where('status', 'Pending')

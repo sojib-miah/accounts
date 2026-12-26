@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Str;
 
 class AdminAuthController extends Controller
@@ -192,20 +193,25 @@ class AdminAuthController extends Controller
     public function resetPassword(Request $request)
     {
         $request->validate([
-            'email' => 'required',
+            'token' => 'required',
+            'email' => 'required|email',
             'password' => 'required|confirmed|min:6',
         ]);
 
-        $user = User::where('email', $request->email)->first();
-        if (! $user) {
-            return back()->with('error', __('messages.user_not_found'));
+        $status = Password::reset(
+            $request->only('email', 'password', 'password_confirmation', 'token'),
+            function (User $user, string $password) {
+                $user->forceFill([
+                    'password' => Hash::make($password),
+                    'remember_token' => Str::random(60),
+                ])->save();
+                event(new PasswordReset($user));
+            }
+        );
+
+        if ($status !== Password::PASSWORD_RESET) {
+            return back()->withInput($request->only('email'))->with('error', __($status));
         }
-        $user->update([
-            'password' => Hash::make(
-                $request->password
-            ),
-        ]);
-        event(new PasswordReset($user));
 
         return redirect()->route('admin.login')->with('success', __('messages.password_reset_successfully'));
     }

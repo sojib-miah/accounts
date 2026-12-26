@@ -84,6 +84,7 @@
                 row.find('.vat_percent').val(data.vat_percent ?? 0);
                 row.find('.details').val(data.details ?? '');
                 row.find('.serial_json').val(JSON.stringify(data.serials ?? []));
+                updateRowSerialDisplay(row, data.serials ?? []);
             }
 
             formatSalesNumberInputs(row);
@@ -195,6 +196,11 @@
                     branch_id: branchId
                 },
                 success: function(res) {
+                    let selected = getRowSerials(row);
+                    if (selected.length > 0) {
+                        updateRowSerialDisplay(row, selected);
+                        return;
+                    }
                     if (!res.success) {
                         row.find('.serialCountText').html('<small class="text-danger">' +
                             @json(__('common.error')) + '</small>');
@@ -429,7 +435,7 @@
             if (!currentSerialRow) {
                 return;
             }
-            let qty = parseInt(currentSerialRow.find('.qty').val()) || 0;
+            let qty = parseNumberValue(currentSerialRow.find('.qty').val());
             let selected = [];
             $('.serialCheckbox:checked')
                 .each(
@@ -477,7 +483,7 @@
         function escapeHtml(text) {
             return $('<div>').text(text).html();
         }
-        $(document).on('keyup change', '.qty', function() {
+        $(document).on('input change', '.qty', function() {
             let row = $(this).closest('tr');
             let qty = parseNumberValue($(this).val());
             let stock = parseNumberValue(row.find('.stock').val());
@@ -566,7 +572,6 @@
 
             if (discount > subTotal) {
                 discount = subTotal;
-                $('#discount').val(discount.toFixed(2));
             }
 
             grandTotal -= discount;
@@ -578,7 +583,7 @@
             $('#total_vat').val(formatNumberValue(totalVat.toFixed(2)));
         }
         $(document).on(
-            'keyup change',
+            'input change',
             '#discount, .po_value, .vat_percent',
             function() {
                 calculate();
@@ -614,7 +619,7 @@
         $(document).on('keydown', '.qty', function(e) {
             if (e.key === 'Enter') {
                 e.preventDefault();
-                $(this).closest('tr').find('.rate').focus();
+                $(this).closest('tr').find('.po_value').focus();
             }
         });
         $(document).on('keydown', '.po_value', function(e) {
@@ -688,7 +693,7 @@
         $(document).on('keydown', function(e) {
             if (e.ctrlKey && e.key.toLowerCase() === 's') {
                 e.preventDefault();
-                $('#receiptForm').submit();
+                $('#receiptForm button[name="status"][value="Draft"]').trigger('click');
             }
         });
         $('#company_id').on('change', function(event, restore) {

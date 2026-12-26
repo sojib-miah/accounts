@@ -19,7 +19,7 @@
                                 <div class="row">
                                     {{-- LOGO --}}
                                     <div class="col-md-6">
-                                        <img src="{{ optional(setting())->logo ? asset('uploads/settings/' . setting()->logo) : asset('default-favicon.ico') }}"
+                                        <img src="{{ optional(setting())->logo ? asset('uploads/settings/' . setting()->logo) : asset('default-favicon.png') }}"
                                             height="55">
                                     </div>
                                     {{-- RECEIPT DETAILS --}}

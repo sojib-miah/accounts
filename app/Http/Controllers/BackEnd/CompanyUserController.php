@@ -13,6 +13,8 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\Exists;
 use PackageHelper;
 
 class CompanyUserController extends Controller
@@ -68,14 +70,28 @@ class CompanyUserController extends Controller
         return view('BackEnd.CompanyUser.index', compact('users', 'companies', 'branches'));
     }
 
+    /**
+     * Super-Admins may pick any company, other users only their own companies.
+     */
+    private function ownedCompanyRule(): Exists
+    {
+        $user = Auth::user();
+
+        return Rule::exists('companies', 'id')->when(! $user->hasRole('Super-Admin'), function (Exists $rule) use ($user) {
+            $rule->where(function ($query) use ($user) {
+                $query->where('id', $user->company_id)->orWhere('created_by', $user->id);
+            });
+        });
+    }
+
     public function store(Request $request)
     {
         $request->validateWithBag('add', [
             'name' => 'required|max:255',
             'email' => 'required|email|unique:users,email',
             'phone' => 'required|max:30',
-            'company_id' => 'required|exists:companies,id',
-            'branch_id' => 'required|exists:branches,id',
+            'company_id' => ['required', $this->ownedCompanyRule()],
+            'branch_id' => ['required', Rule::exists('branches', 'id')->where('company_id', $request->company_id)],
             'password' => 'required|min:6',
         ]);
 
@@ -122,9 +138,8 @@ class CompanyUserController extends Controller
             'name' => 'required|max:255',
             'email' => 'required|email|unique:users,email,'.$user->id,
             'phone' => 'required|max:30',
-            'company_id' => 'required|exists:companies,id',
-            'branch_id' => 'required|exists:branches,id',
-            // 'password' => 'required|min:6'
+            'company_id' => ['required', $this->ownedCompanyRule()],
+            'branch_id' => ['required', Rule::exists('branches', 'id')->where('company_id', $request->company_id)],
         ]);
 
         if ($validator->fails()) {
@@ -141,7 +156,6 @@ class CompanyUserController extends Controller
             'phone' => $request->phone,
             'company_id' => $request->company_id,
             'branch_id' => $request->branch_id,
-            // 'password' => Hash::make($request->password),
         ]);
 
         return redirect()->route('user.index')->with('success', __('messages.user_updated_successfully'));
@@ -151,7 +165,6 @@ class CompanyUserController extends Controller
     {
         DB::beginTransaction();
         try {
-            // $user->syncRoles([]);
             $user->delete();
             CompanyPackage::where('user_id', $user->id)->update(['status' => 'Cancelled']);
             DB::commit();

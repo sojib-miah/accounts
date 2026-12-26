@@ -9,7 +9,6 @@
                 @csrf
                 @method('PUT')
                 <input type="hidden" name="type" value="{{ $receipt->type }}">
-                {{-- <input type="hidden" name="company_id" value="{{ $receipt->company_id }}"> --}}
                 <input type="hidden" name="items" id="items_json">
                 <div class="row">
                     <!-- LEFT -->
@@ -18,7 +17,7 @@
                             <div class="card-body">
                                 <div class="row">
                                     <div class="col-md-6">
-                                        <img src="{{ optional(setting())->logo ? asset('uploads/settings/' . setting()->logo) : asset('default-favicon.ico') }}"
+                                        <img src="{{ optional(setting())->logo ? asset('uploads/settings/' . setting()->logo) : asset('default-favicon.png') }}"
                                             height="55">
                                     </div>
                                     <div class="col-md-6">
@@ -304,15 +303,16 @@
         </div>
     </div>
 @endsection
-<script>
-    window.expenseEditData = {
-        receiptItems: @json($receiptItems),
-        categories: @json($categories),
-        receiptBranchId: @json($receipt->branch_id),
-        receiptCompanyId: @json($receipt->company_id),
-        receiptPartyId: @json($receipt->party_id)
-    };
-</script>
+
 @push('scripts')
+    <script>
+        window.expenseEditData = {
+            receiptItems: @json($receiptItems),
+            categories: @json($categories),
+            receiptBranchId: @json($receipt->branch_id),
+            receiptCompanyId: @json($receipt->company_id),
+            receiptPartyId: @json($receipt->party_id)
+        };
+    </script>
     @include('BackEnd.Receipt.partials.edit-script')
 @endpush

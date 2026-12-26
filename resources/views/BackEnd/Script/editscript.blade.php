@@ -348,7 +348,7 @@
             if (!currentSerialRow) {
                 return;
             }
-            let qty = parseInt(currentSerialRow.find('.qty').val()) || 0;
+            let qty = parseNumberValue(currentSerialRow.find('.qty').val());
             let selectedSerials = [];
             $('.serialCheckbox:checked')
                 .each(function() {
@@ -482,7 +482,6 @@
 
         if (discount > subTotal) {
             discount = subTotal;
-            $('#discount').val(discount.toFixed(2));
         }
 
         grandTotal = grandTotal - discount;
@@ -496,7 +495,7 @@
         $('#total_vat').val(formatNumberValue(totalVatAmount.toFixed(2)));
         $('#grand_total').val(formatNumberValue(grandTotal.toFixed(2)));
     }
-    $(document).on('keyup change', '.qty, .po_value, .vat_percent', function() {
+    $(document).on('input change', '.qty, .po_value, .vat_percent', function() {
         calculate();
     });
     $(document).on('change', '.qty', function() {
@@ -518,7 +517,7 @@
         }
         calculate();
     });
-    $(document).on('keyup change', '#discount,#vat', function() {
+    $(document).on('input change', '#discount', function() {
         calculate();
     });
     $(document).on('keyup', '.details', function() {
@@ -600,7 +599,7 @@
         );
     });
 
-    $('form').submit(function(e) {
+    $('#receiptForm').submit(function(e) {
         let valid = true;
         let message = '';
         $('#salesBody tr').each(function() {
@@ -640,7 +639,7 @@
             } catch (error) {
                 serials = [];
             }
-            if (serials.length > 0 && serials.length !== parseInt(qty)) {
+            if (serials.length > 0 && serials.length !== qty) {
                 valid = false;
                 message = @json(__('messages.please_select_exactly')) +
                     qty + ' ' + @json(__('common.serial_number_singular')) + @json(__('messages.for_this_product'));
@@ -664,7 +663,7 @@
     $(document).keydown(function(e) {
         if (e.ctrlKey && e.key.toLowerCase() === 's') {
             e.preventDefault();
-            $('form').submit();
+            $('#receiptForm button[name="status"][value="Draft"]').trigger('click');
         }
     });
     setTimeout(function() {

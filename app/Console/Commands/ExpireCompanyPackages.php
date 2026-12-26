@@ -22,7 +22,7 @@ class ExpireCompanyPackages extends Command
     {
         CompanyPackage::where('status', 'Active')
             ->whereNotNull('expire_date')
-            ->whereDate('expire_date', '<=', now()->toDateString())
+            ->whereDate('expire_date', '<', now()->toDateString())
             ->update([
                 'status' => 'Expired',
             ]);

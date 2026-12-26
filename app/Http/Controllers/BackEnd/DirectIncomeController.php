@@ -827,7 +827,7 @@ class DirectIncomeController extends Controller
         return view('BackEnd.DirectIncome.print', compact('receipt', 'design'));
     }
 
-    public function pdf(Request $request, $id)
+    public function pdf(Request $request, Receipt $receipt)
     {
         $validated = $request->validate([
             'design' => 'nullable|in:modern,classic,compact,thermal',
@@ -835,7 +835,7 @@ class DirectIncomeController extends Controller
             'copy' => 'nullable|in:ORIGINAL,DUPLICATE',
         ]);
 
-        $receipt = Receipt::with([
+        $receipt->load([
             'company',
             'branch',
             'customerCompany',
@@ -844,7 +844,7 @@ class DirectIncomeController extends Controller
             'payments.paymentType',
             'payments.account',
             'creator',
-        ])->findOrFail($id);
+        ]);
 
         $design = $validated['design'] ?? 'modern';
         $header = $validated['header'] ?? 'yes';

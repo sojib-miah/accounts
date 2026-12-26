@@ -37,18 +37,6 @@
         <script src="{{ asset('/assets/js/config.js') }}"></script>
         <link rel="stylesheet" href="{{ asset('/assets/vendor/libs/pickr/pickr-themes.css') }}" />
 
-        {{-- <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0/dist/css/select2.min.css" rel="stylesheet" /> --}}
-        {{-- <script src="{{ asset('/assets/vendor/libs/@algolia/autocomplete-js.js') }}"></script> --}}
-        {{-- <link rel="stylesheet" href="{{ asset('/assets/vendor/libs/node-waves/node-waves.css') }}" /> --}}
-        {{-- <link rel="stylesheet" href="{{ asset('/assets/css/demo.css') }}" /> --}}
-        {{-- <link rel="stylesheet" href="{{ asset('/assets/vendor/libs/apex-charts/apex-charts.css') }}" /> --}}
-        {{-- <link rel="stylesheet" href="{{ asset('/assets/vendor/libs/swiper/swiper.css') }}" /> --}}
-        {{-- <link rel="stylesheet" href="{{ asset('/assets/vendor/fonts/flag-icons.css') }}" /> --}}
-        {{-- <link rel="stylesheet" href="{{ asset('/assets/vendor/css/pages/cards-advance.css') }}" /> --}}
-        {{-- <link rel="stylesheet" href="{{ asset('/assets/vendor/libs/tagify/tagify.css') }}" /> --}}
-        {{-- <link rel="stylesheet" href="{{ asset('/assets/vendor/libs/bootstrap-select/bootstrap-select.css') }}" /> --}}
-        {{-- <link rel="stylesheet" href="{{ asset('/assets/vendor/libs/typeahead-js/typeahead.css') }}" /> --}}
-
         <style>
             .select2-container--default .select2-results__option--selected {
                 background-color: #393C64 !important;
@@ -138,6 +126,22 @@
             .content-wrapper .table-responsive td select,
             .content-wrapper .table-responsive td textarea {
                 min-width: 7rem;
+            }
+
+            /* Two-column tables (order totals, detail lists) always fit their box,
+               so amounts are never cut off at the right edge. */
+            .content-wrapper .table-responsive>table:not(:has(tr > :nth-child(3))) {
+                width: 100%;
+            }
+
+            .content-wrapper .table-responsive>table:not(:has(tr > :nth-child(3))) :is(th, td) {
+                overflow-wrap: anywhere;
+                white-space: normal !important;
+            }
+
+            .content-wrapper .table-responsive>table:not(:has(tr > :nth-child(3))) :is(.form-control, .form-select) {
+                min-width: 0;
+                width: 100%;
             }
 
             .content-wrapper .table-responsive td .btn-group,
@@ -451,6 +455,7 @@
 
                 #navbar-collapse>.navbar-nav:last-child {
                     flex: 0 0 auto;
+                    flex-wrap: nowrap;
                     margin-left: .25rem !important;
                 }
             }
@@ -496,23 +501,17 @@
         <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0/dist/js/select2.min.js"></script>
         <script src="{{ asset('/assets/vendor/libs/pickr/pickr.js') }}"></script>
 
-        {{-- <script src="{{ asset('/assets/vendor/libs/popper/popper.js') }}"></script> --}}
-        {{-- <script src="{{ asset('/assets/vendor/libs/node-waves/node-waves.js') }}"></script> --}}
-        {{-- <script src="{{ asset('/assets/vendor/libs/hammer/hammer.js') }}"></script> --}}
-        {{-- <script src="{{ asset('/assets/vendor/libs/i18n/i18n.js') }}"></script> --}}
-        {{-- <script src="{{ asset('/assets/vendor/libs/apex-charts/apexcharts.js') }}"></script> --}}
-        {{-- <script src="{{ asset('/assets/vendor/libs/swiper/swiper.js') }}"></script> --}}
-        {{-- <script src="{{ asset('/assets/js/dashboards-analytics.js') }}"></script> --}}
-        {{-- <script src="{{ asset('/assets/js/app-access-permission.js') }}"></script> --}}
-        {{-- <script src="{{ asset('/assets/js/modal-add-permission.js') }}"></script> --}}
-        {{-- <script src="{{ asset('/assets/js/modal-edit-permission.js') }}"></script> --}}
-        {{-- <script src="{{ asset('/assets/js/app-access-roles.js') }}"></script> --}}
-        {{-- <script src="{{ asset('/assets/js/modal-add-role.js') }}"></script> --}}
-        {{-- <script src="{{ asset('/assets/js/app-user-list.js') }}"></script> --}}
-        {{-- <script src="{{ asset('/assets/js/extended-ui-sweetalert2.js') }}"></script> --}}
-        {{-- <script src="{{ asset('/assets/js/app-ecommerce-product-add.js') }}"></script> --}}
-        {{-- <script src="{{ asset('/assets/js/forms-tagify.js') }}"></script> --}}
-        {{-- <script src="{{ asset('/assets/js/forms-typeahead.js') }}"></script> --}}
+        <script>
+            // A discount above the sub total is reduced once the user leaves the field.
+            $(document).on('change', '#discount', function() {
+                const toNumber = value => parseFloat(String(value ?? '').replace(/,/g, '')) || 0;
+                const subTotal = toNumber($('#sub_total, #subTotal').first().val());
+
+                if (toNumber(this.value) > subTotal) {
+                    this.value = subTotal.toFixed(2);
+                }
+            });
+        </script>
 
         @if (session('success'))
             <script>
