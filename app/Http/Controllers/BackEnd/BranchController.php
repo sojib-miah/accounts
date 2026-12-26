@@ -70,13 +70,15 @@ class BranchController extends Controller
         ]);
 
         // package limit check
+        // Package branch limit check
         if (!Auth::user()->hasRole('Super-Admin')) {
-            $totalCompany = Company::where(function ($q) {
+
+            $totalBranch = Branch::where(function ($q) {
                 $q->where('created_by', Auth::id())
-                    ->orWhere('id', Auth::user()->company_id);
+                    ->orWhere('company_id', Auth::user()->company_id);
             })->count();
 
-            if ($message = PackageHelper::checkLimit('branch_limit', $totalCompany)) {
+            if ($message = PackageHelper::checkLimit('branch_limit', $totalBranch)) {
                 return back()->with('error', $message);
             }
         }
