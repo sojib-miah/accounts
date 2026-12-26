@@ -43,9 +43,10 @@
         </div>
         <div class="card shadow mb-4">
             <div class="card-header">
-                <form>
-                    <div class="row">
-                        <div class="col-md-2">
+                <form action="{{ route('product.index') }}" method="GET">
+                    <div class="row g-2 align-items-center">
+                        {{-- Company --}}
+                        <div class="col-12 col-sm-6 col-lg-2">
                             <select name="company_id" class="form-select select2 form-control">
                                 <option value="">{{ __('common.select_company') }}</option>
                                 @foreach ($companies as $company)
@@ -56,11 +57,15 @@
                                 @endforeach
                             </select>
                         </div>
-                        <div class="col-md-2">
+
+                        {{-- Search --}}
+                        <div class="col-12 col-sm-6 col-lg-2">
                             <input type="text" name="search" class="form-control"
                                 placeholder="{{ __('common.search_name_code_sku') }}" value="{{ request('search') }}">
                         </div>
-                        <div class="col-md-2">
+
+                        {{-- Category --}}
+                        <div class="col-12 col-sm-6 col-lg-2">
                             <select name="category" class="form-select select2">
                                 <option value="">{{ __('common.all_category') }}</option>
                                 @foreach ($categories as $category)
@@ -71,7 +76,9 @@
                                 @endforeach
                             </select>
                         </div>
-                        <div class="col-md-2">
+
+                        {{-- Status --}}
+                        <div class="col-12 col-sm-6 col-lg-2">
                             <select name="status" class="form-select">
                                 <option value="">{{ __('common.all_status') }}</option>
                                 <option value="Active" {{ request('status') == 'Active' ? 'selected' : '' }}>
@@ -82,26 +89,34 @@
                                 </option>
                             </select>
                         </div>
-                        <div class="col-md-4">
-                            <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
-                                <div>
-                                    <button type="submit" class="btn btn-primary"><i class="fa fa-search me-1"></i>
-                                        {{ __('common.search') }}</button>
-                                    @if (request('search') || request('company_id') || request('category') || request('status'))
-                                        <a href="{{ route('product.index') }}" class="btn btn-secondary">
-                                            <i class="fa-solid fa-rotate-left me-1"></i> {{ __('common.reset') }}
-                                        </a>
-                                    @endif
-                                </div>
-                                @can('product-create')
-                                    <button type="button" class="ms-3 btn btn-primary" data-bs-toggle="modal"
-                                        data-bs-target="#createProductModal">
-                                        <i class="fa fa-plus me-2"></i>
-                                        {{ __('common.create_product') }}
-                                    </button>
-                                @endcan
+
+                        {{-- Search & Reset --}}
+                        <div class="col-12 col-lg-2">
+                            <div class="d-flex gap-2">
+                                <button type="submit" class="btn btn-primary w-100">
+                                    <i class="fa fa-search me-1"></i>
+                                    {{ __('common.search') }}
+                                </button>
+
+                                @if (request('search') || request('company_id') || request('category') || request('status'))
+                                    <a href="{{ route('product.index') }}" class="btn btn-secondary w-100">
+                                        <i class="fa-solid fa-rotate-left me-1"></i>
+                                        {{ __('common.reset') }}
+                                    </a>
+                                @endif
                             </div>
                         </div>
+
+                        {{-- Create Product --}}
+                        @can('product-create')
+                            <div class="col-12 col-lg-2">
+                                <button type="button" class="btn btn-primary w-100" data-bs-toggle="modal"
+                                    data-bs-target="#createProductModal">
+                                    <i class="fa fa-plus me-2"></i>
+                                    {{ __('common.create_product') }}
+                                </button>
+                            </div>
+                        @endcan
                     </div>
                 </form>
             </div>

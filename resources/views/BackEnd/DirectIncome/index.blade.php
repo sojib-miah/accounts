@@ -24,7 +24,9 @@
                 {{-- Top Filter --}}
                 <form method="GET" action="{{ route('direct.income.index') }}">
                     <div class="mb-3">
-                        <div class="row g-2 align-items-end direct-income-filter-row">
+                        <div class="row g-2 align-items-center">
+
+                            {{-- Company --}}
                             <div class="col-12 col-sm-6 col-xl-2">
                                 <select name="company_id" class="form-select select2 w-100">
                                     <option value="">{{ __('common.select_company') }}</option>
@@ -36,22 +38,25 @@
                                     @endforeach
                                 </select>
                             </div>
+
+                            {{-- Search Input --}}
                             <div class="col-12 col-sm-6 col-xl-2">
                                 <input type="text" name="search" class="form-control"
                                     placeholder="{{ __('common.search_receipt_party') }}" value="{{ request('search') }}">
                             </div>
+
+                            {{-- Per Page --}}
                             <div class="col-6 col-sm-4 col-xl-2">
                                 <select name="per_page" class="form-select select2 w-100">
-                                    <option value="10" {{ request('per_page') == 10 ? 'selected' : '' }}>10
-                                    </option>
+                                    <option value="10" {{ request('per_page') == 10 ? 'selected' : '' }}>10</option>
                                     <option value="24" {{ request('per_page', 24) == 24 ? 'selected' : '' }}>24
                                     </option>
-                                    <option value="50" {{ request('per_page') == 50 ? 'selected' : '' }}>50
-                                    </option>
-                                    <option value="100" {{ request('per_page') == 100 ? 'selected' : '' }}>100
-                                    </option>
+                                    <option value="50" {{ request('per_page') == 50 ? 'selected' : '' }}>50</option>
+                                    <option value="100" {{ request('per_page') == 100 ? 'selected' : '' }}>100</option>
                                 </select>
                             </div>
+
+                            {{-- Status --}}
                             <div class="col-6 col-sm-4 col-xl-2">
                                 <select name="status" class="form-select select2 w-100">
                                     <option value="">{{ __('common.all_status') }}</option>
@@ -69,25 +74,42 @@
                                     </option>
                                 </select>
                             </div>
-                            <div class="col-12 col-xl-4 d-flex flex-wrap justify-content-end gap-2">
-                                <button class="btn btn-primary">
-                                    <i class="fa fa-search me-1"></i>
-                                    {{ __('common.search') }}
-                                </button>
-                                @if (request('search') || request('company_id') || request('status') || request('per_page'))
-                                    <a href="{{ route('direct.income.index') }}" class="btn btn-secondary">
-                                        <i class="fa-solid fa-rotate-left me-1"></i> {{ __('common.reset') }}
-                                    </a>
-                                @endif
-                                @can('income-receipt-create')
-                                    <div>
-                                        <a href="{{ route('direct.income.create') }}" class="btn btn-success">
-                                            <i class="fa fa-plus me-2"></i>
-                                            {{ __('common.create_direct_sales') }}
-                                        </a>
+
+                            {{-- Search, Reset & Create --}}
+                            <div class="col-12 col-xl-4">
+                                <div class="row g-2">
+
+                                    {{-- Search Button --}}
+                                    <div class="col-6 col-sm-auto flex-grow-1">
+                                        <button type="submit" class="btn btn-primary w-100">
+                                            <i class="fa fa-search me-1"></i>
+                                            {{ __('common.search') }}
+                                        </button>
                                     </div>
-                                @endcan
+
+                                    {{-- Reset Button --}}
+                                    @if (request('search') || request('company_id') || request('status') || request('per_page'))
+                                        <div class="col-6 col-sm-auto flex-grow-1">
+                                            <a href="{{ route('direct.income.index') }}" class="btn btn-secondary w-100">
+                                                <i class="fa-solid fa-rotate-left me-1"></i>
+                                                {{ __('common.reset') }}
+                                            </a>
+                                        </div>
+                                    @endif
+
+                                    {{-- Create Direct Sales --}}
+                                    @can('income-receipt-create')
+                                        <div class="col-12 col-sm-auto flex-grow-1">
+                                            <a href="{{ route('direct.income.create') }}" class="btn btn-success w-100">
+                                                <i class="fa fa-plus me-2"></i>
+                                                {{ __('common.create_direct_sales') }}
+                                            </a>
+                                        </div>
+                                    @endcan
+
+                                </div>
                             </div>
+
                         </div>
                     </div>
                 </form>
@@ -118,7 +140,7 @@
                                     <td class="text-center">
                                         <a href="{{ route('direct.income.show', $receipt->id) }}"
                                             class="text-decoration-none fw-semibold">
-                                            {{ document_number($receipt->receipt_no, 'RC-') ?? '-' }}
+                                            {{ $receipt->receipt_no ?? '-' }}
                                         </a>
                                     </td>
                                     <td class="text-center">
@@ -244,6 +266,23 @@
 
 @push('styles')
     <style>
+        .select2-container {
+            width: 100% !important;
+            max-width: 100%;
+        }
+
+        .select2-container .select2-selection--single {
+            height: 38px;
+        }
+
+        .select2-container--default .select2-selection--single .select2-selection__rendered {
+            line-height: 36px;
+        }
+
+        .select2-container--default .select2-selection--single .select2-selection__arrow {
+            height: 36px;
+        }
+
         @media (max-width: 767.98px) {
             .direct-income-index-page {
                 padding: 1rem !important;

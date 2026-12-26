@@ -194,7 +194,7 @@
             <!-- Right Side -->
             <div class="col-lg-9">
                 <div class="card shadow-sm">
-                    <div class="card-header" style="padding: 8px !important;">
+                    <div class="card-header">
                         <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
                             <h3 class="fw-bold mb-0">
                                 {{ __('common.income_receipt') }}
@@ -237,7 +237,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="card-body p-0">
+                    <div class="card-body">
                         <div class="table-responsive">
                             <table class="table table-bordered table-hover align-middle mb-0">
                                 <thead>
@@ -274,7 +274,7 @@
                                         <tr>
                                             <td>{{ $loop->iteration }}</td>
                                             <td class="text-center">
-                                                {{ document_number($receipt->so_no, 'SO-', document_number($receipt->receipt_no, 'RC-')) }}
+                                                {{ $receipt->so_no . ',' . $receipt->receipt_no }}
                                             </td>
                                             <td class="text-center">
                                                 {{ $receipt->total_qty }}
@@ -351,7 +351,7 @@
                 </div>
 
                 <div class="card shadow-sm mt-5">
-                    <div class="card-header" style="padding: 8px !important;">
+                    <div class="card-header">
                         <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
                             <h3 class="fw-bold mb-0">
                                 {{ __('common.receipt_due_payment') }}
@@ -375,7 +375,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="card-body p-0">
+                    <div class="card-body">
                         <div class="table-responsive">
                             <table class="table table-bordered table-hover align-middle mb-0">
                                 <thead>
@@ -406,7 +406,7 @@
                                         <tr>
                                             <td>{{ $loop->iteration }}</td>
                                             <td class="text-center">
-                                                {{ document_number($payment->receipt->so_no, 'SO-', document_number($payment->receipt->receipt_no, 'RC-')) }}
+                                                {{ $payment->receipt->so_no . ',' . $payment->receipt->receipt_no }}
                                             </td>
                                             <td class="text-center fw-bold text-success">
                                                 {{ format_number($payment->amount, 2) }} TK

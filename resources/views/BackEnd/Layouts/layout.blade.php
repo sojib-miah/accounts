@@ -55,6 +55,14 @@
                 color: #ddd !important;
             }
 
+            .select2-selection__clear {
+                display: none !important;
+            }
+
+            .table-bordered> :not(caption)>*>* {
+                border-width: 1px;
+            }
+
             .table> :not(caption)>*>* {
                 padding: 5px 3px;
             }
@@ -538,7 +546,9 @@
             (() => {
                 function makeTablesScrollable(root = document) {
                     root.querySelectorAll?.('.content-wrapper table').forEach((table) => {
-                        if (table.closest('.table-responsive, .card-datatable, .dataTables_wrapper, .print-area, [data-print-layout]')) {
+                        if (table.closest(
+                                '.table-responsive, .card-datatable, .dataTables_wrapper, .print-area, [data-print-layout]'
+                            )) {
                             return;
                         }
 
@@ -567,7 +577,10 @@
                             }
                         });
                     });
-                }).observe(document.body, { childList: true, subtree: true });
+                }).observe(document.body, {
+                    childList: true,
+                    subtree: true
+                });
             })();
         </script>
 
@@ -576,8 +589,10 @@
                 const originalParseFloat = window.parseFloat.bind(window);
                 const originalParseInt = window.parseInt.bind(window);
 
-                window.parseFloat = (value) => originalParseFloat(typeof value === 'string' ? value.replace(/,/g, '') : value);
-                window.parseInt = (value, radix) => originalParseInt(typeof value === 'string' ? value.replace(/,/g, '') : value, radix);
+                window.parseFloat = (value) => originalParseFloat(typeof value === 'string' ? value.replace(/,/g, '') :
+                    value);
+                window.parseInt = (value, radix) => originalParseInt(typeof value === 'string' ? value.replace(/,/g, '') :
+                    value, radix);
 
                 function formatIndianNumber(value) {
                     const rawValue = String(value ?? '').replace(/,/g, '').trim();
@@ -608,7 +623,9 @@
                 }
 
                 function normalizeReadonlyNumberInput(input) {
-                    if (!input.matches('.amount, .total, .stock, .base_price, .vat_amount, .unit_price, #totalQty, #subTotal, #grandTotal, #dueAmount, #total_qty, #sub_total, #grand_total, #total_vat, #totalAmount, #dueAmount')) {
+                    if (!input.matches(
+                            '.amount, .total, .stock, .base_price, .vat_amount, .unit_price, #totalQty, #subTotal, #grandTotal, #dueAmount, #total_qty, #sub_total, #grand_total, #total_vat, #totalAmount, #dueAmount'
+                        )) {
                         return;
                     }
 
@@ -673,7 +690,8 @@
                     rawValue = rawValue.replace(/-/g, '');
                     const decimalIndex = rawValue.indexOf('.');
                     if (decimalIndex !== -1) {
-                        rawValue = rawValue.slice(0, decimalIndex + 1) + rawValue.slice(decimalIndex + 1).replace(/\./g, '');
+                        rawValue = rawValue.slice(0, decimalIndex + 1) + rawValue.slice(decimalIndex + 1).replace(
+                            /\./g, '');
                     }
                     input.value = `${isNegative ? '-' : ''}${rawValue}`;
                     input.setCustomValidity('');
@@ -686,7 +704,8 @@
                 });
 
                 document.addEventListener('submit', (event) => {
-                    const numberInputs = Array.from(event.target.querySelectorAll('input[data-number-format="indian"]'));
+                    const numberInputs = Array.from(event.target.querySelectorAll(
+                        'input[data-number-format="indian"]'));
                     let firstInvalidInput = null;
 
                     numberInputs.forEach((input) => {
@@ -696,11 +715,14 @@
 
                         if (numericValue !== null && !Number.isFinite(numericValue)) {
                             message = 'Enter a valid number.';
-                        } else if (numericValue !== null && input.min !== '' && numericValue < Number(input.min)) {
+                        } else if (numericValue !== null && input.min !== '' && numericValue < Number(input
+                                .min)) {
                             message = `Enter a number greater than or equal to ${input.min}.`;
-                        } else if (numericValue !== null && input.max !== '' && numericValue > Number(input.max)) {
+                        } else if (numericValue !== null && input.max !== '' && numericValue > Number(input
+                                .max)) {
                             message = `Enter a number less than or equal to ${input.max}.`;
-                        } else if (numericValue !== null && input.getAttribute('step') && input.getAttribute('step') !== 'any') {
+                        } else if (numericValue !== null && input.getAttribute('step') && input
+                            .getAttribute('step') !== 'any') {
                             const step = Number(input.getAttribute('step'));
                             const stepBase = input.min !== '' ? Number(input.min) : 0;
                             const stepRatio = (numericValue - stepBase) / step;
@@ -739,10 +761,15 @@
                             }
                         });
                     });
-                }).observe(document.body, { childList: true, subtree: true });
+                }).observe(document.body, {
+                    childList: true,
+                    subtree: true
+                });
 
                 window.setInterval(() => {
-                    document.querySelectorAll('input[data-number-format="indian"][readonly], input[data-number-format="indian"]:disabled').forEach((input) => {
+                    document.querySelectorAll(
+                        'input[data-number-format="indian"][readonly], input[data-number-format="indian"]:disabled'
+                    ).forEach((input) => {
                         input.value = formatIndianNumber(input.value);
                     });
                 }, 200);

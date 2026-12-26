@@ -90,29 +90,55 @@
 
                 <div class="col-12">
                     <div class="card">
-                        <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
-                            <div>
-                                <h4 class="mb-1"><i class="fa fa-users"></i> {{ __('common.total_users_with_roles') }}
-                                </h4>
-                                <p class="mb-0">
-                                    {{ __('common.company_admin_roles_description') }}
-                                </p>
+                        <div class="card-header">
+                            <div class="row align-items-center g-3">
+                                {{-- Title & Description --}}
+                                <div class="col-12 col-lg-6">
+                                    <h4 class="mb-1">
+                                        <i class="fa fa-users"></i>
+                                        {{ __('common.total_users_with_roles') }}
+                                    </h4>
+
+                                    <p class="mb-0">
+                                        {{ __('common.company_admin_roles_description') }}
+                                    </p>
+                                </div>
+
+                                {{-- Search Form --}}
+                                <div class="col-12 col-lg-6">
+                                    <form action="{{ route('roles.index') }}" method="GET">
+                                        <div class="row g-2">
+
+                                            {{-- Search Input --}}
+                                            <div class="col-12 col-md">
+                                                <input type="search" name="search" value="{{ request('search') }}"
+                                                    class="form-control" placeholder="{{ __('common.search_user') }}">
+                                            </div>
+
+                                            {{-- Search Button --}}
+                                            <div class="col-6 col-md-auto">
+                                                <button type="submit" class="btn btn-primary w-100">
+                                                    <i class="fa fa-search me-1"></i>
+                                                    {{ __('common.search') }}
+                                                </button>
+                                            </div>
+
+                                            {{-- Reset Button --}}
+                                            @if (request('search'))
+                                                <div class="col-6 col-md-auto">
+                                                    <a href="{{ route('roles.index') }}" class="btn btn-secondary w-100">
+                                                        <i class="fa-solid fa-rotate-left me-1"></i>
+                                                        {{ __('common.reset') }}
+                                                    </a>
+                                                </div>
+                                            @endif
+
+                                        </div>
+                                    </form>
+                                </div>
                             </div>
-                            <form action="{{ route('roles.index') }}" method="GET"
-                                class="d-flex flex-wrap justify-content-center align-items-center gap-2">
-                                <input type="search" name="search" value="{{ request('search') }}" class="form-control"
-                                    placeholder="{{ __('common.search_user') }}">
-                                <button type="submit" class="btn btn-primary">
-                                    <i class="fa fa-search me-1"></i>
-                                    {{ __('common.search') }}
-                                </button>
-                                @if (request('search'))
-                                    <a href="{{ route('roles.index') }}" class="btn btn-secondary">
-                                        <i class="fa-solid fa-rotate-left me-1"></i> {{ __('common.reset') }}
-                                    </a>
-                                @endif
-                            </form>
                         </div>
+
                         <div class="card-body">
                             <div class="table-responsive">
                                 <table class="table">

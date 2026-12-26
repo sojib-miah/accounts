@@ -120,7 +120,7 @@
                 </div>
                 <div class="card-body">
                     <form method="GET">
-                        <div class="row">
+                        <div class="row g-3">
                             <div class="col-lg-2">
                                 <label class="form-label fw-bold">
                                     {{ __('common.company_name') }}

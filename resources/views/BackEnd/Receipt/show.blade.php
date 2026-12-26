@@ -17,32 +17,46 @@
                             </div>
                             <!-- Receipt Info -->
                             <div class="col-md-6">
-                                <div class="row">
-                                    <div class="d-flex flex-wrap justify-content-center align-items-center gap-2">
-                                        <div class="col-4 text-end">
-                                            <b>{{ __('common.expense_id') }}:</b>
-                                        </div>
-                                        <div class="col-8">
-                                            <input type="text" class="form-control" readonly
-                                                value="{{ document_number($receipt->receipt_no, 'RC-') }}">
-                                        </div>
-                                    </div>
-                                    <div class="d-flex flex-wrap justify-content-center align-items-center gap-2">
-                                        <div class="col-4 text-end mt-2">
-                                            <b>{{ __('common.date_colon') }}</b>
-                                        </div>
-                                        <div class="col-8 mt-2">
-                                            <input type="text" class="form-control" readonly
-                                                value="{{ \Carbon\Carbon::parse($receipt->receipt_date)->format('d-m-Y') }}">
+                                <div class="row g-2">
+                                    {{-- EXPENSE ID --}}
+                                    <div class="col-12">
+                                        <div class="row align-items-center g-2">
+                                            <div class="col-4 col-md-3 col-lg-4 text-md-end">
+                                                <b>{{ __('common.expense_id') }}:</b>
+                                            </div>
+
+                                            <div class="col-8 col-md-9 col-lg-8">
+                                                <input type="text" class="form-control" readonly
+                                                    value="{{ $receipt->receipt_no }}">
+                                            </div>
                                         </div>
                                     </div>
-                                    <div class="d-flex flex-wrap justify-content-center align-items-center gap-2">
-                                        <div class="col-4 text-end mt-2">
-                                            <b>{{ __('common.by_colon') }}</b>
+
+                                    {{-- DATE --}}
+                                    <div class="col-12">
+                                        <div class="row align-items-center g-2">
+                                            <div class="col-4 col-md-3 col-lg-4 text-md-end">
+                                                <b>{{ __('common.date_colon') }}</b>
+                                            </div>
+
+                                            <div class="col-8 col-md-9 col-lg-8">
+                                                <input type="text" class="form-control" readonly
+                                                    value="{{ \Carbon\Carbon::parse($receipt->receipt_date)->format('d-m-Y') }}">
+                                            </div>
                                         </div>
-                                        <div class="col-8 mt-2">
-                                            <input type="text" class="form-control" readonly
-                                                value="{{ $receipt->creator->name ?? '' }}">
+                                    </div>
+
+                                    {{-- CREATED BY --}}
+                                    <div class="col-12">
+                                        <div class="row align-items-center g-2">
+                                            <div class="col-4 col-md-3 col-lg-4 text-md-end">
+                                                <b>{{ __('common.by_colon') }}</b>
+                                            </div>
+
+                                            <div class="col-8 col-md-9 col-lg-8">
+                                                <input type="text" class="form-control" readonly
+                                                    value="{{ $receipt->creator->name ?? '' }}">
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -280,15 +294,14 @@
                 {{-- Action Buttons --}}
                 <div class="d-grid gap-2">
                     @if ($receipt->status != 'Cancelled' && $receipt->payment_status != 'Paid')
-                        <button class="btn btn-primary btn-lg" data-bs-toggle="modal"
-                            data-bs-target="#expensePaymentModal">
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#expensePaymentModal">
                             <i class="fa fa-money-bill-wave me-2"></i>
                             {{ __('common.bill_pay') }}
                         </button>
                     @endif
                     @if ($receipt->status != 'Cancelled' && $receipt->payment_status == 'Pending')
                         @can('expense-receipt-edit')
-                            <a href="{{ route('receipt.edit', $receipt->id) }}" class="btn btn-success btn-lg text-white">
+                            <a href="{{ route('receipt.edit', $receipt->id) }}" class="btn btn-success text-white">
                                 <i class="fa fa-edit me-2"></i>
                                 {{ __('common.modify') }}
                             </a>
@@ -300,34 +313,22 @@
                                 @csrf
                                 @method('DELETE')
 
-                                <button class="btn btn-danger btn-lg w-100" type="submit"
+                                <button class="btn btn-danger w-100" type="submit"
                                     onclick="return confirm(@json(__('messages.delete_receipt_confirm')))">
                                     <i class="fa fa-trash me-2"></i> {{ __('common.delete') }}
                                 </button>
                             </form>
                         @endcan
                     @endif
-                    <a href="{{ route('receipt.print', $receipt->id) }}" target="_blank" class="btn btn-info btn-lg">
+                    <a href="{{ route('receipt.print', $receipt->id) }}" target="_blank" class="btn btn-info">
                         <i class="fa fa-print me-2"></i>
                         {{ __('common.print') }}
                     </a>
                     <a href="{{ route('receipt.pdf', ['receipt' => $receipt->id, 'design' => 'classic']) }}"
-                        target="_blank" class="btn btn-dark btn-lg">
+                        target="_blank" class="btn btn-dark">
                         <i class="fa fa-file-pdf me-2"></i> {{ __('dashboard.pdf') }}
                     </a>
-                    {{-- <a href="{{ route('receipt.pdf', ['receipt' => $receipt->id, 'design' => 'modern']) }}"
-                        target="_blank" class="btn btn-primary">
-                        {{ __('common.modern_pdf') }}
-                    </a>
-                    <a href="{{ route('receipt.pdf', ['receipt' => $receipt->id, 'design' => 'compact']) }}"
-                        target="_blank" class="btn btn-secondary">
-                        {{ __('common.compact_pdf') }}
-                    </a>
-                    <a href="{{ route('receipt.pdf', ['receipt' => $receipt->id, 'design' => 'voucher']) }}"
-                        target="_blank" class="btn btn-warning">
-                        {{ __('common.payment_voucher') }}
-                    </a> --}}
-                    <a href="{{ route('receipt.expense.index') }}" class="btn d-block btn-lg btn-secondary">
+                    <a href="{{ route('receipt.expense.index') }}" class="btn d-block btn-secondary">
                         <i class="fa-solid fa-arrow-left me-2"></i>
                         {{ __('common.back') }}
                     </a>

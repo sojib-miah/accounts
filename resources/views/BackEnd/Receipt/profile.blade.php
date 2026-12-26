@@ -188,7 +188,7 @@
             <!-- Right Side -->
             <div class="col-lg-9">
                 <div class="card shadow-sm">
-                    <div class="card-header" style="padding: 8px !important;">
+                    <div class="card-header">
                         <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
                             <h3 class="fw-bold mb-0">
                                 {{ __('common.expense_receipt_label') }}
@@ -231,11 +231,12 @@
                             </div>
                         </div>
                     </div>
-                    <div class="card-body p-0">
+                    <div class="card-body">
                         <div class="table-responsive">
                             <table class="table table-bordered table-hover align-middle mb-0">
                                 <thead>
                                     <tr>
+                                        <th class="text-center">{{ __('common.sn') }}</th>
                                         <th class="text-center">
                                             {{ __('common.receipt_id') }}
                                         </th>
@@ -265,10 +266,11 @@
                                 <tbody>
                                     @forelse($receipts as $receipt)
                                         <tr>
+                                            <td class="text-center">{{ $loop->iteration }}</td>
                                             <td class="text-center">
                                                 <a href="{{ route('receipt.show', $receipt->id) }}"
                                                     class="text-decoration-none text-primary">
-                                                    {{ document_number($receipt->receipt_no, 'RC-') }}
+                                                    {{ $receipt->receipt_no }}
                                                 </a>
                                             </td>
                                             <td class="text-center">
@@ -346,7 +348,7 @@
                 </div>
 
                 <div class="card shadow-sm mt-5">
-                    <div class="card-header" style="padding: 8px !important;">
+                    <div class="card-header">
                         <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
                             <h3 class="fw-bold mb-0">
                                 {{ __('common.receipt_due_payment') }}
@@ -370,11 +372,12 @@
                             </div>
                         </div>
                     </div>
-                    <div class="card-body p-0">
+                    <div class="card-body">
                         <div class="table-responsive">
                             <table class="table table-bordered table-hover align-middle mb-0">
                                 <thead>
                                     <tr>
+                                        <th class="text-center">{{ __('common.sn') }}</th>
                                         <th class="text-center" width="80">
                                             {{ __('common.payment_id') }}
                                         </th>
@@ -401,6 +404,7 @@
                                 <tbody>
                                     @forelse($payments as $payment)
                                         <tr>
+                                            <td class="text-center">{{ $loop->iteration }}</td>
                                             <td class="text-center">
                                                 <a href="{{ route('receipt.show', $payment->receipt_id) }}"
                                                     class="text-decoration-none text-primary">
@@ -408,7 +412,7 @@
                                                 </a>
                                             </td>
                                             <td class="text-center">
-                                                {{ document_number($payment->receipt->receipt_no, 'RC-') ?? '' }}
+                                                {{ $payment->receipt->receipt_no ?? '' }}
                                             </td>
                                             <td class="text-center fw-bold text-success">
                                                 {{ format_number($payment->amount, 2) }} TK

@@ -101,14 +101,14 @@
                             </select>
                         </div>
 
-                        <div class="col-md-4">
+                        <div class="col-md-3">
                             <label class="form-label">{{ __('common.search') }}</label>
                             <input type="text" name="search" class="form-control" value="{{ $search }}"
                                 placeholder="{{ __('common.search_account_product_code') }}">
                         </div>
 
-                        <div class="col-md-2 d-flex flex-wrap gap-2 align-items-end gap-2">
-                            <button type="submit" class="btn btn-primary w-100">
+                        <div class="col-md-3 d-flex flex-wrap gap-2 align-items-end">
+                            <button type="submit" class="btn btn-primary">
                                 <i class="fa fa-search me-1"></i> {{ __('common.filter') }}
                             </button>
                             <a href="{{ route('report.balance') }}" class="btn btn-secondary">

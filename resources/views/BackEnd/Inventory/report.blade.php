@@ -7,14 +7,14 @@
         <div class="card mt-3 shadow-sm">
             {{-- HEADER --}}
             <div class="card-header">
-                <div class="row align-items-center">
-                    <div class="col-md-6">
+                <div class="d-flex flex-wrap gap-3 align-items-center justify-content-between">
+                    <div>
                         <h4 class="mb-0">
                             <i class="fa fa-chart-column me-2"></i>
                             {{ __('common.stock_report') }}
                         </h4>
                     </div>
-                    <div class="col-md-6 text-md-end mt-2 mt-md-0">
+                    <div class="d-flex flex-wrap gap-2">
                         <a href="{{ route('inventory.report', array_merge(request()->query(), ['export' => 'xlsx'])) }}"
                             class="btn btn-outline-success">
                             {{ __('common.export_excel') }}
@@ -57,13 +57,12 @@
                             <label class="form-label">{{ __('common.to_date') }}</label>
                             <input type="date" name="to_date" class="form-control" value="{{ request('to_date') }}">
                         </div>
-                        <div class="col-md-1">
+                        <div class="col-md-3 d-flex flex-wrap gap-2">
                             <button type="submit" class="btn btn-primary w-100">
                                 <i class="fa fa-search me-1"></i>
                                 {{ __('common.search') }}
                             </button>
-                        </div>
-                        <div class="col-md-1">
+
                             @if (request()->hasAny(['from_date', 'to_date', 'company_id']))
                                 <a href="{{ route('inventory.report') }}" class="btn btn-secondary w-100">
                                     <i class="fa fa-refresh me-1"></i>

@@ -124,7 +124,7 @@
                                     <td>{{ $loop->iteration + ($purchases->firstItem() - 1) }}</td>
                                     <td>{{ $purchase->company->name ?? '-' }}</td>
                                     <td>{{ date('d-m-Y', strtotime($purchase->receipt_date)) }}</td>
-                                    <td>{{ document_number($purchase->po_no ?? $purchase->receipt_no, 'PO-') }}</td>
+                                    <td>{{ $purchase->po_no ?? $purchase->receipt_no }}</td>
                                     <td>{{ $purchase->supplier->customerCompany->name ?? '-' }}</td>
                                     <td>
                                         @foreach ($purchase->items as $item)
