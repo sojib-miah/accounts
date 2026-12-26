@@ -54,6 +54,9 @@ class UserController extends Controller
 
     public function store(Request $request)
     {
+        // Only a Super-Admin may hand out the Super-Admin role.
+        abort_if($request->role === 'Super-Admin' && ! Auth::user()->hasRole('Super-Admin'), 403);
+
         $request->validateWithBag('add', [
             'name' => 'required',
             'company_name' => 'required',
@@ -114,6 +117,9 @@ class UserController extends Controller
 
     public function update(Request $request, User $user)
     {
+        // Only a Super-Admin may hand out the Super-Admin role.
+        abort_if($request->role === 'Super-Admin' && ! Auth::user()->hasRole('Super-Admin'), 403);
+
         $request->validateWithBag('edit', [
             'name' => 'required',
             'company_name' => 'required',
@@ -162,7 +168,6 @@ class UserController extends Controller
     {
         DB::beginTransaction();
         try {
-            // $user->syncRoles([]);
             $user->delete();
             CompanyPackage::where('user_id', $user->id)->update(['status' => 'Cancelled']);
             DB::commit();

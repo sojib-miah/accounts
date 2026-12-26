@@ -201,7 +201,7 @@ class PurchaseController extends Controller
                 }
                 foreach ($serials as $serial) {
 
-                    $exists = SerialNumber::where('company_id', $companyId)
+                    $exists = SerialNumber::ownedBy($companyId, $userId)
                         ->where('serial_no', $serial)
                         ->exists();
 
@@ -310,9 +310,9 @@ class PurchaseController extends Controller
         return view('BackEnd.Purchase.print', compact('purchase', 'design'));
     }
 
-    public function pdf(Request $request, $id)
+    public function pdf(Request $request, Receipt $purchase)
     {
-        $purchase = Receipt::with([
+        $purchase->load([
             'company',
             'branch',
             'supplier',
@@ -323,7 +323,7 @@ class PurchaseController extends Controller
             'payments.paymentType',
             'payments.account',
             'payments.user',
-        ])->findOrFail($id);
+        ]);
 
         $validated = $request->validate([
             'design' => 'nullable|in:modern,classic,compact,pos',
@@ -444,8 +444,10 @@ class PurchaseController extends Controller
         }
         DB::beginTransaction();
         try {
-            $companyId = auth()->user()->company_id;
-            $branchId = auth()->user()->branch_id;
+            // Keep the owner of the purchase, also when a Super-Admin edits it.
+            $companyId = $purchase->company_id;
+            $branchId = $purchase->branch_id;
+            $ownerId = $purchase->created_by;
             $userId = auth()->id();
             $wasReceived = (bool) $purchase->is_receive;
             if ($wasReceived) {
@@ -512,7 +514,7 @@ class PurchaseController extends Controller
                     );
                 }
                 foreach ($serials as $serial) {
-                    $exists = SerialNumber::where('company_id', $companyId)->where('serial_no', $serial)->exists();
+                    $exists = SerialNumber::ownedBy($companyId, $ownerId)->where('serial_no', $serial)->exists();
                     if ($exists) {
                         throw new \Exception('Duplicate Serial Number: '.$serial);
                     }
@@ -527,7 +529,8 @@ class PurchaseController extends Controller
                         'serial_no' => $serial,
                         'status' => $wasReceived ? 'Available' : 'Pending',
                         'receive_date' => $wasReceived ? today() : null,
-                        'created_by' => $userId,
+                        'created_by' => $ownerId,
+                        'updated_by' => $userId,
                     ]);
                 }
                 if ($wasReceived) {
@@ -634,21 +637,12 @@ class PurchaseController extends Controller
                     $reverseAmount = (float) $transaction->credit - (float) $transaction->debit;
                     $account->decrement('current_balance', $reverseAmount);
                 }
-                // SerialNumber::where('receipt_id', $purchase->id)->delete();
                 StockTransaction::where('receipt_id', $purchase->id)->delete();
                 AccountTransaction::where('receipt_id', $purchase->id)->delete();
                 ReceiptPayment::where('receipt_id', $purchase->id)->delete();
-                // ReceiptItem::where('receipt_id', $purchase->id)->delete();
                 $purchase->update([
                     'status' => 'Cancelled',
                     'updated_by' => auth()->id(),
-                    // 'total_qty' => 0,
-                    // 'sub_total' => 0,
-                    // 'discount' => 0,
-                    // 'vat' => 0,
-                    // 'total_amount' => 0,
-                    // 'paid_amount' => 0,
-                    // 'due_amount' => 0,
                     'payment_status' => 'Pending',
                 ]);
             });
@@ -791,10 +785,9 @@ class PurchaseController extends Controller
 
         $serial = strtoupper(trim($request->serial_no));
 
-        $exists = SerialNumber::whereRaw(
-            'UPPER(TRIM(serial_no)) = ?',
-            [$serial]
-        )->exists();
+        $exists = SerialNumber::ownedBy(auth()->user()->company_id, auth()->id())
+            ->whereRaw('UPPER(TRIM(serial_no)) = ?', [$serial])
+            ->exists();
 
         if ($exists) {
             return response()->json([
@@ -819,12 +812,14 @@ class PurchaseController extends Controller
 
         $serial = strtoupper(trim($request->serial_no));
 
-        $query = SerialNumber::whereRaw(
-            'UPPER(TRIM(serial_no)) = ?',
-            [$serial]
-        );
+        $receipt = Receipt::find($request->receipt_id);
 
-        $serialNumber = $query->first();
+        $serialNumber = SerialNumber::ownedBy(
+            $receipt ? $receipt->company_id : auth()->user()->company_id,
+            $receipt ? $receipt->created_by : auth()->id()
+        )
+            ->whereRaw('UPPER(TRIM(serial_no)) = ?', [$serial])
+            ->first();
 
         if (! $serialNumber) {
 

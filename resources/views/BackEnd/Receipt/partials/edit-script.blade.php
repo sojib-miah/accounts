@@ -937,10 +937,6 @@
 
                 discount = subTotal;
 
-                $('#discount').val(
-                    subTotal.toFixed(2)
-                );
-
             }
 
             let vat =

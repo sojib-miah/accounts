@@ -29,7 +29,7 @@
                                 <div class="card-body">
                                     <div class="row">
                                         <div class="col-md-6">
-                                            <img src="{{ optional(setting())->logo ? asset('uploads/settings/' . setting()->logo) : asset('default-favicon.ico') }}"
+                                            <img src="{{ optional(setting())->logo ? asset('uploads/settings/' . setting()->logo) : asset('default-favicon.png') }}"
                                                 height="55">
                                         </div>
                                         <div class="col-md-6">
@@ -275,7 +275,8 @@
     </div>
 @endsection
 
-<script type="text/template" id="expenseRowTemplate">
+@push('scripts')
+    <script type="text/template" id="expenseRowTemplate">
         <tr class="expense-row">
             <td class="serial-no text-center">1</td>
             <td>
@@ -298,6 +299,5 @@
             <td class="text-center"><button type="button" class="btn btn-danger btn-sm removeRow"><i class="fa fa-trash"></i></button></td>
         </tr>
     </script>
-@push('scripts')
     @include('BackEnd.Receipt.partials.script')
 @endpush

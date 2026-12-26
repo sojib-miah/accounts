@@ -32,6 +32,9 @@ class ContactController extends Controller
             'message' => ['nullable', 'string', 'max:5000'],
         ]);
 
+        // The message column does not accept null.
+        $validated['message'] ??= '';
+
         Contact::create($validated);
 
         return redirect()

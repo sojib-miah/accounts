@@ -10,19 +10,25 @@ use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\Unique;
 use PackageHelper;
 
 class ProductController extends Controller
 {
-    private function generateProductCode()
+    /**
+     * Unique inside one company, or inside one user's own products when that
+     * user does not belong to a company. Other companies may reuse the value.
+     */
+    private function uniqueForOwner(string $column, ?int $companyId, ?int $userId): Unique
     {
-        $last = Product::latest()->first();
-        if (!$last) {
-            return 'PRD-10001';
-        }
-        $number = (int) substr($last->product_code, 4);
-
-        return 'PRD-' . ($number + 1);
+        return Rule::unique('products', $column)->where(function ($query) use ($companyId, $userId) {
+            if ($companyId) {
+                $query->where('company_id', $companyId);
+            } else {
+                $query->whereNull('company_id')->where('created_by', $userId);
+            }
+        });
     }
 
     /**
@@ -34,7 +40,7 @@ class ProductController extends Controller
 
         $query = Product::with('category');
 
-        if (!Auth::user()->hasRole('Super-Admin')) {
+        if (! Auth::user()->hasRole('Super-Admin')) {
             $query->where(function ($q) {
                 $q->where('company_id', Auth::user()->company_id)
                     ->where('created_by', Auth::id());
@@ -66,18 +72,18 @@ class ProductController extends Controller
 
         $categories = Category::where('type', 'Product')
             ->where('status', 'Active')
-            ->when(!Auth::user()->hasRole('Super-Admin'), function ($q) {
+            ->when(! Auth::user()->hasRole('Super-Admin'), function ($q) {
                 $q->where('created_by', Auth::id());
             })->orderBy('name')->get();
 
         $brands = Brand::where('status', 'Active')
-            ->when(!Auth::user()->hasRole('Super-Admin'), function ($q) {
+            ->when(! Auth::user()->hasRole('Super-Admin'), function ($q) {
                 $q->where('created_by', Auth::id());
             })->orderBy('name')->get();
 
         $statisticsQuery = Product::query();
 
-        if (!Auth::user()->hasRole('Super-Admin')) {
+        if (! Auth::user()->hasRole('Super-Admin')) {
             $statisticsQuery->where(function ($q) {
                 $q->where('company_id', Auth::user()->company_id)
                     ->where('created_by', Auth::id());
@@ -94,7 +100,7 @@ class ProductController extends Controller
         ];
 
         $companies = Company::orderBy('name')
-            ->when(!$user->hasRole('Super-Admin'), function ($query) use ($user) {
+            ->when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
                 $query->where(function ($q) use ($user) {
                     $q->where('id', $user->company_id)->orWhere('created_by', $user->id);
                 });
@@ -108,14 +114,17 @@ class ProductController extends Controller
      */
     public function store(Request $request)
     {
+        $companyId = Auth::user()->company_id;
+        $userId = Auth::id();
+
         $request->validateWithBag('add', [
-            'product_code' => 'required|unique:products,product_code',
+            'product_code' => ['required', 'max:255', $this->uniqueForOwner('product_code', $companyId, $userId)],
             'category_id' => 'required|exists:categories,id',
             'brand_id' => 'required|exists:brands,id',
             'name' => 'required|max:255',
-            'model_no' => 'required|unique:products,model_no|max:255',
+            'model_no' => ['required', 'max:255', $this->uniqueForOwner('model_no', $companyId, $userId)],
             'barcode' => 'nullable',
-            'sku' => 'required|unique:products,sku|max:255',
+            'sku' => ['required', 'max:255', $this->uniqueForOwner('sku', $companyId, $userId)],
             'unit' => 'required',
             'minimum_stock' => 'required|numeric|min:0',
             'status' => 'required',
@@ -125,7 +134,7 @@ class ProductController extends Controller
         ]);
 
         // package limit check
-        if (!Auth::user()->hasRole('Super-Admin')) {
+        if (! Auth::user()->hasRole('Super-Admin')) {
             $totalCompany = Company::where(function ($q) {
                 $q->where('created_by', Auth::id())
                     ->orWhere('id', Auth::user()->company_id);
@@ -172,15 +181,18 @@ class ProductController extends Controller
      */
     public function update(Request $request, Product $product)
     {
+        $companyId = $product->company_id;
+        $userId = $product->created_by;
+
         $validator = Validator::make($request->all(), [
-            'product_code' => 'required|unique:products,product_code,' . $product->id,
+            'product_code' => ['required', 'max:255', $this->uniqueForOwner('product_code', $companyId, $userId)->ignore($product->id)],
             'category_id' => 'required|exists:categories,id',
             'brand_id' => 'required|exists:brands,id',
             'name' => 'required|max:255',
-            'model_no' => 'required|max:255|unique:products,model_no,' . $product->id,
+            'model_no' => ['required', 'max:255', $this->uniqueForOwner('model_no', $companyId, $userId)->ignore($product->id)],
             'minimum_stock' => 'required|numeric|min:0',
             'unit' => 'required',
-            'sku' => 'required|max:255|unique:products,sku,' . $product->id,
+            'sku' => ['required', 'max:255', $this->uniqueForOwner('sku', $companyId, $userId)->ignore($product->id)],
             'barcode' => 'nullable',
             'status' => 'required',
             'description' => 'nullable',

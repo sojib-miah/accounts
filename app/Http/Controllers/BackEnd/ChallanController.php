@@ -316,9 +316,9 @@ class ChallanController extends Controller
         ));
     }
 
-    public function pdf(Request $request, $id)
+    public function pdf(Request $request, Receipt $receipt)
     {
-        $receipt = Receipt::with([
+        $receipt->load([
             'company',
             'branch',
             'party',
@@ -329,7 +329,7 @@ class ChallanController extends Controller
             'payments.paymentType',
             'payments.account',
             'payments.user',
-        ])->findOrFail($id);
+        ]);
 
         $validated = $request->validate([
             'design' => 'nullable|in:modern,classic,compact,pos',

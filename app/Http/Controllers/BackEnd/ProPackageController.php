@@ -4,7 +4,6 @@ namespace App\Http\Controllers\BackEnd;
 
 use App\Http\Controllers\Controller;
 use App\Models\Package;
-use Illuminate\Http\Request;
 
 class ProPackageController extends Controller
 {

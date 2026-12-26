@@ -56,9 +56,7 @@ Route::get('/admin', function () {
     return redirect()->route('dashboard.index');
 });
 
-Route::middleware(['auth', 'hasrole'])->prefix('admin')->group(function () {
-    // Route::middleware(['auth'])->prefix('admin')->group(function () {
-    // dashboard
+Route::middleware(['auth', 'hasrole', 'owns'])->prefix('admin')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard.index');
 
     // upgrade to pro route
@@ -67,18 +65,18 @@ Route::middleware(['auth', 'hasrole'])->prefix('admin')->group(function () {
     // package middleware route
     Route::middleware(['package'])->group(function () {
         // role route
-        Route::resource('roles', RoleController::class)->only(['index', 'store', 'update', 'destroy']);
+        Route::resource('roles', RoleController::class)->only(['index', 'store', 'update', 'destroy'])->middleware('can:role-list');
 
         // permission route
-        Route::resource('permissions', PermissionController::class)->only(['index', 'store', 'update', 'destroy']);
+        Route::resource('permissions', PermissionController::class)->only(['index', 'store', 'update', 'destroy'])->middleware('can:permission-list');
 
         // user route
-        Route::resource('users', UserController::class)->only(['index', 'store', 'update', 'destroy']);
+        Route::resource('users', UserController::class)->only(['index', 'store', 'update', 'destroy'])->middleware('can:user-list');
 
         // soft delete route
-        Route::get('/deleted-users', [UserController::class, 'deleted'])->name('users.deleted');
-        Route::put('/deleted-users/{id}/restore', [UserController::class, 'restore'])->name('users.restore');
-        Route::delete('/deleted-users/{id}/force-delete', [UserController::class, 'forceDelete'])->name('users.forceDelete');
+        Route::get('/deleted-users', [UserController::class, 'deleted'])->name('users.deleted')->middleware('can:user-list');
+        Route::put('/deleted-users/{id}/restore', [UserController::class, 'restore'])->name('users.restore')->middleware('can:user-list');
+        Route::delete('/deleted-users/{id}/force-delete', [UserController::class, 'forceDelete'])->name('users.forceDelete')->middleware('can:user-list');
 
         // setting route
         Route::get('/settings', [SettingController::class, 'index'])->name('settings.index');
@@ -227,7 +225,7 @@ Route::middleware(['auth', 'hasrole'])->prefix('admin')->group(function () {
         Route::get('/income/invoice', [PaymentDetailesController::class, 'incomeInvoice'])->name('income.invoice');
 
         // package route
-        Route::resource('package', PackageController::class);
+        Route::resource('package', PackageController::class)->middleware('can:menu-package-list');
 
         // product Route
         Route::resource('product', ProductController::class)->only(['index', 'store', 'show', 'update', 'destroy']);
@@ -310,7 +308,7 @@ Route::middleware(['auth', 'hasrole'])->prefix('admin')->group(function () {
                 'store' => 'admin.company-package.store',
                 'update' => 'admin.company-package.update',
                 'destroy' => 'admin.company-package.destroy',
-            ]);
+            ])->middleware('can:menu-package-list');
 
         //    all report
         Route::get('/report/balance', [ReportController::class, 'balance'])->name('report.balance');

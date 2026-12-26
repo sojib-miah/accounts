@@ -144,11 +144,15 @@ class WarehouseController extends Controller
                     $product->name.' serial quantity does not match Qty. '.'Qty: '.$receiptItem->qty.', Serial: '.count($serials)
                 );
             }
-            $companyId = $receipt->company_id ?? auth()->user()->company_id;
+            $companyId = $receipt->company_id;
+            $ownerId = $receipt->created_by;
             foreach ($serials as $serial) {
-                $exists = SerialNumber::where('company_id', $companyId)
+                $exists = SerialNumber::ownedBy($companyId, $ownerId)
                     ->where('serial_no', $serial)
-                    ->where('receipt_id', '!=', $receipt->id)->exists();
+                    ->where(function ($query) use ($receiptItem) {
+                        $query->whereNull('receipt_item_id')
+                            ->orWhere('receipt_item_id', '!=', $receiptItem->id);
+                    })->exists();
                 if ($exists) {
                     throw new \Exception('Duplicate Serial Number: '.$serial);
                 }
@@ -164,7 +168,7 @@ class WarehouseController extends Controller
                     'serial_no' => $serial,
                     'status' => $receipt->is_receive ? 'Available' : 'Pending',
                     'receive_date' => $receipt->is_receive ? today() : null,
-                    'created_by' => auth()->id(),
+                    'created_by' => $ownerId,
                     'updated_by' => auth()->id(),
                 ]);
             }
@@ -259,12 +263,13 @@ class WarehouseController extends Controller
 
         $serial = strtoupper(trim($request->serial_no));
 
-        $exists = SerialNumber::whereRaw(
-            'UPPER(TRIM(serial_no)) = ?',
-            [$serial]
-        )->first();
+        $receipt = ReceiptItem::findOrFail($request->receipt_item_id)->receipt;
 
-        // Serial does not exist anywhere in database
+        $exists = SerialNumber::ownedBy($receipt->company_id, $receipt->created_by)
+            ->whereRaw('UPPER(TRIM(serial_no)) = ?', [$serial])
+            ->first();
+
+        // This company does not use the serial yet
         if (! $exists) {
             return response()->json([
                 'exists' => false,

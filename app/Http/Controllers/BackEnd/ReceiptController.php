@@ -447,12 +447,6 @@ class ReceiptController extends Controller
                 ->lockForUpdate()
                 ->firstOrFail();
 
-            // if ($receipt->status !== 'Completed') {
-            //     throw new \Exception(
-            //         'Payment can only be made for a completed expense.'
-            //     );
-            // }
-
             if (
                 $receipt->payment_status === 'Paid' ||
                 (float) $receipt->due_amount <= 0
@@ -715,10 +709,8 @@ class ReceiptController extends Controller
         ]);
     }
 
-    public function getBranches($company)
+    public function getBranches(Company $company)
     {
-        $company = Company::findOrFail($company);
-
         $branches = Branch::where('company_id', $company->id)->get();
 
         return response()->json([

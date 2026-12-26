@@ -85,6 +85,14 @@ class PaymentController extends Controller
 
     public function show(Payment $payment)
     {
+        $user = Auth::user();
+        abort_unless(
+            $user->hasRole('Super-Admin')
+                || $payment->user_id === $user->id
+                || ($user->company_id && $payment->company_id === $user->company_id),
+            403
+        );
+
         $payment->load([
             'user',
             'company',
@@ -96,6 +104,9 @@ class PaymentController extends Controller
 
     public function updateStatus(Request $request, Payment $payment)
     {
+        // Marking a payment as paid activates a package.
+        abort_unless(Auth::user()->hasRole('Super-Admin'), 403);
+
         $request->validate([
             'status' => 'required|in:Pending,Paid,Failed,Cancelled',
         ]);

@@ -22,7 +22,7 @@ class DashboardController extends Controller
         $today = Carbon::today();
 
         $receiptScope = function ($query) use ($user) {
-            if (!$user->hasRole('Super-Admin')) {
+            if (! $user->hasRole('Super-Admin')) {
                 $query->where('company_id', $user->company_id);
             }
 
@@ -31,7 +31,7 @@ class DashboardController extends Controller
 
         $productQuery = Product::query()->where('current_stock', '>', 0);
 
-        if (!$user->hasRole('Super-Admin')) {
+        if (! $user->hasRole('Super-Admin')) {
             $productQuery->where('company_id', $user->company_id);
         }
 
@@ -43,8 +43,7 @@ class DashboardController extends Controller
             ->join('receipts', 'receipts.id', '=', 'receipt_payments.receipt_id')
             ->whereDate('receipt_payments.payment_date', $today)
             ->where('receipts.type', 'Sales-Order')
-            // ->where('receipts.status', 'Completed')
-            ->when(!$user->hasRole('Super-Admin'), function ($query) use ($user) {
+            ->when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
                 $query->where('receipts.company_id', $user->company_id);
             })
             ->sum('receipt_payments.amount');
@@ -53,8 +52,7 @@ class DashboardController extends Controller
             ->join('receipts', 'receipts.id', '=', 'receipt_payments.receipt_id')
             ->whereDate('receipt_payments.payment_date', $today)
             ->where('receipts.type', 'Direct-Income')
-            // ->where('receipts.status', 'Completed')
-            ->when(!$user->hasRole('Super-Admin'), function ($query) use ($user) {
+            ->when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
                 $query->where('receipts.company_id', $user->company_id);
             })
             ->sum('receipt_payments.amount');
@@ -76,7 +74,7 @@ class DashboardController extends Controller
             ->whereDate('receipts.receipt_date', $today)
             ->where('receipts.type', 'Sales-Order')
             ->where('receipts.status', 'Completed')
-            ->when(!$user->hasRole('Super-Admin'), function ($query) use ($user) {
+            ->when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
                 $query->where('receipts.company_id', $user->company_id)
                     ->where('receipts.branch_id', $user->branch_id);
             })
@@ -99,7 +97,7 @@ class DashboardController extends Controller
             ->join('receipts', 'receipts.id', '=', 'receipt_payments.receipt_id')
             ->whereDate('receipt_payments.payment_date', $today)
             ->where('receipts.type', 'Purchase-Order')
-            ->when(!$user->hasRole('Super-Admin'), function ($query) use ($user) {
+            ->when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
                 $query->where('receipts.company_id', $user->company_id);
             })
             ->sum('receipt_payments.amount');
@@ -114,7 +112,7 @@ class DashboardController extends Controller
             ->join('receipts', 'receipts.id', '=', 'receipt_payments.receipt_id')
             ->whereDate('receipt_payments.payment_date', $today)
             ->whereIn('receipts.type', ['Sales-Order', 'Direct-Income', 'Income'])
-            ->when(!$user->hasRole('Super-Admin'), function ($query) use ($user) {
+            ->when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
                 $query->where('receipts.company_id', $user->company_id);
             })
             ->sum('receipt_payments.amount');
@@ -123,7 +121,7 @@ class DashboardController extends Controller
             ->join('receipts', 'receipts.id', '=', 'receipt_payments.receipt_id')
             ->whereDate('receipt_payments.payment_date', $today)
             ->whereIn('receipts.type', ['Purchase-Order', 'Expense'])
-            ->when(!$user->hasRole('Super-Admin'), function ($query) use ($user) {
+            ->when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
                 $query->where('receipts.company_id', $user->company_id);
             })
             ->sum('receipt_payments.amount');
@@ -132,7 +130,7 @@ class DashboardController extends Controller
             ->join('receipts', 'receipts.id', '=', 'receipt_payments.receipt_id')
             ->whereDate('receipt_payments.payment_date', $today)
             ->where('receipts.type', 'Expense')
-            ->when(!$user->hasRole('Super-Admin'), function ($query) use ($user) {
+            ->when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
                 $query->where('receipts.company_id', $user->company_id);
             })
             ->sum('receipt_payments.amount');
@@ -156,23 +154,23 @@ class DashboardController extends Controller
 
         $customers = Party::where('type', 'Customer')
             ->where('status', 'Active')
-            ->when(!$user->hasRole('Super-Admin'), function ($query) use ($user) {
+            ->when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
                 $query->where('created_by', $user->id);
             })->count();
 
         $suppliers = Party::where('type', 'Supplier')
             ->where('status', 'Active')
-            ->when(!$user->hasRole('Super-Admin'), function ($query) use ($user) {
+            ->when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
                 $query->where('created_by', $user->id);
             })->count();
 
-        $branches = Branch::when(!$user->hasRole('Super-Admin'), function ($query) use ($user) {
+        $branches = Branch::when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
             $query->where('company_id', $user->company_id);
         })->count();
 
         $accountQuery = Account::where('status', 'Active');
 
-        if (!$user->hasRole('Super-Admin')) {
+        if (! $user->hasRole('Super-Admin')) {
             $accountQuery->where('company_id', $user->company_id);
         }
 
@@ -187,7 +185,7 @@ class DashboardController extends Controller
             $today
         );
 
-        if (!$user->hasRole('Super-Admin')) {
+        if (! $user->hasRole('Super-Admin')) {
             $todayAccountCreditQuery->where('company_id', $user->company_id);
         }
 
@@ -198,7 +196,7 @@ class DashboardController extends Controller
             $today
         );
 
-        if (!$user->hasRole('Super-Admin')) {
+        if (! $user->hasRole('Super-Admin')) {
             $todayAccountDebitQuery->where('company_id', $user->company_id);
         }
 
@@ -206,7 +204,7 @@ class DashboardController extends Controller
         $todayNetCashFlow = $todayAccountCredit - $todayAccountDebit;
         $accountTransactionsQuery = AccountTransaction::with('account')->whereDate('transaction_date', $today);
 
-        if (!$user->hasRole('Super-Admin')) {
+        if (! $user->hasRole('Super-Admin')) {
             $accountTransactionsQuery->where('company_id', $user->company_id);
         }
 
@@ -252,7 +250,7 @@ class DashboardController extends Controller
                     $monthEnd->toDateString(),
                 ]);
 
-            if (!$user->hasRole('Super-Admin')) {
+            if (! $user->hasRole('Super-Admin')) {
                 $filterCompanyBranch = function ($query) use ($user) {
                     $query->where('company_id', $user->company_id);
                 };

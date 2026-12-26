@@ -6,7 +6,7 @@
         </a>
     </div>
 
-    <div class="navbar-nav-right d-flex flex-wrap gap-2 align-items-center justify-content-end" id="navbar-collapse">
+    <div class="navbar-nav-right d-flex gap-2 align-items-center justify-content-end" id="navbar-collapse">
         <!-- Search -->
         <div class="navbar-nav align-items-center">
             <div class="nav-item navbar-search-wrapper px-md-0 px-2 mb-0">
@@ -23,7 +23,6 @@
         <ul class="navbar-nav flex-row align-items-center ms-md-auto">
             <li class="nav-item dropdown-language dropdown me-2 me-xl-0">
                 <a class="nav-link dropdown-toggle hide-arrow" href="javascript:void(0);" data-bs-toggle="dropdown">
-                    {{-- <i class="icon-base ti tabler-language icon-22px text-heading"></i> --}}
                     {{ app()->getLocale() === 'bn' ? 'বাংলা' : 'English' }}
                 </a>
                 <ul class="dropdown-menu dropdown-menu-end">
