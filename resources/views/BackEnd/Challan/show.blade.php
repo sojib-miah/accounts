@@ -18,32 +18,46 @@
                                 </div>
                                 <!-- Receipt Info -->
                                 <div class="col-md-6">
-                                    <div class="row">
-                                        <div class="d-flex flex-wrap justify-content-center align-items-center gap-2">
-                                            <div class="col-4 text-end">
-                                                <b>{{ __('common.challan_no_colon') }}</b>
-                                            </div>
-                                            <div class="col-8">
-                                                <input type="text" class="form-control" readonly
-                                                    value="{{ document_number($receipt->dm_no, 'DM-') }}">
-                                            </div>
-                                        </div>
-                                        <div class="d-flex flex-wrap justify-content-center align-items-center gap-2">
-                                            <div class="col-4 text-end mt-2">
-                                                <b>{{ __('common.date_colon') }}</b>
-                                            </div>
-                                            <div class="col-8 mt-2">
-                                                <input type="text" class="form-control" readonly
-                                                    value="{{ \Carbon\Carbon::parse($receipt->receipt_date)->format('d-m-Y') }}">
+                                    <div class="row g-2">
+                                        {{-- Challan No --}}
+                                        <div class="col-12">
+                                            <div class="row align-items-center g-2">
+                                                <div class="col-4 col-md-3 col-lg-4 text-md-end">
+                                                    <b>{{ __('common.challan_no_colon') }}</b>
+                                                </div>
+
+                                                <div class="col-8 col-md-9 col-lg-8">
+                                                    <input type="text" class="form-control" readonly
+                                                        value="{{ document_number($receipt->dm_no, 'DM-') }}">
+                                                </div>
                                             </div>
                                         </div>
-                                        <div class="d-flex flex-wrap justify-content-center align-items-center gap-2">
-                                            <div class="col-4 text-end mt-2">
-                                                <b>{{ __('common.by_colon') }}</b>
+
+                                        {{-- Date --}}
+                                        <div class="col-12">
+                                            <div class="row align-items-center g-2">
+                                                <div class="col-4 col-md-3 col-lg-4 text-md-end">
+                                                    <b>{{ __('common.date_colon') }}</b>
+                                                </div>
+
+                                                <div class="col-8 col-md-9 col-lg-8">
+                                                    <input type="text" class="form-control" readonly
+                                                        value="{{ \Carbon\Carbon::parse($receipt->receipt_date)->format('d-m-Y') }}">
+                                                </div>
                                             </div>
-                                            <div class="col-8 mt-2">
-                                                <input type="text" class="form-control" readonly
-                                                    value="{{ $receipt->creator->name ?? '' }}">
+                                        </div>
+
+                                        {{-- Created By --}}
+                                        <div class="col-12">
+                                            <div class="row align-items-center g-2">
+                                                <div class="col-4 col-md-3 col-lg-4 text-md-end">
+                                                    <b>{{ __('common.by_colon') }}</b>
+                                                </div>
+
+                                                <div class="col-8 col-md-9 col-lg-8">
+                                                    <input type="text" class="form-control" readonly
+                                                        value="{{ $receipt->creator->name ?? '' }}">
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -217,6 +231,7 @@
                             <textarea class="form-control" rows="6" readonly>{{ $receipt->remarks }}</textarea>
                         </div>
                     </div>
+
                     {{-- Action Buttons --}}
                     {{-- @if ($receipt->status != 'Cancelled')
                     @can('income-challan-edit')
@@ -225,30 +240,18 @@
                             <i class="fa fa-edit me-2"></i>
                             {{ __('common.modify') }}
                         </a>
-                    @endcan
-                @endif --}}
+                        @endcan
+                    @endif --}}
                     <a href="{{ route('challan.print', $receipt->id) }}" target="_blank"
-                        class="btn d-block mb-2 btn-primary btn-lg">
+                        class="btn d-block mb-2 btn-primary">
                         <i class="fa fa-print me-2"></i>
                         {{ __('common.print') }}
                     </a>
                     <a href="{{ route('challan.pdf', ['receipt' => $receipt->id, 'design' => 'classic']) }}"
-                        target="_blank" class="btn btn-dark btn-lg d-block mb-2">
+                        target="_blank" class="btn btn-dark d-block mb-2">
                         <i class="fa fa-file-pdf me-2"></i> {{ __('dashboard.pdf') }}
                     </a>
-                    {{-- <a href="{{ route('challan.pdf', ['receipt' => $receipt->id, 'design' => 'modern']) }}"
-                            target="_blank" class="btn btn-danger">
-                            <i class="fa fa-file-pdf me-1"></i> {{ __('common.modern_pdf') }}
-                        </a>
-                        <a href="{{ route('challan.pdf', ['receipt' => $receipt->id, 'design' => 'compact']) }}"
-                            target="_blank" class="btn btn-secondary">
-                            <i class="fa fa-file-pdf me-1"></i> {{ __('common.compact_pdf') }}
-                        </a>
-                        <a href="{{ route('challan.pdf', ['receipt' => $receipt->id, 'design' => 'delivery']) }}"
-                            target="_blank" class="btn btn-primary">
-                            <i class="fa fa-file-pdf me-1"></i> {{ __('common.delivery_pdf') }}
-                        </a> --}}
-                    <a href="{{ route('challan.index') }}" class="btn btn-secondary btn-lg d-block">
+                    <a href="{{ route('challan.index') }}" class="btn btn-secondary d-block">
                         <i class="fa-solid fa-arrow-left me-2"></i>
                         {{ __('common.back') }}
                     </a>

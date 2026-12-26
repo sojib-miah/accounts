@@ -33,32 +33,43 @@
                                     height="55">
                             </div>
                             <div class="col-md-6">
-                                <div class="row">
-                                    <div class="d-flex flex-wrap justify-content-center align-items-center gap-2">
-                                        <div class="col-4 text-end">
-                                            <b>{{ __('common.so_no') }}</b>
-                                        </div>
-                                        <div class="col-8">
-                                            <input type="text" class="form-control" readonly
-                                                value="{{ document_number($receipt->so_no, 'SO-') }}">
-                                        </div>
-                                    </div>
-                                    <div class="d-flex flex-wrap justify-content-center align-items-center gap-2">
-                                        <div class="col-4 text-end mt-2">
-                                            <b>{{ __('common.date_colon') }}</b>
-                                        </div>
-                                        <div class="col-8 mt-2">
-                                            <input type="text" class="form-control" readonly
-                                                value="{{ \Carbon\Carbon::parse($receipt->receipt_date)->format('d-m-Y') }}">
+                                <div class="row g-2">
+                                    {{-- SO No --}}
+                                    <div class="col-12">
+                                        <div class="row align-items-center g-2">
+                                            <div class="col-4 col-md-3 col-lg-4 text-md-end">
+                                                <b>{{ __('common.so_no') }}</b>
+                                            </div>
+                                            <div class="col-8 col-md-9 col-lg-8">
+                                                <input type="text" class="form-control" readonly
+                                                    value="{{ $receipt->so_no }}">
+                                            </div>
                                         </div>
                                     </div>
-                                    <div class="d-flex flex-wrap justify-content-center align-items-center gap-2">
-                                        <div class="col-4 text-end mt-2">
-                                            <b>{{ __('common.by_colon') }}</b>
+
+                                    {{-- Date --}}
+                                    <div class="col-12">
+                                        <div class="row align-items-center g-2">
+                                            <div class="col-4 col-md-3 col-lg-4 text-md-end">
+                                                <b>{{ __('common.date_colon') }}</b>
+                                            </div>
+                                            <div class="col-8 col-md-9 col-lg-8">
+                                                <input type="text" class="form-control" readonly
+                                                    value="{{ \Carbon\Carbon::parse($receipt->receipt_date)->format('d-m-Y') }}">
+                                            </div>
                                         </div>
-                                        <div class="col-8 mt-2">
-                                            <input type="text" class="form-control" readonly
-                                                value="{{ $receipt->creator->name ?? '' }}">
+                                    </div>
+
+                                    {{-- Created By --}}
+                                    <div class="col-12">
+                                        <div class="row align-items-center g-2">
+                                            <div class="col-4 col-md-3 col-lg-4 text-md-end">
+                                                <b>{{ __('common.by_colon') }}</b>
+                                            </div>
+                                            <div class="col-8 col-md-9 col-lg-8">
+                                                <input type="text" class="form-control" readonly
+                                                    value="{{ $receipt->creator->name ?? '' }}">
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -386,97 +397,130 @@
         </div>
 
         {{-- Action Buttons --}}
-        <div class="d-flex flex-wrap justify-content-around align-items-center mt-5 gap-2 border-top pt-5">
+        <div class="row g-2 mt-5 border-top pt-4">
+            {{-- Create / Print Challan --}}
             @if (!$receipt->is_challan)
-                <form action="{{ route('sales.order.convert.challan', $receipt->id) }}" method="POST" class="d-inline">
-                    @csrf
-                    <button class="btn btn-success w-100" onclick="return confirm(@json(__('messages.create_to_challan')))">
-                        <i class="fa-solid fa-arrows-to-circle me-2"></i>
-                        {{ __('common.create_challan') }}
-                    </button>
-                </form>
-            @else
-                <a href="{{ route('challan.print', $receipt->id) }}" target="_blank" class="btn btn-success">
-                    <i class="fa fa-print me-2"></i>
-                    {{ __('common.print_challan') }}
-                </a>
-            @endif
-
-            @if (!$receipt->is_invoice)
-                <form action="{{ route('sales.order.convert.income', $receipt->id) }}" method="POST" class="d-inline">
-                    @csrf
-                    <button class="btn btn-secondary" onclick="return confirm(@json(__('messages.create_to_invoice')))">
-                        <i class="fa-solid fa-arrows-to-circle me-2"></i>
-                        {{ __('common.create_invoice') }}
-                    </button>
-                </form>
-            @else
-                <a href="{{ route('sales.order.print', $receipt->id) }}" target="_blank" class="btn btn-secondary ">
-                    <i class="fa fa-print me-2"></i>
-                    {{ __('common.print_invoice') }}
-                </a>
-            @endif
-
-            @if ($receipt->payment_status != 'Paid' && $receipt->status != 'Cancelled')
-                @if ($receipt->is_challan && $receipt->is_invoice)
-                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#paymentModal">
-                        <i class="fa fa-money-bill-wave me-2"></i>
-                        {{ __('common.bill_pay') }}
-                    </button>
-                @else
-                    <button type="button" class="btn btn-primary"
-                        onclick="Swal.fire({
-                                    icon: 'warning',
-                                    text: @js(__('messages.please_create_challan_and_invoice_before_payment'))
-                                })">
-                        <i class="fa fa-money-bill-wave me-2"></i>
-                        {{ __('common.bill_pay') }}
-                    </button>
-                @endif
-            @endif
-
-            @if ($receipt->status != 'Cancelled' && $receipt->payment_status != 'Paid' && !$receipt->is_invoice)
-                @can('income-receipt-edit')
-                    <a href="{{ route('sales.order.edit', $receipt->id) }}" class="btn btn-warning text-white">
-                        <i class="fa fa-edit me-2"></i>
-                        {{ __('common.modify') }}
-                    </a>
-                @endcan
-            @endif
-
-            @if ($receipt->payment_status === 'Pending' || $receipt->status === 'Cancelled' || $receipt->status === 'Draft')
-                @can('income-receipt-delete')
-                    <form action="{{ route('purchase.delete', $receipt->id) }}" method="POST">
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <form action="{{ route('sales.order.convert.challan', $receipt->id) }}" method="POST">
                         @csrf
-                        @method('DELETE')
-
-                        <button class="btn btn-danger" type="submit" onclick="return confirm(@json(__('messages.delete_receipt_confirm')))">
-                            <i class="fa fa-trash me-2"></i> {{ __('common.delete') }}
+                        <button type="submit" class="btn btn-success w-100"
+                            onclick="return confirm(@json(__('messages.create_to_challan')))">
+                            <i class="fa-solid fa-arrows-to-circle me-2"></i>
+                            {{ __('common.create_challan') }}
                         </button>
                     </form>
+                </div>
+            @else
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <a href="{{ route('challan.print', $receipt->id) }}" target="_blank" class="btn btn-success w-100">
+                        <i class="fa fa-print me-2"></i>
+                        {{ __('common.print_challan') }}
+                    </a>
+                </div>
+            @endif
+
+            {{-- Create / Print Invoice --}}
+            @if (!$receipt->is_invoice)
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <form action="{{ route('sales.order.convert.income', $receipt->id) }}" method="POST">
+                        @csrf
+                        <button type="submit" class="btn btn-secondary w-100"
+                            onclick="return confirm(@json(__('messages.create_to_invoice')))">
+                            <i class="fa-solid fa-arrows-to-circle me-2"></i>
+                            {{ __('common.create_invoice') }}
+                        </button>
+                    </form>
+                </div>
+            @else
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <a href="{{ route('sales.order.print', $receipt->id) }}" target="_blank"
+                        class="btn btn-secondary w-100">
+                        <i class="fa fa-print me-2"></i>
+                        {{ __('common.print_invoice') }}
+                    </a>
+                </div>
+            @endif
+
+            {{-- Bill Payment --}}
+            @if ($receipt->payment_status != 'Paid' && $receipt->status != 'Cancelled')
+                <div class="col-12 col-sm-6 col-lg-3">
+                    @if ($receipt->is_challan && $receipt->is_invoice)
+                        <button class="btn btn-primary w-100" data-bs-toggle="modal" data-bs-target="#paymentModal">
+                            <i class="fa fa-money-bill-wave me-2"></i>
+                            {{ __('common.bill_pay') }}
+                        </button>
+                    @else
+                        <button type="button" class="btn btn-primary w-100"
+                            onclick="Swal.fire({
+                        icon: 'warning',
+                        text: @js(__('messages.please_create_challan_and_invoice_before_payment'))
+                    })">
+                            <i class="fa fa-money-bill-wave me-2"></i>
+                            {{ __('common.bill_pay') }}
+                        </button>
+                    @endif
+                </div>
+            @endif
+
+            {{-- Modify --}}
+            @if ($receipt->status != 'Cancelled' && $receipt->payment_status != 'Paid' && !$receipt->is_invoice)
+                @can('income-receipt-edit')
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <a href="{{ route('sales.order.edit', $receipt->id) }}" class="btn btn-warning text-white w-100">
+                            <i class="fa fa-edit me-2"></i>
+                            {{ __('common.modify') }}
+                        </a>
+                    </div>
                 @endcan
             @endif
 
+            {{-- Delete --}}
+            @if ($receipt->payment_status === 'Pending' || $receipt->status === 'Cancelled' || $receipt->status === 'Draft')
+                @can('income-receipt-delete')
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <form action="{{ route('purchase.delete', $receipt->id) }}" method="POST"
+                            onsubmit="return confirm(@json(__('messages.delete_receipt_confirm')));">
+                            @csrf
+                            @method('DELETE')
+
+                            <button class="btn btn-danger w-100" type="submit">
+                                <i class="fa fa-trash me-2"></i>
+                                {{ __('common.delete') }}
+                            </button>
+                        </form>
+                    </div>
+                @endcan
+            @endif
+
+            {{-- PDF Challan --}}
             @if ($receipt->is_challan)
-                <a href="{{ route('challan.pdf', ['receipt' => $receipt->id, 'design' => 'classic']) }}" target="_blank"
-                    class="btn btn-dark">
-                    <i class="fa fa-file-pdf me-2"></i>
-                    {{ __('common.pdf_challan') }}
-                </a>
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <a href="{{ route('challan.pdf', ['receipt' => $receipt->id, 'design' => 'classic']) }}"
+                        target="_blank" class="btn btn-dark w-100">
+                        <i class="fa fa-file-pdf me-2"></i>
+                        {{ __('common.pdf_challan') }}
+                    </a>
+                </div>
             @endif
 
+            {{-- PDF Invoice --}}
             @if ($receipt->is_invoice)
-                <a href="{{ route('sales.order.pdf', ['receipt' => $receipt->id, 'design' => 'classic']) }}"
-                    target="_blank" class="btn btn-info">
-                    <i class="fa fa-file-pdf me-2"></i>
-                    {{ __('common.pdf_invoice') }}
-                </a>
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <a href="{{ route('sales.order.pdf', ['receipt' => $receipt->id, 'design' => 'classic']) }}"
+                        target="_blank" class="btn btn-info w-100">
+                        <i class="fa fa-file-pdf me-2"></i>
+                        {{ __('common.pdf_invoice') }}
+                    </a>
+                </div>
             @endif
 
-            <a href="{{ route('sales.order.index') }}" class="btn btn-secondary">
-                <i class="fa-solid fa-arrow-left me-2"></i>
-                {{ __('common.back') }}
-            </a>
+            {{-- Back --}}
+            <div class="col-12 col-sm-6 col-lg-3">
+                <a href="{{ route('sales.order.index') }}" class="btn btn-secondary w-100">
+                    <i class="fa-solid fa-arrow-left me-2"></i>
+                    {{ __('common.back') }}
+                </a>
+            </div>
         </div>
 
         {{-- Payment Summary --}}

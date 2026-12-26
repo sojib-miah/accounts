@@ -80,15 +80,20 @@
                         </tr>
                     </table>
 
-                    <div class="d-flex flex-wrap gap-3 mt-3">
-                        <a href="{{ route('purchase.index') }}" class="btn w-100 btn-secondary me-3">
-                            <i class="fa-solid fa-arrow-left me-2"></i>
-                            {{ __('common.back') }}
-                        </a>
-                        <button class="btn btn-success w-100">
-                            <i class="fa fa-save me-2"></i>
-                            {{ __('common.save_purchase') }}
-                        </button>
+                    <div class="row g-2 mt-3">
+                        <div class="col-12 col-md-6">
+                            <a href="{{ route('purchase.index') }}" class="btn btn-secondary w-100">
+                                <i class="fa-solid fa-arrow-left me-2"></i>
+                                {{ __('common.back') }}
+                            </a>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <button type="submit" class="btn btn-success w-100">
+                                <i class="fa fa-save me-2"></i>
+                                {{ __('common.save_purchase') }}
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>

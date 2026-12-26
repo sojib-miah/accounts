@@ -22,13 +22,15 @@
             <div class="card shadow-sm mb-3">
                 <div class="card-body">
                     <form action="{{ route('admin.payment.index') }}" method="GET">
-                        <div class="row g-2">
-                            <div class="col-md-3">
+                        <div class="row g-2 align-items-center">
+                            {{-- Search --}}
+                            <div class="col-12 col-sm-6 col-lg-3">
                                 <input type="search" name="search" value="{{ request('search') }}" class="form-control"
                                     placeholder="{{ __('common.search_transaction_user_package') }}">
                             </div>
-                            <div class="col-md-2">
-                                <select name="status" class="form-select select2">
+                            {{-- Status --}}
+                            <div class="col-12 col-sm-6 col-lg-2">
+                                <select name="status" class="form-select select2 w-100">
                                     <option value="">{{ __('common.all_status') }}</option>
                                     <option value="Pending" {{ request('status') === 'Pending' ? 'selected' : '' }}>
                                         {{ __('common.pending') }}
@@ -44,32 +46,48 @@
                                     </option>
                                 </select>
                             </div>
-                            <div class="col-md-2">
+
+                            {{-- Date From --}}
+                            <div class="col-6 col-sm-6 col-lg-2">
                                 <input type="date" name="date_from" value="{{ request('date_from') }}"
                                     class="form-control">
                             </div>
-                            <div class="col-md-2">
+
+                            {{-- Date To --}}
+                            <div class="col-6 col-sm-6 col-lg-2">
                                 <input type="date" name="date_to" value="{{ request('date_to') }}" class="form-control">
                             </div>
-                            <div class="col-md-1">
-                                <button type="submit" class="btn btn-primary w-100">
-                                    <i class="fas fa-search me-1"></i>
-                                    {{ __('common.search') }}
-                                </button>
-                            </div>
-                            <div class="col-md-1">
-                                @if (request()->hasAny(['search', 'status', 'date_from', 'date_to']))
-                                    <a href="{{ route('admin.payment.index') }}" class="btn btn-secondary w-100">
-                                        <i class="fas fa-refresh me-1"></i>
-                                        {{ __('common.reset') }}
-                                    </a>
-                                @endif
-                            </div>
-                            <div class="col-md-1">
-                                <a href="{{ route('admin.payment.index') }}" class="btn btn-success w-100">
-                                    <i class="fas fa-refresh me-1"></i>
-                                    {{ __('common.reload') }}
-                                </a>
+
+                            {{-- Search, Reset & Reload --}}
+                            <div class="col-12 col-lg-3">
+                                <div class="row g-2">
+
+                                    {{-- Search Button --}}
+                                    <div class="col-4">
+                                        <button type="submit" class="btn btn-primary w-100">
+                                            <i class="fas fa-search me-1"></i>
+                                            {{ __('common.search') }}
+                                        </button>
+                                    </div>
+
+                                    {{-- Reset Button --}}
+                                    <div class="col-4">
+                                        @if (request()->hasAny(['search', 'status', 'date_from', 'date_to']))
+                                            <a href="{{ route('admin.payment.index') }}" class="btn btn-secondary w-100">
+                                                <i class="fas fa-refresh me-1"></i>
+                                                {{ __('common.reset') }}
+                                            </a>
+                                        @endif
+                                    </div>
+
+                                    {{-- Reload Button --}}
+                                    <div class="col-4">
+                                        <a href="{{ route('admin.payment.index') }}" class="btn btn-success w-100">
+                                            <i class="fas fa-refresh me-1"></i>
+                                            {{ __('common.reload') }}
+                                        </a>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </form>
@@ -244,3 +262,24 @@
         </div>
     </div>
 @endsection
+
+@push('styles')
+    <style>
+        .select2-container {
+            width: 100% !important;
+            max-width: 100%;
+        }
+
+        .select2-container .select2-selection--single {
+            height: 38px;
+        }
+
+        .select2-container--default .select2-selection--single .select2-selection__rendered {
+            line-height: 36px;
+        }
+
+        .select2-container--default .select2-selection--single .select2-selection__arrow {
+            height: 36px;
+        }
+    </style>
+@endpush

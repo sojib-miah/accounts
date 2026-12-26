@@ -32,22 +32,28 @@
             <div class="card-body">
                 <form action="{{ route('report.payable') }}" method="GET">
                     <div class="row g-3">
-
-                        <div class="col-md-2">
+                        {{-- Date Range --}}
+                        <div class="col-12 col-sm-6 col-lg-3 col-xl-2">
                             <label class="form-label">{{ __('common.date_range') }}</label>
-                            <select name="period" id="period" class="form-select select2">
+                            <select name="period" id="period" class="form-select select2 w-100">
                                 <option value="all" {{ $period == 'all' ? 'selected' : '' }}>
-                                    {{ __('common.all_dates') }}</option>
-                                <option value="today" {{ $period == 'today' ? 'selected' : '' }}>{{ __('common.today') }}
+                                    {{ __('common.all_dates') }}
+                                </option>
+                                <option value="today" {{ $period == 'today' ? 'selected' : '' }}>
+                                    {{ __('common.today') }}
                                 </option>
                                 <option value="yesterday" {{ $period == 'yesterday' ? 'selected' : '' }}>
-                                    {{ __('common.yesterday') }}</option>
+                                    {{ __('common.yesterday') }}
+                                </option>
                                 <option value="last7" {{ $period == 'last7' ? 'selected' : '' }}>
-                                    {{ __('common.last_7_days') }}</option>
+                                    {{ __('common.last_7_days') }}
+                                </option>
                                 <option value="last15" {{ $period == 'last15' ? 'selected' : '' }}>
-                                    {{ __('common.last_15_days') }}</option>
+                                    {{ __('common.last_15_days') }}
+                                </option>
                                 <option value="last30" {{ $period == 'last30' ? 'selected' : '' }}>
-                                    {{ __('common.last_30_days') }}</option>
+                                    {{ __('common.last_30_days') }}
+                                </option>
                                 <option value="this_month" {{ $period == 'this_month' ? 'selected' : '' }}>
                                     {{ __('common.this_month') }}
                                 </option>
@@ -55,27 +61,32 @@
                                     {{ __('common.last_month') }}
                                 </option>
                                 <option value="this_year" {{ $period == 'this_year' ? 'selected' : '' }}>
-                                    {{ __('common.this_year') }}</option>
+                                    {{ __('common.this_year') }}
+                                </option>
                                 <option value="custom" {{ $period == 'custom' ? 'selected' : '' }}>
-                                    {{ __('common.custom_date') }}</option>
+                                    {{ __('common.custom_date') }}
+                                </option>
                             </select>
                         </div>
 
-                        <div class="col-md-2 custom-date">
+                        {{-- Start Date --}}
+                        <div class="col-12 col-sm-6 col-lg-3 col-xl-2 custom-date">
                             <label class="form-label">{{ __('common.start_date') }}</label>
                             <input type="date" name="start_date" value="{{ request('start_date') }}"
                                 class="form-control">
                         </div>
 
-                        <div class="col-md-2 custom-date">
+                        {{-- End Date --}}
+                        <div class="col-12 col-sm-6 col-lg-3 col-xl-2 custom-date">
                             <label class="form-label">{{ __('common.end_date') }}</label>
                             <input type="date" name="end_date" value="{{ request('end_date') }}" class="form-control">
                         </div>
 
+                        {{-- Company --}}
                         @if (auth()->user()->hasRole('Super-Admin'))
-                            <div class="col-md-2">
+                            <div class="col-12 col-sm-6 col-lg-3 col-xl-2">
                                 <label class="form-label">{{ __('common.company') }}</label>
-                                <select name="company_id" class="form-select select2">
+                                <select name="company_id" class="form-select select2 w-100">
                                     <option value="">{{ __('common.all_companies') }}</option>
                                     @foreach ($companies as $company)
                                         <option value="{{ $company->id }}"
@@ -87,9 +98,10 @@
                             </div>
                         @endif
 
-                        <div class="col-md-2">
+                        {{-- Supplier --}}
+                        <div class="col-12 col-sm-6 col-lg-3 col-xl-2">
                             <label class="form-label">{{ __('common.supplier') }}</label>
-                            <select name="supplier_id" class="form-select select2">
+                            <select name="supplier_id" class="form-select select2 w-100">
                                 <option value="">{{ __('common.all_suppliers') }}</option>
                                 @foreach ($suppliers as $supplier)
                                     <option value="{{ $supplier->id }}"
@@ -100,9 +112,10 @@
                             </select>
                         </div>
 
-                        <div class="col-md-2">
+                        {{-- Payment Status --}}
+                        <div class="col-12 col-sm-6 col-lg-3 col-xl-2">
                             <label class="form-label">{{ __('common.payment_status') }}</label>
-                            <select name="payment_status" class="form-select select2">
+                            <select name="payment_status" class="form-select select2 w-100">
                                 <option value="">{{ __('common.all_status') }}</option>
                                 <option value="Pending" {{ $paymentStatus == 'Pending' ? 'selected' : '' }}>
                                     {{ __('common.pending') }}
@@ -111,25 +124,37 @@
                                     {{ __('common.partial') }}
                                 </option>
                                 <option value="Paid" {{ $paymentStatus == 'Paid' ? 'selected' : '' }}>
-                                    {{ __('common.paid') }}</option>
+                                    {{ __('common.paid') }}
+                                </option>
                             </select>
                         </div>
 
-                        <div class="col-md-2">
+                        {{-- Search --}}
+                        <div class="col-12 col-sm-6 col-lg-6 col-xl-3">
                             <label class="form-label">{{ __('common.search') }}</label>
                             <input type="text" name="search" value="{{ $search }}" class="form-control"
                                 placeholder="{{ __('common.po_invoice_receipt_supplier_phone') }}">
                         </div>
 
-                        <div class="col-md-4 d-flex flex-wrap align-items-end gap-2">
-                            <button type="submit" class="btn btn-primary">
-                                <i class="fa fa-search me-1"></i> {{ __('common.filter') }}
-                            </button>
-                            <a href="{{ route('report.payable') }}" class="btn btn-secondary">
-                                <i class="fa fa-refresh me-1"></i> {{ __('common.reset') }}
-                            </a>
-                        </div>
+                        {{-- Filter & Reset --}}
+                        <div class="col-12 col-sm-6 col-lg-6 col-xl-3">
+                            <label class="form-label d-none d-sm-block">&nbsp;</label>
+                            <div class="row g-2">
+                                <div class="col-6">
+                                    <button type="submit" class="btn btn-primary w-100">
+                                        <i class="fa fa-search me-1"></i>
+                                        {{ __('common.filter') }}
+                                    </button>
+                                </div>
 
+                                <div class="col-6">
+                                    <a href="{{ route('report.payable') }}" class="btn btn-secondary w-100">
+                                        <i class="fa fa-refresh me-1"></i>
+                                        {{ __('common.reset') }}
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </form>
             </div>

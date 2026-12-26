@@ -120,12 +120,14 @@
                 </div>
                 <div class="card-body">
                     <form method="GET">
-                        <div class="row">
-                            <div class="col-md-2">
+                        <div class="row g-3 align-items-end">
+
+                            {{-- Company --}}
+                            <div class="col-12 col-sm-6 col-lg-4 col-xl-2">
                                 <label class="form-label fw-bold">
                                     {{ __('common.select_company') }}
                                 </label>
-                                <select name="company_id" class="form-select select2">
+                                <select name="company_id" class="form-select select2 w-100">
                                     <option value="">{{ __('common.select_company') }}</option>
                                     @foreach ($companies as $company)
                                         <option value="{{ $company->id }}"
@@ -135,21 +137,23 @@
                                     @endforeach
                                 </select>
                             </div>
-                            <div class="col-lg-2">
+
+                            {{-- Search --}}
+                            <div class="col-12 col-sm-6 col-lg-4 col-xl-2">
                                 <label class="form-label fw-bold">
                                     {{ __('common.search') }}
                                 </label>
                                 <input type="text" class="form-control" name="search" value="{{ request('search') }}"
                                     placeholder="{{ __('common.receipt_no_customer') }}">
                             </div>
-                            <div class="col-lg-2">
+
+                            {{-- Payment Status --}}
+                            <div class="col-12 col-sm-6 col-lg-4 col-xl-2">
                                 <label class="form-label fw-bold">
                                     {{ __('common.payment_status') }}
                                 </label>
-                                <select name="payment_status" class="form-select select2">
-                                    <option value="">
-                                        {{ __('common.all') }}
-                                    </option>
+                                <select name="payment_status" class="form-select select2 w-100">
+                                    <option value="">{{ __('common.all') }}</option>
                                     <option value="Paid" {{ request('payment_status') == 'Paid' ? 'selected' : '' }}>
                                         {{ __('common.paid') }}
                                     </option>
@@ -161,38 +165,55 @@
                                     </option>
                                 </select>
                             </div>
-                            <div class="col-lg-2">
+
+                            {{-- From Date --}}
+                            <div class="col-6 col-sm-6 col-lg-4 col-xl-2">
                                 <label class="form-label fw-bold">
                                     {{ __('common.from_date') }}
                                 </label>
                                 <input type="date" name="from_date" value="{{ request('from_date') }}"
                                     class="form-control">
                             </div>
-                            <div class="col-lg-2">
+
+                            {{-- To Date --}}
+                            <div class="col-6 col-sm-6 col-lg-4 col-xl-2">
                                 <label class="form-label fw-bold">
                                     {{ __('common.to_date') }}
                                 </label>
                                 <input type="date" name="to_date" value="{{ request('to_date') }}" class="form-control">
                             </div>
-                            <div class="col-lg-2 d-flex flex-wrap align-items-end gap-3">
-                                <button class="btn btn-primary">
-                                    <i class="fas fa-search me-1"></i>
-                                    {{ __('common.search') }}
-                                </button>
-                                @if (request('company_id') ||
-                                        request('search') ||
-                                        request('payment_status') ||
-                                        request('from_date') ||
-                                        request('to_date'))
-                                    <a href="{{ route('income.invoice') }}" class="btn btn-secondary">
-                                        <i class="fas fa-rotate-left me-1"></i>
-                                        {{ __('common.reset') }}
-                                    </a>
-                                @endif
-                                {{-- <button type="button" class="btn btn-success" onclick="window.print()">
-                                <i class="fas fa-print"></i>
-                                {{ __('common.print') }}
-                                </button> --}}
+
+                            {{-- Search & Reset --}}
+                            <div class="col-12 col-sm-6 col-lg-4 col-xl-2">
+                                <div class="row g-2">
+
+                                    <div class="col-6">
+                                        <button type="submit" class="btn btn-primary w-100">
+                                            <i class="fas fa-search me-1"></i>
+                                            {{ __('common.search') }}
+                                        </button>
+                                    </div>
+
+                                    @if (request('company_id') ||
+                                            request('search') ||
+                                            request('payment_status') ||
+                                            request('from_date') ||
+                                            request('to_date'))
+                                        <div class="col-6">
+                                            <a href="{{ route('income.invoice') }}" class="btn btn-secondary w-100">
+                                                <i class="fas fa-rotate-left me-1"></i>
+                                                {{ __('common.reset') }}
+                                            </a>
+                                        </div>
+                                    @else
+                                        <div class="col-6">
+                                            <button type="button" class="btn btn-secondary w-100" disabled>
+                                                <i class="fas fa-rotate-left me-1"></i>
+                                                {{ __('common.reset') }}
+                                            </button>
+                                        </div>
+                                    @endif
+                                </div>
                             </div>
                         </div>
                     </form>

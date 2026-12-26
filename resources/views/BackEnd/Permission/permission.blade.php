@@ -5,32 +5,63 @@
 @section('content')
     <div class="p-5">
         <div class="card">
-            <div class="card-header d-flex flex-wrap gap-2 justify-content-between align-items-center mb-4">
-                <h4 class="mb-0"><i class="fa-solid fa-list-ul me-2"></i> {{ __('common.permissions_list') }}</h4>
-                <div class="d-flex flex-wrap align-items-center gap-2">
-                    <form action="{{ route('permissions.index') }}" method="GET"
-                        class="d-flex flex-wrap justify-content-center align-items-center gap-2">
+            <div class="card-header mb-4">
+                <div class="row align-items-center g-3">
+                    {{-- Title --}}
+                    <div class="col-12 col-lg-4">
+                        <h4 class="mb-0">
+                            <i class="fa-solid fa-list-ul me-2"></i>
+                            {{ __('common.permissions_list') }}
+                        </h4>
+                    </div>
 
-                        <input type="search" name="search" value="{{ request('search') }}" class="form-control"
-                            placeholder="{{ __('common.search_permission') }}">
+                    {{-- Search & Create Buttons --}}
+                    <div class="col-12 col-lg-8">
+                        <div class="row g-2">
+                            {{-- Search Form --}}
+                            <div class="col-12 col-md">
+                                <form action="{{ route('permissions.index') }}" method="GET">
+                                    <div class="row g-2">
+                                        {{-- Search Input --}}
+                                        <div class="col-12 col-sm">
+                                            <input type="search" name="search" value="{{ request('search') }}"
+                                                class="form-control" placeholder="{{ __('common.search_permission') }}">
+                                        </div>
 
-                        <button type="submit" class="btn btn-primary">
-                            <i class="fa fa-search me-1"></i>
-                            {{ __('common.search') }}
-                        </button>
+                                        {{-- Search Button --}}
+                                        <div class="col-6 col-sm-auto">
+                                            <button type="submit" class="btn btn-primary w-100">
+                                                <i class="fa fa-search me-1"></i>
+                                                {{ __('common.search') }}
+                                            </button>
+                                        </div>
 
-                        @if (request('search'))
-                            <a href="{{ route('permissions.index') }}" class="btn btn-secondary">
-                                <i class="fa-solid fa-rotate-left me-1"></i> {{ __('common.reset') }}
-                            </a>
-                        @endif
+                                        {{-- Reset Button --}}
+                                        @if (request('search'))
+                                            <div class="col-6 col-sm-auto">
+                                                <a href="{{ route('permissions.index') }}" class="btn btn-secondary w-100">
+                                                    <i class="fa-solid fa-rotate-left me-1"></i>
+                                                    {{ __('common.reset') }}
+                                                </a>
+                                            </div>
+                                        @endif
 
-                    </form>
-                    @can('permission-create')
-                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addPermissionModal">
-                            <i class="fa fa-plus me-2"></i> {{ __('common.create_permission') }}
-                        </button>
-                    @endcan
+                                    </div>
+                                </form>
+                            </div>
+
+                            {{-- Create Permission --}}
+                            @can('permission-create')
+                                <div class="col-12 col-md-auto">
+                                    <button class="btn btn-primary w-100" data-bs-toggle="modal"
+                                        data-bs-target="#addPermissionModal">
+                                        <i class="fa fa-plus me-2"></i>
+                                        {{ __('common.create_permission') }}
+                                    </button>
+                                </div>
+                            @endcan
+                        </div>
+                    </div>
                 </div>
             </div>
             <div class="card-body">

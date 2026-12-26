@@ -7,78 +7,100 @@
         <div class="mt-3 card">
             {{-- Page Header --}}
             <div class="card-header">
-                <div class="mb-3">
-                    <h2 class="fw-bold mb-0"><i class="fa-solid fa-list-ul me-2"></i> {{ __('common.invoice_list') }}</h2>
+                <div class="row align-items-center g-3">
+
+                    {{-- Title --}}
+                    <div class="col-12 col-lg-3">
+                        <h2 class="fw-bold mb-0">
+                            <i class="fa-solid fa-list-ul me-2"></i>
+                            {{ __('common.invoice_list') }}
+                        </h2>
+                    </div>
+
+                    {{-- Top Filter --}}
+                    <div class="col-12 col-lg-9">
+                        <form method="GET" action="{{ route('income.receipt.index') }}">
+                            <div class="row g-2 align-items-center">
+
+                                {{-- Company --}}
+                                <div class="col-12 col-sm-6 col-xl-3">
+                                    <select name="company_id" class="form-select select2 w-100">
+                                        <option value="">{{ __('common.select_company') }}</option>
+                                        @foreach ($companies as $company)
+                                            <option value="{{ $company->id }}"
+                                                {{ request('company_id') == $company->id ? 'selected' : '' }}>
+                                                {{ $company->name }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                </div>
+
+                                {{-- Search --}}
+                                <div class="col-12 col-sm-6 col-xl-3">
+                                    <input type="text" name="search" class="form-control"
+                                        placeholder="{{ __('common.search_receipt_party') }}"
+                                        value="{{ request('search') }}">
+                                </div>
+
+                                {{-- Per Page --}}
+                                <div class="col-12 col-sm-6 col-xl-2">
+                                    <select name="per_page" class="form-select select2 w-100">
+                                        <option value="10" {{ request('per_page') == 10 ? 'selected' : '' }}>10</option>
+                                        <option value="24" {{ request('per_page', 24) == 24 ? 'selected' : '' }}>24
+                                        </option>
+                                        <option value="50" {{ request('per_page') == 50 ? 'selected' : '' }}>50
+                                        </option>
+                                        <option value="100" {{ request('per_page') == 100 ? 'selected' : '' }}>100
+                                        </option>
+                                    </select>
+                                </div>
+
+                                {{-- Status --}}
+                                <div class="col-12 col-sm-6 col-xl-2">
+                                    <select name="status" class="form-select select2 w-100">
+                                        <option value="">{{ __('common.all_status') }}</option>
+                                        <option value="Pending" {{ request('status') == 'Pending' ? 'selected' : '' }}>
+                                            {{ __('common.pending') }}
+                                        </option>
+                                        <option value="Partial" {{ request('status') == 'Partial' ? 'selected' : '' }}>
+                                            {{ __('common.partial') }}
+                                        </option>
+                                        <option value="Paid" {{ request('status') == 'Paid' ? 'selected' : '' }}>
+                                            {{ __('common.paid') }}
+                                        </option>
+                                        <option value="Cancelled" {{ request('status') == 'Cancelled' ? 'selected' : '' }}>
+                                            {{ __('common.cancelled') }}
+                                        </option>
+                                    </select>
+                                </div>
+
+                                {{-- Search Button --}}
+                                <div class="col-6 col-sm-auto">
+                                    <button type="submit" class="btn btn-primary w-100">
+                                        <i class="fa fa-search me-1"></i>
+                                        {{ __('common.search') }}
+                                    </button>
+                                </div>
+
+                                {{-- Reset Button --}}
+                                @if (request('search') || request('company_id') || request('status') || request('per_page'))
+                                    <div class="col-6 col-sm-auto">
+                                        <a href="{{ route('income.receipt.index') }}" class="btn btn-secondary w-100">
+                                            <i class="fa-solid fa-rotate-left me-1"></i>
+                                            {{ __('common.reset') }}
+                                        </a>
+                                    </div>
+                                @endif
+
+                            </div>
+                        </form>
+                    </div>
+
                 </div>
             </div>
 
             {{-- Card --}}
             <div class="card-body">
-                {{-- Top Filter --}}
-                <form method="GET" action="{{ route('income.receipt.index') }}">
-                    <div class="mb-3">
-                        <div class="d-flex flex-wrap justify-content-end align-items-center gap-2">
-                            <div style="width: 200px;">
-                                <select name="company_id" class="form-select select2 w-100">
-                                    <option value="">{{ __('common.select_company') }}</option>
-                                    @foreach ($companies as $company)
-                                        <option value="{{ $company->id }}"
-                                            {{ request('company_id') == $company->id ? 'selected' : '' }}>
-                                            {{ $company->name }}
-                                        </option>
-                                    @endforeach
-                                </select>
-                            </div>
-                            <div>
-                                <input type="text" name="search" class="form-control"
-                                    placeholder="{{ __('common.search_receipt_party') }}" value="{{ request('search') }}">
-                            </div>
-                            <div style="width: 100px;">
-                                <select name="per_page" class="form-select select2 w-100">
-                                    <option value="10" {{ request('per_page') == 10 ? 'selected' : '' }}>10</option>
-                                    <option value="24" {{ request('per_page', 24) == 24 ? 'selected' : '' }}>24
-                                    </option>
-                                    <option value="50" {{ request('per_page') == 50 ? 'selected' : '' }}>50
-                                    </option>
-                                    <option value="100" {{ request('per_page') == 100 ? 'selected' : '' }}>100
-                                    </option>
-                                </select>
-                            </div>
-                            <div style="width: 200px;">
-                                <select name="status" class="form-select select2 w-100">
-                                    <option value="">{{ __('common.all_status') }}</option>
-                                    <option value="Pending" {{ request('status') == 'Pending' ? 'selected' : '' }}>
-                                        {{ __('common.pending') }}
-                                    </option>
-                                    <option value="Partial" {{ request('status') == 'Partial' ? 'selected' : '' }}>
-                                        {{ __('common.partial') }}
-                                    </option>
-                                    <option value="Paid" {{ request('status') == 'Paid' ? 'selected' : '' }}>
-                                        {{ __('common.paid') }}
-                                    </option>
-                                    <option value="Cancelled" {{ request('status') == 'Cancelled' ? 'selected' : '' }}>
-                                        {{ __('common.cancelled') }}
-                                    </option>
-                                </select>
-                            </div>
-                            <button class="btn btn-primary">
-                                <i class="fa fa-search me-1"></i>
-                                {{ __('common.search') }}
-                            </button>
-                            @if (request('search') || request('company_id') || request('status') || request('per_page'))
-                                <a href="{{ route('income.receipt.index') }}" class="btn btn-secondary">
-                                    <i class="fa-solid fa-rotate-left me-1"></i> {{ __('common.reset') }}
-                                </a>
-                            @endif
-                            {{-- @can('income-receipt-create')
-                                        <a href="{{ route('income.receipt.create') }}" class="btn btn-success">
-                                            <i class="fa fa-plus me-2"></i>
-                                            {{ __('common.create_invoice') }}
-                                        </a>
-                                    @endcan --}}
-                        </div>
-                    </div>
-                </form>
                 <div class="table-responsive">
                     <table class="table table-bordered align-middle table-hover">
                         <thead>
@@ -106,19 +128,19 @@
                                     <td class="text-center">
                                         <a href="{{ route('income.receipt.show', $receipt->id) }}"
                                             class="text-decoration-none fw-semibold">
-                                            {{ document_number($receipt->so_no, 'SO-') ?? '-' }}
+                                            {{ $receipt->so_no ?? '-' }}
                                         </a>
                                     </td>
                                     <td class="text-center">
                                         <a href="{{ route('income.receipt.show', $receipt->id) }}"
                                             class="text-decoration-none fw-semibold">
-                                            {{ document_number($receipt->dm_no, 'DM-') ?? '-' }}
+                                            {{ $receipt->dm_no ?? '-' }}
                                         </a>
                                     </td>
                                     <td class="text-center">
                                         <a href="{{ route('income.receipt.show', $receipt->id) }}"
                                             class="text-decoration-none fw-semibold">
-                                            {{ document_number($receipt->inv_no, 'INV-') }}
+                                            {{ $receipt->inv_no }}
                                         </a>
                                     </td>
                                     <td class="text-center">

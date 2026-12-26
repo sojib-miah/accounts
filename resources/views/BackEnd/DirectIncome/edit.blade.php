@@ -22,32 +22,46 @@
                                             height="55">
                                     </div>
                                     <div class="col-md-6">
-                                        <div class="row">
-                                            <div class="d-flex flex-wrap justify-content-center align-items-center gap-2">
-                                                <div class="col-4 text-end">
-                                                    <b>{{ __('common.receipt_no_colon') }}</b>
-                                                </div>
-                                                <div class="col-8">
-                                                    <input type="text" class="form-control" readonly
-                                                        value="{{ document_number($receipt->receipt_no, 'RC-') }}">
-                                                </div>
-                                            </div>
-                                            <div class="d-flex flex-wrap justify-content-center align-items-center gap-2">
-                                                <div class="col-4 text-end mt-2">
-                                                    <b>{{ __('common.date_space_colon') }}</b>
-                                                </div>
-                                                <div class="col-8 mt-2">
-                                                    <input type="date" name="receipt_date" class="form-control"
-                                                        value="{{ old('receipt_date', $receipt->receipt_date) }}">
+                                        <div class="row g-2">
+                                            {{-- Receipt No --}}
+                                            <div class="col-12">
+                                                <div class="row align-items-center g-2">
+                                                    <div class="col-4 col-md-3 col-lg-4 text-md-end">
+                                                        <b>{{ __('common.receipt_no_colon') }}</b>
+                                                    </div>
+
+                                                    <div class="col-8 col-md-9 col-lg-8">
+                                                        <input type="text" class="form-control" readonly
+                                                            value="{{ $receipt->receipt_no }}">
+                                                    </div>
                                                 </div>
                                             </div>
-                                            <div class="d-flex flex-wrap justify-content-center align-items-center gap-2">
-                                                <div class="col-4 text-end mt-2">
-                                                    <b>{{ __('common.by_colon') }}</b>
+
+                                            {{-- Receipt Date --}}
+                                            <div class="col-12">
+                                                <div class="row align-items-center g-2">
+                                                    <div class="col-4 col-md-3 col-lg-4 text-md-end">
+                                                        <b>{{ __('common.date_space_colon') }}</b>
+                                                    </div>
+
+                                                    <div class="col-8 col-md-9 col-lg-8">
+                                                        <input type="date" name="receipt_date" class="form-control"
+                                                            value="{{ old('receipt_date', $receipt->receipt_date) }}">
+                                                    </div>
                                                 </div>
-                                                <div class="col-8 mt-2">
-                                                    <input type="text" class="form-control" readonly
-                                                        value="{{ $receipt->creator->name ?? auth()->user()->name }}">
+                                            </div>
+
+                                            {{-- Created By --}}
+                                            <div class="col-12">
+                                                <div class="row align-items-center g-2">
+                                                    <div class="col-4 col-md-3 col-lg-4 text-md-end">
+                                                        <b>{{ __('common.by_colon') }}</b>
+                                                    </div>
+
+                                                    <div class="col-8 col-md-9 col-lg-8">
+                                                        <input type="text" class="form-control" readonly
+                                                            value="{{ $receipt->creator->name ?? auth()->user()->name }}">
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
@@ -229,7 +243,7 @@
                                         <thead>
                                             <tr>
                                                 <th width="60" class="text-center">
-                                                    SL
+                                                    {{ __('common.sn') }}
                                                 </th>
                                                 <th>
                                                     {{ __('common.details') }}
@@ -238,10 +252,10 @@
                                                     {{ __('common.qty') }}
                                                 </th>
                                                 <th width="180" class="text-center">
-                                                    {{ __('common.rate') }}
+                                                    {{ __('common.unit_price') }}
                                                 </th>
                                                 <th width="180" class="text-center">
-                                                    {{ __('common.amount') }}
+                                                    {{ __('common.total_price') }}
                                                 </th>
                                                 <th width="70" class="text-center">
                                                     {{ __('common.action') }}
@@ -256,7 +270,7 @@
                                                     </td>
 
                                                     <td>
-                                                        <textarea name="details[]" class="form-control details" rows="2"
+                                                        <textarea name="details[]" class="form-control details" rows="1"
                                                             placeholder="{{ __('common.write_item_details') }}" required>{{ old('details.' . $loop->index, $item['details']) }}</textarea>
                                                     </td>
 
@@ -356,21 +370,32 @@
                                     </tr>
                                 </table>
 
-                                <div class="d-flex flex-wrap gap-3">
-                                    <a href="{{ route('direct.income.index') }}" class="btn w-100 btn-secondary mt-3">
-                                        <i class="fa-solid fa-arrow-left me-1"></i>
-                                        {{ __('common.back') }}
-                                    </a>
-                                    <button type="submit" name="status" value="Draft"
-                                        class="btn btn-primary mt-3 w-100">
-                                        <i class="fa-regular fa-floppy-disk me-1"></i>
-                                        {{ __('common.save_as_draft') }}
-                                    </button>
-                                    <button type="submit" name="status" value="Completed"
-                                        class="btn btn-success mt-3 w-100">
-                                        <i class="fa-regular fa-floppy-disk me-1"></i>
-                                        {{ __('common.confirm') }}
-                                    </button>
+                                <div class="row g-2 mt-2">
+                                    {{-- Back Button --}}
+                                    <div class="col-12 col-md-4">
+                                        <a href="{{ route('direct.income.index') }}" class="btn btn-secondary w-100">
+                                            <i class="fa-solid fa-arrow-left me-1"></i>
+                                            {{ __('common.back') }}
+                                        </a>
+                                    </div>
+
+                                    {{-- Save as Draft --}}
+                                    <div class="col-12 col-md-4">
+                                        <button type="submit" name="status" value="Draft"
+                                            class="btn btn-primary w-100">
+                                            <i class="fa-regular fa-floppy-disk me-1"></i>
+                                            {{ __('common.save_as_draft') }}
+                                        </button>
+                                    </div>
+
+                                    {{-- Confirm --}}
+                                    <div class="col-12 col-md-4">
+                                        <button type="submit" name="status" value="Completed"
+                                            class="btn btn-success w-100">
+                                            <i class="fa-regular fa-floppy-disk me-1"></i>
+                                            {{ __('common.confirm') }}
+                                        </button>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -389,7 +414,7 @@
                 <textarea
                     name="details[]"
                     class="form-control details"
-                    rows="2"
+                    rows="1"
                     placeholder="{{ __('common.write_item_details') }}"
                     required></textarea>
 
@@ -431,12 +456,6 @@
             </td>
         </tr>
     </script>
-
-    {{-- <style>
-        .select2 {
-            width: 250px !important;
-        }
-    </style> --}}
 @endsection
 
 @push('scripts')

@@ -18,32 +18,44 @@
                 </div>
             </div>
             <div class="card-body">
-                <div class="row">
-                    <div class="col-md-2 mb-3">
+                <div class="row g-3 mb-3">
+                    {{-- Product --}}
+                    <div class="col-12 col-sm-6 col-lg-4 col-xl-2">
                         <label class="fw-bold">{{ __('common.product') }}</label>
-                        <input class="form-control" readonly value="{{ $product->name }}">
+                        <input type="text" class="form-control" readonly value="{{ $product->name }}">
                     </div>
-                    <div class="col-md-2 mb-3">
+
+                    {{-- Description --}}
+                    <div class="col-12 col-sm-6 col-lg-4 col-xl-2">
                         <label class="fw-bold">{{ __('common.description') }}</label>
-                        <input class="form-control" readonly value="{{ $product->description }}">
+                        <input type="text" class="form-control" readonly value="{{ $product->description }}">
                     </div>
-                    <div class="col-md-2 mb-3">
+
+                    {{-- SKU --}}
+                    <div class="col-12 col-sm-6 col-lg-4 col-xl-2">
                         <label class="fw-bold">{{ __('common.sku') }}</label>
-                        <input class="form-control" readonly value="{{ $product->sku ?? '-' }}">
+                        <input type="text" class="form-control" readonly value="{{ $product->sku ?? '-' }}">
                     </div>
-                    <div class="col-md-2 mb-3">
+
+                    {{-- Category --}}
+                    <div class="col-12 col-sm-6 col-lg-4 col-xl-2">
                         <label class="fw-bold">{{ __('common.category') }}</label>
-                        <input class="form-control" readonly value="{{ $product->category->name ?? '-' }}">
+                        <input type="text" class="form-control" readonly value="{{ $product->category->name ?? '-' }}">
                     </div>
-                    <div class="col-md-2 mb-3">
+
+                    {{-- Brand --}}
+                    <div class="col-12 col-sm-6 col-lg-4 col-xl-2">
                         <label class="fw-bold">{{ __('common.brand') }}</label>
-                        <input class="form-control" readonly value="{{ $product->brand->name ?? '-' }}">
+                        <input type="text" class="form-control" readonly value="{{ $product->brand->name ?? '-' }}">
                     </div>
-                    <div class="col-md-2 mb-3">
+
+                    {{-- Unit --}}
+                    <div class="col-12 col-sm-6 col-lg-4 col-xl-2">
                         <label class="fw-bold">{{ __('common.unit') }}</label>
-                        <input class="form-control" readonly value="{{ $product->unit ?? '-' }}">
+                        <input type="text" class="form-control" readonly value="{{ $product->unit ?? '-' }}">
                     </div>
                 </div>
+
                 <div class="row">
                     <div class="col-md-3">
                         <div class="card border-primary">
@@ -82,28 +94,47 @@
         </div>
         <div class="card shadow-sm">
             <div class="card-header">
-                <h5 class="mb-0">
-                    <i class="fa fa-history me-2"></i>
-                    {{ __('common.purchase_history') }}
-                </h5>
+                <div class="row align-items-center g-3">
+
+                    {{-- Title --}}
+                    <div class="col-12 col-lg-4">
+                        <h5 class="mb-0">
+                            <i class="fa fa-history me-2"></i>
+                            {{ __('common.purchase_history') }}
+                        </h5>
+                    </div>
+
+                    {{-- Search Form --}}
+                    <div class="col-12 col-lg-8">
+                        <form method="GET">
+                            <div class="row g-2">
+
+                                <div class="col-12 col-md-8">
+                                    <input type="text" name="search" class="form-control"
+                                        placeholder="{{ __('common.search_po_receipt_supplier') }}"
+                                        value="{{ request('search') }}">
+                                </div>
+
+                                <div class="col-12 col-md-4 d-flex flex-wrap gap-2">
+                                    <button class="btn btn-primary">
+                                        <i class="fa fa-search me-1"></i>
+                                        {{ __('common.search') }}
+                                    </button>
+                                    @if (request('search'))
+                                        <a href="{{ route('inventory.product.show', $product) }}"
+                                            class="btn btn-secondary">
+                                            <i class="fa-solid fa-rotate-left me-1"></i> {{ __('common.reset') }}
+                                        </a>
+                                    @endif
+                                </div>
+
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
             </div>
             <div class="card-body">
-                {{-- Search --}}
-                <form method="GET" class="mb-3">
-                    <div class="row">
-                        <div class="col-md-5">
-                            <input type="text" name="search" class="form-control"
-                                placeholder="{{ __('common.search_po_receipt_supplier') }}"
-                                value="{{ request('search') }}">
-                        </div>
-                        <div class="col-md-2">
-                            <button type="submit" class="btn btn-primary">
-                                <i class="fa fa-search me-1"></i>
-                                {{ __('common.search') }}
-                            </button>
-                        </div>
-                    </div>
-                </form>
                 {{-- Table --}}
                 <div class="table-responsive">
                     <table class="table table-bordered table-hover align-middle">
@@ -164,7 +195,8 @@
                             <tr>
                                 <th colspan="4"></th>
                                 <th colspan="2" class="text-end">Total Qty : {{ format_number($totalQty) }}</th>
-                                <th colspan="3" class="text-end">Total Amount : {{ format_number($totalValue, 2) }}</th>
+                                <th colspan="3" class="text-end">Total Amount : {{ format_number($totalValue, 2) }}
+                                </th>
                                 <th></th>
                             </tr>
                         </tfoot>

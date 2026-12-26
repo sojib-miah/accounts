@@ -131,7 +131,7 @@
                                 placeholder="{{ __('common.invoice_so_customer_phone_account') }}">
                         </div>
 
-                        <div class="col-md-2 gap-2 d-flex flex-wrap gap-2 align-items-end">
+                        <div class="col-md-2 gap-2 d-flex flex-wrap align-items-end">
                             <button type="submit" class="btn btn-primary">
                                 <i class="fa fa-search me-1"></i> {{ __('common.filter') }}
                             </button>
