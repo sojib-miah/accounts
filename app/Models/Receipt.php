@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 
 class Receipt extends Model
@@ -92,6 +94,100 @@ class Receipt extends Model
     public function getVatTotalAttribute(): float
     {
         return max(0, round((float) $this->total_amount - (float) $this->sub_total + (float) $this->discount, 2));
+    }
+
+    /**
+     * Payment columns for a new total; what is already paid stays paid.
+     *
+     * @return array{paid_amount: float, due_amount: float, payment_status: string}
+     */
+    public function paymentStateFor(float $totalAmount): array
+    {
+        $paid = round((float) $this->paid_amount, 2);
+        $due = round($totalAmount - $paid, 2);
+
+        if ($due < 0) {
+            throw new \DomainException(__('messages.total_below_paid_amount', ['paid' => format_number($paid, 2)]));
+        }
+
+        return [
+            'paid_amount' => $paid,
+            'due_amount' => $due,
+            'payment_status' => $paid <= 0 ? 'Pending' : ($due > 0 ? 'Partial' : 'Paid'),
+        ];
+    }
+
+    /**
+     * Totals of the given orders after their completed returns: what was
+     * really sold or bought, paid (minus refunds) and is still due.
+     *
+     * @return array{total_orders: int, total_qty: float, total_amount: float, total_returns: float, total_discount: float, total_vat: float, total_paid: float, total_due: float}
+     */
+    public static function netTotals(Builder $orders): array
+    {
+        $columns = 'COUNT(*) as orders, COALESCE(SUM(total_qty), 0) as qty, COALESCE(SUM(total_amount), 0) as amount, COALESCE(SUM(discount), 0) as discount,
+            COALESCE(SUM(total_amount - sub_total + discount), 0) as vat, COALESCE(SUM(paid_amount), 0) as paid, COALESCE(SUM(due_amount), 0) as due';
+        $sums = (clone $orders)->setEagerLoads([])->reorder()->selectRaw($columns)->toBase()->first();
+        $returns = self::where('status', 'Completed')
+            ->whereIn('original_receipt_id', (clone $orders)->setEagerLoads([])->reorder()->select('receipts.id'))
+            ->selectRaw($columns)->toBase()->first();
+
+        return [
+            'total_orders' => (int) $sums->orders,
+            'total_qty' => (float) $sums->qty - (float) $returns->qty,
+            'total_amount' => round((float) $sums->amount - (float) $returns->amount, 2),
+            'total_returns' => (float) $returns->amount,
+            'total_discount' => round((float) $sums->discount - (float) $returns->discount, 2),
+            'total_vat' => round((float) $sums->vat - (float) $returns->vat, 2),
+            'total_paid' => round((float) $sums->paid - (float) $returns->paid, 2),
+            'total_due' => (float) $sums->due,
+        ];
+    }
+
+    /**
+     * Value of the goods given back on this order and the money refunded for them.
+     *
+     * @return array{total_amount: float, paid_amount: float}
+     */
+    public function returnedTotals(): array
+    {
+        $returns = $this->returns->where('status', 'Completed');
+
+        return ['total_amount' => (float) $returns->sum('total_amount'), 'paid_amount' => (float) $returns->sum('paid_amount')];
+    }
+
+    /**
+     * Totals under a report table: completed receipts net of returns. Drafts and
+     * cancelled receipts only add up when the list shows nothing else.
+     *
+     * @param  Collection<int, Receipt>  $receipts
+     * @return array{total_amount: float, paid_amount: float, due_amount: float}
+     */
+    public static function pageTotals(Collection $receipts): array
+    {
+        $receipts->loadMissing('returns');
+        $completed = $receipts->where('status', 'Completed');
+        $counted = $completed->isEmpty() ? $receipts : $completed;
+        $returned = fn (string $column): float => (float) $counted->sum(fn (Receipt $receipt): float => $receipt->returnedTotals()[$column]);
+
+        return [
+            'total_amount' => round((float) $counted->sum('total_amount') - $returned('total_amount'), 2),
+            'paid_amount' => round((float) $counted->sum('paid_amount') - $returned('paid_amount'), 2),
+            'due_amount' => (float) $counted->sum('due_amount'),
+        ];
+    }
+
+    /**
+     * The status to show on a printed document.
+     */
+    public function getDocumentStatusAttribute(): string
+    {
+        return $this->status === 'Cancelled' ? 'Cancelled' : ($this->payment_status ?? 'Pending');
+    }
+
+    public function isReturn(): bool
+    {
+        return in_array($this->type, ['Sales-Return', 'Purchase-Return'], true);
     }
 
     /**

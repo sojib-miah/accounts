@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\BackEnd;
 
 use App\Http\Controllers\Controller;
+use App\Models\CompanyPackage;
 use App\Models\Package;
 use Illuminate\Http\Request;
 
@@ -109,6 +110,9 @@ class PackageController extends Controller
 
     public function destroy(Package $package)
     {
+        if (CompanyPackage::where('package_id', $package->id)->exists()) {
+            return back()->with('error', __('messages.record_in_use'));
+        }
         $package->delete();
 
         return redirect()->route('package.index')->with('success', __('messages.package_deleted_successfully'));

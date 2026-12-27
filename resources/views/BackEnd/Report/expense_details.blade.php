@@ -292,7 +292,9 @@
                                             {{ format_number($receipt->due_amount ?? 0, 2) }}
                                         </td>
                                         <td class="text-center">
-                                            @if ($receipt->payment_status == 'Paid')
+                                            @if ($receipt->status === 'Cancelled')
+                                                <span class="badge bg-secondary">{{ __('common.cancelled') }}</span>
+                                            @elseif ($receipt->payment_status == 'Paid')
                                                 <span class="badge bg-success">
                                                     {{ __('common.paid') }}
                                                 </span>
@@ -341,19 +343,20 @@
                                     </tr>
                                 @endforelse
                             </tbody>
+                            @php $pageTotals = \App\Models\Receipt::pageTotals($receipts->getCollection()); @endphp
                             <tfoot>
                                 <tr>
                                     <th colspan="6" class="text-end">
                                         {{ __('common.grand_total') }}
                                     </th>
                                     <th class="text-end text-danger">
-                                        {{ format_number($receipts->sum('total_amount'), 2) }}
+                                        {{ format_number($pageTotals['total_amount'], 2) }}
                                     </th>
                                     <th class="text-end text-success">
-                                        {{ format_number($receipts->sum('paid_amount'), 2) }}
+                                        {{ format_number($pageTotals['paid_amount'], 2) }}
                                     </th>
                                     <th class="text-end text-danger">
-                                        {{ format_number($receipts->sum('due_amount'), 2) }}
+                                        {{ format_number($pageTotals['due_amount'], 2) }}
                                     </th>
                                     <th colspan="2"></th>
                                 </tr>
@@ -374,7 +377,7 @@
                                 {{ __('common.total_expense') }}
                             </h6>
                             <h3 class="text-danger fw-bold mb-0">
-                                {{ format_number($receipts->sum('total_amount'), 2) }}
+                                {{ format_number($pageTotals['total_amount'], 2) }}
                             </h3>
                         </div>
                     </div>
@@ -386,7 +389,7 @@
                                 {{ __('common.total_paid') }}
                             </h6>
                             <h3 class="text-success fw-bold mb-0">
-                                {{ format_number($receipts->sum('paid_amount'), 2) }}
+                                {{ format_number($pageTotals['paid_amount'], 2) }}
                             </h3>
                         </div>
                     </div>
@@ -398,7 +401,7 @@
                                 {{ __('common.total_due') }}
                             </h6>
                             <h3 class="text-warning fw-bold mb-0">
-                                {{ format_number($receipts->sum('due_amount'), 2) }}
+                                {{ format_number($pageTotals['due_amount'], 2) }}
                             </h3>
                         </div>
                     </div>

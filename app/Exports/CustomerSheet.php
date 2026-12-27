@@ -2,7 +2,8 @@
 
 namespace App\Exports;
 
-use App\Models\Party;
+use App\Models\Receipt;
+use App\Support\DashboardOverview;
 use Illuminate\Database\Eloquent\Collection;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\ShouldAutoSize;
@@ -10,17 +11,12 @@ use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\WithMapping;
 use Maatwebsite\Excel\Concerns\WithStyles;
 use Maatwebsite\Excel\Concerns\WithTitle;
-use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 use PhpOffice\PhpSpreadsheet\Style\Fill;
+use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
-class CustomerSheet implements
-    FromCollection,
-    WithHeadings,
-    WithMapping,
-    WithStyles,
-    ShouldAutoSize,
-    WithTitle
+class CustomerSheet implements FromCollection, ShouldAutoSize, WithHeadings, WithMapping, WithStyles, WithTitle
 {
+    public function __construct(private DashboardOverview $overview) {}
 
     public function title(): string
     {
@@ -29,15 +25,7 @@ class CustomerSheet implements
 
     public function collection(): Collection
     {
-        return Party::with([
-            'receipts'
-        ])
-            ->whereIn('type', [
-                'Customer',
-                'Both',
-                'Income'
-            ])
-            ->orderBy('name')
+        return $this->overview->parties(['Customer', 'Both', 'Income'])->orderBy('name')
             ->get();
     }
 
@@ -63,7 +51,7 @@ class CustomerSheet implements
 
             'Due',
 
-            'Status'
+            'Status',
 
         ];
     }
@@ -71,8 +59,7 @@ class CustomerSheet implements
     public function map($party): array
     {
 
-        $income = $party->receipts
-            ->where('type', 'Income');
+        $totals = Receipt::netTotals(Receipt::where('party_id', $party->id)->whereIn('type', ['Sales-Order', 'Direct-Income', 'Income'])->where('status', 'Completed'));
 
         return [
 
@@ -86,15 +73,15 @@ class CustomerSheet implements
 
             $party->address,
 
-            $income->count(),
+            $totals['total_orders'],
 
-            $income->sum('total_amount'),
+            $totals['total_amount'],
 
-            $income->sum('paid_amount'),
+            $totals['total_paid'],
 
-            $income->sum('due_amount'),
+            $totals['total_due'],
 
-            $party->status
+            $party->status,
 
         ];
     }

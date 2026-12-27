@@ -134,6 +134,8 @@ class AccountsController extends Controller
                 'receipt',
                 'user',
             ])->orderBy('transaction_date')->orderBy('id')->paginate(20);
+        $pageStart = max(0, ($transactions->firstItem() ?? 1) - 1);
+        $broughtForward = (float) $account->opening_balance + $account->transactions()->orderBy('transaction_date')->orderBy('id')->limit($pageStart)->get()->sum(fn ($transaction): float => (float) $transaction->credit - (float) $transaction->debit);
         $totalCredit = $account->transactions()->sum('credit');
         $totalDebit = $account->transactions()->sum('debit');
         $currentBalance = $account->current_balance;
@@ -147,6 +149,7 @@ class AccountsController extends Controller
                 'totalCredit',
                 'totalDebit',
                 'openingBalance',
+                'broughtForward',
                 'currentBalance'
             )
         );
@@ -185,6 +188,7 @@ class AccountsController extends Controller
         try {
             $difference = $request->opening_balance - $account->opening_balance;
             $currentBalance = $account->current_balance + $difference;
+            $account->transactions()->increment('balance', $difference);
             $account->update([
                 'company_id' => $request->company_id,
                 'branch_id' => $request->branch_id,

@@ -2,7 +2,7 @@
 
 namespace App\Exports;
 
-use App\Models\AccountTransaction;
+use App\Support\DashboardOverview;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Collection;
 use Maatwebsite\Excel\Concerns\FromCollection;
@@ -16,6 +16,8 @@ use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
 class TransactionSheet implements FromCollection, ShouldAutoSize, WithHeadings, WithMapping, WithStyles, WithTitle
 {
+    public function __construct(private DashboardOverview $overview) {}
+
     public function title(): string
     {
         return 'Transactions';
@@ -23,7 +25,7 @@ class TransactionSheet implements FromCollection, ShouldAutoSize, WithHeadings, 
 
     public function collection(): Collection
     {
-        return AccountTransaction::with([
+        return $this->overview->transactions()->with([
             'account',
             'receipt',
         ])
@@ -73,7 +75,7 @@ class TransactionSheet implements FromCollection, ShouldAutoSize, WithHeadings, 
 
             document_number($transaction->receipt?->receipt_no, 'RC-', ''),
 
-            $transaction->transaction_type,
+            $transaction->receipt->type ?? $transaction->transaction_type,
 
             $transaction->purpose,
 

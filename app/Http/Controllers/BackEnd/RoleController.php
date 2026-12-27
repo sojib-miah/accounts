@@ -85,6 +85,9 @@ class RoleController extends Controller
 
     public function destroy(Role $role)
     {
+        if ($role->name === 'Super-Admin' || $role->users()->exists()) {
+            return back()->with('error', __('messages.record_in_use'));
+        }
         $role->delete();
 
         return redirect()->back()->with('success', __('messages.role_deleted_successfully'));

@@ -569,7 +569,7 @@
                                             <span class="input-group-text">
                                                 {{ __('common.tk') }}
                                             </span>
-                                            <input type="number" min="1" max="{{ $receipt->due_amount }}"
+                                            <input type="number" min="0.01" step="0.01" max="{{ $receipt->due_amount }}"
                                                 id="payment_amount" name="amount" class="form-control fw-bold"
                                                 value="{{ $receipt->due_amount }}" required>
                                         </div>

@@ -158,6 +158,10 @@ class CompanyUserController extends Controller
 
     public function destroy(User $user)
     {
+        if ($user->is(Auth::user())) {
+            return back()->with('error', __('messages.cannot_delete_own_account'));
+        }
+
         DB::beginTransaction();
         try {
             $user->delete();

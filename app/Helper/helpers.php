@@ -93,11 +93,29 @@ if (! function_exists('avatar_placeholder')) {
 }
 
 if (! function_exists('numberToWords')) {
-    function numberToWords($number)
+    /**
+     * An amount in words the way it is counted in Bangladesh, for example
+     * "One lakh twenty thousand taka and fifty paisa only".
+     */
+    function numberToWords($number): string
     {
+        $paisa = (int) round(abs((float) $number) * 100);
+        $taka = intdiv($paisa, 100);
+        $paisa %= 100;
         $formatter = new NumberFormatter('en', NumberFormatter::SPELLOUT);
 
-        return ucfirst($formatter->format($number));
+        $parts = [];
+        foreach (['crore' => 10000000, 'lakh' => 100000, 'thousand' => 1000, 'hundred' => 100] as $name => $size) {
+            if ($taka >= $size) {
+                $parts[] = $formatter->format(intdiv($taka, $size)).' '.$name;
+                $taka %= $size;
+            }
+        }
+        if ($taka > 0 || $parts === []) {
+            $parts[] = $formatter->format($taka);
+        }
+
+        return ucfirst(implode(' ', $parts)).' taka'.($paisa > 0 ? ' and '.$formatter->format($paisa).' paisa' : '').' only';
     }
 }
 

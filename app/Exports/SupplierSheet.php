@@ -2,7 +2,8 @@
 
 namespace App\Exports;
 
-use App\Models\Party;
+use App\Models\Receipt;
+use App\Support\DashboardOverview;
 use Illuminate\Database\Eloquent\Collection;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\ShouldAutoSize;
@@ -10,17 +11,13 @@ use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\WithMapping;
 use Maatwebsite\Excel\Concerns\WithStyles;
 use Maatwebsite\Excel\Concerns\WithTitle;
-use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 use PhpOffice\PhpSpreadsheet\Style\Fill;
+use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
-class SupplierSheet implements
-    FromCollection,
-    WithHeadings,
-    WithMapping,
-    WithStyles,
-    ShouldAutoSize,
-    WithTitle
+class SupplierSheet implements FromCollection, ShouldAutoSize, WithHeadings, WithMapping, WithStyles, WithTitle
 {
+    public function __construct(private DashboardOverview $overview) {}
+
     public function title(): string
     {
         return 'Suppliers';
@@ -28,13 +25,7 @@ class SupplierSheet implements
 
     public function collection(): Collection
     {
-        return Party::with('receipts')
-            ->whereIn('type', [
-                'Supplier',
-                'Both',
-                'Expense'
-            ])
-            ->orderBy('name')
+        return $this->overview->parties(['Supplier', 'Both', 'Expense'])->orderBy('name')
             ->get();
     }
 
@@ -60,15 +51,14 @@ class SupplierSheet implements
 
             'Due Amount',
 
-            'Status'
+            'Status',
 
         ];
     }
 
     public function map($party): array
     {
-        $expense = $party->receipts
-            ->where('type', 'Expense');
+        $totals = Receipt::netTotals(Receipt::where('party_id', $party->id)->whereIn('type', ['Purchase-Order', 'Expense'])->where('status', 'Completed'));
 
         return [
 
@@ -82,15 +72,15 @@ class SupplierSheet implements
 
             $party->address,
 
-            $expense->count(),
+            $totals['total_orders'],
 
-            $expense->sum('total_amount'),
+            $totals['total_amount'],
 
-            $expense->sum('paid_amount'),
+            $totals['total_paid'],
 
-            $expense->sum('due_amount'),
+            $totals['total_due'],
 
-            $party->status
+            $party->status,
 
         ];
     }

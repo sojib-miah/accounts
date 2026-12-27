@@ -567,7 +567,7 @@
                             </label>
                             <div class="input-group input-group-lg">
                                 <input type="number" name="amount" id="due_payment_amount" class="form-control"
-                                    min="1" max="{{ $summary['due'] }}" value="{{ $summary['due'] }}"
+                                    min="0.01" step="0.01" max="{{ $summary['due'] }}" value="{{ $summary['due'] }}"
                                     required>
                                 <span class="input-group-text">
                                     {{ __('common.tk') }}

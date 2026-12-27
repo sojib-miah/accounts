@@ -126,10 +126,11 @@
             }
 
             .company-logo {
-                width: 58px;
-                height: 58px;
-                object-fit: contain;
                 flex-shrink: 0;
+                width: auto;
+                height: auto;
+                max-width: 150px;
+                max-height: 58px;
             }
 
             .logo-placeholder {
@@ -453,8 +454,8 @@
 
             .design-pos .company-logo {
                 display: block;
-                width: 42px;
-                height: 42px;
+                max-width: 100px;
+                max-height: 42px;
                 margin: 0 auto 6px;
             }
 
@@ -543,12 +544,7 @@
             }
 
             .design-pos .items th:nth-child(2),
-            .design-pos .items td:nth-child(2) {
-                width: 42% !important;
-            }
-
-            .design-pos .items th:nth-child(3),
-            .design-pos .items td:nth-child(3),
+            .design-pos .items td:nth-child(2),
             .design-pos .items th:nth-child(4),
             .design-pos .items td:nth-child(4),
             .design-pos .items th:nth-child(6),
@@ -560,13 +556,18 @@
                 display: none;
             }
 
+            .design-pos .items .product-name,
+            .design-pos .items .product-details {
+                font-size: 7px;
+            }
+
             .design-pos .items th:nth-child(1),
             .design-pos .items td:nth-child(1) {
                 width: 8% !important;
             }
 
-            .design-pos .items th:nth-child(2),
-            .design-pos .items td:nth-child(2) {
+            .design-pos .items th:nth-child(3),
+            .design-pos .items td:nth-child(3) {
                 width: 40% !important;
             }
 
@@ -861,7 +862,7 @@
                     <p>
                         Phone: {{ data_get($company, 'phone', data_get($branch, 'phone_one', '')) }}
                         · Email: {{ data_get($company, 'email', data_get($branch, 'email', '')) }}
-                        · Web: {{ data_get($company, 'website', '') }}
+                        {{ data_get($company, 'website') ? '· Web: ' . data_get($company, 'website') : '' }}
                     </p>
 
                     <p>
@@ -945,7 +946,7 @@
                     <div class="information-row">
                         <span>Payment Status</span>
                         <span>:</span>
-                        <strong>{{ $purchase->payment_status ?? '—' }}</strong>
+                        <strong>{{ $purchase->document_status }}</strong>
                     </div>
 
                     <div class="information-row">
@@ -1026,12 +1027,27 @@
                         </tr>
                     @endforelse
                     @if ($purchase->items->isNotEmpty())
+                        @if ($design === 'pos')
+                        <tr>
+                            <td></td>
+                            <td></td>
+                            <td class="number"><strong>Total Qty</strong></td>
+                            <td></td>
+                            <td class="number"><strong>{{ format_number($purchase->items->sum('qty'), 2) }}</strong></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        @else
                         <tr>
                             <td colspan="3"></td>
                             <td colspan="2" align="right">Total Qty:
                                 {{ format_number($purchase->items->sum('qty'), 2) }}</td>
                             <td colspan="5"></td>
                         </tr>
+                        @endif
                     @endif
                 </tbody>
             </table>
@@ -1044,7 +1060,7 @@
                     </p>
                     <div class="payment-status">
                         <strong style="display:inline;">Payment Status:</strong>
-                        <span style="font-weight: 600">{{ $purchase->payment_status ?? 'Pending' }}</span>
+                        <span style="font-weight: 600">{{ $purchase->document_status }}</span>
                     </div>
                 </div>
                 <table class="totals">
@@ -1078,6 +1094,7 @@
                             {{ format_number($purchase->paid_amount, 2) }}
                         </td>
                     </tr>
+                    @include('BackEnd.partials.return-totals', ['order' => $purchase])
                     <tr class="due">
                         <td>Due Amount</td>
                         <td class="number">

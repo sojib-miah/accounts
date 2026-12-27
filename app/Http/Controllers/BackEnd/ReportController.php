@@ -13,8 +13,8 @@ use App\Models\Company;
 use App\Models\Party;
 use App\Models\Product;
 use App\Models\Receipt;
-use App\Models\ReceiptPayment;
 use App\Models\StockTransaction;
+use App\Support\DashboardOverview;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -26,26 +26,18 @@ class ReportController extends Controller
 {
     public function pdf()
     {
-        $today = Carbon::today();
-        $receipt = Receipt::where('status', 'Completed');
-        $totalIncome = (clone $receipt)->where('type', 'Income')->sum('total_amount');
-        $totalExpense = (clone $receipt)->where('type', 'Expense')->sum('total_amount');
-        $grossProfit = $totalIncome - $totalExpense;
-        $todayIncome = (clone $receipt)->where('type', 'Income')->whereDate('receipt_date', $today)->sum('total_amount');
-        $todayExpense = (clone $receipt)->where('type', 'Expense')->whereDate('receipt_date', $today)->sum('total_amount');
-        $currentBalance = Account::sum('current_balance');
-        $totalReceivable = Receipt::where('type', 'Income')->sum('due_amount');
-        $totalPayable = Receipt::where('type', 'Expense')->sum('due_amount');
-        $totalCustomer = Party::where('type', 'Income')->count();
-        $totalSupplier = Party::where('type', 'Expense')->count();
-        $totalBranch = Branch::count();
-        $totalAccount = Account::count();
-        $recentReceipts = Receipt::with('party')->latest()->take(20)->get();
-        $recentPayments = ReceiptPayment::with(['receipt', 'paymentType'])->latest()->take(20)->get();
-        $recentTransactions = AccountTransaction::with('account')->latest()->take(20)->get();
+        $overview = new DashboardOverview(Auth::user());
+        extract($overview->summary());
+        $recentReceipts = $overview->receipts()->with('party')->latest()->take(20)->get();
+        $recentPayments = $overview->payments()->with(['receipt', 'paymentType', 'account'])->latest()->take(20)->get();
+        $recentTransactions = $overview->transactions()->with(['account', 'receipt'])->latest()->take(20)->get();
+        $company = Auth::user()->hasRole('Super-Admin') ? null : Auth::user()->company;
+        $branch = $company ? (Auth::user()->branch ?? Branch::where('company_id', $company->id)->first()) : null;
         $pdf = Pdf::loadView(
             'BackEnd.Report.pdf',
             compact(
+                'company',
+                'branch',
                 'todayIncome',
                 'todayExpense',
                 'totalIncome',
@@ -58,6 +50,8 @@ class ReportController extends Controller
                 'totalSupplier',
                 'totalBranch',
                 'totalAccount',
+                'totalReceipts',
+                'totalPayments',
                 'recentReceipts',
                 'recentPayments',
                 'recentTransactions'
@@ -74,7 +68,7 @@ class ReportController extends Controller
     public function excel()
     {
         return Excel::download(
-            new DashboardExport,
+            new DashboardExport(Auth::user()),
             'Report_'.date('Ymd_His').'.xlsx'
         );
     }
@@ -313,6 +307,7 @@ class ReportController extends Controller
             'branch',
             'party',
             'creator',
+            'returns',
         ])
             ->whereIn('type', ['Sales-Order', 'Direct-Income'])
             ->when(! $isSuperAdmin, function ($query) use ($user) {
@@ -428,15 +423,7 @@ class ReportController extends Controller
                 break;
         }
 
-        $summary = [
-            'total_orders' => (clone $salesQuery)->count(),
-            'total_qty' => (clone $salesQuery)->sum('total_qty'),
-            'total_sales' => (clone $salesQuery)->sum('total_amount'),
-            'total_paid' => (clone $salesQuery)->sum('paid_amount'),
-            'total_due' => (clone $salesQuery)->sum('due_amount'),
-            'total_discount' => (clone $salesQuery)->sum('discount'),
-            'total_vat' => (clone $salesQuery)->sum(DB::raw('total_amount - sub_total + discount')),
-        ];
+        $summary = Receipt::netTotals((clone $salesQuery)->when(! $status, fn ($query) => $query->where('status', 'Completed')));
 
         $sales = (clone $salesQuery)
             ->latest('receipt_date')
@@ -488,6 +475,7 @@ class ReportController extends Controller
             'branch',
             'party',
             'creator',
+            'returns',
         ])
             ->where('type', 'Purchase-Order')
             ->when(! $isSuperAdmin, function ($query) use ($user) {
@@ -603,15 +591,7 @@ class ReportController extends Controller
                 break;
         }
 
-        $summary = [
-            'total_orders' => (clone $salesQuery)->count(),
-            'total_qty' => (clone $salesQuery)->sum('total_qty'),
-            'total_sales' => (clone $salesQuery)->sum('total_amount'),
-            'total_paid' => (clone $salesQuery)->sum('paid_amount'),
-            'total_due' => (clone $salesQuery)->sum('due_amount'),
-            'total_discount' => (clone $salesQuery)->sum('discount'),
-            'total_vat' => (clone $salesQuery)->sum(DB::raw('total_amount - sub_total + discount')),
-        ];
+        $summary = Receipt::netTotals((clone $salesQuery)->when(! $status, fn ($query) => $query->where('status', 'Completed')));
 
         $sales = (clone $salesQuery)
             ->latest('receipt_date')
@@ -663,6 +643,7 @@ class ReportController extends Controller
             'branch',
             'party',
             'creator',
+            'items.accountHead',
         ])
             ->where('type', 'Expense')
             ->when(! $isSuperAdmin, function ($query) use ($user) {
@@ -778,15 +759,7 @@ class ReportController extends Controller
                 break;
         }
 
-        $summary = [
-            'total_orders' => (clone $salesQuery)->count(),
-            'total_qty' => (clone $salesQuery)->sum('total_qty'),
-            'total_sales' => (clone $salesQuery)->sum('total_amount'),
-            'total_paid' => (clone $salesQuery)->sum('paid_amount'),
-            'total_due' => (clone $salesQuery)->sum('due_amount'),
-            'total_discount' => (clone $salesQuery)->sum('discount'),
-            'total_vat' => (clone $salesQuery)->sum(DB::raw('total_amount - sub_total + discount')),
-        ];
+        $summary = Receipt::netTotals((clone $salesQuery)->when(! $status, fn ($query) => $query->where('status', 'Completed')));
 
         $sales = (clone $salesQuery)
             ->latest('receipt_date')
@@ -833,9 +806,11 @@ class ReportController extends Controller
             ->orderBy('name')
             ->get();
 
+        // Returned goods are listed as their own line and count negative.
+        $sign = "(CASE WHEN receipts.type = 'Sales-Return' THEN -1 ELSE 1 END)";
         $itemCosts = DB::table('receipt_items')
             ->select('receipt_id')
-            ->selectRaw('SUM(qty * cost_price) as total_cost')
+            ->selectRaw('SUM(qty * cost_price) as total_cost, SUM(amount) as items_amount')
             ->groupBy('receipt_id');
 
         $profitQuery = Receipt::query()
@@ -848,7 +823,7 @@ class ReportController extends Controller
                 'party',
                 'creator',
             ])
-            ->where('receipts.type', 'Sales-Order')
+            ->whereIn('receipts.type', ['Sales-Order', 'Sales-Return'])
             ->where('receipts.status', 'Completed')
             ->when(! $isSuperAdmin, function ($query) use ($user) {
                 $query->where('receipts.created_by', $user->id);
@@ -969,12 +944,12 @@ class ReportController extends Controller
         }
 
         $summary = (clone $profitQuery)
-            ->selectRaw('
-            COUNT(receipts.id) as total_orders,
-            COALESCE(SUM(receipts.total_qty), 0) as total_qty,
-            COALESCE(SUM(receipts.total_amount), 0) as total_sales,
-            COALESCE(SUM(COALESCE(item_costs.total_cost, 0)), 0) as total_cost
-        ')
+            ->selectRaw("
+            COALESCE(SUM(CASE WHEN receipts.type = 'Sales-Order' THEN 1 ELSE 0 END), 0) as total_orders,
+            COALESCE(SUM($sign * receipts.total_qty), 0) as total_qty,
+            COALESCE(SUM($sign * receipts.total_amount), 0) as total_sales,
+            COALESCE(SUM($sign * COALESCE(item_costs.total_cost, 0)), 0) as total_cost
+        ")
             ->first();
 
         $totalSales = (float) $summary->total_sales;
@@ -988,8 +963,10 @@ class ReportController extends Controller
         $sales = (clone $profitQuery)
             ->select([
                 'receipts.*',
-                DB::raw('COALESCE(item_costs.total_cost, 0) as total_cost'),
-                DB::raw('receipts.total_amount - COALESCE(item_costs.total_cost, 0) as gross_profit'),
+                DB::raw("$sign * receipts.total_qty as total_qty"),
+                DB::raw("$sign * receipts.total_amount as total_amount"),
+                DB::raw("$sign * COALESCE(item_costs.total_cost, 0) as total_cost"),
+                DB::raw("$sign * (receipts.total_amount - COALESCE(item_costs.total_cost, 0)) as gross_profit"),
             ])
             ->orderByDesc('receipts.receipt_date')
             ->orderByDesc('receipts.id')
@@ -999,17 +976,18 @@ class ReportController extends Controller
         if ($request->filled('export') && $request->get('dataset') !== 'products') {
             $format = $this->exportFormat($request);
             $rows = (clone $profitQuery)
-                ->select(['receipts.receipt_no', 'receipts.receipt_date', 'receipts.customer_name', 'receipts.total_amount'])
-                ->selectRaw('COALESCE(item_costs.total_cost, 0) as total_cost, receipts.total_amount - COALESCE(item_costs.total_cost, 0) as gross_profit')
-                ->get()->map(fn ($row) => [$row->receipt_no, $row->receipt_date, $row->customer_name, $row->total_amount, $row->total_cost, $row->gross_profit])->all();
+                ->select(['receipts.receipt_no', 'receipts.receipt_date', 'receipts.customer_name', 'receipts.party_id'])
+                ->selectRaw("$sign * receipts.total_amount as total_amount, $sign * COALESCE(item_costs.total_cost, 0) as total_cost, $sign * (receipts.total_amount - COALESCE(item_costs.total_cost, 0)) as gross_profit")
+                ->get()->map(fn ($row) => [$row->receipt_no, $row->receipt_date, $row->customer_name ?? $row->party?->name, $row->total_amount, $row->total_cost, $row->gross_profit])->all();
 
             return $this->downloadTable($format, 'profit-report', [__('common.receipt_no'), __('common.date'), __('common.customer'), __('common.total_sales'), __('common.total_cost_cogs'), __('common.gross_profit')], $rows);
         }
 
         $productProfitQuery = DB::table('receipt_items')
             ->join('receipts', 'receipts.id', '=', 'receipt_items.receipt_id')
+            ->leftJoinSub($itemCosts, 'item_costs', 'item_costs.receipt_id', '=', 'receipts.id')
             ->leftJoin('products', 'products.id', '=', 'receipt_items.product_id')
-            ->where('receipts.type', 'Sales-Order')
+            ->whereIn('receipts.type', ['Sales-Order', 'Sales-Return'])
             ->where('receipts.status', 'Completed')
             ->when(! $isSuperAdmin, function ($query) use ($user) {
                 $query->where('receipts.created_by', $user->id);
@@ -1118,18 +1096,22 @@ class ReportController extends Controller
                 break;
         }
 
-        $productProfits = $productProfitQuery
+        // Every product carries its share of the discount on the order.
+        $revenue = "$sign * receipt_items.amount * receipts.total_amount / NULLIF(item_costs.items_amount, 0)";
+        $productTotals = "
+            SUM($sign * receipt_items.qty) as total_qty,
+            SUM($revenue) as total_sales,
+            SUM($sign * receipt_items.qty * receipt_items.cost_price) as total_cost,
+            SUM($revenue) - SUM($sign * receipt_items.qty * receipt_items.cost_price) as gross_profit
+        ";
+
+        $productProfits = (clone $productProfitQuery)
             ->select([
                 'receipt_items.product_id',
                 'products.name as product_name',
                 'products.product_code',
             ])
-            ->selectRaw('
-            SUM(receipt_items.qty) as total_qty,
-            SUM(receipt_items.amount) as total_sales,
-            SUM(receipt_items.qty * receipt_items.cost_price) as total_cost,
-            SUM(receipt_items.amount) - SUM(receipt_items.qty * receipt_items.cost_price) as gross_profit
-        ')
+            ->selectRaw($productTotals)
             ->groupBy(
                 'receipt_items.product_id',
                 'products.name',
@@ -1143,7 +1125,7 @@ class ReportController extends Controller
             $format = $this->exportFormat($request);
             $rows = (clone $productProfitQuery)
                 ->select(['products.product_code', 'products.name as product_name'])
-                ->selectRaw('SUM(receipt_items.qty) as total_qty, SUM(receipt_items.amount) as total_sales, SUM(receipt_items.qty * receipt_items.cost_price) as total_cost, SUM(receipt_items.amount) - SUM(receipt_items.qty * receipt_items.cost_price) as gross_profit')
+                ->selectRaw($productTotals)
                 ->groupBy('receipt_items.product_id', 'products.name', 'products.product_code')
                 ->orderByDesc('gross_profit')
                 ->get()
@@ -1669,7 +1651,13 @@ class ReportController extends Controller
             ->orderBy('account_name')
             ->get();
 
-        $receivedQuery = DB::table('receipt_payments as rp')
+        // Money given back on a sales return counts negative.
+        $signedPayments = DB::table('receipt_payments')
+            ->join('receipts', 'receipts.id', '=', 'receipt_payments.receipt_id')
+            ->whereIn('receipts.type', ['Sales-Order', 'Direct-Income', 'Sales-Return'])
+            ->select('receipt_payments.id', 'receipt_payments.receipt_id', 'receipt_payments.payment_type_id', 'receipt_payments.account_id', 'receipt_payments.payment_date', 'receipt_payments.note', 'receipt_payments.created_by')
+            ->selectRaw("CASE WHEN receipts.type = 'Sales-Return' THEN -receipt_payments.amount ELSE receipt_payments.amount END as amount");
+        $receivedQuery = DB::query()->fromSub($signedPayments, 'rp')
             ->join('receipts as r', 'rp.receipt_id', '=', 'r.id')
             ->leftJoin('parties as p', 'r.party_id', '=', 'p.id')
             ->leftJoin('companies as c', 'r.company_id', '=', 'c.id')
@@ -1677,7 +1665,6 @@ class ReportController extends Controller
             ->leftJoin('payment_types as pt', 'rp.payment_type_id', '=', 'pt.id')
             ->leftJoin('accounts as a', 'rp.account_id', '=', 'a.id')
             ->leftJoin('users as u', 'rp.created_by', '=', 'u.id')
-            ->where('r.type', 'Sales-Order')
             ->where('r.status', 'Completed');
 
         if (! $isSuperAdmin) {

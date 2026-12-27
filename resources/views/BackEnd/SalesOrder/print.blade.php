@@ -86,14 +86,15 @@
 
             .company-logo-cell {
                 display: table-cell;
-                width: 70px;
+                width: 165px;
                 vertical-align: middle;
             }
 
             .company-logo {
-                width: 58px;
-                height: 58px;
-                object-fit: contain;
+                width: auto;
+                height: auto;
+                max-width: 150px;
+                max-height: 58px;
             }
 
             .logo-placeholder {
@@ -512,8 +513,8 @@
             }
 
             .design-thermal .company-logo {
-                width: 38px;
-                height: 38px;
+                max-width: 38px;
+                max-height: 38px;
                 object-fit: contain;
                 margin: 0 auto 5px;
             }
@@ -980,7 +981,7 @@
         $companyEmail = $company->email ?? ($branch->email ?? '');
         $companyWebsite = $company->website ?? '';
         $status = $receipt->status ?? 'Completed';
-        $paymentStatus = $receipt->payment_status ?? ($dueAmount <= 0 ? 'Paid' : 'Due');
+        $paymentStatus = $receipt->document_status;
         $preparedBy = $receipt->creator->name ?? '—';
         $formatQty = fn($qty) => rtrim(rtrim(format_number((float) $qty, 2), '0'), '.');
         $amountInWords = numberToWords($receipt->total_amount);
@@ -1041,7 +1042,7 @@
                     <h1>{{ $companyName }}</h1>
                     <p>{{ $companyAddress }}</p>
                     <p>
-                        Phone: {{ $companyPhone }} · Email: {{ $companyEmail }} · Web: {{ $companyWebsite }}
+                        Phone: {{ $companyPhone }} · Email: {{ $companyEmail }}{{ $companyWebsite ? ' · Web: ' . $companyWebsite : '' }}
                     </p>
                     <p>
                         BIN: {{ data_get($company, 'bin', '—') }}
@@ -1104,13 +1105,13 @@
                             <th style="width: 4%;" class="center">SN</th>
                             <th style="width: 10%;">Part No</th>
                             <th style="width: 22%;">Product / Description</th>
-                            <th style="width: 8%;">Warranty</th>
+                            <th style="width: 10%;">Warranty</th>
                             <th style="width: 6%;" class="number">Qty</th>
                             <th style="width: 6%;">UOM</th>
                             <th style="width: 12%;" class="number">Unit Price</th>
                             <th style="width: 8%;" class="number">VAT %</th>
                             <th style="width: 10%;" class="number">VAT Amount</th>
-                            <th style="width: 14%;" class="number">Amount</th>
+                            <th style="width: 12%;" class="number">Amount</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -1127,6 +1128,7 @@
                                     {{ $product->sku ?? '—' }}
                                 </td>
                                 <td>
+                                    <strong>{{ $product->name ?? __('common.deleted_product') }}</strong><br>
                                     @if ($model)
                                         Model: {{ $model }}
                                     @endif
@@ -1139,7 +1141,7 @@
                                         <br>S/N: {{ $serials }}
                                     @endif
 
-                                    @if (!$model && !$sku && !$serials && $product->description)
+                                    @if (!$model && !$sku && !$serials && $product?->description)
                                         {{ $product->description }}
                                     @endif
 
@@ -1167,12 +1169,27 @@
                                 <td colspan="10" class="center">{{ __('common.no_items_found_invoice') }}</td>
                             </tr>
                         @endforelse
+                        @if ($design === 'thermal')
+                        <tr>
+                            <td></td>
+                            <td></td>
+                            <td class="number"><strong>Total Qty</strong></td>
+                            <td></td>
+                            <td class="number"><strong>{{ format_number($items->sum('qty'), 2) }}</strong></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        @else
                         <tr>
                             <td colspan="4"></td>
                             <td align="right" colspan="2">Total Qty:
                                 {{ format_number($items->sum('qty'), 2) }}</td>
                             <td colspan="4"></td>
                         </tr>
+                        @endif
                     </tbody>
                 </table>
             </section>
@@ -1208,6 +1225,7 @@
                             <td>{{ __('common.paid_amount') }}</td>
                             <td class="number">{{ $money($paidAmount) }}</td>
                         </tr>
+                        @include('BackEnd.partials.return-totals', ['order' => $receipt])
                         <tr class="due">
                             <td>{{ __('common.due_amount') }}</td>
                             <td class="number">{{ $money($dueAmount) }}</td>
@@ -1259,7 +1277,7 @@
             </div>
 
             <section class="signature-section">
-                <div class="signature">{{ __('common.prepared_by') }}</div>
+                <div class="signature">{{ __('common.prepared_by_label') }}</div>
                 <div></div>
                 <div class="signature">{{ __('common.authorized_signature') }}</div>
             </section>

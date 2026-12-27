@@ -39,14 +39,18 @@ class DashboardController extends Controller
             ->selectRaw('COALESCE(SUM(current_stock * purchase_price), 0) as total')
             ->value('total');
 
+        // Refunds and returned goods count negative.
+        $netPayment = "CASE WHEN receipts.type IN ('Sales-Return', 'Purchase-Return') THEN -receipt_payments.amount ELSE receipt_payments.amount END";
+        $netAmount = DB::raw("CASE WHEN type IN ('Sales-Return', 'Purchase-Return') THEN -total_amount ELSE total_amount END");
+
         $todaySale = DB::table('receipt_payments')
             ->join('receipts', 'receipts.id', '=', 'receipt_payments.receipt_id')
             ->whereDate('receipt_payments.payment_date', $today)
-            ->where('receipts.type', 'Sales-Order')
+            ->whereIn('receipts.type', ['Sales-Order', 'Sales-Return'])
             ->when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
                 $query->where('receipts.company_id', $user->company_id);
             })
-            ->sum('receipt_payments.amount');
+            ->sum(DB::raw($netPayment));
 
         $todayDirectIncomes = DB::table('receipt_payments')
             ->join('receipts', 'receipts.id', '=', 'receipt_payments.receipt_id')
@@ -57,11 +61,11 @@ class DashboardController extends Controller
             })
             ->sum('receipt_payments.amount');
 
-        $todaySalesRevenue = Receipt::where('type', 'Sales-Order')
+        $todaySalesRevenue = Receipt::whereIn('type', ['Sales-Order', 'Sales-Return'])
             ->where('status', 'Completed')
             ->whereDate('receipt_date', $today)
             ->tap($receiptScope)
-            ->sum('total_amount');
+            ->sum($netAmount);
 
         $todayDirectIncome = Receipt::where('type', 'Direct-Income')
             ->where('status', 'Completed')
@@ -72,13 +76,12 @@ class DashboardController extends Controller
         $todayCOGS = DB::table('receipt_items')
             ->join('receipts', 'receipts.id', '=', 'receipt_items.receipt_id')
             ->whereDate('receipts.receipt_date', $today)
-            ->where('receipts.type', 'Sales-Order')
+            ->whereIn('receipts.type', ['Sales-Order', 'Sales-Return'])
             ->where('receipts.status', 'Completed')
             ->when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
-                $query->where('receipts.company_id', $user->company_id)
-                    ->where('receipts.branch_id', $user->branch_id);
+                $query->where('receipts.company_id', $user->company_id);
             })
-            ->sum(DB::raw('receipt_items.qty * receipt_items.cost_price'));
+            ->sum(DB::raw("(CASE WHEN receipts.type = 'Sales-Return' THEN -1 ELSE 1 END) * receipt_items.qty * receipt_items.cost_price"));
 
         $todayProfit = round(
             (float) $todaySalesRevenue
@@ -88,43 +91,43 @@ class DashboardController extends Controller
         );
 
         $todaySales = Receipt::whereDate('receipt_date', $today)
-            ->whereIn('type', ['Sales-Order', 'Direct-Income'])
+            ->whereIn('type', ['Sales-Order', 'Direct-Income', 'Sales-Return'])
             ->where('status', 'Completed')
             ->tap($receiptScope)
-            ->sum('total_amount');
+            ->sum($netAmount);
 
         $todayPurchase = DB::table('receipt_payments')
             ->join('receipts', 'receipts.id', '=', 'receipt_payments.receipt_id')
             ->whereDate('receipt_payments.payment_date', $today)
-            ->where('receipts.type', 'Purchase-Order')
+            ->whereIn('receipts.type', ['Purchase-Order', 'Purchase-Return'])
             ->when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
                 $query->where('receipts.company_id', $user->company_id);
             })
-            ->sum('receipt_payments.amount');
+            ->sum(DB::raw($netPayment));
 
         $todayPurchases = Receipt::whereDate('receipt_date', $today)
-            ->where('type', 'Purchase-Order')
+            ->whereIn('type', ['Purchase-Order', 'Purchase-Return'])
             ->where('status', 'Completed')
             ->tap($receiptScope)
-            ->sum('total_amount');
+            ->sum($netAmount);
 
         $todayReceived = DB::table('receipt_payments')
             ->join('receipts', 'receipts.id', '=', 'receipt_payments.receipt_id')
             ->whereDate('receipt_payments.payment_date', $today)
-            ->whereIn('receipts.type', ['Sales-Order', 'Direct-Income', 'Income'])
+            ->whereIn('receipts.type', ['Sales-Order', 'Direct-Income', 'Income', 'Sales-Return'])
             ->when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
                 $query->where('receipts.company_id', $user->company_id);
             })
-            ->sum('receipt_payments.amount');
+            ->sum(DB::raw($netPayment));
 
         $todayPaid = DB::table('receipt_payments')
             ->join('receipts', 'receipts.id', '=', 'receipt_payments.receipt_id')
             ->whereDate('receipt_payments.payment_date', $today)
-            ->whereIn('receipts.type', ['Purchase-Order', 'Expense'])
+            ->whereIn('receipts.type', ['Purchase-Order', 'Expense', 'Purchase-Return'])
             ->when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
                 $query->where('receipts.company_id', $user->company_id);
             })
-            ->sum('receipt_payments.amount');
+            ->sum(DB::raw($netPayment));
 
         $todayExpense = DB::table('receipt_payments')
             ->join('receipts', 'receipts.id', '=', 'receipt_payments.receipt_id')
@@ -222,14 +225,14 @@ class DashboardController extends Controller
 
             $chartLabels[] = $month->format('M Y');
 
-            $salesQuery = Receipt::where('type', 'Sales-Order')
+            $salesQuery = Receipt::whereIn('type', ['Sales-Order', 'Sales-Return'])
                 ->where('status', 'Completed')
                 ->whereBetween('receipt_date', [
                     $month->toDateString(),
                     $monthEnd->toDateString(),
                 ]);
 
-            $purchaseQuery = Receipt::where('type', 'Purchase-Order')
+            $purchaseQuery = Receipt::whereIn('type', ['Purchase-Order', 'Purchase-Return'])
                 ->where('status', 'Completed')
                 ->whereBetween('receipt_date', [
                     $month->toDateString(),
@@ -261,17 +264,18 @@ class DashboardController extends Controller
                 $filterCompanyBranch($directIncomeQuery);
             }
 
-            $salesData[] = round((float) $salesQuery->sum('total_amount'), 2);
-            $purchaseData[] = round((float) $purchaseQuery->sum('total_amount'), 2);
+            $salesData[] = round((float) $salesQuery->sum($netAmount), 2);
+            $purchaseData[] = round((float) $purchaseQuery->sum($netAmount), 2);
             $expenseData[] = round((float) $expenseQuery->sum('total_amount'), 2);
             $directIncomeData[] = round((float) $directIncomeQuery->sum('total_amount'), 2);
         }
 
         $topCustomerQuery = Receipt::select(
             'party_id',
-            DB::raw('SUM(total_amount) as total')
+            DB::raw("SUM(CASE WHEN type IN ('Sales-Return', 'Purchase-Return') THEN -total_amount ELSE total_amount END) as total")
         )
-            ->whereIn('type', ['Sales-Order', 'Direct-Income'])
+            ->whereIn('type', ['Sales-Order', 'Direct-Income', 'Sales-Return'])
+            ->where('status', 'Completed')
             ->whereNotNull('party_id')
             ->tap($receiptScope)
             ->groupBy('party_id')
@@ -290,9 +294,10 @@ class DashboardController extends Controller
 
         $topSupplierQuery = Receipt::select(
             'party_id',
-            DB::raw('SUM(total_amount) as total')
+            DB::raw("SUM(CASE WHEN type IN ('Sales-Return', 'Purchase-Return') THEN -total_amount ELSE total_amount END) as total")
         )
-            ->whereIn('type', ['Purchase-Order', 'Expense'])
+            ->whereIn('type', ['Purchase-Order', 'Expense', 'Purchase-Return'])
+            ->where('status', 'Completed')
             ->whereNotNull('party_id')
             ->tap($receiptScope)
             ->groupBy('party_id')
@@ -309,8 +314,8 @@ class DashboardController extends Controller
             ];
         });
 
-        $totalIncome = Receipt::where('type', 'Sales-Order')->tap($receiptScope)->sum('total_amount');
-        $totalExpense = Receipt::where('type', 'Purchase-Order')->tap($receiptScope)->sum('total_amount');
+        $totalIncome = Receipt::whereIn('type', ['Sales-Order', 'Sales-Return'])->where('status', 'Completed')->tap($receiptScope)->sum($netAmount);
+        $totalExpense = Receipt::whereIn('type', ['Purchase-Order', 'Purchase-Return'])->where('status', 'Completed')->tap($receiptScope)->sum($netAmount);
 
         $package = null;
 

@@ -24,18 +24,23 @@ class SettingController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'logo' => 'nullable|image',
-            'favaicon' => 'nullable|image',
+            'logo' => 'nullable|image|max:2048',
+            'favaicon' => 'nullable|image|max:1024',
             'currency' => 'required|in:BDT,USD',
             'footer_text' => 'nullable|string',
         ]);
 
         $setting = Setting::firstOrCreate(
             ['user_id' => Auth::id()],
-            [
-                'currency' => 'BDT',
-            ]
+            ['currency' => 'BDT']
         );
+
+        $uploadPath = public_path('uploads/settings');
+
+        // Create directory if not exists
+        if (!file_exists($uploadPath)) {
+            mkdir($uploadPath, 0755, true);
+        }
 
         $logo = $setting->logo;
         $favicon = $setting->favaicon;
@@ -43,25 +48,33 @@ class SettingController extends Controller
         // Logo Upload
         if ($request->hasFile('logo')) {
 
-            $logo = time() . '_logo.' .
-                $request->logo->extension();
+            $newLogo = time() . '_logo.' .
+                $request->file('logo')->extension();
 
-            $request->logo->move(
-                public_path('uploads/settings'),
-                $logo
-            );
+            $request->file('logo')->move($uploadPath, $newLogo);
+
+            // Delete previous logo
+            if ($setting->logo && file_exists($uploadPath . '/' . $setting->logo)) {
+                unlink($uploadPath . '/' . $setting->logo);
+            }
+
+            $logo = $newLogo;
         }
 
         // Favicon Upload
         if ($request->hasFile('favaicon')) {
 
-            $favicon = time() . '_favicon.' .
-                $request->favaicon->extension();
+            $newFavicon = time() . '_favicon.' .
+                $request->file('favaicon')->extension();
 
-            $request->favaicon->move(
-                public_path('uploads/settings'),
-                $favicon
-            );
+            $request->file('favaicon')->move($uploadPath, $newFavicon);
+
+            // Delete previous favicon
+            if ($setting->favaicon && file_exists($uploadPath . '/' . $setting->favaicon)) {
+                unlink($uploadPath . '/' . $setting->favaicon);
+            }
+
+            $favicon = $newFavicon;
         }
 
         $setting->update([

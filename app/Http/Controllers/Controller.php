@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Barryvdh\DomPDF\PDF;
+use Dompdf\Frame;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Unique;
 
@@ -47,5 +48,30 @@ abstract class Controller
         if (! $fontRegistered) {
             throw new \RuntimeException('Unable to register the Bengali font for PDF output.');
         }
+    }
+
+    /**
+     * An 80mm receipt on one page that is exactly as long as its content.
+     *
+     * @param  array<string, mixed>  $data
+     */
+    protected function narrowReceiptPdf(string $view, array $data): PDF
+    {
+        $width = 80 * 2.83465;
+        $contentHeight = 0.0;
+
+        $probe = app('dompdf.wrapper')->loadView($view, $data)->setPaper([0, 0, $width, 14000]);
+        $this->configureBengaliPdfFont($probe);
+        $probe->getDomPDF()->setCallbacks([[
+            'event' => 'end_frame',
+            'f' => function (Frame $frame) use (&$contentHeight): void {
+                if ($frame->get_node()->nodeName === 'body') {
+                    $contentHeight = max($contentHeight, (float) $frame->get_margin_height());
+                }
+            },
+        ]]);
+        $probe->render();
+
+        return app('dompdf.wrapper')->loadView($view, $data)->setPaper([0, 0, $width, $contentHeight + 40]);
     }
 }

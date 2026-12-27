@@ -189,7 +189,7 @@ class SalesOrderController extends Controller
                 }
 
                 $qty = (float) $request->qty[$key];
-                $poValue = (float) $request->po_value[$key];
+                $poValue = round((float) $request->po_value[$key], 2);
                 $vatPercent = (float) $request->vat_percent[$key];
 
                 if ($qty > (float) $product->current_stock) {
@@ -238,7 +238,7 @@ class SalesOrderController extends Controller
             foreach ($productIds as $key => $productId) {
                 $product = Product::where('id', $productId)->lockForUpdate()->firstOrFail();
                 $qty = (float) $request->qty[$key];
-                $poValue = (float) $request->po_value[$key];
+                $poValue = round((float) $request->po_value[$key], 2);
                 $vatPercent = (float) $request->vat_percent[$key];
 
                 $basePrice = $vatPercent > 0
@@ -477,14 +477,16 @@ class SalesOrderController extends Controller
 
         if ($oldItems->isEmpty()) {
             $oldItems = $receipt->items->map(function ($item) {
+                $price = $item->priceBreakdown();
+
                 return [
                     'product_id' => $item->product_id,
-                    'stock' => (float) $item->product->current_stock + (float) $item->qty,
+                    'stock' => (float) $item->product?->current_stock + (float) $item->qty,
                     'qty' => (float) $item->qty,
 
                     // Item-wise VAT fields
-                    'po_value' => (float) ($item->po_value ?? $item->rate ?? 0),
-                    'vat_percent' => (float) ($item->vat_percent ?? 0),
+                    'po_value' => $price['po_value'],
+                    'vat_percent' => $price['vat_percent'],
 
                     'details' => $item->details,
                     'serials' => $item->serialNumbers->pluck('serial_no')->values()->toArray(),
@@ -559,12 +561,8 @@ class SalesOrderController extends Controller
                     'Duplicate product found in Sales Order.'
                 );
             }
-            foreach ($receipt->items as $oldItem) {
-                Product::where('id', $oldItem->product_id)->increment('current_stock', $oldItem->qty);
-            }
-
+            StockTransaction::reverseFor($receipt);
             SerialNumber::releaseFrom($receipt, $userId);
-            StockTransaction::where('receipt_id', $receipt->id)->delete();
             $receipt->items()->delete();
             $totalQty = 0;
             $subTotal = 0;
@@ -583,7 +581,7 @@ class SalesOrderController extends Controller
                 }
 
                 $qty = (float) $request->qty[$key];
-                $poValue = (float) $request->po_value[$key];
+                $poValue = round((float) $request->po_value[$key], 2);
                 $vatPercent = (float) $request->vat_percent[$key];
 
                 if ($qty > (float) $product->current_stock) {
@@ -618,23 +616,6 @@ class SalesOrderController extends Controller
                 $grandTotal = 0;
             }
 
-            // Payment calculation
-            $paidAmount = (float) ($receipt->paid_amount ?? 0);
-
-            $dueAmount = $grandTotal - $paidAmount;
-
-            if ($dueAmount < 0) {
-                $dueAmount = 0;
-            }
-
-            if ($paidAmount <= 0) {
-                $paymentStatus = 'Pending';
-            } elseif ($paidAmount >= $grandTotal) {
-                $paymentStatus = 'Paid';
-            } else {
-                $paymentStatus = 'Partial';
-            }
-
             $receipt->update([
                 'company_id' => $companyId,
                 'branch_id' => $request->branch_id,
@@ -647,9 +628,7 @@ class SalesOrderController extends Controller
                 'discount' => $discount,
                 'vat' => 0,
                 'total_amount' => $grandTotal,
-                'paid_amount' => $paidAmount,
-                'due_amount' => $dueAmount,
-                'payment_status' => $paymentStatus,
+                ...$receipt->paymentStateFor(round($grandTotal, 2)),
                 'status' => $request->status,
                 'updated_by' => $userId,
             ]);
@@ -657,7 +636,7 @@ class SalesOrderController extends Controller
             foreach ($productIds as $key => $productId) {
                 $product = Product::where('id', $productId)->lockForUpdate()->firstOrFail();
                 $qty = (float) $request->qty[$key];
-                $poValue = (float) $request->po_value[$key];
+                $poValue = round((float) $request->po_value[$key], 2);
                 $vatPercent = (float) $request->vat_percent[$key];
 
                 $basePrice = $vatPercent > 0
@@ -800,7 +779,8 @@ class SalesOrderController extends Controller
             'branch',
             'company',
         ])
-            ->where('party_id', $party->id);
+            ->where('party_id', $party->id)
+            ->whereIn('type', ['Sales-Order', 'Direct-Income']);
 
         if ($request->filled('search')) {
 
@@ -833,7 +813,8 @@ class SalesOrderController extends Controller
         ])
             ->whereHas('receipt', function ($q) use ($party) {
 
-                $q->where('party_id', $party->id);
+                $q->where('party_id', $party->id)
+                    ->whereIn('type', ['Sales-Order', 'Direct-Income']);
             });
 
         if ($request->filled('payment_search')) {
@@ -856,14 +837,17 @@ class SalesOrderController extends Controller
             ->latest()
             ->paginate(20, ['*'], 'payment_page')
             ->withQueryString();
-        $invoice = Receipt::where('party_id', $party->id);
+        $invoice = Receipt::where('party_id', $party->id)
+            ->whereIn('type', ['Sales-Order', 'Direct-Income'])
+            ->where('status', '!=', 'Cancelled');
 
+        $totals = Receipt::netTotals($invoice);
         $summary = [
-            'receipt_count' => (clone $invoice)->count(),
-            'qty' => (clone $invoice)->sum('total_qty'),
-            'net' => (clone $invoice)->sum('total_amount'),
-            'paid' => (clone $invoice)->sum('paid_amount'),
-            'due' => (clone $invoice)->sum('due_amount'),
+            'receipt_count' => $totals['total_orders'],
+            'qty' => $totals['total_qty'],
+            'net' => $totals['total_amount'],
+            'paid' => $totals['total_paid'],
+            'due' => $totals['total_due'],
         ];
 
         $paymentTypes = PaymentType::where('status', 'Active')
@@ -877,7 +861,6 @@ class SalesOrderController extends Controller
             ->get();
 
         $accounts = Account::where('status', 'Active')
-            ->where('current_balance', '>', 0)
             ->with('paymentType')
             ->when(
                 ! Auth::user()->hasRole('Super-Admin'),
@@ -948,7 +931,8 @@ class SalesOrderController extends Controller
                 );
             }
             $receipts = Receipt::where('party_id', $party->id)
-                ->where('type', 'Sales-Order')
+                ->whereIn('type', ['Sales-Order', 'Direct-Income'])
+                ->where('status', '!=', 'Cancelled')
                 ->where('due_amount', '>', 0)->orderBy('receipt_date', 'asc')->orderBy('id', 'asc')->lockForUpdate()->get();
 
             if ($receipts->isEmpty()) {
@@ -1021,7 +1005,7 @@ class SalesOrderController extends Controller
                     'receipt_id' => $receipt->id,
                     'transaction_date' => $request->payment_date,
                     'voucher_no' => $receipt->so_no ?? $receipt->receipt_no,
-                    'transaction_type' => 'Sales-Order',
+                    'transaction_type' => $receipt->type,
                     'purpose' => 'Party Due Payment - '.$receipt->receipt_no,
                     'credit' => $payAmount,
                     'debit' => 0,
@@ -1055,6 +1039,9 @@ class SalesOrderController extends Controller
 
     public function convertChallan(Receipt $receipt)
     {
+        if ($receipt->status === 'Cancelled') {
+            return back()->with('error', __('messages.cancelled_receipt_cannot_be_updated'));
+        }
         if ($receipt->is_challan) {
             return back()->with('error', __('messages.already_converted_to_challan'));
         }
@@ -1068,6 +1055,9 @@ class SalesOrderController extends Controller
 
     public function convertIncome(Receipt $receipt)
     {
+        if ($receipt->status === 'Cancelled') {
+            return back()->with('error', __('messages.cancelled_receipt_cannot_be_updated'));
+        }
         if ($receipt->is_invoice) {
             return back()->with('error', __('messages.already_converted_to_invoice'));
         }
@@ -1125,28 +1115,15 @@ class SalesOrderController extends Controller
         $header = $validated['header'] ?? 'yes';
         $copyType = $validated['copy'] ?? 'ORIGINAL';
 
-        $pdf = Pdf::loadView('BackEnd.SalesOrder.pdf', compact(
+        $data = compact(
             'receipt',
             'design',
             'header',
             'copyType'
-        ));
-
-        if ($design === 'thermal') {
-            $itemCount = $receipt->items->count();
-            $paymentCount = $receipt->payments->count();
-
-            $height = max(150, 120 + ($itemCount * 20) + ($paymentCount * 14));
-
-            $pdf->setPaper([
-                0,
-                0,
-                80 * 2.83465,
-                $height * 2.83465,
-            ]);
-        } else {
-            $pdf->setPaper('a4', 'portrait');
-        }
+        );
+        $pdf = $design === 'thermal'
+            ? $this->narrowReceiptPdf('BackEnd.SalesOrder.pdf', $data)
+            : Pdf::loadView('BackEnd.SalesOrder.pdf', $data)->setPaper('a4', 'portrait');
 
         $this->configureBengaliPdfFont($pdf);
 

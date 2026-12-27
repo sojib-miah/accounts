@@ -14,7 +14,7 @@ class ReceiptListExport implements FromQuery, ShouldAutoSize, WithHeadings, With
 
     public function query(): Builder
     {
-        return $this->receipts->with(['company', 'branch', 'party', 'customerCompany', 'items.product']);
+        return $this->receipts->with(['company', 'branch', 'party', 'customerCompany', 'items.product', 'items.accountHead']);
     }
 
     public function headings(): array
@@ -46,7 +46,7 @@ class ReceiptListExport implements FromQuery, ShouldAutoSize, WithHeadings, With
             $receipt->company?->name,
             $receipt->branch?->name,
             $receipt->party?->name ?? $receipt->customerCompany?->name ?? $receipt->customer_name,
-            $receipt->items->map(fn ($item) => $item->product?->name ?? '')->filter()->implode(', '),
+            $receipt->items->map(fn ($item) => $item->product?->name ?? $item->accountHead?->name ?? $item->details)->filter()->implode(', '),
             $receipt->total_qty,
             $receipt->sub_total,
             $receipt->discount,

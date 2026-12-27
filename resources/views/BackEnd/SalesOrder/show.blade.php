@@ -222,18 +222,8 @@
                                     @forelse($receipt->items as $item)
                                         @php
                                             $qty = (float) $item->qty;
-                                            $poValue = (float) ($item->po_value ?? ($item->rate ?? 0));
-                                            $vatPercent = (float) ($item->vat_percent ?? 0);
-
-                                            $basePrice =
-                                                (float) ($item->base_price ??
-                                                    ($vatPercent > 0
-                                                        ? ($poValue * 100) / (100 + $vatPercent)
-                                                        : $poValue));
-
-                                            $vatAmount = (float) ($item->vat_amount ?? $poValue - $basePrice);
-
-                                            $unitPrice = (float) ($item->unit_price ?? ($item->rate ?? $poValue));
+                                            ['po_value' => $poValue, 'vat_percent' => $vatPercent, 'base_price' => $basePrice, 'vat_amount' => $vatAmount] = $item->priceBreakdown();
+                                            $unitPrice = (float) ($item->rate ?? $poValue);
                                             $amount = (float) ($item->amount ?? $qty * $unitPrice);
 
                                             $totalQty += $qty;
@@ -384,6 +374,7 @@
                                 </td>
                             </tr>
 
+                            @include('BackEnd.partials.return-totals', ['order' => $receipt])
                             <tr class="table-danger">
                                 <th>{{ __('common.due_amount') }}</th>
                                 <td class="text-end fw-bold">
@@ -681,7 +672,7 @@
                                                 class="text-danger">*</span></label>
                                         <div class="input-group">
                                             <span class="input-group-text">{{ __('common.tk') }}</span>
-                                            <input type="number" min="1" max="{{ $receipt->due_amount }}"
+                                            <input type="number" min="0.01" step="0.01" max="{{ $receipt->due_amount }}"
                                                 id="payment_amount" name="amount"
                                                 class="form-control fw-bold @error('amount') is-invalid @enderror"
                                                 value="{{ $receipt->due_amount }}" required>

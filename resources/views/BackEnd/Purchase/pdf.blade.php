@@ -17,8 +17,7 @@
 
         <style>
             @page {
-                size: A4 portrait;
-                margin: 0;
+                margin: {{ ($design ?? '') === 'pos' ? '3mm' : '0' }};
             }
 
             @page pos {
@@ -69,14 +68,16 @@
             }
 
             .company-logo {
-                object-fit: contain;
+                width: auto;
+                height: auto;
+                max-width: 150px;
+                max-height: 58px;
             }
 
             .company-header td.logo-cell {
                 width: 70px;
             }
 
-            .company-logo,
             .logo-placeholder {
                 width: 58px;
                 height: 58px;
@@ -474,7 +475,7 @@
 
             .design-pos.sheet {
                 page: pos;
-                width: 70mm;
+                width: 74mm;
                 margin: 0 auto;
                 padding: 7mm 0;
                 font-size: 8px;
@@ -491,9 +492,16 @@
             .design-pos .company-header td {
                 display: block;
                 width: 100%;
+                text-align: center;
             }
 
-            .design-pos .company-logo,
+            .design-pos .company-logo {
+                display: block;
+                margin: 0 auto;
+                max-width: 100px;
+                max-height: 38px;
+            }
+
             .design-pos .logo-placeholder {
                 margin: 0 auto 6px;
             }
@@ -512,6 +520,11 @@
             .design-pos .information-grid td {
                 display: block;
                 width: 100%;
+            }
+
+            .design-pos .information-grid {
+                margin: 0 0 8px;
+                border-spacing: 0;
             }
 
             .design-pos .information-card {
@@ -539,6 +552,8 @@
                 white-space: normal;
             }
 
+            .design-pos .items th:nth-child(2),
+            .design-pos .items td:nth-child(2),
             .design-pos .items th:nth-child(4),
             .design-pos .items td:nth-child(4),
             .design-pos .items th:nth-child(6),
@@ -551,11 +566,23 @@
             }
 
             .design-pos .summary-section,
-            .design-pos .summary-section tbody,
-            .design-pos .summary-section tr,
-            .design-pos .summary-section td {
+            .design-pos .summary-section>tbody,
+            .design-pos .summary-section>tbody>tr,
+            .design-pos .summary-section>tbody>tr>td,
+            .design-pos .summary-section>tr,
+            .design-pos .summary-section>tr>td {
                 display: block;
                 width: 100%;
+            }
+
+            .design-pos .items .number,
+            .design-pos .payment-table .number {
+                white-space: nowrap;
+            }
+
+            .design-pos .items .product-name,
+            .design-pos .items .product-details {
+                font-size: 7px;
             }
 
             .design-pos .summary-section>tbody>tr>td:first-child {
@@ -656,7 +683,7 @@
                             <p>
                                 Phone: {{ data_get($company, 'phone', data_get($branch, 'phone_one', '')) }}
                                 · Email: {{ data_get($company, 'email', data_get($branch, 'email', '')) }}
-                                · Web: {{ data_get($company, 'website', '') }}
+                                {{ data_get($company, 'website') ? '· Web: ' . data_get($company, 'website') : '' }}
                             </p>
 
                             <p>
@@ -744,7 +771,7 @@
                             <div class="information-row">
                                 <span>Payment Status</span>
                                 <span>:</span>
-                                <strong>{{ $purchase->payment_status ?? '—' }}</strong>
+                                <strong>{{ $purchase->document_status }}</strong>
                             </div>
 
                             <div class="information-row">
@@ -826,12 +853,27 @@
                         </tr>
                     @endforelse
                     @if ($purchase->items->isNotEmpty())
+                        @if ($design === 'pos')
+                        <tr>
+                            <td></td>
+                            <td></td>
+                            <td class="number"><strong>Total Qty</strong></td>
+                            <td></td>
+                            <td class="number"><strong>{{ format_number($purchase->items->sum('qty'), 2) }}</strong></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        @else
                         <tr>
                             <td colspan="3"></td>
                             <td colspan="2" align="right">Total Qty:
                                 {{ format_number($purchase->items->sum('qty'), 2) }}</td>
                             <td colspan="5"></td>
                         </tr>
+                        @endif
                     @endif
                 </tbody>
             </table>
@@ -846,7 +888,7 @@
                             </p>
                             <div class="payment-status">
                                 <strong style="display:inline;">Payment Status:</strong>
-                                <span style="font-weight: 600">{{ $purchase->payment_status ?? 'Pending' }}</span>
+                                <span style="font-weight: 600">{{ $purchase->document_status }}</span>
                             </div>
                         </div>
                     </td>
@@ -882,6 +924,7 @@
                                     {{ format_number($purchase->paid_amount, 2) }}
                                 </td>
                             </tr>
+                            @include('BackEnd.partials.return-totals', ['order' => $purchase])
                             <tr class="due">
                                 <td>Due Amount</td>
                                 <td class="number">
@@ -920,7 +963,7 @@
                                                 {{ $payment->account->account_number }}</small>
                                         @endif
                                     </td>
-                                    <td class="number">{{ $money($payment->amount) }}</td>
+                                    <td class="number">{{ $design === 'pos' ? format_number($payment->amount, 2) : $money($payment->amount) }}</td>
                                     <td>{{ $payment->note ?? '—' }}</td>
                                 </tr>
                             @endforeach

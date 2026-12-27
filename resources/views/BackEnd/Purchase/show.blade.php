@@ -309,6 +309,7 @@
                             </strong>
                         </div>
 
+                        @include('BackEnd.partials.return-totals', ['order' => $purchase, 'asRow' => false])
                         <div class="summary-row">
                             <span>{{ __('common.due') }}</span>
                             <strong class="text-danger">

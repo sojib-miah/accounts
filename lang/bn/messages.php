@@ -130,6 +130,15 @@ $messages = [
     'payment_gateway_is_not_configured_please_contact_support' => 'পেমেন্ট গেটওয়ে সেটআপ করা নেই। অনুগ্রহ করে সাপোর্টে যোগাযোগ করুন।',
     'unable_to_start_payment_please_check_the_payment_record_before_retrying' => 'পেমেন্ট শুরু করা যায়নি। আবার চেষ্টা করার আগে পেমেন্ট রেকর্ড যাচাই করুন।',
     'unable_to_create_the_payment_please_contact_support' => 'পেমেন্ট তৈরি করা যায়নি। অনুগ্রহ করে সাপোর্টে যোগাযোগ করুন.',
+    'item_needs_category_and_head' => 'আইটেম :number-এ ক্যাটাগরি ও হিসাবের খাত দিতে হবে।',
+    'item_has_invalid_qty_or_rate' => 'আইটেম :number-এর পরিমাণ বা দর সঠিক নয়।',
+    'discount_must_be_within_subtotal' => 'ডিসকাউন্ট ০ থেকে সাব টোটালের মধ্যে হতে হবে।',
+    'vat_cannot_be_negative' => 'ভ্যাট ঋণাত্মক হতে পারবে না।',
+    'account_balance_too_low_to_refund' => '":account" অ্যাকাউন্টে এই টাকা ফেরত দেওয়ার মতো ব্যালেন্স নেই।',
+    'total_below_paid_amount' => 'নতুন মোট ইতিমধ্যে পরিশোধিত টাকার (:paid) চেয়ে কম হতে পারবে না।',
+    'cancelled_receipt_cannot_be_updated' => 'বাতিল করা রিসিট পরিবর্তন করা যাবে না।',
+    'return_cannot_be_reversed' => 'রিটার্ন বাতিল বা মুছে ফেলা যাবে না।',
+    'return_completed' => 'রিটার্ন :number সম্পন্ন হয়েছে। রিটার্নের মূল্য: :total, বকেয়া থেকে বাদ: :adjusted, টাকা ফেরত: :refunded।',
 ];
 
 return array_replace($messages, [
@@ -304,4 +313,8 @@ return array_replace($messages, [
     'record_of_another_company' => 'নির্বাচিত :field আপনার কোম্পানির নয়।',
     'purchase_with_sold_or_returned_units' => 'এই পারচেজের কিছু পণ্য ইতিমধ্যে বিক্রি বা ফেরত হয়েছে, তাই এটি এডিট করা যাবে না।',
     'receipt_with_sold_or_returned_units' => 'কিছু পণ্য ইতিমধ্যে বিক্রি বা ফেরত হয়েছে, তাই এটি পরিবর্তন, বাতিল বা মুছে ফেলা যাবে না।',
+    'record_in_use' => 'এই তথ্যটি অন্য জায়গায় ব্যবহার হচ্ছে, তাই মুছে ফেলা যাবে না।',
+    'cannot_delete_own_account' => 'আপনি নিজের অ্যাকাউন্ট মুছতে পারবেন না।',
+    'receipt_cancelled_successfully' => 'সফলভাবে বাতিল হয়েছে। এর পেমেন্ট ও স্টক ফেরত নেওয়া হয়েছে।',
+    'direct_sales_updated_successfully' => 'ডাইরেক্ট সেলস সফলভাবে আপডেট হয়েছে।',
 ]);

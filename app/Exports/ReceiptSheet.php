@@ -2,7 +2,8 @@
 
 namespace App\Exports;
 
-use App\Models\Receipt;
+use App\Support\DashboardOverview;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Collection;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\ShouldAutoSize;
@@ -15,6 +16,8 @@ use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
 class ReceiptSheet implements FromCollection, ShouldAutoSize, WithHeadings, WithMapping, WithStyles, WithTitle
 {
+    public function __construct(private DashboardOverview $overview) {}
+
     public function title(): string
     {
         return 'Receipts';
@@ -22,7 +25,7 @@ class ReceiptSheet implements FromCollection, ShouldAutoSize, WithHeadings, With
 
     public function collection(): Collection
     {
-        return Receipt::with(['branch', 'party', 'creator'])->latest()->get();
+        return $this->overview->receipts()->with(['branch', 'party', 'creator'])->latest()->get();
     }
 
     public function headings(): array
@@ -52,8 +55,8 @@ class ReceiptSheet implements FromCollection, ShouldAutoSize, WithHeadings, With
         return [
             document_number($receipt->receipt_no, 'RC-'),
             $receipt->type,
-            optional($receipt->receipt_date)->format('d-m-Y'),
-            $receipt->party->name ?? '',
+            Carbon::parse($receipt->receipt_date)->format('d-m-Y'),
+            $receipt->party->name ?? $receipt->customer_name,
             $receipt->branch->name ?? '',
             $receipt->total_qty,
             $receipt->sub_total,

@@ -119,11 +119,11 @@
                                     <td>{{ $product->description ?? '-' }}</td>
                                     <td>{{ $product->unit ?? '-' }}</td>
                                     <td class="text-end">
-                                        <span class="badge bg-primary">{{ format_number($product->current_stock) }}</span>
+                                        <span class="badge bg-primary">{{ format_number($product?->current_stock) }}</span>
                                     </td>
                                     <td class="text-end">{{ format_number($row->average_rate, 2) }}</td>
                                     <td class="text-end">
-                                        <strong>{{ format_number($row->total_value, 2) }}</strong>
+                                        <strong>{{ format_number((float) $product?->current_stock * (float) $row->average_rate, 2) }}</strong>
                                     </td>
                                     <td class="text-center">
                                         <div class="dropdown">

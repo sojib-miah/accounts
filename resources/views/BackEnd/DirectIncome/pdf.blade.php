@@ -7,8 +7,7 @@
 
         <style>
             @page {
-                size: A4 portrait;
-                margin: 0;
+                margin: {{ ($design ?? '') === 'thermal' ? '3mm' : '0' }};
             }
 
             * {
@@ -66,8 +65,10 @@
             }
 
             .company-logo {
-                width: 58px;
-                height: 58px;
+                width: auto;
+                height: auto;
+                max-width: 150px;
+                max-height: 58px;
             }
 
             .logo-placeholder {
@@ -498,8 +499,8 @@
             }
 
             .design-thermal .company-logo {
-                width: 38px;
-                height: 38px;
+                max-width: 38px;
+                max-height: 38px;
             }
 
             .design-thermal .company-info h1 {
@@ -709,7 +710,7 @@
         $grandTotal = (float) ($receipt->total_amount ?? 0);
         $paidAmount = (float) ($receipt->paid_amount ?? 0);
         $dueAmount = (float) ($receipt->due_amount ?? max(0, $grandTotal - $paidAmount));
-        $paymentStatus = $receipt->payment_status ?? ($dueAmount <= 0 ? 'Paid' : 'Due');
+        $paymentStatus = $receipt->document_status;
         $status = $receipt->status ?? 'Completed';
         $formatQty = fn($qty) => format_number((float) $qty, 2);
         $money = fn($amount) => format_number((float) $amount, 2);
@@ -775,21 +776,21 @@
                     <div class="information-card">
                         <h4>Customer Information</h4>
                         <div class="information-row">
-                            <span>{{ __('common.name_colon') }}</span><span>:</span><strong>{{ $customerName }}</strong>
+                            <span>{{ rtrim(__('common.name_colon'), ' :') }}</span><span>:</span><strong>{{ $customerName }}</strong>
                         </div>
                         @if ($customerCompany?->phone)
                             <div class="information-row">
-                                <span>{{ __('common.mobile_colon') }}</span><span>:</span><strong>{{ $customerCompany->phone }}</strong>
+                                <span>{{ rtrim(__('common.mobile_colon'), ' :') }}</span><span>:</span><strong>{{ $customerCompany->phone }}</strong>
                             </div>
                         @endif
                         @if ($customerCompany?->email)
                             <div class="information-row">
-                                <span>{{ __('common.email_colon') }}</span><span>:</span><strong>{{ $customerCompany->email }}</strong>
+                                <span>{{ rtrim(__('common.email_colon'), ' :') }}</span><span>:</span><strong>{{ $customerCompany->email }}</strong>
                             </div>
                         @endif
                         @if ($customerCompany?->address)
                             <div class="information-row">
-                                <span>{{ __('common.address_colon') }}</span><span>:</span><strong>{{ $customerCompany->address }}</strong>
+                                <span>{{ rtrim(__('common.address_colon'), ' :') }}</span><span>:</span><strong>{{ $customerCompany->address }}</strong>
                             </div>
                         @endif
                     </div>
@@ -797,29 +798,35 @@
                 <div class="information-cell">
                     <div class="information-card">
                         <h4>Invoice Information</h4>
+                        <div class="information-row">
+                            <span>{{ __('common.invoice_no') }}</span><span>:</span><strong>{{ document_number($receipt->receipt_no, 'DI-') }}</strong>
+                        </div>
+                        <div class="information-row">
+                            <span>{{ __('common.date') }}</span><span>:</span><strong>{{ \Illuminate\Support\Carbon::parse($receipt->receipt_date)->format('d-M-Y') }}</strong>
+                        </div>
                         @if ($contactName)
                             <div class="information-row">
-                                <span>{{ __('common.name_colon') }}</span><span>:</span><strong>{{ $contactName }}</strong>
+                                <span>{{ rtrim(__('common.name_colon'), ' :') }}</span><span>:</span><strong>{{ $contactName }}</strong>
                             </div>
                         @endif
                         @if ($contactPhone)
                             <div class="information-row">
-                                <span>{{ __('common.phone_colon') }}</span><span>:</span><strong>{{ $contactPhone }}</strong>
+                                <span>{{ rtrim(__('common.phone_colon'), ' :') }}</span><span>:</span><strong>{{ $contactPhone }}</strong>
                             </div>
                         @endif
                         @if ($party?->designation)
                             <div class="information-row">
-                                <span>{{ __('common.designation_colon') }}</span><span>:</span><strong>{{ $party->designation }}</strong>
+                                <span>{{ rtrim(__('common.designation_colon'), ' :') }}</span><span>:</span><strong>{{ $party->designation }}</strong>
                             </div>
                         @endif
                         @if ($party?->email)
                             <div class="information-row">
-                                <span>{{ __('common.email_colon') }}</span><span>:</span><strong>{{ $party->email }}</strong>
+                                <span>{{ rtrim(__('common.email_colon'), ' :') }}</span><span>:</span><strong>{{ $party->email }}</strong>
                             </div>
                         @endif
                         @if ($party?->address)
                             <div class="information-row">
-                                <span>{{ __('common.address_colon') }}</span><span>:</span><strong>{{ $party->address }}</strong>
+                                <span>{{ rtrim(__('common.address_colon'), ' :') }}</span><span>:</span><strong>{{ $party->address }}</strong>
                             </div>
                         @endif
                     </div>
@@ -847,17 +854,17 @@
                                 <td class="number">{{ $money($item->rate) }}</td>
                                 <td class="number">{{ $money($item->amount) }}</td>
                             </tr>
-                            <tr>
-                                <td></td>
-                                <td align="right" colspan="2">{{ __('common.total_qty') }} :
-                                    {{ $formatQty($totalQty) }}</td>
-                                <td colspan="2"></td>
-                            </tr>
                         @empty
                             <tr>
                                 <td colspan="5" class="center">{{ __('common.no_income_items_found') }}</td>
                             </tr>
                         @endforelse
+                        <tr>
+                            <td></td>
+                            <td align="right" colspan="2">{{ __('common.total_qty') }} :
+                                {{ $formatQty($totalQty) }}</td>
+                            <td colspan="2"></td>
+                        </tr>
                     </tbody>
                 </table>
             </section>
@@ -887,6 +894,14 @@
                         <tr class="grand">
                             <td>{{ __('common.grand_total') }}</td>
                             <td class="number">{{ $money($grandTotal) }}</td>
+                        </tr>
+                        <tr>
+                            <td>{{ __('common.paid_amount') }}</td>
+                            <td class="number">{{ $money($paidAmount) }}</td>
+                        </tr>
+                        <tr>
+                            <td>{{ __('common.due_amount') }}</td>
+                            <td class="number">{{ $money($dueAmount) }}</td>
                         </tr>
                     </table>
                 </div>
@@ -925,25 +940,6 @@
                                 </tr>
                             @endforeach
                         </tbody>
-                    </table>
-
-                    <table class="payment-summary">
-                        <tr>
-                            <td>{{ __('common.grand_total') }}</td>
-                            <td>{{ $money($grandTotal) }}</td>
-                        </tr>
-                        <tr>
-                            <td>{{ __('common.paid_amount') }}</td>
-                            <td>{{ $money($paidAmount) }}</td>
-                        </tr>
-                        <tr class="due">
-                            <td>{{ __('common.due_amount') }}</td>
-                            <td>{{ $money($dueAmount) }}</td>
-                        </tr>
-                        <tr>
-                            <td>{{ __('common.payment_status') }}</td>
-                            <td>{{ __('common.' . strtolower($paymentStatus)) }}</td>
-                        </tr>
                     </table>
                 </section>
             @else

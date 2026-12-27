@@ -4,11 +4,14 @@ namespace App\Http\Controllers\BackEnd;
 
 use App\Exports\ReceiptListExport;
 use App\Http\Controllers\Controller;
+use App\Models\Account;
+use App\Models\AccountTransaction;
 use App\Models\Branch;
 use App\Models\Company;
 use App\Models\Product;
 use App\Models\Receipt;
 use App\Models\ReceiptItem;
+use App\Models\ReceiptPayment;
 use App\Models\SerialNumber;
 use App\Models\StockTransaction;
 use App\Support\ReceiptNumberGenerator;
@@ -178,7 +181,7 @@ class ReturnController extends Controller
 
         try {
 
-            $returnReceipt = DB::transaction(function () use ($request, $user) {
+            [$returnReceipt, $adjusted, $refunded] = DB::transaction(function () use ($request, $user) {
 
                 $originalReceipt = Receipt::with('items')
                     ->where('id', $request->original_receipt_id)
@@ -274,6 +277,18 @@ class ReturnController extends Controller
                     ]);
                 }
 
+                // The customer or supplier only gets back what was really charged, so the
+                // return carries its share of the discount of the original order.
+                $orderAmount = (float) $originalReceipt->items->sum('amount');
+                $earlierReturns = $originalReceipt->returns()->where('status', 'Completed')->withSum('items', 'amount')->get();
+                $returnedAmount = (float) $earlierReturns->sum('items_sum_amount') + $subTotal;
+                $isLastReturn = round($returnedAmount, 2) >= round($orderAmount, 2);
+                $returnTotal = $isLastReturn
+                    ? round((float) $originalReceipt->total_amount - (float) $earlierReturns->sum('total_amount'), 2)
+                    : round($orderAmount > 0 ? $subTotal * (float) $originalReceipt->total_amount / $orderAmount : 0, 2);
+                $returnTotal = max(0, min($returnTotal, round($subTotal, 2)));
+                $baseTotal = round(collect($returnItems)->sum(fn (array $row): float => $row['qty'] * ReceiptItem::splitVat($row['rate'], (float) $row['original_item']->vat_percent)['base_price']), 2);
+
                 $returnReceipt = Receipt::create([
                     'receipt_no' => app(ReceiptNumberGenerator::class)->next('receipt_no'),
 
@@ -293,13 +308,13 @@ class ReturnController extends Controller
                     'remarks' => 'Return against '.$originalReceipt->receipt_no,
 
                     'total_qty' => $totalQty,
-                    'sub_total' => $subTotal,
-                    'discount' => 0,
+                    'sub_total' => $baseTotal,
+                    'discount' => round($subTotal - $returnTotal, 2),
                     'vat' => 0,
-                    'total_amount' => $subTotal,
+                    'total_amount' => $returnTotal,
 
                     'paid_amount' => 0,
-                    'due_amount' => $subTotal,
+                    'due_amount' => 0,
                     'payment_status' => 'Pending',
 
                     'status' => 'Completed',
@@ -354,14 +369,6 @@ class ReturnController extends Controller
                             'updated_by' => $user->id,
                         ]);
 
-                    $balance = (float) StockTransaction::where('company_id', $originalReceipt->company_id)
-                        ->where('branch_id', $originalReceipt->branch_id)
-                        ->where('product_id', $item->product_id)
-                        ->selectRaw('COALESCE(SUM(stock_in - stock_out), 0) as balance')
-                        ->value('balance');
-
-                    $balance += $stockIn - $stockOut;
-
                     StockTransaction::create([
                         'company_id' => $originalReceipt->company_id,
                         'branch_id' => $originalReceipt->branch_id,
@@ -372,22 +379,31 @@ class ReturnController extends Controller
                             : 'Purchase Return',
                         'stock_in' => $stockIn,
                         'stock_out' => $stockOut,
-                        'balance' => $balance,
+                        'balance' => $product->current_stock,
                         'transaction_date' => now()->toDateString(),
                         'remarks' => 'Return against '.$originalReceipt->receipt_no,
                         'created_by' => $user->id,
                     ]);
                 }
 
-                return $returnReceipt;
+                [$adjusted, $refunded] = $this->settleReturn($originalReceipt, $returnReceipt, $user->id);
+
+                return [$returnReceipt, $adjusted, $refunded];
             });
 
             return redirect()->back()->with(
                 'success',
-                'Return completed successfully. Return No: '.$returnReceipt->receipt_no
+                __('messages.return_completed', [
+                    'number' => document_number($returnReceipt->receipt_no, 'RC-'),
+                    'total' => format_number($returnReceipt->total_amount, 2),
+                    'adjusted' => format_number($adjusted, 2),
+                    'refunded' => format_number($refunded, 2),
+                ])
             );
         } catch (ValidationException $e) {
-            throw $e;
+            return back()->withErrors($e->errors())->with('error', $e->getMessage());
+        } catch (\DomainException $e) {
+            return redirect()->back()->with('error', $e->getMessage());
         } catch (\Throwable $e) {
 
             report($e);
@@ -397,5 +413,79 @@ class ReturnController extends Controller
                 'Return failed. Please check the invoice and stock.'
             );
         }
+    }
+
+    /**
+     * Settle the value of a return: first it lowers what is still due on the
+     * original order, the rest goes back through the accounts it was paid with.
+     *
+     * @return array{0: float, 1: float} The amount taken off the due and the refunded amount.
+     */
+    private function settleReturn(Receipt $order, Receipt $return, int $userId): array
+    {
+        $isSalesReturn = $return->type === 'Sales-Return';
+        $total = round((float) $return->total_amount, 2);
+        $adjusted = min($total, round((float) $order->due_amount, 2));
+        $toRefund = round($total - $adjusted, 2);
+        $refunded = 0.0;
+
+        $earlierRefunds = ReceiptPayment::whereIn('receipt_id', $order->returns()->where('id', '!=', $return->id)->select('id'))
+            ->selectRaw('account_id, SUM(amount) as total')->groupBy('account_id')->pluck('total', 'account_id');
+        $payments = $order->payments()->latest('id')->get()->groupBy('account_id');
+
+        foreach ($payments as $accountId => $rows) {
+            $refundable = round((float) $rows->sum('amount') - (float) ($earlierRefunds[$accountId] ?? 0), 2);
+            $amount = min($refundable, round($toRefund - $refunded, 2));
+            $account = $amount > 0 ? Account::where('id', $accountId)->lockForUpdate()->first() : null;
+
+            if (! $account) {
+                continue;
+            }
+            if ($isSalesReturn && round((float) $account->current_balance, 2) < $amount) {
+                throw new \DomainException(__('messages.account_balance_too_low_to_refund', ['account' => $account->account_name]));
+            }
+
+            $balance = round((float) $account->current_balance + ($isSalesReturn ? -$amount : $amount), 2);
+            $account->update(['current_balance' => $balance, 'updated_by' => $userId]);
+            AccountTransaction::create([
+                'company_id' => $account->company_id,
+                'account_id' => $account->id,
+                'receipt_id' => $return->id,
+                'transaction_date' => $return->receipt_date,
+                'voucher_no' => $return->receipt_no,
+                'transaction_type' => $order->type,
+                'purpose' => 'Refund for return against '.$order->receipt_no,
+                'credit' => $isSalesReturn ? 0 : $amount,
+                'debit' => $isSalesReturn ? $amount : 0,
+                'balance' => $balance,
+                'created_by' => $userId,
+            ]);
+            ReceiptPayment::create([
+                'receipt_id' => $return->id,
+                'payment_type_id' => $rows->first()->payment_type_id,
+                'account_id' => $account->id,
+                'payment_date' => $return->receipt_date,
+                'amount' => $amount,
+                'note' => 'Refund for return against '.$order->receipt_no,
+                'created_by' => $userId,
+            ]);
+            $refunded = round($refunded + $amount, 2);
+        }
+
+        $open = round($toRefund - $refunded, 2);
+        $return->update([
+            'paid_amount' => $refunded,
+            'due_amount' => $open,
+            'payment_status' => $open <= 0 ? 'Paid' : ($refunded > 0 ? 'Partial' : 'Pending'),
+        ]);
+
+        $due = round((float) $order->due_amount - $adjusted, 2);
+        $order->update([
+            'due_amount' => $due,
+            'payment_status' => $due <= 0 ? 'Paid' : $order->payment_status,
+            'updated_by' => $userId,
+        ]);
+
+        return [$adjusted, $refunded];
     }
 }

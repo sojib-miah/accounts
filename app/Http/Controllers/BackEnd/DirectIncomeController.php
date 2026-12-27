@@ -159,7 +159,7 @@ class DirectIncomeController extends Controller
             foreach ($request->details as $index => $details) {
                 $details = trim($details);
                 $qty = (float) ($request->qty[$index] ?? 0);
-                $rate = (float) ($request->rate[$index] ?? 0);
+                $rate = round((float) ($request->rate[$index] ?? 0), 2);
                 if ($qty <= 0) {
                     throw new \Exception(
                         'Quantity must be greater than zero.'
@@ -175,7 +175,7 @@ class DirectIncomeController extends Controller
                 $subTotal += $amount;
             }
             $subTotal = round($subTotal, 2);
-            $discount = (float) ($request->discount ?? 0);
+            $discount = round((float) ($request->discount ?? 0), 2);
             if ($discount > $subTotal) {
                 throw new \Exception(
                     'Discount cannot be greater than subtotal.'
@@ -247,7 +247,7 @@ class DirectIncomeController extends Controller
             foreach ($request->details as $index => $details) {
                 $details = trim($details);
                 $qty = (float) ($request->qty[$index] ?? 0);
-                $rate = (float) ($request->rate[$index] ?? 0);
+                $rate = round((float) ($request->rate[$index] ?? 0), 2);
                 $amount = round(
                     $qty * $rate,
                     2
@@ -453,6 +453,9 @@ class DirectIncomeController extends Controller
     {
         $user = Auth::user();
         abort_unless($receipt->type === 'Direct-Income', 404);
+        if ($receipt->status === 'Cancelled') {
+            return back()->with('error', __('messages.cancelled_receipt_cannot_be_updated'));
+        }
         $request->validate([
             'receipt_date' => ['required', 'date'],
             'company_id' => ['required', 'exists:companies,id'],
@@ -497,7 +500,7 @@ class DirectIncomeController extends Controller
             foreach ($details as $index => $detail) {
                 $detail = trim($detail);
                 $qty = (float) ($qtys[$index] ?? 0);
-                $rate = (float) ($rates[$index] ?? 0);
+                $rate = round((float) ($rates[$index] ?? 0), 2);
                 if ($qty <= 0) {
                     throw new \Exception(
                         'Quantity must be greater than zero.'
@@ -568,62 +571,28 @@ class DirectIncomeController extends Controller
                     'current_balance' => $newBalance,
                     'updated_by' => $user->id,
                 ]);
-                $accountTransaction = AccountTransaction::where('receipt_id', $receipt->id)
-                    ->where('transaction_type', 'Direct-Income')
-                    ->where('account_id', $cashAccount->id)->lockForUpdate()->first();
-                if ($newPaidAmount > 0) {
-                    if (! $accountTransaction) {
-                        AccountTransaction::create([
-                            'company_id' => $cashAccount->company_id,
-                            'account_id' => $cashAccount->id,
-                            'transaction_date' => $request->receipt_date,
-                            'voucher_no' => $receipt->receipt_no,
-                            'transaction_type' => 'Direct-Income',
-                            'purpose' => 'Direct Income Cash Payment - '.$receipt->receipt_no,
-                            'credit' => $newPaidAmount,
-                            'debit' => 0,
-                            'balance' => $newBalance,
-                            'receipt_id' => $receipt->id,
-                            'created_by' => $user->id,
-                        ]);
-                    } else {
-                        $accountTransaction->update([
-                            'transaction_date' => $request->receipt_date,
-                            'credit' => $newPaidAmount,
-                            'debit' => 0,
-                            'balance' => $newBalance,
-                        ]);
-                    }
-                } else {
-                    if ($accountTransaction) {
-                        $accountTransaction->delete();
-                    }
-                }
-                $receiptPayment = ReceiptPayment::where('receipt_id', $receipt->id)
-                    ->where('payment_type_id', $paymentType->id)
-                    ->where('account_id', $cashAccount->id)->lockForUpdate()->first();
-                if ($newPaidAmount > 0) {
-                    if (! $receiptPayment) {
-                        ReceiptPayment::create([
-                            'receipt_id' => $receipt->id,
-                            'payment_type_id' => $paymentType->id,
-                            'account_id' => $cashAccount->id,
-                            'payment_date' => $request->receipt_date,
-                            'amount' => $newPaidAmount,
-                            'note' => 'Initial Cash Payment',
-                            'created_by' => $user->id,
-                        ]);
-                    } else {
-                        $receiptPayment->update([
-                            'payment_date' => $request->receipt_date,
-                            'amount' => $newPaidAmount,
-                        ]);
-                    }
-                } else {
-                    if ($receiptPayment) {
-                        $receiptPayment->delete();
-                    }
-                }
+                AccountTransaction::create([
+                    'company_id' => $cashAccount->company_id,
+                    'account_id' => $cashAccount->id,
+                    'transaction_date' => $request->receipt_date,
+                    'voucher_no' => $receipt->receipt_no,
+                    'transaction_type' => 'Direct-Income',
+                    'purpose' => ($paymentDifference > 0 ? 'Direct Income Cash Payment - ' : 'Direct Income Payment Correction - ').$receipt->receipt_no,
+                    'credit' => max($paymentDifference, 0),
+                    'debit' => max(-$paymentDifference, 0),
+                    'balance' => $newBalance,
+                    'receipt_id' => $receipt->id,
+                    'created_by' => $user->id,
+                ]);
+                ReceiptPayment::create([
+                    'receipt_id' => $receipt->id,
+                    'payment_type_id' => $paymentType->id,
+                    'account_id' => $cashAccount->id,
+                    'payment_date' => $request->receipt_date,
+                    'amount' => $paymentDifference,
+                    'note' => $paymentDifference > 0 ? 'Cash Payment' : 'Payment Correction',
+                    'created_by' => $user->id,
+                ]);
             }
             $receipt->update([
                 'company_id' => $companyId,
@@ -651,7 +620,7 @@ class DirectIncomeController extends Controller
                 return redirect()->route('direct.income.index')->with('success', __('messages.direct_sales_saved_as_draft_successfully'));
             }
 
-            return redirect()->route('direct.income.show', ['receipt' => $receipt->id])->with('success', __('messages.direct_sales_created_successfully'));
+            return redirect()->route('direct.income.show', ['receipt' => $receipt->id])->with('success', __('messages.direct_sales_updated_successfully'));
         } catch (\Throwable $e) {
             DB::rollBack();
 
@@ -764,8 +733,7 @@ class DirectIncomeController extends Controller
             ]);
             $oldPaidAmount = round((float) $receipt->paid_amount, 2);
             $newPaidAmount = round($oldPaidAmount + $amount, 2);
-            $totalAmount = round((float) $receipt->total_amount, 2);
-            $newDueAmount = round($totalAmount - $newPaidAmount, 2);
+            $newDueAmount = round((float) $receipt->due_amount - $amount, 2);
             if ($newDueAmount < 0) {
                 $newDueAmount = 0;
             }
@@ -837,31 +805,17 @@ class DirectIncomeController extends Controller
         $header = $validated['header'] ?? 'yes';
         $copyType = $validated['copy'] ?? 'ORIGINAL';
 
-        $pdf = Pdf::loadView('BackEnd.DirectIncome.pdf', compact(
+        $data = compact(
             'receipt',
             'design',
             'header',
             'copyType'
-        ));
+        );
+        $pdf = $design === 'thermal'
+            ? $this->narrowReceiptPdf('BackEnd.DirectIncome.pdf', $data)
+            : Pdf::loadView('BackEnd.DirectIncome.pdf', $data)->setPaper('a4', 'portrait');
 
-        if ($design === 'thermal') {
-            $itemCount = $receipt->items->count();
-            $paymentCount = $receipt->payments->count();
-
-            $height = max(
-                150,
-                120 + ($itemCount * 20) + ($paymentCount * 14)
-            );
-
-            $pdf->setPaper([
-                0,
-                0,
-                80 * 2.83465,
-                $height * 2.83465,
-            ]);
-        } else {
-            $pdf->setPaper('a4', 'portrait');
-        }
+        $this->configureBengaliPdfFont($pdf);
 
         return $pdf->stream(
             'Direct-Sales-'.$receipt->receipt_no.'.pdf'
@@ -870,6 +824,9 @@ class DirectIncomeController extends Controller
 
     public function toggleStatus(Receipt $receipt)
     {
+        if ($receipt->status === 'Cancelled' || $receipt->hasReturns()) {
+            return back()->with('error', __('messages.cancelled_receipt_cannot_be_updated'));
+        }
         $newStatus = $receipt->status === 'Draft'
             ? 'Completed'
             : 'Draft';

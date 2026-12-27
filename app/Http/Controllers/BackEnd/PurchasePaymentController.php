@@ -263,19 +263,6 @@ class PurchasePaymentController extends Controller
                 'updated_by' => $user->id,
             ]);
 
-            $lastTransaction = AccountTransaction::where(
-                'account_id',
-                $account->id
-            )->latest('id')->lockForUpdate()->first();
-
-            $previousBalance = $lastTransaction
-                ? (float) $lastTransaction->balance
-                : (float) $account->opening_balance;
-
-            $newTransactionBalance = round(
-                $previousBalance - $paymentAmount,
-                2
-            );
             AccountTransaction::create([
                 'company_id' => $account->company_id,
                 'account_id' => $account->id,
@@ -285,7 +272,7 @@ class PurchasePaymentController extends Controller
                 'purpose' => 'Purchase Payment - '.($receipt->po_no ?? $receipt->receipt_no),
                 'credit' => 0,
                 'debit' => $paymentAmount,
-                'balance' => $newTransactionBalance,
+                'balance' => $newAccountBalance,
                 'receipt_id' => $receipt->id,
                 'created_by' => $user->id,
             ]);
@@ -294,11 +281,7 @@ class PurchasePaymentController extends Controller
                     $paymentAmount,
                 2
             );
-            $newDueAmount = round(
-                (float) $receipt->total_amount -
-                    $newPaidAmount,
-                2
-            );
+            $newDueAmount = round((float) $receipt->due_amount - $paymentAmount, 2);
             if ($newDueAmount < 0) {
                 $newDueAmount = 0;
             }

@@ -238,10 +238,7 @@ class CustomerCompanyController extends Controller
     {
         try {
             if ($customerCompany->parties()->exists()) {
-                return back()->with(
-                    'error',
-                    'This Customer Company has customers. It cannot be deleted.'
-                );
+                return response()->json(['success' => false, 'message' => 'This Customer Company has customers. It cannot be deleted.'], 422);
             }
             $customerCompany->delete();
 

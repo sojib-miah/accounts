@@ -185,6 +185,10 @@ class WarehouseController extends Controller
 
     public function receive(Request $request, Receipt $receipt)
     {
+        abort_unless($receipt->type === 'Purchase-Order', 404);
+        if ($receipt->status === 'Cancelled') {
+            return back()->with('error', __('messages.cancelled_receipt_cannot_be_updated'));
+        }
         if ($receipt->is_receive) {
             return back()->with('error', __('messages.this_purchase_has_already_been_received'));
         }

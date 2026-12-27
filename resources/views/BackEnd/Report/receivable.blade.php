@@ -411,11 +411,11 @@
 
                                             <td>
                                                 <strong>
-                                                    {{ $customer->customer_name ?? __('common.not_available') }}
+                                                    {{ $customer->customer_name ?? ($customer->party->name ?? __('common.not_available')) }}
                                                 </strong>
                                             </td>
 
-                                            <td>{{ $customer->customer_phone ?? __('common.not_available') }}</td>
+                                            <td>{{ $customer->customer_phone ?? ($customer->party->phone ?? __('common.not_available')) }}</td>
 
                                             <td class="text-end">
                                                 {{ format_number($customer->total_invoices) }}
