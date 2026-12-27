@@ -596,7 +596,6 @@
 
             .design-pos .amount-words {
                 padding: 0 0 7px;
-                border-bottom: 1px dashed #aab4c0;
                 margin-bottom: 7px;
             }
 
@@ -613,7 +612,6 @@
             .design-pos .totals td {
                 padding: 5px 3px;
                 font-size: 8px;
-                border-bottom: 1px solid #dce3ec;
             }
 
             .design-pos .totals .grand-total td {
@@ -798,8 +796,6 @@
         $amountInWords = numberToWords($purchase->total_amount);
         $printedBy = data_get($purchase, 'creator.name', 'Admin');
 
-        $currency = $receipt->currency ?? 'BDT';
-        $money = fn($amount) => $currency . ' ' . format_number((float) $amount, 2);
         $payments = $purchase->payments ?? collect();
     @endphp
 
@@ -1042,7 +1038,7 @@
                                 <td></td>
                                 <td></td>
                                 <td></td>
-                                <td></td>
+                                <td class="number"><strong>{{ format_number($purchase->sub_total, 2) }}</strong></td>
                             </tr>
                         @else
                             <tr>
@@ -1058,7 +1054,7 @@
                                         </span>
                                     </div>
                                 </td>
-                                <td colspan="5" class="number">{{ format_number($purchase->sub_total, 2) }}</td>
+                                <td colspan="4" class="number">{{ format_number($purchase->sub_total, 2) }}</td>
                             </tr>
                         @endif
                     @endif
@@ -1077,18 +1073,7 @@
                     </div>
                 </div>
                 <table class="totals">
-                    <tr>
-                        <td>Discount</td>
-                        <td class="number">
-                            {{ format_number($purchase->discount, 2) }}
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>Total VAT</td>
-                        <td class="number">
-                            {{ format_number($purchase->vat_total, 2) }}
-                        </td>
-                    </tr>
+                    @include('BackEnd.partials.discount-vat-rows', ['order' => $purchase])
                     <tr class="grand-total">
                         <td>Grand Total</td>
                         <td class="number">
@@ -1130,7 +1115,7 @@
                                     <td>{{ $payment->payment_date ? \Illuminate\Support\Carbon::parse($payment->payment_date)->format('d-M-Y') : '—' }}
                                     </td>
                                     <td>{{ $payment->paymentType->name ?? '—' }}</td>
-                                    <td class="number">{{ $money($payment->amount) }}</td>
+                                    <td class="number">{{ format_number($payment->amount, 2) }}</td>
                                     <td>{{ $payment->note ?? '—' }}</td>
                                 </tr>
                             @endforeach

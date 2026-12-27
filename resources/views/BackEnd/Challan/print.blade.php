@@ -355,6 +355,10 @@
 
 
             /* POS Machine Receipt - 80mm thermal printer */
+            .total-label {
+                font-size: 14px;
+            }
+
             .design-pos.sheet {
                 page: pos;
                 box-sizing: border-box !important;
@@ -910,12 +914,7 @@
                                 <td></td>
                             </tr>
                             @else
-                            <tr>
-                                <td colspan="3"></td>
-                                <td colspan="2" align="right">Total Qty:
-                                    {{ $formatQty($totalQty) }}</td>
-                                <td colspan="2"></td>
-                            </tr>
+                            @include('BackEnd.partials.items-total-row', ['qtySpan' => 6, 'amountSpan' => 1, 'qty' => $formatQty($totalQty)])
                             @endif
                         @endif
                     </tbody>

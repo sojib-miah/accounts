@@ -403,3 +403,16 @@ test('the direct sales print keeps customer and invoice information apart', func
     $this->get(route('direct.income.print', $walkIn))->assertOk()->assertSeeInOrder(['Customer Information', 'Walk-in Karim', '01555', 'Invoice Information']);
     $this->get(route('direct.income.pdf', $company))->assertOk()->assertHeader('Content-Type', 'application/pdf');
 });
+
+test('prints show the discount and vat with their percent', function () {
+    $purchase = buyStock(40);
+    $sale = sellStock(40);
+    $form = ['receipt_date' => today()->toDateString(), 'details' => ['Service'], 'qty' => [1], 'rate' => [400], 'discount' => 40, 'vat' => 5, 'status' => 'Completed', ...$this->place];
+    $this->post(route('direct.income.store'), [...$form, ...$this->Customer])->assertSessionHas('success');
+    $income = Receipt::where('type', 'Direct-Income')->sole();
+
+    foreach ([['purchase.print', $purchase, 15, '60.00', '420.00'], ['sales.order.print', $sale, 15, '60.00', '420.00'], ['direct.income.print', $income, 5, '18.00', '378.00']] as [$route, $receipt, $vatPercent, $vat, $total]) {
+        $this->get(route($route, $receipt))->assertOk()
+            ->assertSeeInOrder(['Total', '400.00', 'Discount (10%)', '40.00', "Total VAT ({$vatPercent}%)", $vat, 'Grand Total', $total]);
+    }
+});

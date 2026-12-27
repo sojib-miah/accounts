@@ -38,15 +38,21 @@ abstract class Controller
         $options->set('fontCache', $fontDirectory);
         $options->set('defaultFont', 'Noto Sans Bengali');
 
-        $fontPath = 'file://'.str_replace('\\', '/', public_path('assets/fonts/NotoSansBengali.ttf'));
-        $fontRegistered = $dompdf->getFontMetrics()->registerFont([
-            'family' => 'Noto Sans Bengali',
-            'weight' => 'normal',
-            'style' => 'normal',
-        ], $fontPath);
+        $fonts = [
+            'normal' => 'NotoSansBengali.ttf',
+            'bold' => 'noto_sans_bengali_bold_af66e0edcf4032410da861b5d5d294f6.ttf',
+        ];
 
-        if (! $fontRegistered) {
-            throw new \RuntimeException('Unable to register the Bengali font for PDF output.');
+        foreach ($fonts as $weight => $file) {
+            $fontRegistered = $dompdf->getFontMetrics()->registerFont([
+                'family' => 'Noto Sans Bengali',
+                'weight' => $weight,
+                'style' => 'normal',
+            ], 'file://'.str_replace('\\', '/', public_path('assets/fonts/'.$file)));
+
+            if (! $fontRegistered) {
+                throw new \RuntimeException('Unable to register the Bengali font for PDF output.');
+            }
         }
     }
 

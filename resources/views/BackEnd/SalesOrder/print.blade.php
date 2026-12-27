@@ -286,7 +286,7 @@
                 display: table;
                 width: 100%;
                 table-layout: fixed;
-                margin-top: 14px;
+                margin-top: 5px;
             }
 
             .summary-left,
@@ -296,12 +296,12 @@
             }
 
             .summary-left {
-                width: 48%;
-                padding-right: 12px;
+                width: 52%;
+                padding: 10px 12px 0 0;
             }
 
             .summary-right {
-                width: 52%;
+                width: 48%;
             }
 
             .amount-words {
@@ -327,10 +327,15 @@
                 border-collapse: collapse;
             }
 
+            .total-label {
+                font-size: 14px;
+            }
+
             .totals td {
                 padding: 7px 6px;
-                border-bottom: 1px solid #24598b;
+                border: 1px solid #24598b;
                 font-size: 10px;
+                font-weight: 600;
             }
 
             .totals .grand td {
@@ -725,11 +730,14 @@
                 margin-top: 4px;
             }
 
+            .design-thermal .total-label {
+                font-size: 7px;
+            }
+
             .design-thermal .totals td {
                 padding: 4px 3px;
                 font-size: 7px;
                 line-height: 1.35;
-                border-bottom: 1px dashed #aeb9c6;
                 vertical-align: top;
             }
 
@@ -739,14 +747,6 @@
 
             .design-thermal .totals td:last-child {
                 width: 42%;
-            }
-
-            .design-thermal .totals .discount-row td {
-                color: #b45309;
-            }
-
-            .design-thermal .totals .vat-row td {
-                color: #475569;
             }
 
             .design-thermal .totals .grand td {
@@ -964,9 +964,6 @@
             : '—';
 
         $subtotal = (float) ($receipt->sub_total ?? $items->sum('amount'));
-        $discount = (float) ($receipt->discount ?? 0);
-        $vatAmount = $receipt->vat_total;
-        $vatPercent = (float) ($items->sum('vat_percent') > 0 ? $items->avg('vat_percent') : 0);
         $grandTotal = (float) ($receipt->total_amount ?? 0);
         $paidAmount = (float) ($receipt->paid_amount ?? $payments->sum('amount'));
         $dueAmount = (float) ($receipt->due_amount ?? max(0, $grandTotal - $paidAmount));
@@ -1180,15 +1177,10 @@
                             <td></td>
                             <td></td>
                             <td></td>
-                            <td></td>
+                            <td class="number"><strong>{{ $money($subtotal) }}</strong></td>
                         </tr>
                         @else
-                        <tr>
-                            <td colspan="4"></td>
-                            <td align="right" colspan="2">Total Qty:
-                                {{ format_number($items->sum('qty'), 2) }}</td>
-                            <td colspan="4"></td>
-                        </tr>
+                        @include('BackEnd.partials.items-total-row', ['qtySpan' => 6, 'amountSpan' => 4, 'qty' => format_number($items->sum('qty'), 2), 'amount' => $money($subtotal)])
                         @endif
                     </tbody>
                 </table>
@@ -1205,18 +1197,7 @@
 
                 <div class="summary-right">
                     <table class="totals">
-                        <tr>
-                            <td>{{ __('common.subtotal') }}</td>
-                            <td class="number">{{ $money($subtotal) }}</td>
-                        </tr>
-                        <tr class="discount-row">
-                            <td>{{ __('common.discount') }}</td>
-                            <td class="number">- {{ $money($discount) }}</td>
-                        </tr>
-                        <tr>
-                            <td>{{ __('common.total_vat') }}</td>
-                            <td class="number">{{ $money($vatAmount) }}</td>
-                        </tr>
+                        @include('BackEnd.partials.discount-vat-rows', ['order' => $receipt, 'formatAmount' => $money])
                         <tr class="grand">
                             <td>{{ __('common.grand_total') }}</td>
                             <td class="number">{{ $money($grandTotal) }}</td>

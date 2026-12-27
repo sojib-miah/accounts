@@ -34,7 +34,7 @@
                 padding: 0;
                 color: #263445;
                 background: #fff;
-                font: 10px "DejaVu Sans", sans-serif;
+                font: 10px "Noto Sans Bengali", "Nirmala UI", DejaVu Sans, sans-serif;
             }
 
             .toolbar {
@@ -166,8 +166,8 @@
 
             .information-row span:first-child {
                 display: table-cell;
-                width: 70px;
-                min-width: 70px;
+                width: 90px;
+                min-width: 90px;
                 vertical-align: top;
                 white-space: normal;
             }
@@ -292,7 +292,7 @@
 
             .summary-section {
                 width: 100%;
-                margin-top: 15px;
+                margin-top: 5px;
                 border-collapse: collapse;
                 table-layout: fixed;
             }
@@ -305,7 +305,7 @@
 
             .summary-section>tbody>tr>td:first-child {
                 width: 52%;
-                padding: 4px 14px 0 0;
+                padding: 14px 14px 0 0;
             }
 
             .summary-section>tbody>tr>td:last-child {
@@ -336,9 +336,13 @@
                 table-layout: fixed;
             }
 
+            .total-label {
+                font-size: 14px;
+            }
+
             .totals td {
                 padding: 6px 5px;
-                border-bottom: 1px solid #24598b;
+                border: 1px solid #24598b;
                 font-size: 9px;
                 font-weight: bold;
             }
@@ -623,6 +627,8 @@
             .signature-section {
                 page-break-inside: avoid;
             }
+
+            @include('BackEnd.partials.pdf-tight-styles', ['narrow' => ($design ?? '') === 'pos', 'cardHeight' => 118])
         </style>
     </head>
 
@@ -864,15 +870,10 @@
                             <td></td>
                             <td></td>
                             <td></td>
-                            <td></td>
+                            <td class="number"><strong>{{ format_number($purchase->sub_total, 2) }}</strong></td>
                         </tr>
                         @else
-                        <tr>
-                            <td colspan="3"></td>
-                            <td colspan="2" align="right">Total Qty:
-                                {{ format_number($purchase->items->sum('qty'), 2) }}</td>
-                            <td colspan="5"></td>
-                        </tr>
+                        @include('BackEnd.partials.items-total-row', ['qtySpan' => 6, 'amountSpan' => 4, 'qty' => format_number($purchase->items->sum('qty'), 2), 'amount' => format_number($purchase->sub_total, 2)])
                         @endif
                     @endif
                 </tbody>
@@ -894,24 +895,7 @@
                     </td>
                     <td>
                         <table class="totals">
-                            <tr>
-                                <td>Sub Total</td>
-                                <td class="number">
-                                    {{ format_number($purchase->sub_total, 2) }}
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>Discount</td>
-                                <td class="number">
-                                    {{ format_number($purchase->discount, 2) }}
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>Total VAT</td>
-                                <td class="number">
-                                    {{ format_number($purchase->vat_total, 2) }}
-                                </td>
-                            </tr>
+                            @include('BackEnd.partials.discount-vat-rows', ['order' => $purchase])
                             <tr class="grand-total">
                                 <td>Grand Total</td>
                                 <td class="number">
@@ -977,12 +961,16 @@
                 <span>{{ $purchase->remarks ?: '—' }}</span>
             </div>
             {{-- Signatures --}}
-            <table class="signature-section">
-                <tr>
-                    <td>Received By / Supplier Signature</td>
-                    <td>Authorised Signature & Company Seal</td>
-                </tr>
-            </table>
+            <div class="signature-area">
+                <div class="signature-holder">
+                    <table class="signature-section">
+                        <tr>
+                            <td>Received By / Supplier Signature</td>
+                            <td>Authorised Signature & Company Seal</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
         </main>
     </body>
 

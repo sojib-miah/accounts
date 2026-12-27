@@ -97,6 +97,25 @@ class Receipt extends Model
     }
 
     /**
+     * VAT rates used on the receipt: those of its items, or else the rate of
+     * the whole receipt, which is charged after the discount.
+     *
+     * @return list<float>
+     */
+    public function vatPercents(): array
+    {
+        $itemPercents = $this->items->pluck('vat_percent')->map(fn ($percent): float => (float) $percent)->unique()->sort()->values();
+
+        if ($itemPercents->max() > 0) {
+            return $itemPercents->all();
+        }
+
+        $balance = (float) $this->sub_total - (float) $this->discount;
+
+        return [$balance > 0 ? round($this->vat_total / $balance * 100, 2) : 0.0];
+    }
+
+    /**
      * Payment columns for a new total; what is already paid stays paid.
      *
      * @return array{paid_amount: float, due_amount: float, payment_status: string}

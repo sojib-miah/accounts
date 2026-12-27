@@ -4,7 +4,8 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>{{ __('common.direct_income_title', ['number' => document_number($receipt->receipt_no, 'RC-')]) }}</title>
+        <title>{{ __('common.direct_income_title', ['number' => document_number($receipt->receipt_no, 'RC-')]) }}
+        </title>
         <!-- Favicon -->
         <link rel="icon" type="image/x-icon"
             href="{{ optional(setting())->favaicon ? asset('uploads/settings/' . setting()->favaicon) : asset('default-favicon.png') }}" />
@@ -166,7 +167,7 @@
                 border: 1px solid #24598b;
                 border-radius: 5px;
                 padding: 10px 12px;
-                min-height: 160px;
+                min-height: 180px;
             }
 
             .information-card h4 {
@@ -272,7 +273,7 @@
                 display: table;
                 width: 100%;
                 table-layout: fixed;
-                margin-top: 14px;
+                margin-top: 5px;
             }
 
             .summary-left,
@@ -282,12 +283,12 @@
             }
 
             .summary-left {
-                width: 48%;
-                padding-right: 12px;
+                width: 52%;
+                padding: 10px 12px 0 0;
             }
 
             .summary-right {
-                width: 52%;
+                width: 48%;
             }
 
             .amount-words {
@@ -308,10 +309,15 @@
                 border-collapse: collapse;
             }
 
+            .total-label {
+                font-size: 14px;
+            }
+
             .totals td {
                 padding: 7px 6px;
-                border-bottom: 1px solid #24598b;
+                border: 1px solid #24598b;
                 font-size: 10px;
+                font-weight: 600;
             }
 
             .totals .grand td {
@@ -321,6 +327,15 @@
                 border-bottom: 2px solid #24598b;
                 padding-top: 9px;
                 padding-bottom: 9px;
+            }
+
+            .totals .paid td {
+                color: #16804a;
+            }
+
+            .totals .due td {
+                color: #b42318;
+                font-weight: 700;
             }
 
             .payment-section {
@@ -682,11 +697,14 @@
                 line-height: 1.4;
             }
 
+            .design-thermal .total-label {
+                font-size: 7px;
+            }
+
             .design-thermal .totals td {
                 padding: 4px 3px;
                 font-size: 6.5px;
                 line-height: 1.35;
-                border-bottom: 1px dashed #aeb9c6;
             }
 
             .design-thermal .totals .grand td {
@@ -912,8 +930,6 @@
         $companyName = $company->name ?? config('app.name');
 
         $subtotal = (float) ($receipt->sub_total ?? 0);
-        $discount = (float) ($receipt->discount ?? 0);
-        $vatAmount = $receipt->vat_total;
         $grandTotal = (float) ($receipt->total_amount ?? 0);
         $paidAmount = (float) ($receipt->paid_amount ?? 0);
         $dueAmount = (float) ($receipt->due_amount ?? max(0, $grandTotal - $paidAmount));
@@ -1024,12 +1040,12 @@
                                 <td colspan="5" class="center">{{ __('common.no_income_items_found') }}</td>
                             </tr>
                         @endforelse
-                        <tr>
-                            <td></td>
-                            <td align="right" colspan="2">{{ __('common.total_qty') }} :
-                                {{ $formatQty($totalQty) }}</td>
-                            <td colspan="2"></td>
-                        </tr>
+                        @include('BackEnd.partials.items-total-row', [
+                            'qtySpan' => 3,
+                            'amountSpan' => 2,
+                            'qty' => $formatQty($totalQty),
+                            'amount' => $money($subtotal),
+                        ])
                     </tbody>
                 </table>
             </section>
@@ -1044,27 +1060,16 @@
                 </div>
                 <div class="summary-right">
                     <table class="totals">
-                        <tr>
-                            <td>{{ __('common.sub_total') }}</td>
-                            <td class="number">{{ $money($subtotal) }}</td>
-                        </tr>
-                        <tr>
-                            <td>{{ __('common.discount') }}</td>
-                            <td class="number">{{ $money($discount) }}</td>
-                        </tr>
-                        <tr>
-                            <td>VAT</td>
-                            <td class="number">{{ $money($vatAmount) }}</td>
-                        </tr>
+                        @include('BackEnd.partials.discount-vat-rows', ['order' => $receipt, 'formatAmount' => $money])
                         <tr class="grand">
                             <td>{{ __('common.grand_total') }}</td>
                             <td class="number">{{ $money($grandTotal) }}</td>
                         </tr>
-                        <tr>
+                        <tr class="paid">
                             <td>{{ __('common.paid_amount') }}</td>
                             <td class="number">{{ $money($paidAmount) }}</td>
                         </tr>
-                        <tr>
+                        <tr class="due">
                             <td>{{ __('common.due_amount') }}</td>
                             <td class="number">{{ $money($dueAmount) }}</td>
                         </tr>

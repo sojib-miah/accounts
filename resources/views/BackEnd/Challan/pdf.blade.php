@@ -373,6 +373,10 @@
 
 
             /* POS Machine Receipt - 80mm thermal printer */
+            .total-label {
+                font-size: 14px;
+            }
+
             .design-pos.sheet {
                 page: pos;
                 box-sizing: border-box !important;
@@ -665,6 +669,8 @@
                 size: 80mm auto;
                 margin: 3mm;
             }
+
+            @include('BackEnd.partials.pdf-tight-styles', ['narrow' => ($design ?? '') === 'pos', 'cardHeight' => 118])
         </style>
     </head>
 
@@ -840,12 +846,7 @@
                                 <td></td>
                             </tr>
                             @else
-                            <tr>
-                                <td colspan="3"></td>
-                                <td colspan="2" align="right">Total Qty:
-                                    {{ $formatQty($totalQty) }}</td>
-                                <td colspan="2"></td>
-                            </tr>
+                            @include('BackEnd.partials.items-total-row', ['qtySpan' => 6, 'amountSpan' => 1, 'qty' => $formatQty($totalQty)])
                             @endif
                         @endif
                     </tbody>
@@ -857,17 +858,21 @@
                 <span>{{ $receipt->remarks ?? '—' }}</span>
             </div>
 
-            <section class="signature-section">
-                <div class="signature">
-                    Prepared By
-                    <small>Name, Signature & Seal</small>
+            <div class="signature-area">
+                <div class="signature-holder">
+                    <section class="signature-section">
+                        <div class="signature">
+                            Prepared By
+                            <small>Name, Signature & Seal</small>
+                        </div>
+                        <div></div>
+                        <div class="signature">
+                            Received By
+                            <small>Name, Signature & Seal</small>
+                        </div>
+                    </section>
                 </div>
-                <div></div>
-                <div class="signature">
-                    Received By
-                    <small>Name, Signature & Seal</small>
-                </div>
-            </section>
+            </div>
         </main>
     </body>
 
