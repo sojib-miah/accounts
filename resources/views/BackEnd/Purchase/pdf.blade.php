@@ -17,8 +17,7 @@
 
         <style>
             @page {
-                size: A4 portrait;
-                margin: 0;
+                margin: {{ ($design ?? '') === 'pos' ? '3mm' : '0' }};
             }
 
             @page pos {
@@ -35,7 +34,7 @@
                 padding: 0;
                 color: #263445;
                 background: #fff;
-                font: 10px "DejaVu Sans", sans-serif;
+                font: 10px "Noto Sans Bengali", "Nirmala UI", DejaVu Sans, sans-serif;
             }
 
             .toolbar {
@@ -69,14 +68,16 @@
             }
 
             .company-logo {
-                object-fit: contain;
+                width: auto;
+                height: auto;
+                max-width: 150px;
+                max-height: 58px;
             }
 
             .company-header td.logo-cell {
                 width: 70px;
             }
 
-            .company-logo,
             .logo-placeholder {
                 width: 58px;
                 height: 58px;
@@ -165,8 +166,8 @@
 
             .information-row span:first-child {
                 display: table-cell;
-                width: 70px;
-                min-width: 70px;
+                width: 90px;
+                min-width: 90px;
                 vertical-align: top;
                 white-space: normal;
             }
@@ -219,22 +220,22 @@
 
             .items th:nth-child(1),
             .items td:nth-child(1) {
-                width: 5%;
+                width: 4%;
             }
 
             .items th:nth-child(2),
             .items td:nth-child(2) {
-                width: 12%;
+                width: 10%;
             }
 
             .items th:nth-child(3),
             .items td:nth-child(3) {
-                width: 24%;
+                width: 23%;
             }
 
             .items th:nth-child(4),
             .items td:nth-child(4) {
-                width: 11%;
+                width: 9%;
             }
 
             .items th:nth-child(5),
@@ -244,17 +245,27 @@
 
             .items th:nth-child(6),
             .items td:nth-child(6) {
-                width: 7%;
+                width: 6%;
             }
 
             .items th:nth-child(7),
             .items td:nth-child(7) {
-                width: 16%;
+                width: 12%;
             }
 
             .items th:nth-child(8),
             .items td:nth-child(8) {
-                width: 18%;
+                width: 7%;
+            }
+
+            .items th:nth-child(9),
+            .items td:nth-child(9) {
+                width: 10%;
+            }
+
+            .items th:nth-child(10),
+            .items td:nth-child(10) {
+                width: 12%;
             }
 
             .items .product-name {
@@ -281,7 +292,7 @@
 
             .summary-section {
                 width: 100%;
-                margin-top: 15px;
+                margin-top: 5px;
                 border-collapse: collapse;
                 table-layout: fixed;
             }
@@ -294,7 +305,7 @@
 
             .summary-section>tbody>tr>td:first-child {
                 width: 52%;
-                padding: 4px 14px 0 0;
+                padding: 14px 14px 0 0;
             }
 
             .summary-section>tbody>tr>td:last-child {
@@ -325,9 +336,13 @@
                 table-layout: fixed;
             }
 
+            .total-label {
+                font-size: 14px;
+            }
+
             .totals td {
                 padding: 6px 5px;
-                border-bottom: 1px solid #24598b;
+                border: 1px solid #24598b;
                 font-size: 9px;
                 font-weight: bold;
             }
@@ -464,7 +479,7 @@
 
             .design-pos.sheet {
                 page: pos;
-                width: 70mm;
+                width: 74mm;
                 margin: 0 auto;
                 padding: 7mm 0;
                 font-size: 8px;
@@ -481,9 +496,16 @@
             .design-pos .company-header td {
                 display: block;
                 width: 100%;
+                text-align: center;
             }
 
-            .design-pos .company-logo,
+            .design-pos .company-logo {
+                display: block;
+                margin: 0 auto;
+                max-width: 100px;
+                max-height: 38px;
+            }
+
             .design-pos .logo-placeholder {
                 margin: 0 auto 6px;
             }
@@ -502,6 +524,11 @@
             .design-pos .information-grid td {
                 display: block;
                 width: 100%;
+            }
+
+            .design-pos .information-grid {
+                margin: 0 0 8px;
+                border-spacing: 0;
             }
 
             .design-pos .information-card {
@@ -529,19 +556,37 @@
                 white-space: normal;
             }
 
+            .design-pos .items th:nth-child(2),
+            .design-pos .items td:nth-child(2),
             .design-pos .items th:nth-child(4),
             .design-pos .items td:nth-child(4),
             .design-pos .items th:nth-child(6),
-            .design-pos .items td:nth-child(6) {
+            .design-pos .items td:nth-child(6),
+            .design-pos .items th:nth-child(8),
+            .design-pos .items td:nth-child(8),
+            .design-pos .items th:nth-child(9),
+            .design-pos .items td:nth-child(9) {
                 display: none;
             }
 
             .design-pos .summary-section,
-            .design-pos .summary-section tbody,
-            .design-pos .summary-section tr,
-            .design-pos .summary-section td {
+            .design-pos .summary-section>tbody,
+            .design-pos .summary-section>tbody>tr,
+            .design-pos .summary-section>tbody>tr>td,
+            .design-pos .summary-section>tr,
+            .design-pos .summary-section>tr>td {
                 display: block;
                 width: 100%;
+            }
+
+            .design-pos .items .number,
+            .design-pos .payment-table .number {
+                white-space: nowrap;
+            }
+
+            .design-pos .items .product-name,
+            .design-pos .items .product-details {
+                font-size: 7px;
             }
 
             .design-pos .summary-section>tbody>tr>td:first-child {
@@ -582,6 +627,8 @@
             .signature-section {
                 page-break-inside: avoid;
             }
+
+            @include('BackEnd.partials.pdf-tight-styles', ['narrow' => ($design ?? '') === 'pos', 'cardHeight' => 118])
         </style>
     </head>
 
@@ -642,7 +689,7 @@
                             <p>
                                 Phone: {{ data_get($company, 'phone', data_get($branch, 'phone_one', '')) }}
                                 · Email: {{ data_get($company, 'email', data_get($branch, 'email', '')) }}
-                                · Web: {{ data_get($company, 'website', '') }}
+                                {{ data_get($company, 'website') ? '· Web: ' . data_get($company, 'website') : '' }}
                             </p>
 
                             <p>
@@ -730,7 +777,7 @@
                             <div class="information-row">
                                 <span>Payment Status</span>
                                 <span>:</span>
-                                <strong>{{ $purchase->payment_status ?? '—' }}</strong>
+                                <strong>{{ $purchase->document_status }}</strong>
                             </div>
 
                             <div class="information-row">
@@ -753,6 +800,8 @@
                         <th width="40" class="number">Qty</th>
                         <th width="45">UOM</th>
                         <th width="85" class="number">Unit Price</th>
+                        <th width="45" class="number">VAT %</th>
+                        <th width="65" class="number">VAT Amount</th>
                         <th width="90" class="number">Amount</th>
                     </tr>
                 </thead>
@@ -760,7 +809,7 @@
                     @forelse ($purchase->items as $item)
                         @php
                             $product = $item->product;
-                            $serials = $item->serialNumbers->pluck('serial_no')->implode(', ');
+                            $serials = $item->purchasedSerials->pluck('serial_no')->implode(', ');
                             $model = data_get($product, 'model', data_get($product, 'model_no', ''));
                             $sku = data_get($product, 'sku', '');
                         @endphp
@@ -796,24 +845,36 @@
                             <td class="number">
                                 {{ format_number($item->rate, 2) }}
                             </td>
+                            <td class="number">{{ format_number($item->vat_percent, 2) }}%</td>
+                            <td class="number">{{ format_number($item->vat_amount, 2) }}</td>
                             <td class="number">
                                 {{ format_number($item->amount, 2) }}
                             </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="8" class="center">
+                            <td colspan="10" class="center">
                                 No product found
                             </td>
                         </tr>
                     @endforelse
                     @if ($purchase->items->isNotEmpty())
+                        @if ($design === 'pos')
                         <tr>
-                            <td colspan="3"></td>
-                            <td colspan="2" align="right">Total Qty:
-                                {{ format_number($purchase->items->sum('qty'), 2) }}</td>
-                            <td colspan="3"></td>
+                            <td></td>
+                            <td></td>
+                            <td class="number"><strong>Total Qty</strong></td>
+                            <td></td>
+                            <td class="number"><strong>{{ format_number($purchase->items->sum('qty'), 2) }}</strong></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td class="number"><strong>{{ format_number($purchase->sub_total, 2) }}</strong></td>
                         </tr>
+                        @else
+                        @include('BackEnd.partials.items-total-row', ['qtySpan' => 6, 'amountSpan' => 4, 'qty' => format_number($purchase->items->sum('qty'), 2), 'amount' => format_number($purchase->sub_total, 2)])
+                        @endif
                     @endif
                 </tbody>
             </table>
@@ -828,30 +889,13 @@
                             </p>
                             <div class="payment-status">
                                 <strong style="display:inline;">Payment Status:</strong>
-                                <span style="font-weight: 600">{{ $purchase->payment_status ?? 'Pending' }}</span>
+                                <span style="font-weight: 600">{{ $purchase->document_status }}</span>
                             </div>
                         </div>
                     </td>
                     <td>
                         <table class="totals">
-                            <tr>
-                                <td>Sub Total</td>
-                                <td class="number">
-                                    {{ format_number($purchase->sub_total, 2) }}
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>Discount</td>
-                                <td class="number">
-                                    {{ format_number($purchase->discount, 2) }}
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>VAT</td>
-                                <td class="number">
-                                    {{ format_number($purchase->vat, 2) }}
-                                </td>
-                            </tr>
+                            @include('BackEnd.partials.discount-vat-rows', ['order' => $purchase])
                             <tr class="grand-total">
                                 <td>Grand Total</td>
                                 <td class="number">
@@ -864,6 +908,7 @@
                                     {{ format_number($purchase->paid_amount, 2) }}
                                 </td>
                             </tr>
+                            @include('BackEnd.partials.return-totals', ['order' => $purchase])
                             <tr class="due">
                                 <td>Due Amount</td>
                                 <td class="number">
@@ -902,7 +947,7 @@
                                                 {{ $payment->account->account_number }}</small>
                                         @endif
                                     </td>
-                                    <td class="number">{{ $money($payment->amount) }}</td>
+                                    <td class="number">{{ $design === 'pos' ? format_number($payment->amount, 2) : $money($payment->amount) }}</td>
                                     <td>{{ $payment->note ?? '—' }}</td>
                                 </tr>
                             @endforeach
@@ -916,12 +961,16 @@
                 <span>{{ $purchase->remarks ?: '—' }}</span>
             </div>
             {{-- Signatures --}}
-            <table class="signature-section">
-                <tr>
-                    <td>Received By / Supplier Signature</td>
-                    <td>Authorised Signature & Company Seal</td>
-                </tr>
-            </table>
+            <div class="signature-area">
+                <div class="signature-holder">
+                    <table class="signature-section">
+                        <tr>
+                            <td>Received By / Supplier Signature</td>
+                            <td>Authorised Signature & Company Seal</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
         </main>
     </body>
 

@@ -86,14 +86,15 @@
 
             .company-logo-cell {
                 display: table-cell;
-                width: 70px;
+                width: 165px;
                 vertical-align: middle;
             }
 
             .company-logo {
-                width: 58px;
-                height: 58px;
-                object-fit: contain;
+                width: auto;
+                height: auto;
+                max-width: 150px;
+                max-height: 58px;
             }
 
             .logo-placeholder {
@@ -285,7 +286,7 @@
                 display: table;
                 width: 100%;
                 table-layout: fixed;
-                margin-top: 14px;
+                margin-top: 5px;
             }
 
             .summary-left,
@@ -295,12 +296,12 @@
             }
 
             .summary-left {
-                width: 48%;
-                padding-right: 12px;
+                width: 52%;
+                padding: 10px 12px 0 0;
             }
 
             .summary-right {
-                width: 52%;
+                width: 48%;
             }
 
             .amount-words {
@@ -326,10 +327,15 @@
                 border-collapse: collapse;
             }
 
+            .total-label {
+                font-size: 14px;
+            }
+
             .totals td {
                 padding: 7px 6px;
-                border-bottom: 1px solid #24598b;
+                border: 1px solid #24598b;
                 font-size: 10px;
+                font-weight: 600;
             }
 
             .totals .grand td {
@@ -512,8 +518,8 @@
             }
 
             .design-thermal .company-logo {
-                width: 38px;
-                height: 38px;
+                max-width: 38px;
+                max-height: 38px;
                 object-fit: contain;
                 margin: 0 auto 5px;
             }
@@ -724,11 +730,14 @@
                 margin-top: 4px;
             }
 
+            .design-thermal .total-label {
+                font-size: 7px;
+            }
+
             .design-thermal .totals td {
                 padding: 4px 3px;
                 font-size: 7px;
                 line-height: 1.35;
-                border-bottom: 1px dashed #aeb9c6;
                 vertical-align: top;
             }
 
@@ -738,14 +747,6 @@
 
             .design-thermal .totals td:last-child {
                 width: 42%;
-            }
-
-            .design-thermal .totals .discount-row td {
-                color: #b45309;
-            }
-
-            .design-thermal .totals .vat-row td {
-                color: #475569;
             }
 
             .design-thermal .totals .grand td {
@@ -963,12 +964,6 @@
             : '—';
 
         $subtotal = (float) ($receipt->sub_total ?? $items->sum('amount'));
-        $discount = (float) ($receipt->discount ?? 0);
-        $vatAmount = (float) $items->sum('vat_amount');
-        if ($vatAmount <= 0) {
-            $vatAmount = (float) ($receipt->vat ?? 0);
-        }
-        $vatPercent = (float) ($items->sum('vat_percent') > 0 ? $items->avg('vat_percent') : 0);
         $grandTotal = (float) ($receipt->total_amount ?? 0);
         $paidAmount = (float) ($receipt->paid_amount ?? $payments->sum('amount'));
         $dueAmount = (float) ($receipt->due_amount ?? max(0, $grandTotal - $paidAmount));
@@ -983,7 +978,7 @@
         $companyEmail = $company->email ?? ($branch->email ?? '');
         $companyWebsite = $company->website ?? '';
         $status = $receipt->status ?? 'Completed';
-        $paymentStatus = $receipt->payment_status ?? ($dueAmount <= 0 ? 'Paid' : 'Due');
+        $paymentStatus = $receipt->document_status;
         $preparedBy = $receipt->creator->name ?? '—';
         $formatQty = fn($qty) => rtrim(rtrim(format_number((float) $qty, 2), '0'), '.');
         $amountInWords = numberToWords($receipt->total_amount);
@@ -1044,7 +1039,7 @@
                     <h1>{{ $companyName }}</h1>
                     <p>{{ $companyAddress }}</p>
                     <p>
-                        Phone: {{ $companyPhone }} · Email: {{ $companyEmail }} · Web: {{ $companyWebsite }}
+                        Phone: {{ $companyPhone }} · Email: {{ $companyEmail }}{{ $companyWebsite ? ' · Web: ' . $companyWebsite : '' }}
                     </p>
                     <p>
                         BIN: {{ data_get($company, 'bin', '—') }}
@@ -1107,13 +1102,13 @@
                             <th style="width: 4%;" class="center">SN</th>
                             <th style="width: 10%;">Part No</th>
                             <th style="width: 22%;">Product / Description</th>
-                            <th style="width: 8%;">Warranty</th>
+                            <th style="width: 10%;">Warranty</th>
                             <th style="width: 6%;" class="number">Qty</th>
                             <th style="width: 6%;">UOM</th>
                             <th style="width: 12%;" class="number">Unit Price</th>
                             <th style="width: 8%;" class="number">VAT %</th>
                             <th style="width: 10%;" class="number">VAT Amount</th>
-                            <th style="width: 14%;" class="number">Amount</th>
+                            <th style="width: 12%;" class="number">Amount</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -1130,6 +1125,7 @@
                                     {{ $product->sku ?? '—' }}
                                 </td>
                                 <td>
+                                    <strong>{{ $product->name ?? __('common.deleted_product') }}</strong><br>
                                     @if ($model)
                                         Model: {{ $model }}
                                     @endif
@@ -1142,7 +1138,7 @@
                                         <br>S/N: {{ $serials }}
                                     @endif
 
-                                    @if (!$model && !$sku && !$serials && $product->description)
+                                    @if (!$model && !$sku && !$serials && $product?->description)
                                         {{ $product->description }}
                                     @endif
 
@@ -1170,12 +1166,22 @@
                                 <td colspan="10" class="center">{{ __('common.no_items_found_invoice') }}</td>
                             </tr>
                         @endforelse
+                        @if ($design === 'thermal')
                         <tr>
-                            <td colspan="4"></td>
-                            <td align="right" colspan="2">Total Qty:
-                                {{ format_number($items->sum('qty'), 2) }}</td>
-                            <td colspan="4"></td>
+                            <td></td>
+                            <td></td>
+                            <td class="number"><strong>Total Qty</strong></td>
+                            <td></td>
+                            <td class="number"><strong>{{ format_number($items->sum('qty'), 2) }}</strong></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td class="number"><strong>{{ $money($subtotal) }}</strong></td>
                         </tr>
+                        @else
+                        @include('BackEnd.partials.items-total-row', ['qtySpan' => 6, 'amountSpan' => 4, 'qty' => format_number($items->sum('qty'), 2), 'amount' => $money($subtotal)])
+                        @endif
                     </tbody>
                 </table>
             </section>
@@ -1191,14 +1197,7 @@
 
                 <div class="summary-right">
                     <table class="totals">
-                        <tr>
-                            <td>{{ __('common.subtotal') }}</td>
-                            <td class="number">{{ $money($subtotal) }}</td>
-                        </tr>
-                        <tr class="discount-row">
-                            <td>{{ __('common.discount') }}</td>
-                            <td class="number">- {{ $money($discount) }}</td>
-                        </tr>
+                        @include('BackEnd.partials.discount-vat-rows', ['order' => $receipt, 'formatAmount' => $money])
                         <tr class="grand">
                             <td>{{ __('common.grand_total') }}</td>
                             <td class="number">{{ $money($grandTotal) }}</td>
@@ -1207,6 +1206,7 @@
                             <td>{{ __('common.paid_amount') }}</td>
                             <td class="number">{{ $money($paidAmount) }}</td>
                         </tr>
+                        @include('BackEnd.partials.return-totals', ['order' => $receipt])
                         <tr class="due">
                             <td>{{ __('common.due_amount') }}</td>
                             <td class="number">{{ $money($dueAmount) }}</td>
@@ -1258,7 +1258,7 @@
             </div>
 
             <section class="signature-section">
-                <div class="signature">{{ __('common.prepared_by') }}</div>
+                <div class="signature">{{ __('common.prepared_by_label') }}</div>
                 <div></div>
                 <div class="signature">{{ __('common.authorized_signature') }}</div>
             </section>

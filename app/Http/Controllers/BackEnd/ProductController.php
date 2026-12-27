@@ -10,27 +10,10 @@ use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
-use Illuminate\Validation\Rule;
-use Illuminate\Validation\Rules\Unique;
 use PackageHelper;
 
 class ProductController extends Controller
 {
-    /**
-     * Unique inside one company, or inside one user's own products when that
-     * user does not belong to a company. Other companies may reuse the value.
-     */
-    private function uniqueForOwner(string $column, ?int $companyId, ?int $userId): Unique
-    {
-        return Rule::unique('products', $column)->where(function ($query) use ($companyId, $userId) {
-            if ($companyId) {
-                $query->where('company_id', $companyId);
-            } else {
-                $query->whereNull('company_id')->where('created_by', $userId);
-            }
-        });
-    }
-
     /**
      * Display a listing of the resource.
      */
@@ -118,13 +101,13 @@ class ProductController extends Controller
         $userId = Auth::id();
 
         $request->validateWithBag('add', [
-            'product_code' => ['required', 'max:255', $this->uniqueForOwner('product_code', $companyId, $userId)],
+            'product_code' => ['required', 'max:255', $this->uniqueForOwner('products', 'product_code', $companyId, $userId)],
             'category_id' => 'required|exists:categories,id',
             'brand_id' => 'required|exists:brands,id',
             'name' => 'required|max:255',
-            'model_no' => ['required', 'max:255', $this->uniqueForOwner('model_no', $companyId, $userId)],
+            'model_no' => ['required', 'max:255', $this->uniqueForOwner('products', 'model_no', $companyId, $userId)],
             'barcode' => 'nullable',
-            'sku' => ['required', 'max:255', $this->uniqueForOwner('sku', $companyId, $userId)],
+            'sku' => ['required', 'max:255', $this->uniqueForOwner('products', 'sku', $companyId, $userId)],
             'unit' => 'required',
             'minimum_stock' => 'required|numeric|min:0',
             'status' => 'required',
@@ -135,12 +118,7 @@ class ProductController extends Controller
 
         // package limit check
         if (! Auth::user()->hasRole('Super-Admin')) {
-            $totalCompany = Company::where(function ($q) {
-                $q->where('created_by', Auth::id())
-                    ->orWhere('id', Auth::user()->company_id);
-            })->count();
-
-            if ($message = PackageHelper::checkLimit('product_limit', $totalCompany)) {
+            if ($message = PackageHelper::checkLimit('product_limit')) {
                 return back()->with('error', $message);
             }
         }
@@ -185,14 +163,14 @@ class ProductController extends Controller
         $userId = $product->created_by;
 
         $validator = Validator::make($request->all(), [
-            'product_code' => ['required', 'max:255', $this->uniqueForOwner('product_code', $companyId, $userId)->ignore($product->id)],
+            'product_code' => ['required', 'max:255', $this->uniqueForOwner('products', 'product_code', $companyId, $userId)->ignore($product->id)],
             'category_id' => 'required|exists:categories,id',
             'brand_id' => 'required|exists:brands,id',
             'name' => 'required|max:255',
-            'model_no' => ['required', 'max:255', $this->uniqueForOwner('model_no', $companyId, $userId)->ignore($product->id)],
+            'model_no' => ['required', 'max:255', $this->uniqueForOwner('products', 'model_no', $companyId, $userId)->ignore($product->id)],
             'minimum_stock' => 'required|numeric|min:0',
             'unit' => 'required',
-            'sku' => ['required', 'max:255', $this->uniqueForOwner('sku', $companyId, $userId)->ignore($product->id)],
+            'sku' => ['required', 'max:255', $this->uniqueForOwner('products', 'sku', $companyId, $userId)->ignore($product->id)],
             'barcode' => 'nullable',
             'status' => 'required',
             'description' => 'nullable',

@@ -30,6 +30,7 @@ use Illuminate\Auth\Events\Failed;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Auth\Events\Logout;
 use Illuminate\Auth\Events\Registered;
+use Illuminate\Foundation\Console\ServeCommand;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\ServiceProvider;
@@ -50,6 +51,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Paginator::useBootstrapFive();
+        $this->enableOpcacheForLocalServer();
 
         Event::listen(Registered::class, [AuthActivityListener::class, 'registered']);
         Event::listen(Login::class, [AuthActivityListener::class, 'login']);
@@ -83,6 +85,28 @@ class AppServiceProvider extends ServiceProvider
 
         foreach ($models as $model) {
             $model::observe(ActivityObserver::class);
+        }
+    }
+
+    /**
+     * Let "php artisan serve" keep compiled PHP in memory when the PHP
+     * installation has OPcache but does not load it. Without it every request
+     * compiles the whole framework again.
+     */
+    private function enableOpcacheForLocalServer(): void
+    {
+        $isServeCommand = $this->app->runningInConsole() && ($_SERVER['argv'][1] ?? null) === 'serve';
+
+        if (! $isServeCommand || extension_loaded('Zend OPcache') || getenv('PHP_INI_SCAN_DIR') !== false) {
+            return;
+        }
+
+        $extension = PHP_OS_FAMILY === 'Windows' ? 'php_opcache.dll' : 'opcache.so';
+
+        if (is_file(ini_get('extension_dir').DIRECTORY_SEPARATOR.$extension)) {
+            // The empty first entry keeps the default ini directory of PHP.
+            $_ENV['PHP_INI_SCAN_DIR'] = PATH_SEPARATOR.base_path('bootstrap/php');
+            ServeCommand::$passthroughVariables[] = 'PHP_INI_SCAN_DIR';
         }
     }
 }

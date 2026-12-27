@@ -11,8 +11,8 @@ use App\Models\Company;
 use App\Models\Party;
 use App\Models\PaymentType;
 use App\Models\Receipt;
-use App\Models\ReceiptItem;
 use App\Models\ReceiptPayment;
+use App\Support\ItemisedReceipt;
 use App\Support\ReceiptNumberGenerator;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -96,23 +96,7 @@ class IncomeReceiptController extends Controller
 
         DB::beginTransaction();
         try {
-            $items = json_decode($request->items, true);
-            if (! $items || count($items) == 0) {
-                return back()->withInput()->with('error', __('messages.please_add_at_least_one_item'));
-            }
-            $totalQty = 0;
-            $subTotal = 0;
-            foreach ($items as $item) {
-                $qty = $item['qty'] ?? 1;
-                $amount = $item['amount'];
-                $totalQty += $qty;
-                $subTotal += $amount;
-            }
-            $discount = (float) ($request->discount ?? 0);
-            $vatPercent = (float) ($request->vat ?? 0);
-            $afterDiscount = $subTotal - $discount;
-            $vatAmount = ($afterDiscount * $vatPercent) / 100;
-            $grandTotal = $afterDiscount + $vatAmount;
+            ['items' => $items, 'totals' => $totals] = ItemisedReceipt::calculate($request->items, $request->discount, $request->vat);
             $receipt = Receipt::create([
                 'receipt_no' => $this->generateReceiptNo(),
                 'type' => $request->type,
@@ -121,28 +105,14 @@ class IncomeReceiptController extends Controller
                 'party_id' => $request->party_id,
                 'receipt_date' => $request->receipt_date,
                 'remarks' => $request->remarks,
-                'total_qty' => $totalQty,
-                'sub_total' => $subTotal,
-                'discount' => $discount,
-                'vat' => $vatPercent,
-                'total_amount' => $grandTotal,
+                ...$totals,
                 'paid_amount' => 0,
-                'due_amount' => $grandTotal,
+                'due_amount' => $totals['total_amount'],
                 'payment_status' => 'Pending',
                 'status' => 'Completed',
                 'created_by' => Auth::id(),
             ]);
-            foreach ($items as $item) {
-                ReceiptItem::create([
-                    'receipt_id' => $receipt->id,
-                    'category_id' => $item['category_id'],
-                    'account_head_id' => $item['account_head_id'],
-                    'qty' => $item['qty'] ?? 1,
-                    'rate' => $item['rate'] ?? $item['amount'],
-                    'amount' => $item['amount'],
-                    'details' => $item['details'] ?? null,
-                ]);
-            }
+            $receipt->items()->createMany($items);
             DB::commit();
 
             return redirect()->route('income.receipt.show', $receipt->id)->with('success', __('messages.invoice_created_successfully'));
@@ -236,62 +206,23 @@ class IncomeReceiptController extends Controller
             'receipt_date' => 'required|date',
             'items' => 'required',
         ]);
+        if ($receipt->status === 'Cancelled') {
+            return back()->withInput()->with('error', __('messages.cancelled_receipt_cannot_be_updated'));
+        }
         DB::beginTransaction();
         try {
-            $items = json_decode($request->items, true);
-            if (! $items || count($items) == 0) {
-                return back()->withInput()->with('error', __('messages.please_add_at_least_one_item'));
-            }
-            $totalQty = 0;
-            $subTotal = 0;
-            foreach ($items as $item) {
-                $qty = $item['qty'] ?? 1;
-                $amount = $item['amount'];
-                $totalQty += $qty;
-                $subTotal += $amount;
-            }
-            $discount = (float) ($request->discount ?? 0);
-            $vatPercent = (float) ($request->vat ?? 0);
-            $afterDiscount = $subTotal - $discount;
-            $vatAmount = ($afterDiscount * $vatPercent) / 100;
-            $grandTotal = $afterDiscount + $vatAmount;
+            ['items' => $items, 'totals' => $totals] = ItemisedReceipt::calculate($request->items, $request->discount, $request->vat);
             $receipt->update([
                 'branch_id' => $request->branch_id,
                 'party_id' => $request->party_id,
                 'receipt_date' => $request->receipt_date,
                 'remarks' => $request->remarks,
-                'total_qty' => $totalQty,
-                'sub_total' => $subTotal,
-                'discount' => $discount,
-                'vat' => $vatPercent,
-                'total_amount' => $grandTotal,
-                'due_amount' => $grandTotal - $receipt->paid_amount,
+                ...$totals,
+                ...$receipt->paymentStateFor($totals['total_amount']),
                 'updated_by' => auth()->id(),
             ]);
             $receipt->items()->delete();
-            foreach ($items as $item) {
-                ReceiptItem::create([
-                    'receipt_id' => $receipt->id,
-                    'category_id' => $item['category_id'],
-                    'account_head_id' => $item['account_head_id'],
-                    'qty' => $item['qty'] ?? 1,
-                    'rate' => $item['rate'] ?? 0,
-                    'amount' => $item['amount'],
-                    'details' => $item['details'] ?? null,
-                ]);
-            }
-            if (
-                $receipt->paid_amount <= 0
-            ) {
-                $receipt->payment_status = 'Pending';
-            } elseif (
-                $receipt->paid_amount < $receipt->total_amount
-            ) {
-                $receipt->payment_status = 'Partial';
-            } else {
-                $receipt->payment_status = 'Paid';
-            }
-            $receipt->save();
+            $receipt->items()->createMany($items);
             DB::commit();
 
             return redirect()->route('income.receipt.show', $receipt->id)->with('success', __('messages.receipt_updated_successfully'));
@@ -311,6 +242,7 @@ class IncomeReceiptController extends Controller
             'company',
         ])
             ->where('party_id', $party->id)
+            ->whereIn('type', ['Sales-Order', 'Direct-Income'])
             ->where('is_invoice', true);
 
         if ($request->filled('search')) {
@@ -346,6 +278,7 @@ class IncomeReceiptController extends Controller
             ->whereHas('receipt', function ($q) use ($party) {
 
                 $q->where('party_id', $party->id)
+                    ->whereIn('type', ['Sales-Order', 'Direct-Income'])
                     ->where('is_invoice', true);
             });
 
@@ -371,14 +304,17 @@ class IncomeReceiptController extends Controller
             ->paginate(20, ['*'], 'payment_page')
             ->withQueryString();
         $invoice = Receipt::where('party_id', $party->id)
+            ->whereIn('type', ['Sales-Order', 'Direct-Income'])
+            ->where('status', '!=', 'Cancelled')
             ->where('is_invoice', true);
 
+        $totals = Receipt::netTotals($invoice);
         $summary = [
-            'receipt_count' => (clone $invoice)->count(),
-            'qty' => (clone $invoice)->sum('total_qty'),
-            'net' => (clone $invoice)->sum('total_amount'),
-            'paid' => (clone $invoice)->sum('paid_amount'),
-            'due' => (clone $invoice)->sum('due_amount'),
+            'receipt_count' => $totals['total_orders'],
+            'qty' => $totals['total_qty'],
+            'net' => $totals['total_amount'],
+            'paid' => $totals['total_paid'],
+            'due' => $totals['total_due'],
         ];
 
         $paymentTypes = PaymentType::where('status', 'Active')
@@ -392,7 +328,6 @@ class IncomeReceiptController extends Controller
             ->get();
 
         $accounts = Account::where('status', 'Active')
-            ->where('current_balance', '>', 0)
             ->with('paymentType')
             ->when(
                 ! Auth::user()->hasRole('Super-Admin'),
@@ -531,8 +466,7 @@ class IncomeReceiptController extends Controller
 
             $oldPaidAmount = round((float) $receipt->paid_amount, 2);
             $newPaidAmount = round($oldPaidAmount + $amount, 2);
-            $totalAmount = round((float) $receipt->total_amount, 2);
-            $newDueAmount = round($totalAmount - $newPaidAmount, 2);
+            $newDueAmount = round((float) $receipt->due_amount - $amount, 2);
             if ($newDueAmount < 0) {
                 $newDueAmount = 0;
             }

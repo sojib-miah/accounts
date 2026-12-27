@@ -46,15 +46,14 @@
                         <tr>
                             <th>{{ __('common.discount') }}</th>
                             <td>
-                                <input type="number" step="1" id="discount" name="discount"
+                                <input type="number" step="any" id="discount" name="discount"
                                     value="{{ old('discount', 0) }}" class="form-control text-end">
                             </td>
                         </tr>
                         <tr>
-                            <th>{{ __('common.vat') }} (%)</th>
+                            <th>{{ __('common.total_vat') }}</th>
                             <td>
-                                <input type="number" step="1" id="vat" name="vat"
-                                    value="{{ old('vat', 0) }}" class="form-control text-end">
+                                <input type="text" id="total_vat" class="form-control text-end" value="0.00" readonly>
                             </td>
                         </tr>
                         <tr>
@@ -67,7 +66,7 @@
                         <tr class="d-none">
                             <th>{{ __('common.paid_amount') }}</th>
                             <td>
-                                <input type="number" step="1" id="paidAmount" name="paid_amount"
+                                <input type="number" step="any" id="paidAmount" name="paid_amount"
                                     value="{{ old('paid_amount', 0) }}" class="form-control text-end">
                             </td>
                         </tr>

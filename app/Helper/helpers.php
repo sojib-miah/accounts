@@ -1,7 +1,15 @@
 <?php
 
+use App\Models\Account;
+use App\Models\Branch;
+use App\Models\Company;
 use App\Models\CompanyPackage;
+use App\Models\CustomerCompany;
+use App\Models\PaymentType;
+use App\Models\Product;
+use App\Models\Receipt;
 use App\Models\Setting;
+use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 
 if (! function_exists('format_number')) {
@@ -49,16 +57,65 @@ if (! function_exists('setting')) {
             return null;
         }
 
-        return Setting::where('user_id', Auth::id())->first();
+        $userId = Auth::id();
+
+        return once(fn () => Setting::where('user_id', $userId)->first());
+    }
+}
+
+if (! function_exists('versioned_asset')) {
+    /**
+     * URL of a CSS or JavaScript file that changes whenever the file changes,
+     * so browsers can keep it and never show an old copy.
+     */
+    function versioned_asset(string $path): string
+    {
+        $file = public_path(ltrim($path, '/'));
+
+        return asset($path).(is_file($file) ? '?v='.filemtime($file) : '');
+    }
+}
+
+if (! function_exists('avatar_placeholder')) {
+    /**
+     * Picture with the initials of a name, for users without a photo.
+     */
+    function avatar_placeholder(?string $name): string
+    {
+        $words = preg_split('/\s+/u', trim((string) $name), -1, PREG_SPLIT_NO_EMPTY);
+        $initials = mb_strtoupper(implode('', array_map(fn (string $word): string => mb_substr($word, 0, 1), array_slice($words, 0, 2))));
+
+        return 'data:image/svg+xml;base64,'.base64_encode(
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#dddddd"/>'
+            .'<text x="32" y="33" fill="#222222" font-family="sans-serif" font-size="26" text-anchor="middle" dominant-baseline="middle">'.e($initials).'</text></svg>'
+        );
     }
 }
 
 if (! function_exists('numberToWords')) {
-    function numberToWords($number)
+    /**
+     * An amount in words the way it is counted in Bangladesh, for example
+     * "One lakh twenty thousand taka and fifty paisa only".
+     */
+    function numberToWords($number): string
     {
+        $paisa = (int) round(abs((float) $number) * 100);
+        $taka = intdiv($paisa, 100);
+        $paisa %= 100;
         $formatter = new NumberFormatter('en', NumberFormatter::SPELLOUT);
 
-        return ucfirst($formatter->format($number));
+        $parts = [];
+        foreach (['crore' => 10000000, 'lakh' => 100000, 'thousand' => 1000, 'hundred' => 100] as $name => $size) {
+            if ($taka >= $size) {
+                $parts[] = $formatter->format(intdiv($taka, $size)).' '.$name;
+                $taka %= $size;
+            }
+        }
+        if ($taka > 0 || $parts === []) {
+            $parts[] = $formatter->format($taka);
+        }
+
+        return ucfirst(implode(' ', $parts)).' taka'.($paisa > 0 ? ' and '.$formatter->format($paisa).' paisa' : '').' only';
     }
 }
 
@@ -75,8 +132,11 @@ if (! class_exists('PackageHelper')) {
 
             return CompanyPackage::with('package')
                 ->where(function ($query) use ($user) {
-                    $query->where('company_id', $user->company_id)
-                        ->orWhere('user_id', $user->id);
+                    $query->where('user_id', $user->id);
+
+                    if ($user->company_id) {
+                        $query->orWhere('company_id', $user->company_id);
+                    }
                 })
                 ->where('status', 'Active')
                 ->where(function ($query) {
@@ -89,9 +149,43 @@ if (! class_exists('PackageHelper')) {
         }
 
         /**
-         * Check package limit
+         * Count what the user already used of a package limit. Sales orders
+         * are counted from the start of the current package.
          */
-        public static function checkLimit($field, $currentCount)
+        private static function used(string $field, CompanyPackage $companyPackage): int
+        {
+            $user = Auth::user();
+            $query = match ($field) {
+                'company_limit' => Company::query(),
+                'branch_limit' => Branch::query(),
+                'user_limit' => User::query(),
+                'supplier_limit' => CustomerCompany::where('status', 'Supplier'),
+                'customer_limit' => CustomerCompany::where('status', 'Customer'),
+                'payment_type_limit' => PaymentType::query(),
+                'account_limit' => Account::query(),
+                'product_limit' => Product::query(),
+                'sales_order_limit' => Receipt::whereIn('type', ['Sales-Order', 'Direct-Income'])
+                    ->when($companyPackage->start_date, fn ($query, $date) => $query->whereDate('created_at', '>=', $date)),
+            };
+
+            return $query->where(function ($query) use ($field, $user) {
+                $query->where('created_by', $user->id);
+
+                if ($user->company_id) {
+                    $query->orWhere($field === 'company_limit' ? 'id' : 'company_id', $user->company_id);
+                }
+
+                if ($field === 'user_limit') {
+                    $query->orWhere('id', $user->id);
+                }
+            })->count();
+        }
+
+        /**
+         * Get the message to show when the package does not allow one more, or
+         * null when there is room.
+         */
+        public static function checkLimit(string $field): ?string
         {
             $companyPackage = self::package();
 
@@ -109,11 +203,11 @@ if (! class_exists('PackageHelper')) {
             $limit = (int) $limit;
 
             if ($limit <= 0) {
-                return ucfirst(str_replace('_', ' ', $field)).' limit is not configured.';
+                return ucfirst(str_replace('_', ' ', $field)).' is not configured.';
             }
 
-            if ($currentCount >= $limit) {
-                return ucfirst(str_replace('_', ' ', $field)).' limit exceeded. Your package allows maximum '.$limit.'.';
+            if (self::used($field, $companyPackage) >= $limit) {
+                return ucfirst(str_replace('_', ' ', $field)).' exceeded. Your package allows maximum '.$limit.'.';
             }
 
             return null;

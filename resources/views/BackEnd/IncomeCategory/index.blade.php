@@ -95,7 +95,7 @@
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="submit" class="btn btn-danger btn-sm"
-                                                        onclick="return confirm('{{ __('common.delete_category_confirm') }}')">
+                                                        onclick="return confirm(@js(__('common.delete_category_confirm')))">
                                                         <i class="fa fa-trash"></i>
                                                     </button>
                                                 </form>

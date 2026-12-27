@@ -37,22 +37,6 @@ class Product extends Model
         return $this->hasMany(ReceiptItem::class);
     }
 
-    public function purchaseItems()
-    {
-        return $this->hasMany(ReceiptItem::class)
-            ->whereHas('receipt', function ($q) {
-                $q->where('type', 'Purchase-Order');
-            });
-    }
-
-    public function salesItems()
-    {
-        return $this->hasMany(ReceiptItem::class)
-            ->whereHas('receipt', function ($q) {
-                $q->where('type', 'Sales-Order');
-            });
-    }
-
     public function brand()
     {
         return $this->belongsTo(Brand::class);
@@ -65,7 +49,7 @@ class Product extends Model
 
     public function getWarrantyDaysAttribute()
     {
-        if (!$this->start_warranty || !$this->end_warranty) {
+        if (! $this->start_warranty || ! $this->end_warranty) {
             return 0;
         }
 

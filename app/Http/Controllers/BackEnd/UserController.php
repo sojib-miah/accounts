@@ -43,7 +43,7 @@ class UserController extends Controller
         $packages = Package::where('is_active', true)->orderBy('name')->get();
 
         $companies = Company::orderBy('name')
-            ->when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
+            ->when(!$user->hasRole('Super-Admin'), function ($query) use ($user) {
                 $query->where(function ($q) use ($user) {
                     $q->where('id', $user->company_id)->orWhere('created_by', $user->id);
                 });
@@ -55,7 +55,7 @@ class UserController extends Controller
     public function store(Request $request)
     {
         // Only a Super-Admin may hand out the Super-Admin role.
-        abort_if($request->role === 'Super-Admin' && ! Auth::user()->hasRole('Super-Admin'), 403);
+        abort_if($request->role === 'Super-Admin' && !Auth::user()->hasRole('Super-Admin'), 403);
 
         $request->validateWithBag('add', [
             'name' => 'required',
@@ -118,13 +118,13 @@ class UserController extends Controller
     public function update(Request $request, User $user)
     {
         // Only a Super-Admin may hand out the Super-Admin role.
-        abort_if($request->role === 'Super-Admin' && ! Auth::user()->hasRole('Super-Admin'), 403);
+        abort_if($request->role === 'Super-Admin' && !Auth::user()->hasRole('Super-Admin'), 403);
 
         $request->validateWithBag('edit', [
             'name' => 'required',
             'company_name' => 'required',
             'branch_name' => 'required',
-            'email' => 'required|email|unique:users,email,'.$user->id,
+            'email' => 'required|email|unique:users,email,' . $user->id,
             'role' => 'required',
             'package_id' => 'required|exists:packages,id',
         ]);
@@ -166,6 +166,10 @@ class UserController extends Controller
 
     public function destroy(User $user)
     {
+        if ($user->is(Auth::user())) {
+            return back()->with('error', __('messages.cannot_delete_own_account'));
+        }
+
         DB::beginTransaction();
         try {
             $user->delete();
@@ -195,7 +199,7 @@ class UserController extends Controller
     {
         $request->validate([
             'name' => 'required',
-            'email' => 'required|email|unique:users,email,'.Auth::id(),
+            'email' => 'required|email|unique:users,email,' . Auth::id(),
             'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ]);
 
@@ -207,16 +211,16 @@ class UserController extends Controller
 
             if (
                 $user->image &&
-                file_exists(public_path('uploads/users/'.$user->image))
+                file_exists(public_path('uploads/users/' . $user->image))
             ) {
-                unlink(public_path('uploads/users/'.$user->image));
+                unlink(public_path('uploads/users/' . $user->image));
             }
 
             $file = $request->file('image');
 
             $imageName =
-                time().'_'.
-                uniqid().'.'.
+                time() . '_' .
+                uniqid() . '.' .
                 $file->getClientOriginalExtension();
 
             $file->move(
@@ -244,10 +248,12 @@ class UserController extends Controller
             'password' => 'required|min:6|confirmed',
         ]);
         $user = Auth::user();
-        if (! Hash::check(
-            $request->current_password,
-            $user->password
-        )) {
+        if (
+            !Hash::check(
+                $request->current_password,
+                $user->password
+            )
+        ) {
             return back()->with(
                 'error',
                 'Current password incorrect'
@@ -286,14 +292,24 @@ class UserController extends Controller
         DB::beginTransaction();
         try {
             $user = User::onlyTrashed()->findOrFail($id);
+            // Delete user's profile image
+            if (
+                $user->image &&
+                file_exists(public_path('uploads/users/' . $user->image))
+            ) {
+                unlink(public_path('uploads/users/' . $user->image));
+            }
+            // Delete related company packages
             CompanyPackage::where('user_id', $user->id)->delete();
+            // Permanently delete user
             $user->forceDelete();
             DB::commit();
-
-            return back()->with('success', __('messages.user_permanently_deleted'));
+            return back()->with(
+                'success',
+                __('messages.user_permanently_deleted')
+            );
         } catch (\Exception $e) {
             DB::rollBack();
-
             return back()->with('error', $e->getMessage());
         }
     }

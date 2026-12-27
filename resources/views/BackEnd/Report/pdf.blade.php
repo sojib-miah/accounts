@@ -91,17 +91,14 @@
             <tr>
                 <td>
                     <div class="company">
-                        ComitsBD
+                        {{ $company->name ?? config('app.name') }}
                     </div>
-                    <div>
-                        {{ __('common.corporate_office') }}
-                    </div>
-                    <div>
-                        Dhaka, Bangladesh
-                    </div>
-                    <div>
-                        {{ __('common.phone_colon') }} +8801571276348
-                    </div>
+                    @if ($branch?->address)
+                        <div>{{ $branch->address }}</div>
+                    @endif
+                    @if ($branch?->phone)
+                        <div>{{ __('common.phone_colon') }} {{ $branch->phone }}</div>
+                    @endif
                 </td>
                 <td align="right">
                     <b>
@@ -152,7 +149,7 @@
             </tr>
             <tr>
                 <td class="summary-title">
-                    {{ __('common.gross_profit') }}
+                    {{ __('common.net_profit') }}
                 </td>
                 <td class="profit text-right">
                     {{ format_number($grossProfit, 2) }}
@@ -233,11 +230,14 @@
                 @forelse($recentReceipts as $receipt)
                     <tr>
                         <td>{{ document_number($receipt->receipt_no, 'RC-') }}</td>
-                        <td>{{ $receipt->party->name ?? '-' }}</td>
-                        <td>{{ __('common.' . strtolower($receipt->type)) }}</td>
+                        <td>{{ $receipt->party->name ?? ($receipt->customer_name ?: '-') }}</td>
+                        <td>{{ __('common.' . str($receipt->type)->lower()->replace('-', '_')) }}</td>
                         <td>{{ \Carbon\Carbon::parse($receipt->receipt_date)->format('d-m-Y') }}</td>
                         <td class="text-right">
                             {{ format_number($receipt->total_amount, 2) }}
+                            @if (in_array($receipt->status, ['Cancelled', 'Draft'], true))
+                                <br><small>({{ __('common.' . strtolower($receipt->status)) }})</small>
+                            @endif
                         </td>
                     </tr>
                 @empty
@@ -284,6 +284,9 @@
                         </td>
                         <td class="text-right">
                             {{ format_number($payment->amount, 2) }}
+                            @if ($payment->receipt->isReturn())
+                                <br><small>({{ __('common.refunded_amount') }})</small>
+                            @endif
                         </td>
                     </tr>
                 @empty
@@ -323,7 +326,7 @@
                             {{ $tran->voucher_no }}
                         </td>
                         <td>
-                            {{ $tran->transaction_type }}
+                            {{ __('common.' . str($tran->receipt->type ?? $tran->transaction_type)->lower()->replace('-', '_')) }}
                         </td>
                         <td>
                             {{ \Carbon\Carbon::parse($tran->transaction_date)->format('d-m-Y') }}
@@ -359,13 +362,13 @@
                     {{ __('common.total_receipts') }}
                 </td>
                 <td class="text-right">
-                    {{ $recentReceipts->count() }}
+                    {{ $totalReceipts }}
                 </td>
                 <td class="summary-title">
                     {{ __('common.total_payments') }}
                 </td>
                 <td class="text-right">
-                    {{ $recentPayments->count() }}
+                    {{ $totalPayments }}
                 </td>
             </tr>
             <tr>
@@ -400,7 +403,7 @@
         <table class="summary">
             <tr>
                 <td>
-                    ✔ {{ __('dashboard.total_income') }}
+                    {{ __('dashboard.total_income') }}
                 </td>
                 <td class="income text-right">
                     {{ format_number($totalIncome, 2) }}
@@ -408,7 +411,7 @@
             </tr>
             <tr>
                 <td>
-                    ✔ {{ __('dashboard.total_expense') }}
+                    {{ __('dashboard.total_expense') }}
                 </td>
                 <td class="expense text-right">
                     {{ format_number($totalExpense, 2) }}
@@ -416,7 +419,7 @@
             </tr>
             <tr>
                 <td>
-                    ✔ {{ __('common.gross_profit') }}
+                    {{ __('common.net_profit') }}
                 </td>
                 <td class="profit text-right">
                     {{ format_number($grossProfit, 2) }}

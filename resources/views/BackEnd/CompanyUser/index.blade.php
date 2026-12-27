@@ -95,7 +95,7 @@
                                                                 @method('DELETE')
                                                                 <button type="submit" class="dropdown-item text-danger"
                                                                     type="submit"
-                                                                    onclick="return confirm(@json(__('messages.are_you_sure_delete_user')))">
+                                                                    onclick="return confirm(@js(__('messages.are_you_sure_delete_user')))">
                                                                     <i class="fa fa-trash"></i> {{ __('common.delete') }}
                                                                 </button>
                                                             </form>

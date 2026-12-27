@@ -283,7 +283,7 @@
                                                     <td>
                                                         <input type="number" name="rate[]"
                                                             class="form-control rate text-end" min="0"
-                                                            step="1"
+                                                            step="any"
                                                             value="{{ old('rate.' . $loop->index, $item['rate']) }}"
                                                             required>
                                                     </td>
@@ -433,7 +433,7 @@
                     name="rate[]"
                     class="form-control rate text-end"
                     min="0"
-                    step="1"
+                    step="any"
                     value="0"
                     required>
             </td>

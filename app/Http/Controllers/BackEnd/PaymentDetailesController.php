@@ -23,6 +23,7 @@ class PaymentDetailesController extends Controller
             'payments.paymentType',
             'creator',
             'company',
+            'returns',
         ])->where('type', 'Expense')
             ->when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
                 $query->where('created_by', $user->id);
@@ -65,6 +66,7 @@ class PaymentDetailesController extends Controller
 
         // Summary Query
         $summary = Receipt::where('type', 'Expense')
+            ->where('status', '!=', 'Cancelled')
             ->when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
                 $query->where('created_by', $user->id);
             });
@@ -119,6 +121,7 @@ class PaymentDetailesController extends Controller
             'payments.paymentType',
             'payments.account',
             'creator',
+            'returns',
         ]);
 
         if ($request->filled('search')) {
@@ -154,13 +157,14 @@ class PaymentDetailesController extends Controller
             return Excel::download(new ReceiptListExport(clone $query), 'income-invoices.'.$format, $format === 'csv' ? \Maatwebsite\Excel\Excel::CSV : null);
         }
         $receipts = $query->latest('receipt_date')->latest('id')->paginate(10)->withQueryString();
-        $summary = clone $baseQuery;
-        $todayIncome = (clone $summary)->whereDate('receipt_date', today())->sum('total_amount');
-        $monthIncome = (clone $summary)->whereMonth('receipt_date', now()->month)->whereYear('receipt_date', now()->year)->sum('total_amount');
-        $yearIncome = (clone $summary)->whereYear('receipt_date', now()->year)->sum('total_amount');
-        $totalIncome = (clone $summary)->sum('total_amount');
-        $totalPaid = (clone $summary)->sum('paid_amount');
-        $totalDue = (clone $summary)->sum('due_amount');
+        $summary = (clone $baseQuery)->where('status', '!=', 'Cancelled');
+        $totals = Receipt::netTotals($summary);
+        $todayIncome = Receipt::netTotals((clone $summary)->whereDate('receipt_date', today()))['total_amount'];
+        $monthIncome = Receipt::netTotals((clone $summary)->whereMonth('receipt_date', now()->month)->whereYear('receipt_date', now()->year))['total_amount'];
+        $yearIncome = Receipt::netTotals((clone $summary)->whereYear('receipt_date', now()->year))['total_amount'];
+        $totalIncome = $totals['total_amount'];
+        $totalPaid = $totals['total_paid'];
+        $totalDue = $totals['total_due'];
         $totalInvoice = (clone $summary)->count();
         $paidInvoice = (clone $summary)->where('payment_status', 'Paid')->count();
         $partialInvoice = (clone $summary)->where('payment_status', 'Partial')->count();

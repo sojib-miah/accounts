@@ -23,7 +23,7 @@
                         </div>
                         <div class="col-md-6 mb-3">
                             <label>{{ __('common.price') }}</label>
-                            <input type="number" step="1" min="0" class="form-control" name="price"
+                            <input type="number" step="any" min="0" class="form-control" name="price"
                                 id="edit_price" placeholder="{{ __('common.enter_price') }}" required>
                             @error('price', 'edit')
                                 <small class="text-danger">{{ $message }}</small>

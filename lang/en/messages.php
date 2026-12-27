@@ -130,6 +130,15 @@ $messages = [
     'payment_gateway_is_not_configured_please_contact_support' => 'Payment gateway is not configured. Please contact support.',
     'unable_to_start_payment_please_check_the_payment_record_before_retrying' => 'Unable to start payment. Please check the payment record before retrying.',
     'unable_to_create_the_payment_please_contact_support' => 'Unable to create the payment. Please contact support.',
+    'item_needs_category_and_head' => 'Item :number needs a category and an account head.',
+    'item_has_invalid_qty_or_rate' => 'Item :number has an invalid quantity or rate.',
+    'discount_must_be_within_subtotal' => 'The discount must be between 0 and the subtotal.',
+    'vat_cannot_be_negative' => 'VAT cannot be negative.',
+    'account_balance_too_low_to_refund' => 'The account ":account" does not have enough balance to give this money back.',
+    'total_below_paid_amount' => 'The new total cannot be less than the amount already paid (:paid).',
+    'cancelled_receipt_cannot_be_updated' => 'A cancelled receipt cannot be changed.',
+    'return_cannot_be_reversed' => 'A return cannot be cancelled or deleted.',
+    'return_completed' => 'Return :number completed. Return value: :total, deducted from due: :adjusted, money refunded: :refunded.',
 ];
 
 return array_replace($messages, [
@@ -301,4 +310,11 @@ return array_replace($messages, [
     'unable_to_load_payment_accounts' => 'Unable to load payment accounts.',
     'unable_to_load_account' => 'Unable to load Account',
     'processing_payment' => 'Processing...',
+    'record_of_another_company' => 'The selected :field does not belong to your company.',
+    'purchase_with_sold_or_returned_units' => 'Some units of this purchase were already sold or returned, so it cannot be edited.',
+    'receipt_with_sold_or_returned_units' => 'Some units were already sold or returned, so this cannot be changed, cancelled or deleted.',
+    'record_in_use' => 'This record is already used elsewhere, so it cannot be deleted.',
+    'cannot_delete_own_account' => 'You cannot delete your own account.',
+    'receipt_cancelled_successfully' => 'Cancelled successfully. Its payments and stock were reversed.',
+    'direct_sales_updated_successfully' => 'Direct Sales updated successfully.',
 ]);

@@ -36,14 +36,14 @@ class BranchController extends Controller
                         });
                 });
             })
-            ->when(!$user->hasRole('Super-Admin'), function ($query) use ($user) {
+            ->when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
                 $query->where(function ($q) use ($user) {
                     $q->where('company_id', $user->company_id)->orWhere('created_by', $user->id);
                 });
             })->latest()->paginate(10)->withQueryString();
 
         $companies = Company::orderBy('name')
-            ->when(!$user->hasRole('Super-Admin'), function ($query) use ($user) {
+            ->when(! $user->hasRole('Super-Admin'), function ($query) use ($user) {
                 $query->where(function ($q) use ($user) {
                     $q->where('id', $user->company_id)->orWhere('created_by', $user->id);
                 });
@@ -71,14 +71,8 @@ class BranchController extends Controller
 
         // package limit check
         // Package branch limit check
-        if (!Auth::user()->hasRole('Super-Admin')) {
-
-            $totalBranch = Branch::where(function ($q) {
-                $q->where('created_by', Auth::id())
-                    ->orWhere('company_id', Auth::user()->company_id);
-            })->count();
-
-            if ($message = PackageHelper::checkLimit('branch_limit', $totalBranch)) {
+        if (! Auth::user()->hasRole('Super-Admin')) {
+            if ($message = PackageHelper::checkLimit('branch_limit')) {
                 return back()->with('error', $message);
             }
         }

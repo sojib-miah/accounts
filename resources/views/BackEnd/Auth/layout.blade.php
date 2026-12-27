@@ -7,8 +7,8 @@
         <title>@yield('title')</title>
         <link rel="icon" type="image/x-icon"
             href="{{ optional(setting())->favaicon ? asset('uploads/settings/' . setting()->favaicon) : asset('default-favicon.png') }}">
-        <link rel="stylesheet" href="{{ asset('/assets/vendor/css/core.css') }}">
-        <link rel="stylesheet" href="{{ asset('/assets/vendor/fonts/fontawesome.css') }}">
+        <link rel="stylesheet" href="{{ versioned_asset('/assets/vendor/css/core.css') }}">
+        <link rel="stylesheet" href="{{ versioned_asset('/assets/vendor/fonts/fontawesome.css') }}">
         <style>
             body.auth-page {
                 min-height: 100vh;

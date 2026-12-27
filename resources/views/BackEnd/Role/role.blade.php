@@ -49,7 +49,7 @@
                                             @csrf
                                             @method('DELETE')
                                             <button class="btn btn-sm btn-danger"
-                                                onclick="return confirm(@json(__('messages.delete_role')))">
+                                                onclick="return confirm(@js(__('messages.delete_role')))">
                                                 {{ __('common.delete') }}
                                             </button>
                                         </form>

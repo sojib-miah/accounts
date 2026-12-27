@@ -96,7 +96,7 @@
                                             <li>
                                                 @can('supplier-delete')
                                                     <form action="{{ route('supplier.destroy', $supplier->id) }}"
-                                                        method="POST" onsubmit="return confirm(@json(__('messages.are_you_sure_delete_supplier')));">
+                                                        method="POST" onsubmit="return confirm(@js(__('messages.are_you_sure_delete_supplier')));">
                                                         @csrf
                                                         @method('DELETE')
 

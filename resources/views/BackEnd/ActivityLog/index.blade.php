@@ -3,6 +3,33 @@
 @section('title', __('common.activity_logs'))
 
 @section('content')
+    @php
+        $moduleLabels = [
+            'authentication' => __('common.activity_authentication'),
+            'company' => __('common.activity_company'),
+            'branch' => __('common.activity_branch'),
+            'user' => __('common.activity_user'),
+            'package' => __('common.activity_package'),
+            'companypackage' => __('common.activity_company_package'),
+            'product' => __('common.activity_product'),
+            'brand' => __('common.brand'),
+            'category' => __('common.category'),
+            'serialnumber' => __('common.serial_number'),
+            'stocktransaction' => __('common.activity_stock_transaction'),
+            'party' => __('common.activity_party'),
+            'customercompany' => __('common.customer_company'),
+            'receipt' => __('common.activity_receipt'),
+            'receiptitem' => __('common.activity_receipt_item'),
+            'receiptpayment' => __('common.activity_receipt_payment'),
+            'payment' => __('common.payment'),
+            'paymenttype' => __('common.payment_type'),
+            'account' => __('common.account'),
+            'accounthead' => __('common.activity_account_head'),
+            'accounttransaction' => __('common.activity_account_transaction'),
+            'setting' => __('common.activity_setting'),
+            'contact' => __('common.contact'),
+        ];
+    @endphp
     <div class="p-4">
         <div class="mt-5">
             {{-- Header --}}
@@ -48,25 +75,7 @@
                                 <select name="module" class="form-select select2">
                                     <option value="">{{ __('common.all_modules') }}</option>
 
-                                    @foreach ([
-            'system' => __('common.activity_system'),
-            'authentication' => __('common.activity_authentication'),
-            'company' => __('common.activity_company'),
-            'branch' => __('common.activity_branch'),
-            'user' => __('common.activity_user'),
-            'product' => __('common.activity_product'),
-            'package' => __('common.activity_package'),
-            'companypackage' => __('common.activity_company_package'),
-            'receipt' => __('common.activity_receipt'),
-            'receiptitem' => __('common.activity_receipt_item'),
-            'party' => __('common.activity_party'),
-            'sales' => __('common.activity_sales'),
-            'purchase' => __('common.activity_purchase'),
-            'inventory' => __('common.activity_inventory'),
-            'stocktransaction' => __('common.activity_stock_transaction'),
-            'accounts' => __('common.activity_accounts'),
-            'accounttransaction' => __('common.activity_account_transaction'),
-        ] as $key => $value)
+                                    @foreach ($moduleLabels as $key => $value)
                                         <option value="{{ $key }}" @selected(request('module') == $key)>
                                             {{ $value }}
                                         </option>
@@ -176,7 +185,7 @@
                                         </td>
                                         <td>
                                             <span class="badge bg-light text-dark">
-                                                {{ __('common.activity_' . strtolower($activity->log_name ?? 'system')) }}
+                                                {{ $moduleLabels[strtolower($activity->log_name ?? '')] ?? __('common.activity_system') }}
                                             </span>
                                         </td>
                                         <td>

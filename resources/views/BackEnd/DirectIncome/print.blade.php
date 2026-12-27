@@ -4,7 +4,8 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>{{ __('common.direct_income_title', ['number' => document_number($receipt->receipt_no, 'RC-')]) }}</title>
+        <title>{{ __('common.direct_income_title', ['number' => document_number($receipt->receipt_no, 'RC-')]) }}
+        </title>
         <!-- Favicon -->
         <link rel="icon" type="image/x-icon"
             href="{{ optional(setting())->favaicon ? asset('uploads/settings/' . setting()->favaicon) : asset('default-favicon.png') }}" />
@@ -95,14 +96,15 @@
 
             .company-logo-cell {
                 display: table-cell;
-                width: 70px;
+                width: 165px;
                 vertical-align: middle;
             }
 
             .company-logo {
-                width: 58px;
-                height: 58px;
-                object-fit: contain;
+                width: auto;
+                height: auto;
+                max-width: 150px;
+                max-height: 58px;
             }
 
             .logo-placeholder {
@@ -165,7 +167,7 @@
                 border: 1px solid #24598b;
                 border-radius: 5px;
                 padding: 10px 12px;
-                min-height: 160px;
+                min-height: 180px;
             }
 
             .information-card h4 {
@@ -271,7 +273,7 @@
                 display: table;
                 width: 100%;
                 table-layout: fixed;
-                margin-top: 14px;
+                margin-top: 5px;
             }
 
             .summary-left,
@@ -281,12 +283,12 @@
             }
 
             .summary-left {
-                width: 48%;
-                padding-right: 12px;
+                width: 52%;
+                padding: 10px 12px 0 0;
             }
 
             .summary-right {
-                width: 52%;
+                width: 48%;
             }
 
             .amount-words {
@@ -307,10 +309,15 @@
                 border-collapse: collapse;
             }
 
+            .total-label {
+                font-size: 14px;
+            }
+
             .totals td {
                 padding: 7px 6px;
-                border-bottom: 1px solid #24598b;
+                border: 1px solid #24598b;
                 font-size: 10px;
+                font-weight: 600;
             }
 
             .totals .grand td {
@@ -320,6 +327,15 @@
                 border-bottom: 2px solid #24598b;
                 padding-top: 9px;
                 padding-bottom: 9px;
+            }
+
+            .totals .paid td {
+                color: #16804a;
+            }
+
+            .totals .due td {
+                color: #b42318;
+                font-weight: 700;
             }
 
             .payment-section {
@@ -522,8 +538,8 @@
             }
 
             .design-thermal .company-logo {
-                width: 38px;
-                height: 38px;
+                max-width: 38px;
+                max-height: 38px;
                 object-fit: contain;
                 margin: 0 auto 5px;
             }
@@ -681,11 +697,14 @@
                 line-height: 1.4;
             }
 
+            .design-thermal .total-label {
+                font-size: 7px;
+            }
+
             .design-thermal .totals td {
                 padding: 4px 3px;
                 font-size: 6.5px;
                 line-height: 1.35;
-                border-bottom: 1px dashed #aeb9c6;
             }
 
             .design-thermal .totals .grand td {
@@ -905,27 +924,16 @@
 
         $company = $receipt->company;
         $branch = $receipt->branch;
-        $customerCompany = $receipt->customerCompany;
-        $party = $receipt->party;
         $items = $receipt->items ?? collect();
         $payments = $receipt->payments ?? collect();
 
         $companyName = $company->name ?? config('app.name');
-        $customerName = $receipt->customer_name ?: $customerCompany->name ?? 'Walk-in Customer';
-        $contactName = $party->name ?? '';
-        $contactPhone = $receipt->customer_phone ?: $party->phone ?? '';
-        $receiptDate = $receipt->receipt_date
-            ? \Illuminate\Support\Carbon::parse($receipt->receipt_date)->format('d-M-Y')
-            : '—';
 
         $subtotal = (float) ($receipt->sub_total ?? 0);
-        $discount = (float) ($receipt->discount ?? 0);
-        $vatPercent = (float) ($receipt->vat ?? 0);
-        $vatAmount = (float) ($receipt->vat_amount ?? 0);
         $grandTotal = (float) ($receipt->total_amount ?? 0);
         $paidAmount = (float) ($receipt->paid_amount ?? 0);
         $dueAmount = (float) ($receipt->due_amount ?? max(0, $grandTotal - $paidAmount));
-        $paymentStatus = $receipt->payment_status ?? ($dueAmount <= 0 ? 'Paid' : 'Due');
+        $paymentStatus = $receipt->document_status;
         $status = $receipt->status ?? 'Completed';
         $formatQty = fn($qty) => format_number((float) $qty, 2);
         $money = fn($amount) => format_number((float) $amount, 2);
@@ -934,7 +942,6 @@
         $companyPhone = $branch->phone_one ?? ($company->phone ?? '');
         $companyEmail = $branch->email ?? ($company->email ?? '');
         $companyWebsite = $company->website ?? '';
-        $preparedBy = $receipt->creator->name ?? '—';
         $amountInWords = numberToWords($receipt->total_amount);
     @endphp
 
@@ -1005,64 +1012,10 @@
                 <h3 id="invoice-copy-label" style="text-align: center;">{{ $copyType }}</h3>
             </div>
 
-            <section class="information-grid">
-                <div class="information-cell">
-                    <div class="information-card">
-                        <h4>Customer Information</h4>
-                        <div class="information-row">
-                            <span>{{ __('common.name_colon') }}</span><span>:</span><strong>{{ $customerName }}</strong>
-                        </div>
-                        @if ($customerCompany?->phone)
-                            <div class="information-row">
-                                <span>{{ __('common.mobile_colon') }}</span><span>:</span><strong>{{ $customerCompany->phone }}</strong>
-                            </div>
-                        @endif
-                        @if ($customerCompany?->email)
-                            <div class="information-row">
-                                <span>{{ __('common.email_colon') }}</span><span>:</span><strong>{{ $customerCompany->email }}</strong>
-                            </div>
-                        @endif
-                        @if ($customerCompany?->address)
-                            <div class="information-row">
-                                <span>{{ __('common.address_colon') }}</span><span>:</span><strong>{{ $customerCompany->address }}</strong>
-                            </div>
-                        @endif
-                    </div>
-                </div>
-                <div class="information-cell">
-                    <div class="information-card">
-                        <h4>Invoice Information</h4>
-                        @if ($contactName)
-                            <div class="information-row">
-                                <span>{{ __('common.name_colon') }}</span><span>:</span><strong>{{ $contactName }}</strong>
-                            </div>
-                        @endif
-                        @if ($contactPhone)
-                            <div class="information-row">
-                                <span>{{ __('common.phone_colon') }}</span><span>:</span><strong>{{ $contactPhone }}</strong>
-                            </div>
-                        @endif
-                        @if ($party?->designation)
-                            <div class="information-row">
-                                <span>{{ __('common.designation_colon') }}</span><span>:</span><strong>{{ $party->designation }}</strong>
-                            </div>
-                        @endif
-                        @if ($party?->email)
-                            <div class="information-row">
-                                <span>{{ __('common.email_colon') }}</span><span>:</span><strong>{{ $party->email }}</strong>
-                            </div>
-                        @endif
-                        @if ($party?->address)
-                            <div class="information-row">
-                                <span>{{ __('common.address_colon') }}</span><span>:</span><strong>{{ $party->address }}</strong>
-                            </div>
-                        @endif
-                    </div>
-                </div>
-            </section>
+            @include('BackEnd.partials.direct-income-information')
 
             <section>
-                <h3 class="section-title">Invoice Detailes</h3>
+                <h3 class="section-title">Invoice Details</h3>
                 <table class="items">
                     <thead>
                         <tr>
@@ -1082,17 +1035,17 @@
                                 <td class="number">{{ $money($item->rate) }}</td>
                                 <td class="number">{{ $money($item->amount) }}</td>
                             </tr>
-                            <tr>
-                                <td></td>
-                                <td align="right" colspan="2">{{ __('common.total_qty') }} :
-                                    {{ $formatQty($totalQty) }}</td>
-                                <td colspan="2"></td>
-                            </tr>
                         @empty
                             <tr>
                                 <td colspan="5" class="center">{{ __('common.no_income_items_found') }}</td>
                             </tr>
                         @endforelse
+                        @include('BackEnd.partials.items-total-row', [
+                            'qtySpan' => 3,
+                            'amountSpan' => 2,
+                            'qty' => $formatQty($totalQty),
+                            'amount' => $money($subtotal),
+                        ])
                     </tbody>
                 </table>
             </section>
@@ -1107,21 +1060,18 @@
                 </div>
                 <div class="summary-right">
                     <table class="totals">
-                        <tr>
-                            <td>{{ __('common.sub_total') }}</td>
-                            <td class="number">{{ $money($subtotal) }}</td>
-                        </tr>
-                        <tr>
-                            <td>{{ __('common.discount') }}</td>
-                            <td class="number">{{ $money($discount) }}</td>
-                        </tr>
-                        <tr>
-                            <td>VAT ({{ format_number($vatPercent, 2) }}%)</td>
-                            <td class="number">{{ $money($vatAmount) }}</td>
-                        </tr>
+                        @include('BackEnd.partials.discount-vat-rows', ['order' => $receipt, 'formatAmount' => $money])
                         <tr class="grand">
                             <td>{{ __('common.grand_total') }}</td>
                             <td class="number">{{ $money($grandTotal) }}</td>
+                        </tr>
+                        <tr class="paid">
+                            <td>{{ __('common.paid_amount') }}</td>
+                            <td class="number">{{ $money($paidAmount) }}</td>
+                        </tr>
+                        <tr class="due">
+                            <td>{{ __('common.due_amount') }}</td>
+                            <td class="number">{{ $money($dueAmount) }}</td>
                         </tr>
                     </table>
                 </div>
@@ -1160,25 +1110,6 @@
                                 </tr>
                             @endforeach
                         </tbody>
-                    </table>
-
-                    <table class="payment-summary">
-                        <tr>
-                            <td>{{ __('common.grand_total') }}</td>
-                            <td>{{ $money($grandTotal) }}</td>
-                        </tr>
-                        <tr>
-                            <td>{{ __('common.paid_amount') }}</td>
-                            <td>{{ $money($paidAmount) }}</td>
-                        </tr>
-                        <tr class="due">
-                            <td>{{ __('common.due_amount') }}</td>
-                            <td>{{ $money($dueAmount) }}</td>
-                        </tr>
-                        <tr>
-                            <td>{{ __('common.payment_status') }}</td>
-                            <td>{{ __('common.' . strtolower($paymentStatus)) }}</td>
-                        </tr>
                     </table>
                 </section>
             @else

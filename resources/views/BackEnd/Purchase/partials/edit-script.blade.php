@@ -92,44 +92,8 @@
             }
         }
 
-        function calculateSummary() {
-            let totalQty = 0;
-            let subTotal = 0;
-            $('#purchaseBody tr')
-                .each(
-                    function() {
-                        let qty = parseFloat($(this).find('.qty').val()) || 0;
-                        let amount = parseFloat($(this).find('.amount').val()) || 0;
-                        totalQty += qty;
-                        subTotal += amount;
-                    }
-                );
-            $('#totalQty').val(totalQty);
-            $('#subTotal').val(subTotal.toFixed(2));
-            let discount = parseFloat($('#discount').val()) || 0;
-            let vatPercent = parseFloat($('#vat').val()) || 0;
-            let afterDiscount = subTotal - discount;
-            if (afterDiscount < 0) {
-                afterDiscount = 0;
-            }
-            let vatAmount = (afterDiscount * vatPercent) / 100;
-            let grandTotal = afterDiscount + vatAmount;
-            $('#grandTotal').val(grandTotal.toFixed(2));
-            let paid = parseFloat($('#paidAmount').val()) || 0;
-            let due = grandTotal - paid;
-            if (due < 0) {
-                due = 0;
-            }
-            $('#dueAmount').val(due.toFixed(2));
-        }
+@include('BackEnd.Purchase.partials.calculation')
 
-        function calculateRow(row) {
-            let qty = parseFloat(row.find('.qty').val()) || 0;
-            let rate = parseFloat(row.find('.rate').val()) || 0;
-            let amount = qty * rate;
-            row.find('.amount').val(amount.toFixed(2));
-            calculateSummary();
-        }
         $('#purchaseBody tr')
             .each(
                 function() {
@@ -164,8 +128,9 @@
                 let duplicateRow = current.closest('tr');
                 duplicateRow.find('.unit').val('');
                 duplicateRow.find('.stock').val('');
-                duplicateRow.find('.rate').val('');
-                duplicateRow.find('.amount').val('0.00');
+                duplicateRow.find('.po_value').val(0);
+                duplicateRow.find('.vat_percent').val(0);
+                duplicateRow.find('.base_price, .vat_amount, .unit_price, .total').val('0.00');
                 duplicateRow.find('.serial_json').val('[]');
                 duplicateRow.find('.qty').val(1);
                 calculateSummary();
@@ -177,11 +142,12 @@
             row.find('.stock').val(option.data('stock') ?? '');
             row.find('.description').val(option.data('description') ?? '');
 
-            if (option.data('rate') !== undefined) {
-                row.find('.rate').val(option.data('rate'));
+            if (option.data('price') !== undefined) {
+                row.find('.po_value').val(option.data('price'));
             }
             row.find('.serial_json').val('[]');
             row.find('.qty').val(1);
+            row.find('.vat_percent').val(0);
             calculateRow(row);
             row.find('.qty').focus();
         });
@@ -200,12 +166,12 @@
             }
             calculateRow(row);
         });
-        $(document).on('keyup change', '.rate', function() {
+        $(document).on('input change', '.po_value, .vat_percent', function() {
             calculateRow(
                 $(this).closest('tr')
             );
         });
-        $('#discount, #vat, #paidAmount').on('keyup change', function() {
+        $('#discount, #paidAmount').on('keyup change', function() {
             calculateSummary();
         });
         $('#addRow').on('click', function() {
@@ -214,8 +180,9 @@
             let newRow = $('#purchaseBody tr:last');
             newRow.find('.serial_json').val('[]');
             newRow.find('.qty').val(1);
-            newRow.find('.rate').val('');
-            newRow.find('.amount').val('0.00');
+            newRow.find('.po_value').val(0);
+            newRow.find('.vat_percent').val(0);
+            newRow.find('.base_price, .vat_amount, .unit_price, .total').val('0.00');
             newRow.find('.select2').select2({
                 width: '100%'
             });
@@ -498,7 +465,7 @@
             currentRow = null;
             serialSaved = false;
         });
-        $('form').on('submit', function(e) {
+        $('#purchaseBody').closest('form').on('submit', function(e) {
             let valid = true;
             if ($('select[name="party_id"]').val() === '') {
                 Swal.fire({
@@ -570,10 +537,10 @@
         $(document).on('keydown', '.qty', function(e) {
             if (e.key === 'Enter') {
                 e.preventDefault();
-                $(this).closest('tr').find('.rate').focus();
+                $(this).closest('tr').find('.po_value').focus();
             }
         });
-        $(document).on('keydown', '.rate', function(e) {
+        $(document).on('keydown', '.po_value', function(e) {
             if (e.key === 'Enter') {
                 e.preventDefault();
                 $('#addRow').click();

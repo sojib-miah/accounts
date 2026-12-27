@@ -167,7 +167,7 @@
                                         <span class="input-group-text">৳</span>
                                         <input type="number" name="amount" id="payment_amount"
                                             class="form-control @error('amount') is-invalid @enderror" min="1"
-                                            max="{{ $receipt->due_amount }}" step="1"
+                                            max="{{ $receipt->due_amount }}" step="any"
                                             value="{{ $receipt->due_amount }}" required>
                                         @error('amount')
                                             <small class="invalid-feedback">{{ $message }}</small>

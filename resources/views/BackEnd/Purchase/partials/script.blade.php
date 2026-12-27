@@ -40,44 +40,8 @@
         return allSerials;
     }
 
-    function calculateSummary() {
-        let totalQty = 0;
-        let subTotal = 0;
-        $('#purchaseBody tr').each(function() {
-            let qty = parseFloat($(this).find('.qty').val()) || 0;
-            let amount = parseFloat($(this).find('.amount').val()) || 0;
-            totalQty += qty;
-            subTotal += amount;
-        });
-        $('#totalQty').val(totalQty);
-        $('#subTotal').val(subTotal.toFixed(2));
-        let discount = parseFloat($('#discount').val()) || 0;
-        let vatPercent = parseFloat($('#vat').val()) || 0;
-        let afterDiscount = subTotal - discount;
-        if (afterDiscount < 0) {
-            afterDiscount = 0;
-        }
-        let vatAmount = (afterDiscount * vatPercent) / 100;
-        let grandTotal = afterDiscount + vatAmount;
-        $('#grandTotal').val(grandTotal.toFixed(2));
-        let paid = parseFloat($('#paidAmount').val()) || 0;
-        let due = grandTotal - paid;
-        if (due < 0) {
-            due = 0;
-        }
-        $('#dueAmount').val(due.toFixed(2));
-    }
+@include('BackEnd.Purchase.partials.calculation')
 
-    function calculateRow(row) {
-        if (!row || row.length === 0) {
-            return;
-        }
-        let qty = parseFloat(row.find('.qty').val()) || 0;
-        let rate = parseFloat(row.find('.rate').val()) || 0;
-        let amount = qty * rate;
-        row.find('.amount').val(amount.toFixed(2));
-        calculateSummary();
-    }
 
     function renderSerialList() {
         let html = '';
@@ -281,8 +245,9 @@
             row.find('.description').val('');
             row.find('.unit').val('');
             row.find('.stock').val('');
-            row.find('.rate').val('');
-            row.find('.amount').val('0.00');
+            row.find('.po_value').val(0);
+            row.find('.vat_percent').val(0);
+            row.find('.base_price, .vat_amount, .unit_price, .total').val('0.00');
             row.find('.serial_json').val('[]');
             row.find('.qty').val(0);
             calculateSummary();
@@ -307,23 +272,26 @@
             }
             row.find('.unit').val('');
             row.find('.stock').val('');
-            row.find('.rate').val('');
-            row.find('.amount').val('0.00');
+            row.find('.po_value').val(0);
+            row.find('.vat_percent').val(0);
+            row.find('.base_price, .vat_amount, .unit_price, .total').val('0.00');
             row.find('.qty').val(0);
             row.find('.serial_json').val('[]');
             calculateSummary();
             return;
         }
         let option = current.find(':selected');
+        row.find('.serial_json').val('[]');
+        row.find('.vat_percent').val(0);
         let unit = option.data('unit');
         let stock = option.data('stock');
-        let rate = option.data('rate');
+        let price = option.data('price');
         let description = option.data('description');
         row.find('.unit').val(unit || '');
         row.find('.stock').val(stock ?? '');
         row.find('.description').val(description || '');
-        if (rate !== undefined && rate !== null) {
-            row.find('.rate').val(rate);
+        if (price !== undefined && price !== null) {
+            row.find('.po_value').val(price);
         }
         if (!row.find('.qty').val() || parseFloat(row.find('.qty').val()) < 1) {
             row.find('.qty').val(1);
@@ -352,10 +320,10 @@
         }
         calculateRow(row);
     });
-    $(document).on('input change', '.rate', function() {
+    $(document).on('input change', '.po_value, .vat_percent', function() {
         calculateRow($(this).closest('tr'));
     });
-    $(document).on('input change', '#discount, #vat, #paidAmount', function() {
+    $(document).on('input change', '#discount, #paidAmount', function() {
         calculateSummary();
     });
     $('#addRow').on('click', function() {
@@ -366,8 +334,9 @@
         newRow.find('.unit').val('');
         newRow.find('.stock').val('');
         newRow.find('.qty').val(0);
-        newRow.find('.rate').val('');
-        newRow.find('.amount').val('0.00');
+        newRow.find('.po_value').val(0);
+        newRow.find('.vat_percent').val(0);
+        newRow.find('.base_price, .vat_amount, .unit_price, .total').val('0.00');
         newRow.find('.serial_json').val('[]');
         newRow.find('.select2').select2({
             width: '100%'
@@ -412,16 +381,16 @@
     $(document).on('keypress', '.qty', function(e) {
         if (e.which === 13) {
             e.preventDefault();
-            $(this).closest('tr').find('.rate').focus();
+            $(this).closest('tr').find('.po_value').focus();
         }
     });
-    $(document).on('keypress', '.rate', function(e) {
+    $(document).on('keypress', '.po_value', function(e) {
         if (e.which === 13) {
             e.preventDefault();
             $('#addRow').click();
         }
     });
-    $('form').on('submit', function(e) {
+    $('#purchaseBody').closest('form').on('submit', function(e) {
         let valid = true;
         let supplier = $('select[name="party_id"]').val();
         if (!supplier) {
@@ -438,7 +407,7 @@
                 let row = $(this);
                 let product = row.find('.product').val();
                 let qty = parseFloat(row.find('.qty').val()) || 0;
-                let rate = parseFloat(row.find('.rate').val());
+                let price = parseFloat(row.find('.po_value').val());
                 if (!product) {
                     valid = false;
                     row.addClass('table-danger');
@@ -449,7 +418,7 @@
                     row.addClass('table-danger');
                     return;
                 }
-                if (isNaN(rate) || rate < 0) {
+                if (isNaN(price) || price < 0) {
                     valid = false;
                     row.addClass('table-danger');
                     return;

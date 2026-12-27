@@ -2,7 +2,7 @@
 
 namespace App\Exports;
 
-use App\Models\ReceiptPayment;
+use App\Support\DashboardOverview;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Collection;
 use Maatwebsite\Excel\Concerns\FromCollection;
@@ -16,6 +16,8 @@ use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
 class PaymentSheet implements FromCollection, ShouldAutoSize, WithHeadings, WithMapping, WithStyles, WithTitle
 {
+    public function __construct(private DashboardOverview $overview) {}
+
     public function title(): string
     {
         return 'Receipt Payments';
@@ -23,7 +25,7 @@ class PaymentSheet implements FromCollection, ShouldAutoSize, WithHeadings, With
 
     public function collection(): Collection
     {
-        return ReceiptPayment::with([
+        return $this->overview->payments()->with([
             'receipt',
             'party',
             'paymentType',

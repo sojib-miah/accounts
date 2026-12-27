@@ -11,7 +11,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
-use Illuminate\Validation\Rule;
 use PackageHelper;
 
 class AccountsController extends Controller
@@ -73,8 +72,6 @@ class AccountsController extends Controller
 
     public function store(Request $request)
     {
-        $companyId = Auth::user()->company_id;
-
         $request->validateWithBag('add', [
             'company_id' => 'required|exists:companies,id',
             'branch_id' => 'required|exists:branches,id',
@@ -82,12 +79,11 @@ class AccountsController extends Controller
                 'required',
                 'string',
                 'max:100',
-                Rule::unique('accounts', 'account_name')
-                    ->where('company_id', $companyId),
+                $this->uniqueForOwner('accounts', 'account_name', $request->integer('company_id'), Auth::id()),
             ],
             'address' => 'required|string|max:255',
             'account_holder_name' => 'required|string|max:255',
-            'account_number' => 'required|string|max:255|unique:accounts,account_number',
+            'account_number' => ['required', 'string', 'max:255', $this->uniqueForOwner('accounts', 'account_number', $request->integer('company_id'), Auth::id())],
             'opening_balance' => 'required|numeric|min:0',
             'payment_type_id' => 'required|exists:payment_types,id',
             'status' => 'required|in:Active,Inactive',
@@ -96,12 +92,7 @@ class AccountsController extends Controller
 
         // package limit check
         if (! Auth::user()->hasRole('Super-Admin')) {
-            $totalCompany = Company::where(function ($q) {
-                $q->where('created_by', Auth::id())
-                    ->orWhere('id', Auth::user()->company_id);
-            })->count();
-
-            if ($message = PackageHelper::checkLimit('account_limit', $totalCompany)) {
+            if ($message = PackageHelper::checkLimit('account_limit')) {
                 return back()->with('error', $message);
             }
         }
@@ -143,6 +134,8 @@ class AccountsController extends Controller
                 'receipt',
                 'user',
             ])->orderBy('transaction_date')->orderBy('id')->paginate(20);
+        $pageStart = max(0, ($transactions->firstItem() ?? 1) - 1);
+        $broughtForward = (float) $account->opening_balance + $account->transactions()->orderBy('transaction_date')->orderBy('id')->limit($pageStart)->get()->sum(fn ($transaction): float => (float) $transaction->credit - (float) $transaction->debit);
         $totalCredit = $account->transactions()->sum('credit');
         $totalDebit = $account->transactions()->sum('debit');
         $currentBalance = $account->current_balance;
@@ -156,6 +149,7 @@ class AccountsController extends Controller
                 'totalCredit',
                 'totalDebit',
                 'openingBalance',
+                'broughtForward',
                 'currentBalance'
             )
         );
@@ -163,8 +157,6 @@ class AccountsController extends Controller
 
     public function update(Request $request, Account $account)
     {
-        $companyId = Auth::user()->company_id;
-
         $validator = Validator::make($request->all(), [
             'company_id' => 'required|exists:companies,id',
             'branch_id' => 'required|exists:branches,id',
@@ -172,13 +164,11 @@ class AccountsController extends Controller
                 'required',
                 'string',
                 'max:100',
-                Rule::unique('accounts', 'account_name')
-                    ->where('company_id', $companyId)
-                    ->ignore($account->id),
+                $this->uniqueForOwner('accounts', 'account_name', $request->integer('company_id'), $account->created_by)->ignore($account->id),
             ],
             'address' => 'required|string|max:255',
             'account_holder_name' => 'required|max:255',
-            'account_number' => 'required|max:255|unique:accounts,account_number,'.$account->id,
+            'account_number' => ['required', 'max:255', $this->uniqueForOwner('accounts', 'account_number', $request->integer('company_id'), $account->created_by)->ignore($account->id)],
             'opening_balance' => 'required|numeric|min:0',
             'payment_type_id' => 'required|exists:payment_types,id',
             'status' => 'required|in:Active,Inactive',
@@ -198,6 +188,7 @@ class AccountsController extends Controller
         try {
             $difference = $request->opening_balance - $account->opening_balance;
             $currentBalance = $account->current_balance + $difference;
+            $account->transactions()->increment('balance', $difference);
             $account->update([
                 'company_id' => $request->company_id,
                 'branch_id' => $request->branch_id,

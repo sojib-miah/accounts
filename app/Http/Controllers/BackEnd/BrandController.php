@@ -8,7 +8,6 @@ use App\Models\Company;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
-use Illuminate\Validation\Rule;
 
 class BrandController extends Controller
 {
@@ -59,8 +58,7 @@ class BrandController extends Controller
                 'required',
                 'string',
                 'max:100',
-                Rule::unique('brands', 'name')
-                    ->where('company_id', Auth::user()->company_id),
+                $this->uniqueForOwner('brands', 'name', Auth::user()->company_id, Auth::id()),
             ],
             'description' => 'nullable|string',
             'status' => 'required|in:Active,Inactive',
@@ -87,9 +85,7 @@ class BrandController extends Controller
                 'required',
                 'string',
                 'max:100',
-                Rule::unique('brands', 'name')
-                    ->where('company_id', Auth::user()->company_id)
-                    ->ignore($brand->id),
+                $this->uniqueForOwner('brands', 'name', $brand->company_id, $brand->created_by)->ignore($brand->id),
             ],
             'description' => 'nullable|string',
             'status' => 'required|in:Active,Inactive',

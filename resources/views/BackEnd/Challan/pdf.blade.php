@@ -10,8 +10,7 @@
             href="{{ optional(setting())->favaicon ? asset('uploads/settings/' . setting()->favaicon) : asset('default-favicon.png') }}" />
         <style>
             @page {
-                size: A4 portrait;
-                margin: 10mm;
+                margin: {{ ($design ?? '') === 'pos' ? '3mm' : '10mm' }};
             }
 
             * {
@@ -66,7 +65,7 @@
 
             .sheet {
                 width: 210mm;
-                min-height: 297mm;
+                min-height: 0;
                 margin: auto;
                 padding: 20px 10mm;
                 background: #fff;
@@ -95,14 +94,16 @@
             }
 
             .company-logo {
-                object-fit: contain;
+                width: auto;
+                height: auto;
+                max-width: 150px;
+                max-height: 58px;
             }
 
             .company-header td.logo-cell {
                 width: 70px;
             }
 
-            .company-logo,
             .logo-placeholder {
                 width: 58px;
                 height: 58px;
@@ -372,16 +373,20 @@
 
 
             /* POS Machine Receipt - 80mm thermal printer */
+            .total-label {
+                font-size: 14px;
+            }
+
             .design-pos.sheet {
                 page: pos;
                 box-sizing: border-box !important;
-                width: 80mm;
-                min-width: 80mm;
-                max-width: 80mm;
+                width: 74mm;
+                min-width: 0;
+                max-width: 74mm;
                 height: auto;
                 min-height: 0;
                 margin: 0 auto;
-                padding: 6mm 4mm 8mm;
+                padding: 4mm 0 6mm;
                 display: block;
                 background: #fff;
                 color: #202a35;
@@ -397,7 +402,22 @@
                 border-bottom: 1px dashed #8795a5;
             }
 
-            .design-pos .company-logo,
+            .design-pos .company-header table,
+            .design-pos .company-header tbody,
+            .design-pos .company-header tr,
+            .design-pos .company-header td {
+                display: block;
+                width: 100%;
+                text-align: center;
+            }
+
+            .design-pos .company-logo {
+                display: block;
+                margin: 0 auto;
+                max-width: 100px;
+                max-height: 38px;
+            }
+
             .design-pos .logo-placeholder {
                 display: block;
                 width: 38px;
@@ -452,7 +472,7 @@
 
             .design-pos .information-card {
                 display: block;
-                width: 100%;
+                width: auto;
                 min-height: 0;
                 margin: 0 0 6px;
                 padding: 6px;
@@ -619,13 +639,13 @@
 
             .design-pos.sheet {
                 page: pos;
-                width: 80mm !important;
-                min-width: 80mm !important;
-                max-width: 80mm !important;
+                width: 74mm !important;
+                min-width: 0 !important;
+                max-width: 74mm !important;
                 height: auto !important;
                 min-height: 0 !important;
                 margin: 0 auto !important;
-                padding: 6mm 4mm 8mm !important;
+                padding: 4mm 0 6mm !important;
                 display: block !important;
                 overflow: visible !important;
                 box-shadow: none !important;
@@ -642,14 +662,15 @@
             }
 
             @page {
-                size: A4 portrait;
-                margin: 0;
+                margin: {{ ($design ?? '') === 'pos' ? '3mm' : '0' }};
             }
 
             @page pos {
                 size: 80mm auto;
                 margin: 3mm;
             }
+
+            @include('BackEnd.partials.pdf-tight-styles', ['narrow' => ($design ?? '') === 'pos', 'cardHeight' => 118])
         </style>
     </head>
 
@@ -716,7 +737,7 @@
                             <p>
                                 Phone: {{ data_get($company, 'phone', data_get($branch, 'phone_one', '')) }}
                                 · Email: {{ data_get($company, 'email', data_get($branch, 'email', '')) }}
-                                · Web: {{ data_get($company, 'website', '') }}
+                                {{ data_get($company, 'website') ? '· Web: ' . data_get($company, 'website') : '' }}
                             </p>
                             <p>
                                 BIN: {{ data_get($company, 'bin', '—') }}
@@ -814,12 +835,19 @@
                             </tr>
                         @endforelse
                         @if ($items->isNotEmpty())
+                            @if ($design === 'pos')
                             <tr>
-                                <td colspan="3"></td>
-                                <td colspan="2" align="right">Total Qty:
-                                    {{ $formatQty($totalQty) }}</td>
-                                <td colspan="2"></td>
+                                <td></td>
+                                <td></td>
+                                <td class="number"><strong>Total Qty</strong></td>
+                                <td></td>
+                                <td class="number"><strong>{{ $formatQty($totalQty) }}</strong></td>
+                                <td></td>
+                                <td></td>
                             </tr>
+                            @else
+                            @include('BackEnd.partials.items-total-row', ['qtySpan' => 6, 'amountSpan' => 1, 'qty' => $formatQty($totalQty)])
+                            @endif
                         @endif
                     </tbody>
                 </table>
@@ -830,17 +858,21 @@
                 <span>{{ $receipt->remarks ?? '—' }}</span>
             </div>
 
-            <section class="signature-section">
-                <div class="signature">
-                    Prepared By
-                    <small>Name, Signature & Seal</small>
+            <div class="signature-area">
+                <div class="signature-holder">
+                    <section class="signature-section">
+                        <div class="signature">
+                            Prepared By
+                            <small>Name, Signature & Seal</small>
+                        </div>
+                        <div></div>
+                        <div class="signature">
+                            Received By
+                            <small>Name, Signature & Seal</small>
+                        </div>
+                    </section>
                 </div>
-                <div></div>
-                <div class="signature">
-                    Received By
-                    <small>Name, Signature & Seal</small>
-                </div>
-            </section>
+            </div>
         </main>
     </body>
 

@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Spatie\Permission\Models\Role;
 
@@ -45,6 +44,17 @@ class RoleSeeder extends Seeder
             'company-edit',
             'company-list',
             'company-delete',
+
+            'company-user-list',
+            'company-user-create',
+            'company-user-edit',
+            'company-user-delete',
+
+            'general-settings-list',
+            'general-settings-create',
+            'general-settings-edit',
+            'general-settings-delete',
+            'menu-setting-list',
 
             'branch-list',
             'branch-create',

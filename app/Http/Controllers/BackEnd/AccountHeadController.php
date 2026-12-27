@@ -9,7 +9,6 @@ use App\Models\Company;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
-use Illuminate\Validation\Rule;
 
 class AccountHeadController extends Controller
 {
@@ -52,16 +51,13 @@ class AccountHeadController extends Controller
 
     public function store(Request $request)
     {
-        $companyId = Auth::user()->company_id;
-
         $request->validateWithBag('add', [
             'category_id' => 'required|exists:categories,id',
             'name' => [
                 'required',
                 'string',
                 'max:100',
-                Rule::unique('account_heads', 'name')
-                    ->where('company_id', $companyId),
+                $this->uniqueForOwner('account_heads', 'name', Auth::user()->company_id, Auth::id()),
             ],
             'status' => 'required|in:Active,Inactive',
         ]);
@@ -79,17 +75,13 @@ class AccountHeadController extends Controller
 
     public function update(Request $request, AccountHead $accountHead)
     {
-        $companyId = Auth::user()->company_id;
-
         $validator = Validator::make($request->all(), [
             'category_id' => 'required|exists:categories,id',
             'name' => [
                 'required',
                 'string',
                 'max:100',
-                Rule::unique('account_heads', 'name')
-                    ->where('company_id', $companyId)
-                    ->ignore($accountHead->id),
+                $this->uniqueForOwner('account_heads', 'name', $accountHead->company_id, $accountHead->created_by)->ignore($accountHead->id),
             ],
             'status' => 'required|in:Active,Inactive',
         ]);

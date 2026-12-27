@@ -97,12 +97,7 @@ class CompanyUserController extends Controller
 
         // package limit check
         if (! Auth::user()->hasRole('Super-Admin')) {
-            $totalCompany = Company::where(function ($q) {
-                $q->where('created_by', Auth::id())
-                    ->orWhere('id', Auth::user()->company_id);
-            })->count();
-
-            if ($message = PackageHelper::checkLimit('user_limit', $totalCompany)) {
+            if ($message = PackageHelper::checkLimit('user_limit')) {
                 return back()->with('error', $message);
             }
         }
@@ -163,6 +158,10 @@ class CompanyUserController extends Controller
 
     public function destroy(User $user)
     {
+        if ($user->is(Auth::user())) {
+            return back()->with('error', __('messages.cannot_delete_own_account'));
+        }
+
         DB::beginTransaction();
         try {
             $user->delete();

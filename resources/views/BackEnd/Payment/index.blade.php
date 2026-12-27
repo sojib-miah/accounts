@@ -196,7 +196,7 @@
                                                             <form
                                                                 action="{{ route('admin.payment.update-status', $payment->id) }}"
                                                                 method="POST"
-                                                                onsubmit="return confirm(@json(__('messages.delete_payment_confirm')));">
+                                                                onsubmit="return confirm(@js(__('messages.delete_payment_confirm')));">
                                                                 @csrf
                                                                 @method('PATCH')
                                                                 <input type="hidden" name="status" value="Paid">

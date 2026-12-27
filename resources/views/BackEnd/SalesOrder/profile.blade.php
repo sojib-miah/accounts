@@ -227,7 +227,7 @@
                                         </option>
                                     </select>
                                 </form>
-                                <a href="{{ route('income.party.profile', $party->id) }}" class="btn btn-secondary ms-2">
+                                <a href="{{ route('sales.order.profile', $party->id) }}" class="btn btn-secondary ms-2">
                                     {{ __('common.reset') }}
                                 </a>
                                 <button class="btn btn-primary ms-2" data-bs-toggle="modal"
@@ -369,7 +369,7 @@
                                         </button>
                                     </div>
                                 </form>
-                                <a href="{{ route('income.party.profile', $party->id) }}" class="btn btn-secondary">
+                                <a href="{{ route('sales.order.profile', $party->id) }}" class="btn btn-secondary">
                                     {{ __('common.reset') }}
                                 </a>
                             </div>
@@ -584,7 +584,7 @@
                             </label>
                             <div class="input-group input-group-lg">
                                 <input type="number" name="amount" id="due_payment_amount" class="form-control"
-                                    min="1" max="{{ $summary['due'] }}" value="{{ $summary['due'] }}"
+                                    min="0.01" step="0.01" max="{{ $summary['due'] }}" value="{{ $summary['due'] }}"
                                     required>
                                 <span class="input-group-text">
                                     {{ __('common.tk') }}

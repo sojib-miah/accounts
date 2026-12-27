@@ -162,7 +162,7 @@
                     <div class="card-body">
                         <div class="text-muted small">{{ __('common.total_expense') }}</div>
                         <h5 class="mb-0 text-primary">
-                            {{ format_number($summary['total_sales'], 2) }}
+                            {{ format_number($summary['total_amount'], 2) }}
                         </h5>
                         <small class="text-muted">{{ __('common.bdt') }}</small>
                     </div>
@@ -172,7 +172,7 @@
             <div class="col-xl-2 col-md-4 col-6">
                 <div class="card shadow-sm border-0 h-100">
                     <div class="card-body">
-                        <div class="text-muted small">{{ __('common.total_received') }}</div>
+                        <div class="text-muted small">{{ __('common.total_paid') }}</div>
                         <h5 class="mb-0 text-success">
                             {{ format_number($summary['total_paid'], 2) }}
                         </h5>
@@ -252,10 +252,10 @@
                                     </td>
 
                                     <td>
-                                        <strong>{{ document_number($sale->inv_no, 'INV-', document_number($sale->receipt_no, 'RC-')) }}</strong>
+                                        <strong>{{ document_number($sale->receipt_no, 'RC-') }}</strong>
                                     </td>
 
-                                    <td>{{ document_number($sale->so_no, 'SO-', __('common.not_available')) }}</td>
+                                    <td>{{ $sale->items->map(fn ($item) => $item->accountHead?->name)->filter()->unique()->implode(', ') ?: __('common.not_available') }}</td>
 
                                     <td>{{ $sale->company->name ?? __('common.not_available') }}</td>
 
@@ -324,17 +324,18 @@
                         </tbody>
 
                         @if ($sales->count())
+                            @php $pageTotals = \App\Models\Receipt::pageTotals($sales->getCollection()); @endphp
                             <tfoot>
                                 <tr>
                                     <th colspan="8" class="text-end">{{ __('common.current_page_total_label') }}</th>
                                     <th class="text-end">
-                                        {{ format_number($sales->sum('total_amount'), 2) }}
+                                        {{ format_number($pageTotals['total_amount'], 2) }}
                                     </th>
                                     <th class="text-end text-success">
-                                        {{ format_number($sales->sum('paid_amount'), 2) }}
+                                        {{ format_number($pageTotals['paid_amount'], 2) }}
                                     </th>
                                     <th class="text-end text-danger">
-                                        {{ format_number($sales->sum('due_amount'), 2) }}
+                                        {{ format_number($pageTotals['due_amount'], 2) }}
                                     </th>
                                     <th colspan="3"></th>
                                 </tr>

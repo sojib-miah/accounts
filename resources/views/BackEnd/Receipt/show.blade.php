@@ -176,7 +176,7 @@
                 <div class="card shadow-sm border-0">
                     <div class="card-header" style="padding: 8px !important;">
                         <h3 class="mb-0 fw-bold">
-                            <i class="fa-solid fa-tag me-2"></i> {{ __('common.' . strtolower($receipt->type)) }}
+                            <i class="fa-solid fa-tag me-2"></i> {{ __('common.' . str($receipt->type)->lower()->replace('-', '_')) }}
                             {{ __('common.item_list') }}
                         </h3>
                     </div>
@@ -187,7 +187,7 @@
                                     <tr>
                                         <th width="60" class="text-center">{{ __('common.sn') }}</th>
                                         <th>{{ __('common.category') }}</th>
-                                        <th>{{ __('common.' . strtolower($receipt->type)) }}</th>
+                                        <th>{{ __('common.' . str($receipt->type)->lower()->replace('-', '_')) }}</th>
                                         <th width="90" class="text-center">{{ __('common.qty') }}</th>
                                         <th width="120" class="text-end">{{ __('common.unit_price') }}</th>
                                         <th width="120" class="text-end">{{ __('common.amount') }}</th>
@@ -250,7 +250,7 @@
                                     </tr>
                                     <tr>
                                         <th>{{ __('common.vat') }}</th>
-                                        <td class="text-end">{{ format_number($receipt->vat, 2) }}</td>
+                                        <td class="text-end">{{ format_number($receipt->vat_total, 2) }}</td>
                                     </tr>
                                     <tr class="table-primary">
                                         <th>{{ __('common.grand_total') }}</th>
@@ -314,7 +314,7 @@
                                 @method('DELETE')
 
                                 <button class="btn btn-danger w-100" type="submit"
-                                    onclick="return confirm(@json(__('messages.delete_receipt_confirm')))">
+                                    onclick="return confirm(@js(__('messages.delete_receipt_confirm')))">
                                     <i class="fa fa-trash me-2"></i> {{ __('common.delete') }}
                                 </button>
                             </form>
@@ -489,7 +489,7 @@
                                     {{ __('common.tk') }}
                                 </span>
                                 <input type="number" name="amount" id="expense_paid_amount"
-                                    class="form-control fw-bold" step="1" min="1"
+                                    class="form-control fw-bold" step="0.01" min="0.01"
                                     max="{{ $receipt->due_amount }}" value="{{ $receipt->due_amount }}" required>
                             </div>
                             <small class="text-muted">

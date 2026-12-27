@@ -284,7 +284,7 @@
                                                     title="{{ __('common.vat_count_percentage') }}"></i>
                                             </th>
                                             <td class="text-end">
-                                                {{ format_number($receipt->vat, 2) }}
+                                                {{ format_number($receipt->vat_total, 2) }}
                                             </td>
                                         </tr>
                                         <tr class="table-primary">
@@ -561,7 +561,7 @@
                                             <span class="input-group-text">
                                                 {{ __('common.tk') }}
                                             </span>
-                                            <input type="number" min="1" max="{{ $receipt->due_amount }}"
+                                            <input type="number" min="0.01" step="0.01" max="{{ $receipt->due_amount }}"
                                                 id="payment_amount" name="amount" class="form-control fw-bold"
                                                 value="{{ $receipt->due_amount }}" required>
                                         </div>

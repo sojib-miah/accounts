@@ -152,7 +152,7 @@
                             <img src="{{ asset('uploads/users/' . Auth::user()->image) }}" alt
                                 class="rounded-circle" />
                         @else
-                            <img src="https://ui-avatars.com/api/?name={{ Auth::user()->name }}"
+                            <img src="{{ avatar_placeholder(Auth::user()->name) }}"
                                 class="rounded-circle">
                         @endif
                     </div>
@@ -167,7 +167,7 @@
                                             <img src="{{ asset('uploads/users/' . Auth::user()->image) }}" alt
                                                 class="rounded-circle" />
                                         @else
-                                            <img src="https://ui-avatars.com/api/?name={{ Auth::user()->name }}"
+                                            <img src="{{ avatar_placeholder(Auth::user()->name) }}"
                                                 class="rounded-circle">
                                         @endif
                                     </div>

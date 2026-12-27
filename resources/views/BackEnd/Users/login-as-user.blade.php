@@ -44,7 +44,7 @@
                                 @enderror
                             </div>
                             <button type="submit" class="btn btn-primary w-100"
-                                onclick="return confirm(@json(__('messages.login_as_user_confirm')))">
+                                onclick="return confirm(@js(__('messages.login_as_user_confirm')))">
                                 <i class="fa fa-sign-in-alt me-1"></i>
                                 {{ __('common.login_as_user') }}
                             </button>

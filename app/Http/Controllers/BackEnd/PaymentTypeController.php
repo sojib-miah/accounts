@@ -9,7 +9,6 @@ use App\Models\ReceiptPayment;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
-use Illuminate\Validation\Rule;
 use PackageHelper;
 
 class PaymentTypeController extends Controller
@@ -38,27 +37,19 @@ class PaymentTypeController extends Controller
 
     public function store(Request $request)
     {
-        $companyId = Auth::user()->company_id;
-
         $request->validateWithBag('add', [
             'name' => [
                 'required',
                 'string',
                 'max:100',
-                Rule::unique('payment_types', 'name')
-                    ->where('company_id', $companyId),
+                $this->uniqueForOwner('payment_types', 'name', Auth::user()->company_id, Auth::id()),
             ],
             'status' => 'required|in:Active,Inactive',
         ]);
 
         // package limit check
         if (! Auth::user()->hasRole('Super-Admin')) {
-            $totalCompany = Company::where(function ($q) {
-                $q->where('created_by', Auth::id())
-                    ->orWhere('id', Auth::user()->company_id);
-            })->count();
-
-            if ($message = PackageHelper::checkLimit('payment_type_limit', $totalCompany)) {
+            if ($message = PackageHelper::checkLimit('payment_type_limit')) {
                 return back()->with('error', $message);
             }
         }
@@ -75,16 +66,12 @@ class PaymentTypeController extends Controller
 
     public function update(Request $request, PaymentType $paymentType)
     {
-        $companyId = Auth::user()->company_id;
-
         $validator = Validator::make($request->all(), [
             'name' => [
                 'required',
                 'string',
                 'max:100',
-                Rule::unique('payment_types', 'name')
-                    ->where('company_id', $companyId)
-                    ->ignore($paymentType->id),
+                $this->uniqueForOwner('payment_types', 'name', $paymentType->company_id, $paymentType->created_by)->ignore($paymentType->id),
             ],
             'status' => 'required|in:Active,Inactive',
         ]);

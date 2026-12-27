@@ -198,7 +198,7 @@
                         </thead>
                         <tbody>
                             @php
-                                $runningBalance = $openingBalance;
+                                $runningBalance = $broughtForward;
                             @endphp
                             @forelse($transactions as $transaction)
                                 @php

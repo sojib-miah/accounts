@@ -163,7 +163,7 @@
                                                     <form
                                                         action="{{ route('admin.company-package.destroy', $companyPackage->id) }}"
                                                         method="POST"
-                                                        onsubmit="return confirm(@json(__('messages.are_you_sure_delete_assignment')))">
+                                                        onsubmit="return confirm(@js(__('messages.are_you_sure_delete_assignment')))">
                                                         @csrf
                                                         @method('DELETE')
 
@@ -280,7 +280,7 @@
                                                                                             <form
                                                                                                 action="{{ route('admin.company-package.destroy', $previous->id) }}"
                                                                                                 method="POST"
-                                                                                                onsubmit="return confirm(@json(__('messages.delete_previous_assignment')))">
+                                                                                                onsubmit="return confirm(@js(__('messages.delete_previous_assignment')))">
                                                                                                 @csrf
                                                                                                 @method('DELETE')
                                                                                                 <button type="submit"

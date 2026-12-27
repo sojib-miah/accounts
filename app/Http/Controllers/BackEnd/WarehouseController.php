@@ -4,6 +4,7 @@ namespace App\Http\Controllers\BackEnd;
 
 use App\Exports\ReceiptListExport;
 use App\Http\Controllers\Controller;
+use App\Http\Middleware\EnsureOwnsRecord;
 use App\Models\Company;
 use App\Models\Party;
 use App\Models\Product;
@@ -184,6 +185,10 @@ class WarehouseController extends Controller
 
     public function receive(Request $request, Receipt $receipt)
     {
+        abort_unless($receipt->type === 'Purchase-Order', 404);
+        if ($receipt->status === 'Cancelled') {
+            return back()->with('error', __('messages.cancelled_receipt_cannot_be_updated'));
+        }
         if ($receipt->is_receive) {
             return back()->with('error', __('messages.this_purchase_has_already_been_received'));
         }
@@ -264,6 +269,7 @@ class WarehouseController extends Controller
         $serial = strtoupper(trim($request->serial_no));
 
         $receipt = ReceiptItem::findOrFail($request->receipt_item_id)->receipt;
+        abort_unless($request->user()->hasRole('Super-Admin') || EnsureOwnsRecord::allows($request->user(), $receipt), 403);
 
         $exists = SerialNumber::ownedBy($receipt->company_id, $receipt->created_by)
             ->whereRaw('UPPER(TRIM(serial_no)) = ?', [$serial])

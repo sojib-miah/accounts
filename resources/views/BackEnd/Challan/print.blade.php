@@ -85,10 +85,11 @@
             }
 
             .company-logo {
-                width: 58px;
-                height: 58px;
-                object-fit: contain;
                 flex-shrink: 0;
+                width: auto;
+                height: auto;
+                max-width: 150px;
+                max-height: 58px;
             }
 
             .logo-placeholder {
@@ -354,6 +355,10 @@
 
 
             /* POS Machine Receipt - 80mm thermal printer */
+            .total-label {
+                font-size: 14px;
+            }
+
             .design-pos.sheet {
                 page: pos;
                 box-sizing: border-box !important;
@@ -379,7 +384,13 @@
                 border-bottom: 1px dashed #8795a5;
             }
 
-            .design-pos .company-logo,
+            .design-pos .company-logo {
+                display: block;
+                margin: 0 auto;
+                max-width: 100px;
+                max-height: 38px;
+            }
+
             .design-pos .logo-placeholder {
                 display: block;
                 width: 38px;
@@ -796,7 +807,7 @@
                     <p>
                         Phone: {{ data_get($company, 'phone', data_get($branch, 'phone_one', '')) }}
                         · Email: {{ data_get($company, 'email', data_get($branch, 'email', '')) }}
-                        · Web: {{ data_get($company, 'website', '') }}
+                        {{ data_get($company, 'website') ? '· Web: ' . data_get($company, 'website') : '' }}
                     </p>
                     <p>
                         BIN: {{ data_get($company, 'bin', '—') }}
@@ -892,12 +903,19 @@
                             </tr>
                         @endforelse
                         @if ($items->isNotEmpty())
+                            @if ($design === 'pos')
                             <tr>
-                                <td colspan="3"></td>
-                                <td colspan="2" align="right">Total Qty:
-                                    {{ $formatQty($totalQty) }}</td>
-                                <td colspan="2"></td>
+                                <td></td>
+                                <td></td>
+                                <td class="number"><strong>Total Qty</strong></td>
+                                <td></td>
+                                <td class="number"><strong>{{ $formatQty($totalQty) }}</strong></td>
+                                <td></td>
+                                <td></td>
                             </tr>
+                            @else
+                            @include('BackEnd.partials.items-total-row', ['qtySpan' => 6, 'amountSpan' => 1, 'qty' => $formatQty($totalQty)])
+                            @endif
                         @endif
                     </tbody>
                 </table>

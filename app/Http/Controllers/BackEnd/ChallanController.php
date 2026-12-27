@@ -9,7 +9,7 @@ use App\Models\Company;
 use App\Models\Party;
 use App\Models\PaymentType;
 use App\Models\Receipt;
-use App\Models\ReceiptItem;
+use App\Support\ItemisedReceipt;
 use App\Support\ReceiptNumberGenerator;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
@@ -94,23 +94,7 @@ class ChallanController extends Controller
 
         DB::beginTransaction();
         try {
-            $items = json_decode($request->items, true);
-            if (! $items || count($items) == 0) {
-                return back()->withInput()->with('error', __('messages.please_add_at_least_one_item'));
-            }
-            $totalQty = 0;
-            $subTotal = 0;
-            foreach ($items as $item) {
-                $qty = $item['qty'] ?? 1;
-                $amount = $item['amount'];
-                $totalQty += $qty;
-                $subTotal += $amount;
-            }
-            $discount = (float) ($request->discount ?? 0);
-            $vatPercent = (float) ($request->vat ?? 0);
-            $afterDiscount = $subTotal - $discount;
-            $vatAmount = ($afterDiscount * $vatPercent) / 100;
-            $grandTotal = $afterDiscount + $vatAmount;
+            ['items' => $items, 'totals' => $totals] = ItemisedReceipt::calculate($request->items, $request->discount, $request->vat);
             $receipt = Receipt::create([
                 'receipt_no' => $this->generateReceiptNo(),
                 'type' => $request->type,
@@ -119,28 +103,14 @@ class ChallanController extends Controller
                 'party_id' => $request->party_id,
                 'receipt_date' => $request->receipt_date,
                 'remarks' => $request->remarks,
-                'total_qty' => $totalQty,
-                'sub_total' => $subTotal,
-                'discount' => $discount,
-                'vat' => $vatPercent,
-                'total_amount' => $grandTotal,
+                ...$totals,
                 'paid_amount' => 0,
-                'due_amount' => $grandTotal,
+                'due_amount' => $totals['total_amount'],
                 'payment_status' => 'Pending',
                 'status' => 'Completed',
                 'created_by' => Auth::id(),
             ]);
-            foreach ($items as $item) {
-                ReceiptItem::create([
-                    'receipt_id' => $receipt->id,
-                    'category_id' => $item['category_id'],
-                    'account_head_id' => $item['account_head_id'],
-                    'qty' => $item['qty'] ?? 1,
-                    'rate' => $item['rate'] ?? $item['amount'],
-                    'amount' => $item['amount'],
-                    'details' => $item['details'] ?? null,
-                ]);
-            }
+            $receipt->items()->createMany($items);
             DB::commit();
 
             return redirect()->route('challan.show', $receipt->id)->with('success', __('messages.challan_created_successfully'));
@@ -167,7 +137,9 @@ class ChallanController extends Controller
             'payments.user',
         ]);
         $totalQty = (float) ($receipt->total_qty ?? $receipt->items->sum('qty'));
-        $paymentTypes = PaymentType::where('status', 'Active')->get();
+        $paymentTypes = PaymentType::where('status', 'Active')->when(! Auth::user()->hasRole('Super-Admin'), function ($query) {
+            $query->where('created_by', Auth::id());
+        })->get();
 
         return view('BackEnd.Challan.show', compact('receipt', 'paymentTypes', 'totalQty'));
     }
@@ -217,62 +189,23 @@ class ChallanController extends Controller
             'receipt_date' => 'required|date',
             'items' => 'required',
         ]);
+        if ($receipt->status === 'Cancelled') {
+            return back()->withInput()->with('error', __('messages.cancelled_receipt_cannot_be_updated'));
+        }
         DB::beginTransaction();
         try {
-            $items = json_decode($request->items, true);
-            if (! $items || count($items) == 0) {
-                return back()->withInput()->with('error', __('messages.please_add_at_least_one_item'));
-            }
-            $totalQty = 0;
-            $subTotal = 0;
-            foreach ($items as $item) {
-                $qty = $item['qty'] ?? 1;
-                $amount = $item['amount'];
-                $totalQty += $qty;
-                $subTotal += $amount;
-            }
-            $discount = (float) ($request->discount ?? 0);
-            $vatPercent = (float) ($request->vat ?? 0);
-            $afterDiscount = $subTotal - $discount;
-            $vatAmount = ($afterDiscount * $vatPercent) / 100;
-            $grandTotal = $afterDiscount + $vatAmount;
+            ['items' => $items, 'totals' => $totals] = ItemisedReceipt::calculate($request->items, $request->discount, $request->vat);
             $receipt->update([
                 'branch_id' => $request->branch_id,
                 'party_id' => $request->party_id,
                 'receipt_date' => $request->receipt_date,
                 'remarks' => $request->remarks,
-                'total_qty' => $totalQty,
-                'sub_total' => $subTotal,
-                'discount' => $discount,
-                'vat' => $vatPercent,
-                'total_amount' => $grandTotal,
-                'due_amount' => $grandTotal - $receipt->paid_amount,
+                ...$totals,
+                ...$receipt->paymentStateFor($totals['total_amount']),
                 'updated_by' => auth()->id(),
             ]);
             $receipt->items()->delete();
-            foreach ($items as $item) {
-                ReceiptItem::create([
-                    'receipt_id' => $receipt->id,
-                    'category_id' => $item['category_id'],
-                    'account_head_id' => $item['account_head_id'],
-                    'qty' => $item['qty'] ?? 1,
-                    'rate' => $item['rate'] ?? 0,
-                    'amount' => $item['amount'],
-                    'details' => $item['details'] ?? null,
-                ]);
-            }
-            if (
-                $receipt->paid_amount <= 0
-            ) {
-                $receipt->payment_status = 'Pending';
-            } elseif (
-                $receipt->paid_amount < $receipt->total_amount
-            ) {
-                $receipt->payment_status = 'Partial';
-            } else {
-                $receipt->payment_status = 'Paid';
-            }
-            $receipt->save();
+            $receipt->items()->createMany($items);
             DB::commit();
 
             return redirect()->route('challan.show', $receipt->id)->with('success', __('messages.challan_updated_successfully'));
@@ -341,26 +274,17 @@ class ChallanController extends Controller
         $header = $validated['header'] ?? 'yes';
         $copyType = $validated['copy'] ?? 'ORIGINAL';
 
-        $pdf = Pdf::loadView('BackEnd.Challan.pdf', compact(
+        $data = compact(
             'receipt',
             'design',
             'header',
             'copyType'
-        ));
+        );
+        $pdf = $design === 'pos'
+            ? $this->narrowReceiptPdf('BackEnd.Challan.pdf', $data)
+            : Pdf::loadView('BackEnd.Challan.pdf', $data)->setPaper('a4', 'portrait');
 
-        if ($design === 'pos') {
-            // 80mm thermal printer page with height based on item count.
-            $heightMm = max(160, 120 + ($receipt->items->count() * 14));
-
-            $pdf->setPaper([
-                0,
-                0,
-                80 * 2.83465,
-                $heightMm * 2.83465,
-            ]);
-        } else {
-            $pdf->setPaper('a4', 'portrait');
-        }
+        $this->configureBengaliPdfFont($pdf);
 
         return $pdf->stream(
             'Challan-'.($receipt->dm_no ?? $receipt->receipt_no).'.pdf'

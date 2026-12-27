@@ -14,8 +14,8 @@ use App\Models\CustomerCompany;
 use App\Models\Party;
 use App\Models\PaymentType;
 use App\Models\Receipt;
-use App\Models\ReceiptItem;
 use App\Models\ReceiptPayment;
+use App\Support\ItemisedReceipt;
 use App\Support\ReceiptNumberGenerator;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
@@ -155,44 +155,7 @@ class ReceiptController extends Controller
 
         DB::beginTransaction();
         try {
-            $items = json_decode($request->items, true);
-            if (! is_array($items) || count($items) === 0) {
-                throw new \Exception('Please add at least one expense item.');
-            }
-            $totalQty = 0;
-            $subTotal = 0;
-            foreach ($items as $index => $item) {
-                $categoryId = $item['category_id'] ?? null;
-                $accountHeadId = $item['account_head_id'] ?? null;
-                $qty = (float) ($item['qty'] ?? 1);
-                $rate = (float) ($item['rate'] ?? 0);
-                if (! $categoryId) {
-                    throw new \Exception('Category is required for item #'.($index + 1));
-                }
-                if (! $accountHeadId) {
-                    throw new \Exception('Expense is required for item #'.($index + 1));
-                }
-                if ($qty <= 0) {
-                    throw new \Exception('Quantity must be greater than 0 for item #'.($index + 1));
-                }
-                if ($rate < 0) {
-                    throw new \Exception('Rate cannot be negative for item #'.($index + 1));
-                }
-                $amount = $qty * $rate;
-                $totalQty += $qty;
-                $subTotal += $amount;
-            }
-            $discount = (float) ($request->discount ?? 0);
-            if ($discount > $subTotal) {
-                throw new \Exception('Discount cannot be greater than subtotal.');
-            }
-            $vatPercent = (float) ($request->vat ?? 0);
-            if ($vatPercent < 0) {
-                throw new \Exception('VAT cannot be negative.');
-            }
-            $afterDiscount = $subTotal - $discount;
-            $vatAmount = ($afterDiscount * $vatPercent) / 100;
-            $grandTotal = $afterDiscount + $vatAmount;
+            ['items' => $items, 'totals' => $totals] = ItemisedReceipt::calculate($request->items, $request->discount, $request->vat);
             $receipt = Receipt::create([
                 'receipt_no' => app(ReceiptNumberGenerator::class)->next('receipt_no'),
                 'type' => $request->type,
@@ -202,36 +165,15 @@ class ReceiptController extends Controller
                 'party_id' => $request->party_id,
                 'receipt_date' => $request->receipt_date,
                 'remarks' => $request->remarks,
-                'total_qty' => $totalQty,
-                'sub_total' => $subTotal,
-                'discount' => $discount,
-                'vat' => $vatPercent,
-                'total_amount' => $grandTotal,
+                ...$totals,
                 'paid_amount' => 0,
-                'due_amount' => $grandTotal,
+                'due_amount' => $totals['total_amount'],
                 'payment_status' => 'Pending',
                 'status' => $request->status,
                 'created_by' => $user->id,
             ]);
 
-            foreach ($items as $item) {
-                $qty = (float) (
-                    $item['qty'] ?? 1
-                );
-                $rate = (float) (
-                    $item['rate'] ?? 0
-                );
-                $amount = $qty * $rate;
-                ReceiptItem::create([
-                    'receipt_id' => $receipt->id,
-                    'category_id' => $item['category_id'],
-                    'account_head_id' => $item['account_head_id'],
-                    'qty' => $qty,
-                    'rate' => $rate,
-                    'amount' => $amount,
-                    'details' => $item['details'] ?? null,
-                ]);
-            }
+            $receipt->items()->createMany($items);
 
             DB::commit();
 
@@ -351,25 +293,12 @@ class ReceiptController extends Controller
             'items' => 'required',
             'status' => ['required', 'in:Draft,Completed'],
         ]);
+        if ($receipt->status === 'Cancelled') {
+            return back()->withInput()->with('error', __('messages.cancelled_receipt_cannot_be_updated'));
+        }
         DB::beginTransaction();
         try {
-            $items = json_decode($request->items, true);
-            if (! $items || count($items) == 0) {
-                return back()->withInput()->with('error', __('messages.please_add_at_least_one_item'));
-            }
-            $totalQty = 0;
-            $subTotal = 0;
-            foreach ($items as $item) {
-                $qty = $item['qty'] ?? 1;
-                $amount = $item['amount'];
-                $totalQty += $qty;
-                $subTotal += $amount;
-            }
-            $discount = (float) ($request->discount ?? 0);
-            $vatPercent = (float) ($request->vat ?? 0);
-            $afterDiscount = $subTotal - $discount;
-            $vatAmount = ($afterDiscount * $vatPercent) / 100;
-            $grandTotal = $afterDiscount + $vatAmount;
+            ['items' => $items, 'totals' => $totals] = ItemisedReceipt::calculate($request->items, $request->discount, $request->vat);
             $receipt->update([
                 'branch_id' => $request->branch_id,
                 'customer_company_id' => $request->customer_company_id,
@@ -377,38 +306,12 @@ class ReceiptController extends Controller
                 'receipt_date' => $request->receipt_date,
                 'remarks' => $request->remarks,
                 'status' => $request->status,
-                'total_qty' => $totalQty,
-                'sub_total' => $subTotal,
-                'discount' => $discount,
-                'vat' => $vatPercent,
-                'total_amount' => $grandTotal,
-                'due_amount' => $grandTotal - $receipt->paid_amount,
+                ...$totals,
+                ...$receipt->paymentStateFor($totals['total_amount']),
                 'updated_by' => auth()->id(),
             ]);
             $receipt->items()->delete();
-            foreach ($items as $item) {
-                ReceiptItem::create([
-                    'receipt_id' => $receipt->id,
-                    'category_id' => $item['category_id'],
-                    'account_head_id' => $item['account_head_id'],
-                    'qty' => $item['qty'] ?? 1,
-                    'rate' => $item['rate'] ?? 0,
-                    'amount' => $item['amount'],
-                    'details' => $item['details'] ?? null,
-                ]);
-            }
-            if (
-                $receipt->paid_amount <= 0
-            ) {
-                $receipt->payment_status = 'Pending';
-            } elseif (
-                $receipt->paid_amount < $receipt->total_amount
-            ) {
-                $receipt->payment_status = 'Partial';
-            } else {
-                $receipt->payment_status = 'Paid';
-            }
-            $receipt->save();
+            $receipt->items()->createMany($items);
             DB::commit();
 
             if ($request->status === 'Draft') {
@@ -547,7 +450,7 @@ class ReceiptController extends Controller
 
             $newPaidAmount = round((float) $receipt->paid_amount + $paymentAmount, 2);
 
-            $newDueAmount = round((float) $receipt->total_amount - $newPaidAmount, 2);
+            $newDueAmount = round((float) $receipt->due_amount - $paymentAmount, 2);
 
             if ($newDueAmount < 0) {
                 $newDueAmount = 0;
@@ -645,7 +548,7 @@ class ReceiptController extends Controller
     public function pdf(Request $request, Receipt $receipt)
     {
         $request->validate([
-            'design' => 'nullable|in:modern,classic,compact,voucher',
+            'design' => 'nullable|in:modern,classic,compact,thermal,voucher',
         ]);
 
         $receipt->load([
@@ -663,12 +566,14 @@ class ReceiptController extends Controller
 
         $design = $request->query('design', 'modern');
 
-        $pdf = Pdf::loadView('BackEnd.Receipt.pdf', [
+        $data = [
             'receipt' => $receipt,
             'design' => $design,
-        ]);
+        ];
+        $pdf = $design === 'thermal'
+            ? $this->narrowReceiptPdf('BackEnd.Receipt.pdf', $data)
+            : Pdf::loadView('BackEnd.Receipt.pdf', $data)->setPaper('a4', 'portrait');
 
-        $pdf->setPaper('a4', 'portrait');
         $this->configureBengaliPdfFont($pdf);
 
         return $pdf->stream(
@@ -884,12 +789,13 @@ class ReceiptController extends Controller
             )
             ->orderBy('name')
             ->get();
+        $totals = Receipt::netTotals(Receipt::where('party_id', $party->id)->where('type', 'Expense')->where('status', '!=', 'Cancelled'));
         $summary = [
-            'receipt_count' => Receipt::where('party_id', $party->id)->where('type', 'Expense')->count(),
-            'qty' => Receipt::where('party_id', $party->id)->where('type', 'Expense')->sum('total_qty'),
-            'net' => Receipt::where('party_id', $party->id)->where('type', 'Expense')->sum('total_amount'),
-            'paid' => Receipt::where('party_id', $party->id)->where('type', 'Expense')->sum('paid_amount'),
-            'due' => Receipt::where('party_id', $party->id)->where('type', 'Expense')->sum('due_amount'),
+            'receipt_count' => $totals['total_orders'],
+            'qty' => $totals['total_qty'],
+            'net' => $totals['total_amount'],
+            'paid' => $totals['total_paid'],
+            'due' => $totals['total_due'],
         ];
 
         return view(
@@ -1082,11 +988,7 @@ class ReceiptController extends Controller
                     2
                 );
 
-                $newDueAmount = round(
-                    (float) $receipt->total_amount -
-                    $newPaidAmount,
-                    2
-                );
+                $newDueAmount = round((float) $receipt->due_amount - $payAmount, 2);
 
                 if ($newDueAmount < 0) {
                     $newDueAmount = 0;

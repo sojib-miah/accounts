@@ -41,7 +41,7 @@
                                                     @csrf
                                                     @method('PUT')
                                                     <button class="dropdown-item" type="submit"
-                                                        onclick="return confirm(@json(__('messages.restore_user')))"
+                                                        onclick="return confirm(@js(__('messages.restore_user')))"
                                                         title="{{ __('common.restore_user_label') }}">
                                                         <i class="fa fa-sync"></i> {{ __('common.restore') }}
                                                     </button>
@@ -53,7 +53,7 @@
                                                     @method('DELETE')
                                                     <button class="dropdown-item text-danger" type="submit"
                                                         title="{{ __('common.permanent_delete_user') }}"
-                                                        onclick="return confirm(@json(__('messages.permanently_delete_user_confirm')))">
+                                                        onclick="return confirm(@js(__('messages.permanently_delete_user_confirm')))">
                                                         <i class="fa fa-trash"></i> {{ __('common.permanent_delete') }}
                                                     </button>
                                                 </form>
