@@ -1215,6 +1215,7 @@ return [
     'page' => 'Page',
     'return_list' => 'Return List',
     'customer_company' => 'Customer Company',
+    'customer_id' => 'Customer ID',
     'supplier_company' => 'Supplier Company',
     'status_label' => 'Status',
     'dashboard' => 'Dashboard',

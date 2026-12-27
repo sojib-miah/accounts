@@ -691,18 +691,10 @@
 
         $company = $receipt->company;
         $branch = $receipt->branch;
-        $customerCompany = $receipt->customerCompany;
-        $party = $receipt->party;
         $items = $receipt->items ?? collect();
         $payments = $receipt->payments ?? collect();
 
         $companyName = $company->name ?? config('app.name');
-        $customerName = $receipt->customer_name ?: $customerCompany->name ?? 'Walk-in Customer';
-        $contactName = $party->name ?? '';
-        $contactPhone = $receipt->customer_phone ?: $party->phone ?? '';
-        $receiptDate = $receipt->receipt_date
-            ? \Illuminate\Support\Carbon::parse($receipt->receipt_date)->format('d-M-Y')
-            : '—';
 
         $subtotal = (float) ($receipt->sub_total ?? 0);
         $discount = (float) ($receipt->discount ?? 0);
@@ -719,7 +711,6 @@
         $companyPhone = $branch->phone_one ?? ($company->phone ?? '');
         $companyEmail = $branch->email ?? ($company->email ?? '');
         $companyWebsite = $company->website ?? '';
-        $preparedBy = $receipt->creator->name ?? '—';
         $amountInWords = numberToWords($receipt->total_amount);
 
         $companyLogoData = null;
@@ -771,67 +762,7 @@
                 <h3 id="invoice-copy-label" style="text-align: center;">{{ $copyType }}</h3>
             </div>
 
-            <section class="information-grid">
-                <div class="information-cell">
-                    <div class="information-card">
-                        <h4>Customer Information</h4>
-                        <div class="information-row">
-                            <span>{{ rtrim(__('common.name_colon'), ' :') }}</span><span>:</span><strong>{{ $customerName }}</strong>
-                        </div>
-                        @if ($customerCompany?->phone)
-                            <div class="information-row">
-                                <span>{{ rtrim(__('common.mobile_colon'), ' :') }}</span><span>:</span><strong>{{ $customerCompany->phone }}</strong>
-                            </div>
-                        @endif
-                        @if ($customerCompany?->email)
-                            <div class="information-row">
-                                <span>{{ rtrim(__('common.email_colon'), ' :') }}</span><span>:</span><strong>{{ $customerCompany->email }}</strong>
-                            </div>
-                        @endif
-                        @if ($customerCompany?->address)
-                            <div class="information-row">
-                                <span>{{ rtrim(__('common.address_colon'), ' :') }}</span><span>:</span><strong>{{ $customerCompany->address }}</strong>
-                            </div>
-                        @endif
-                    </div>
-                </div>
-                <div class="information-cell">
-                    <div class="information-card">
-                        <h4>Invoice Information</h4>
-                        <div class="information-row">
-                            <span>{{ __('common.invoice_no') }}</span><span>:</span><strong>{{ document_number($receipt->receipt_no, 'DI-') }}</strong>
-                        </div>
-                        <div class="information-row">
-                            <span>{{ __('common.date') }}</span><span>:</span><strong>{{ \Illuminate\Support\Carbon::parse($receipt->receipt_date)->format('d-M-Y') }}</strong>
-                        </div>
-                        @if ($contactName)
-                            <div class="information-row">
-                                <span>{{ rtrim(__('common.name_colon'), ' :') }}</span><span>:</span><strong>{{ $contactName }}</strong>
-                            </div>
-                        @endif
-                        @if ($contactPhone)
-                            <div class="information-row">
-                                <span>{{ rtrim(__('common.phone_colon'), ' :') }}</span><span>:</span><strong>{{ $contactPhone }}</strong>
-                            </div>
-                        @endif
-                        @if ($party?->designation)
-                            <div class="information-row">
-                                <span>{{ rtrim(__('common.designation_colon'), ' :') }}</span><span>:</span><strong>{{ $party->designation }}</strong>
-                            </div>
-                        @endif
-                        @if ($party?->email)
-                            <div class="information-row">
-                                <span>{{ rtrim(__('common.email_colon'), ' :') }}</span><span>:</span><strong>{{ $party->email }}</strong>
-                            </div>
-                        @endif
-                        @if ($party?->address)
-                            <div class="information-row">
-                                <span>{{ rtrim(__('common.address_colon'), ' :') }}</span><span>:</span><strong>{{ $party->address }}</strong>
-                            </div>
-                        @endif
-                    </div>
-                </div>
-            </section>
+            @include('BackEnd.partials.direct-income-information')
 
             <section>
                 <h3 class="section-title">Invoice Details</h3>

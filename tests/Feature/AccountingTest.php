@@ -388,3 +388,18 @@ test('every document downloads as pdf in each design, the narrow ones on one 80m
         }
     }
 });
+
+test('the direct sales print keeps customer and invoice information apart', function () {
+    $form = ['receipt_date' => today()->toDateString(), 'details' => ['Service'], 'qty' => [1], 'rate' => [100], 'status' => 'Completed', ...$this->place];
+    Party::find($this->Customer['party_id'])->update(['name' => 'Nasrin Akter', 'phone' => '01911', 'email' => 'n@example.test']);
+    $this->post(route('direct.income.store'), [...$form, ...$this->Customer])->assertSessionHas('success');
+    $this->post(route('direct.income.store'), [...$form, 'customer_name' => 'Walk-in Karim', 'customer_phone' => '01555'])->assertSessionHas('success');
+    [$company, $walkIn] = Receipt::where('type', 'Direct-Income')->orderBy('id')->get()->all();
+
+    $this->get(route('direct.income.print', $company))->assertOk()->assertSeeInOrder([
+        'Customer Information', 'Customer', 'Nasrin Akter', '01911', 'n@example.test',
+        'Invoice Information', document_number($company->receipt_no, 'DI-'), today()->format('d-M-Y'), 'Main', $this->user->name, 'Invoice Details',
+    ]);
+    $this->get(route('direct.income.print', $walkIn))->assertOk()->assertSeeInOrder(['Customer Information', 'Walk-in Karim', '01555', 'Invoice Information']);
+    $this->get(route('direct.income.pdf', $company))->assertOk()->assertHeader('Content-Type', 'application/pdf');
+});

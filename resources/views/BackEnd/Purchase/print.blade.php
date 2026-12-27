@@ -5,7 +5,8 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>
-            {{ __('common.purchase_details') }} - {{ document_number($purchase->po_no ?? $purchase->receipt_no, 'PO-') }}
+            {{ __('common.purchase_details') }} -
+            {{ document_number($purchase->po_no ?? $purchase->receipt_no, 'PO-') }}
         </title>
         <!-- Favicon -->
         <link rel="icon" type="image/x-icon"
@@ -300,11 +301,12 @@
             .totals {
                 width: 100%;
                 border-collapse: collapse;
+                margin-top: -10px;
             }
 
             .totals td {
                 padding: 7px 5px;
-                border-bottom: 1px solid #24598b;
+                border: 1px solid #24598b;
                 font-size: 10px;
                 font-weight: 600;
             }
@@ -969,8 +971,8 @@
                         <th width="45">UOM</th>
                         <th width="85" class="number">Unit Price</th>
                         <th width="45" class="number">VAT %</th>
-                        <th width="65" class="number">VAT Amount</th>
-                        <th width="90" class="number">Amount</th>
+                        <th width="65" class="number">VAT Price</th>
+                        <th width="90" class="number">Total Price</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -1028,25 +1030,36 @@
                     @endforelse
                     @if ($purchase->items->isNotEmpty())
                         @if ($design === 'pos')
-                        <tr>
-                            <td></td>
-                            <td></td>
-                            <td class="number"><strong>Total Qty</strong></td>
-                            <td></td>
-                            <td class="number"><strong>{{ format_number($purchase->items->sum('qty'), 2) }}</strong></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                        </tr>
+                            <tr>
+                                <td></td>
+                                <td></td>
+                                <td class="number"><strong>Total Qty</strong></td>
+                                <td></td>
+                                <td class="number">
+                                    <strong>{{ format_number($purchase->items->sum('qty'), 2) }}</strong>
+                                </td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
                         @else
-                        <tr>
-                            <td colspan="3"></td>
-                            <td colspan="2" align="right">Total Qty:
-                                {{ format_number($purchase->items->sum('qty'), 2) }}</td>
-                            <td colspan="5"></td>
-                        </tr>
+                            <tr>
+                                <td colspan="6">
+                                    <div
+                                        style="display: flex; align-items: center; justify-content: center; position: relative;">
+                                        <strong style="font-weight: 600; font-size: 14px;">
+                                            Total
+                                        </strong>
+
+                                        <span style="position: absolute; right: 0;">
+                                            {{ format_number($purchase->items->sum('qty'), 2) }}
+                                        </span>
+                                    </div>
+                                </td>
+                                <td colspan="5" class="number">{{ format_number($purchase->sub_total, 2) }}</td>
+                            </tr>
                         @endif
                     @endif
                 </tbody>
@@ -1064,12 +1077,6 @@
                     </div>
                 </div>
                 <table class="totals">
-                    <tr>
-                        <td>Sub Total</td>
-                        <td class="number">
-                            {{ format_number($purchase->sub_total, 2) }}
-                        </td>
-                    </tr>
                     <tr>
                         <td>Discount</td>
                         <td class="number">
@@ -1109,11 +1116,10 @@
                     <table class="payment-table">
                         <thead>
                             <tr>
-                                <th style="width: 7%;">SL</th>
+                                <th style="width: 7%;">SN</th>
                                 <th style="width: 16%;">{{ __('common.date') }}</th>
                                 <th style="width: 18%;">{{ __('common.payment_type') }}</th>
-                                <th style="width: 24%;">{{ __('common.account') }}</th>
-                                <th style="width: 15%;" class="number">{{ __('common.amount') }}</th>
+                                <th style="width: 15%;" class="number">{{ __('common.price') }}</th>
                                 <th style="width: 20%;">{{ __('common.note') }}</th>
                             </tr>
                         </thead>
@@ -1124,13 +1130,6 @@
                                     <td>{{ $payment->payment_date ? \Illuminate\Support\Carbon::parse($payment->payment_date)->format('d-M-Y') : '—' }}
                                     </td>
                                     <td>{{ $payment->paymentType->name ?? '—' }}</td>
-                                    <td>
-                                        {{ $payment->account->account_name ?? ($payment->account->name ?? '—') }}
-                                        @if ($payment->account?->account_number)
-                                            <br><small>{{ __('common.account_colon') }}
-                                                {{ $payment->account->account_number }}</small>
-                                        @endif
-                                    </td>
                                     <td class="number">{{ $money($payment->amount) }}</td>
                                     <td>{{ $payment->note ?? '—' }}</td>
                                 </tr>

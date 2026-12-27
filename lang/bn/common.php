@@ -1079,6 +1079,7 @@ return [
     'payment_type_first' => 'আগে পেমেন্টের ধরন নির্বাচন করুন',
     'sales_order_limit_label' => 'বিক্রয় অর্ডারের সীমা',
     'customer_company' => 'গ্রাহক কোম্পানি',
+    'customer_id' => 'গ্রাহক আইডি',
     'supplier_company' => 'সরবরাহকারী কোম্পানি',
     'status_label' => 'অবস্থা',
     'qty' => 'পরিমাণ',
