@@ -237,7 +237,7 @@
                                                             @method('PATCH')
 
                                                             <button class="dropdown-item text-warning" type="submit"
-                                                                onclick="return confirm(@json(__('messages.cancel_receipt_confirm')))">
+                                                                onclick="return confirm(@js(__('messages.cancel_receipt_confirm')))">
                                                                 <i class="fa fa-ban"></i> {{ __('common.cancel') }}
                                                             </button>
                                                         </form>
@@ -251,7 +251,7 @@
                                                             @method('DELETE')
 
                                                             <button class="dropdown-item text-danger" type="submit"
-                                                                onclick="return confirm(@json(__('messages.delete_receipt_confirm')))">
+                                                                onclick="return confirm(@js(__('messages.delete_receipt_confirm')))">
                                                                 <i class="fa fa-trash"></i> {{ __('common.delete') }}
                                                             </button>
                                                         </form>

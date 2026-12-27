@@ -158,7 +158,10 @@
                                 <th style="min-width:200px">{{ __('common.serial_no') }}</th>
                                 <th>{{ __('common.unit') }}</th>
                                 <th class="text-end">{{ __('common.qty') }}</th>
-                                <th class="text-end">{{ __('common.rate') }}</th>
+                                <th class="text-end">{{ __('common.po_value') }}</th>
+                                <th class="text-end">{{ __('common.vat_percentage') }}</th>
+                                <th class="text-end">{{ __('common.base_price') }}</th>
+                                <th class="text-end">{{ __('common.vat_amount') }}</th>
                                 <th class="text-center">{{ __('common.amount') }}</th>
                             </tr>
                         </thead>
@@ -192,9 +195,9 @@
                                     </td>
 
                                     <td>
-                                        @if ($item->serialNumbers->count())
+                                        @if ($item->purchasedSerials->count())
                                             <div class="serial-list">
-                                                @foreach ($item->serialNumbers as $serial)
+                                                @foreach ($item->purchasedSerials as $serial)
                                                     <span class="serial-tag">
                                                         {{ $serial->serial_no }}
                                                     </span>
@@ -211,9 +214,11 @@
                                         {{ format_number($item->qty, 2) }}
                                     </td>
 
-                                    <td class="text-end">
-                                        {{ format_number($item->rate, 2) }}
-                                    </td>
+                                    @php($price = $item->priceBreakdown())
+                                    <td class="text-end">{{ format_number($price['po_value'], 2) }}</td>
+                                    <td class="text-end">{{ format_number($price['vat_percent'], 2) }}%</td>
+                                    <td class="text-end">{{ format_number($price['base_price'], 2) }}</td>
+                                    <td class="text-end">{{ format_number($price['vat_amount'], 2) }}</td>
 
                                     <td class="text-center fw-bold">
                                         {{ format_number($item->amount, 2) }}
@@ -221,7 +226,7 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="10" class="text-center py-5 text-muted">
+                                    <td colspan="13" class="text-center py-5 text-muted">
                                         <i class="fa fa-box-open fa-2x mb-2 d-block"></i>
                                         {{ __('common.no_product_found') }}
                                     </td>
@@ -286,8 +291,8 @@
                         </div>
 
                         <div class="summary-row">
-                            <span>{{ __('common.vat') }}</span>
-                            <strong>{{ format_number($purchase->vat, 2) }}</strong>
+                            <span>{{ __('common.total_vat') }}</span>
+                            <strong>{{ format_number($purchase->vat_total, 2) }}</strong>
                         </div>
 
                         <hr>

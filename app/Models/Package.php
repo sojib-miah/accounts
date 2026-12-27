@@ -12,9 +12,4 @@ class Package extends Model
     {
         return $this->belongsToMany(Company::class, 'company_packages');
     }
-
-    public function companyPackages()
-    {
-        return $this->hasMany(CompanyPackage::class);
-    }
 }

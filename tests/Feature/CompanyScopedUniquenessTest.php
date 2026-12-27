@@ -61,7 +61,8 @@ function purchasePayload(User $user, Product $product, array $serials): array
         'party_id' => $party->id,
         'product_id' => [$product->id],
         'qty' => [count($serials)],
-        'rate' => [10],
+        'po_value' => [10],
+        'vat_percent' => [0],
         'serial_json' => [json_encode($serials)],
     ];
 }

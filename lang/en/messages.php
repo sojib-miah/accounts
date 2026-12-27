@@ -301,4 +301,7 @@ return array_replace($messages, [
     'unable_to_load_payment_accounts' => 'Unable to load payment accounts.',
     'unable_to_load_account' => 'Unable to load Account',
     'processing_payment' => 'Processing...',
+    'record_of_another_company' => 'The selected :field does not belong to your company.',
+    'purchase_with_sold_or_returned_units' => 'Some units of this purchase were already sold or returned, so it cannot be edited.',
+    'receipt_with_sold_or_returned_units' => 'Some units were already sold or returned, so this cannot be changed, cancelled or deleted.',
 ]);

@@ -96,6 +96,30 @@ class DirectIncomeController extends Controller
         return app(ReceiptNumberGenerator::class)->next('receipt_no');
     }
 
+    /**
+     * Get the locked default Cash account of the given company, never one of
+     * another company.
+     */
+    private function defaultCashAccount(?int $companyId): Account
+    {
+        $cashAccount = Account::where('company_id', $companyId)
+            ->where('is_default', true)
+            ->where('status', 'Active')
+            ->whereHas('paymentType', function ($query) {
+                $query->where('name', 'Cash')->where('status', 'Active');
+            })
+            ->lockForUpdate()
+            ->first();
+
+        if (! $cashAccount) {
+            throw new \Exception(
+                'Default Cash account not found. Please create a Cash account and set it as Default.'
+            );
+        }
+
+        return $cashAccount;
+    }
+
     public function store(Request $request)
     {
         $user = Auth::user();
@@ -121,12 +145,7 @@ class DirectIncomeController extends Controller
 
         // package limit check
         if (! Auth::user()->hasRole('Super-Admin')) {
-            $totalCompany = Company::where(function ($q) {
-                $q->where('created_by', Auth::id())
-                    ->orWhere('id', Auth::user()->company_id);
-            })->count();
-
-            if ($message = PackageHelper::checkLimit('sales_order_limit', $totalCompany)) {
+            if ($message = PackageHelper::checkLimit('sales_order_limit')) {
                 return back()->withInput()->with('error', $message);
             }
         }
@@ -195,23 +214,8 @@ class DirectIncomeController extends Controller
             $paymentType = null;
             $cashAccount = null;
             if ($paidAmount > 0) {
-                $paymentType = PaymentType::where('name', 'Cash')->where('status', 'Active')->first();
-                if (! $paymentType) {
-                    throw new \Exception(
-                        'Cash payment type is not available or inactive. Please create/activate the Cash payment type first.'
-                    );
-                }
-                $cashAccount = Account::where('payment_type_id', $paymentType->id)
-                    ->where('is_default', true)
-                    ->where('status', 'Active')
-                    ->lockForUpdate()
-                    ->first();
-
-                if (! $cashAccount) {
-                    throw new \Exception(
-                        'Default Cash account not found. Please create a Cash account and set it as Default.'
-                    );
-                }
+                $cashAccount = $this->defaultCashAccount($companyId);
+                $paymentType = $cashAccount->paymentType;
             }
             $receiptNo = $this->generateReceiptNo();
             $receipt = Receipt::create([
@@ -551,23 +555,8 @@ class DirectIncomeController extends Controller
                 $paymentStatus = 'Paid';
             }
             if ($paymentDifference != 0) {
-                $paymentType = PaymentType::where('name', 'Cash')->where('status', 'Active')->first();
-                if (! $paymentType) {
-                    throw new \Exception(
-                        'Cash payment type is not available or inactive. Please create/activate the Cash payment type first.'
-                    );
-                }
-                $cashAccount = Account::where('payment_type_id', $paymentType->id)
-                    ->where('is_default', true)
-                    ->where('status', 'Active')
-                    ->lockForUpdate()
-                    ->first();
-
-                if (! $cashAccount) {
-                    throw new \Exception(
-                        'Default Cash account not found. Please create a Cash account and set it as Default.'
-                    );
-                }
+                $cashAccount = $this->defaultCashAccount($companyId);
+                $paymentType = $cashAccount->paymentType;
                 $currentBalance = round((float) $cashAccount->current_balance, 2);
                 if ($paymentDifference < 0 && $currentBalance < abs($paymentDifference)) {
                     throw new \Exception(
@@ -603,7 +592,6 @@ class DirectIncomeController extends Controller
                             'credit' => $newPaidAmount,
                             'debit' => 0,
                             'balance' => $newBalance,
-                            'updated_by' => $user->id,
                         ]);
                     }
                 } else {
@@ -629,7 +617,6 @@ class DirectIncomeController extends Controller
                         $receiptPayment->update([
                             'payment_date' => $request->receipt_date,
                             'amount' => $newPaidAmount,
-                            'updated_by' => $user->id,
                         ]);
                     }
                 } else {

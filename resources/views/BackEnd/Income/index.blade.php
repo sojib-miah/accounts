@@ -101,7 +101,7 @@
                                                     @csrf
                                                     @method('DELETE')
                                                     <button class="btn btn-danger btn-sm"
-                                                        onclick="return confirm(@json(__('messages.delete_income')))">
+                                                        onclick="return confirm(@js(__('messages.delete_income')))">
                                                         <i class="fa fa-trash"></i>
                                                     </button>
                                                 </form>

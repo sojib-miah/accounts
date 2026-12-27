@@ -4,6 +4,7 @@ use App\Http\Middleware\Authenticate;
 use App\Http\Middleware\CheckUserPackage;
 use App\Http\Middleware\CountUniqueVisitor;
 use App\Http\Middleware\EnsureOwnsRecord;
+use App\Http\Middleware\EnsureRoutePermission;
 use App\Http\Middleware\HasRole;
 use App\Http\Middleware\SetLocale;
 use Illuminate\Foundation\Application;
@@ -29,6 +30,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'role' => RoleMiddleware::class,
             'hasrole' => HasRole::class,
             'owns' => EnsureOwnsRecord::class,
+            'route.permission' => EnsureRoutePermission::class,
             'package' => CheckUserPackage::class,
         ]);
     })

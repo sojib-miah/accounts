@@ -84,4 +84,34 @@ class Receipt extends Model
     {
         return $this->hasMany(Receipt::class, 'original_receipt_id');
     }
+
+    /**
+     * VAT of the whole receipt in money. The "vat" column holds a percentage,
+     * an amount or 0 depending on the receipt type; the totals always agree.
+     */
+    public function getVatTotalAttribute(): float
+    {
+        return max(0, round((float) $this->total_amount - (float) $this->sub_total + (float) $this->discount, 2));
+    }
+
+    /**
+     * Whether goods of this receipt were given back with a completed return.
+     */
+    public function hasReturns(): bool
+    {
+        return $this->returns()->where('status', 'Completed')->exists();
+    }
+
+    /**
+     * Whether units of this received purchase already left the stock.
+     */
+    public function hasSoldUnits(): bool
+    {
+        if ($this->type !== 'Purchase-Order' || ! $this->is_receive) {
+            return false;
+        }
+
+        return SerialNumber::whereIn('purchase_item_id', $this->items()->select('id'))->where('status', '!=', 'Available')->exists()
+            || $this->items()->with('product')->get()->contains(fn (ReceiptItem $item): bool => (float) $item->product?->current_stock < (float) $item->qty);
+    }
 }

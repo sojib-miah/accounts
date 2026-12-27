@@ -40,7 +40,7 @@ test('guests cannot list or delete contact requests or clear the cache', functio
 });
 
 test('only a super admin can change a payment status', function () {
-    $user = User::factory()->create()->assignRole(Role::findOrCreate('User'));
+    $user = User::factory()->create()->assignRole(seededUserRole());
     $package = Package::create(['name' => 'Pro', 'price' => 100]);
     $payment = Payment::create(['user_id' => $user->id, 'package_id' => $package->id, 'tran_id' => 'T1', 'amount' => 100, 'status' => 'Pending']);
 
@@ -59,7 +59,7 @@ function companyUser(string $companyName): User
 {
     $company = Company::create(['name' => $companyName]);
     $branch = Branch::create(['company_id' => $company->id, 'branch_id' => 'BR-'.$companyName, 'name' => $companyName]);
-    $user = User::factory()->create(['company_id' => $company->id, 'branch_id' => $branch->id])->assignRole(Role::findOrCreate('User'));
+    $user = User::factory()->create(['company_id' => $company->id, 'branch_id' => $branch->id])->assignRole(seededUserRole());
     CompanyPackage::create(['company_id' => $company->id, 'user_id' => $user->id, 'package_id' => Package::create(['name' => 'P'.$companyName])->id, 'start_date' => today(), 'expire_date' => today()->addYear(), 'status' => 'Active']);
 
     return $user;

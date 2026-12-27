@@ -435,7 +435,7 @@ class ReportController extends Controller
             'total_paid' => (clone $salesQuery)->sum('paid_amount'),
             'total_due' => (clone $salesQuery)->sum('due_amount'),
             'total_discount' => (clone $salesQuery)->sum('discount'),
-            'total_vat' => (clone $salesQuery)->sum('vat'),
+            'total_vat' => (clone $salesQuery)->sum(DB::raw('total_amount - sub_total + discount')),
         ];
 
         $sales = (clone $salesQuery)
@@ -610,7 +610,7 @@ class ReportController extends Controller
             'total_paid' => (clone $salesQuery)->sum('paid_amount'),
             'total_due' => (clone $salesQuery)->sum('due_amount'),
             'total_discount' => (clone $salesQuery)->sum('discount'),
-            'total_vat' => (clone $salesQuery)->sum('vat'),
+            'total_vat' => (clone $salesQuery)->sum(DB::raw('total_amount - sub_total + discount')),
         ];
 
         $sales = (clone $salesQuery)
@@ -785,7 +785,7 @@ class ReportController extends Controller
             'total_paid' => (clone $salesQuery)->sum('paid_amount'),
             'total_due' => (clone $salesQuery)->sum('due_amount'),
             'total_discount' => (clone $salesQuery)->sum('discount'),
-            'total_vat' => (clone $salesQuery)->sum('vat'),
+            'total_vat' => (clone $salesQuery)->sum(DB::raw('total_amount - sub_total + discount')),
         ];
 
         $sales = (clone $salesQuery)

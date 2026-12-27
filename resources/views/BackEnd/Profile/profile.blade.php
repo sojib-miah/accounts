@@ -12,7 +12,7 @@
                         @if ($user->image)
                             <img src="{{ asset('uploads/users/' . $user->image) }}" class="rounded-circle mb-3" width="120">
                         @else
-                            <img src="https://ui-avatars.com/api/?name={{ $user->name }}" class="rounded-circle mb-3"
+                            <img src="{{ avatar_placeholder($user->name) }}" class="rounded-circle mb-3"
                                 width="120">
                         @endif
                         <h4>{{ $user->name }}</h4>

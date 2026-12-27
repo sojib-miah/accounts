@@ -20,7 +20,7 @@
                         </button>
                     </div>
                     <div class="card-body">
-                        @include('BackEnd.Purchase.partials.edit-items')
+                        @include('BackEnd.Purchase.partials.items')
                     </div>
                 </div>
                 <div class="row mt-4">
@@ -51,15 +51,14 @@
                             <tr>
                                 <th>{{ __('common.discount') }}</th>
                                 <td>
-                                    <input type="number" step="1" id="discount" name="discount"
+                                    <input type="number" step="any" id="discount" name="discount"
                                         class="form-control text-end" value="{{ old('discount', $purchase->discount) }}">
                                 </td>
                             </tr>
                             <tr>
-                                <th>{{ __('common.vat') }}</th>
+                                <th>{{ __('common.total_vat') }}</th>
                                 <td>
-                                    <input type="number" step="1" id="vat" name="vat"
-                                        class="form-control text-end" value="{{ old('vat', $purchase->vat) }}">
+                                    <input type="text" id="total_vat" class="form-control text-end" value="0.00" readonly>
                                 </td>
                             </tr>
                             <tr>
@@ -73,7 +72,7 @@
                             <tr class="d-none">
                                 <th>{{ __('common.paid_amount') }}</th>
                                 <td>
-                                    <input type="number" step="1" id="paidAmount" name="paid_amount"
+                                    <input type="number" step="any" id="paidAmount" name="paid_amount"
                                         class="form-control text-end"
                                         value="{{ old('paid_amount', $purchase->paid_amount) }}">
                                 </td>

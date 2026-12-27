@@ -4,6 +4,7 @@ namespace App\Http\Controllers\BackEnd;
 
 use App\Exports\ReceiptListExport;
 use App\Http\Controllers\Controller;
+use App\Http\Middleware\EnsureOwnsRecord;
 use App\Models\Company;
 use App\Models\Party;
 use App\Models\Product;
@@ -264,6 +265,7 @@ class WarehouseController extends Controller
         $serial = strtoupper(trim($request->serial_no));
 
         $receipt = ReceiptItem::findOrFail($request->receipt_item_id)->receipt;
+        abort_unless($request->user()->hasRole('Super-Admin') || EnsureOwnsRecord::allows($request->user(), $receipt), 403);
 
         $exists = SerialNumber::ownedBy($receipt->company_id, $receipt->created_by)
             ->whereRaw('UPPER(TRIM(serial_no)) = ?', [$serial])

@@ -552,7 +552,11 @@
             .design-pos .items th:nth-child(4),
             .design-pos .items td:nth-child(4),
             .design-pos .items th:nth-child(6),
-            .design-pos .items td:nth-child(6) {
+            .design-pos .items td:nth-child(6),
+            .design-pos .items th:nth-child(8),
+            .design-pos .items td:nth-child(8),
+            .design-pos .items th:nth-child(9),
+            .design-pos .items td:nth-child(9) {
                 display: none;
             }
 
@@ -573,8 +577,8 @@
 
             .design-pos .items th:nth-child(7),
             .design-pos .items td:nth-child(7),
-            .design-pos .items th:nth-child(8),
-            .design-pos .items td:nth-child(8) {
+            .design-pos .items th:nth-child(10),
+            .design-pos .items td:nth-child(10) {
                 width: 19% !important;
             }
 
@@ -963,6 +967,8 @@
                         <th width="40" class="number">Qty</th>
                         <th width="45">UOM</th>
                         <th width="85" class="number">Unit Price</th>
+                        <th width="45" class="number">VAT %</th>
+                        <th width="65" class="number">VAT Amount</th>
                         <th width="90" class="number">Amount</th>
                     </tr>
                 </thead>
@@ -970,7 +976,7 @@
                     @forelse ($purchase->items as $item)
                         @php
                             $product = $item->product;
-                            $serials = $item->serialNumbers->pluck('serial_no')->implode(', ');
+                            $serials = $item->purchasedSerials->pluck('serial_no')->implode(', ');
                             $model = data_get($product, 'model', data_get($product, 'model_no', ''));
                             $sku = data_get($product, 'sku', '');
                         @endphp
@@ -1006,13 +1012,15 @@
                             <td class="number">
                                 {{ format_number($item->rate, 2) }}
                             </td>
+                            <td class="number">{{ format_number($item->vat_percent, 2) }}%</td>
+                            <td class="number">{{ format_number($item->vat_amount, 2) }}</td>
                             <td class="number">
                                 {{ format_number($item->amount, 2) }}
                             </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="8" class="center">
+                            <td colspan="10" class="center">
                                 No product found
                             </td>
                         </tr>
@@ -1022,7 +1030,7 @@
                             <td colspan="3"></td>
                             <td colspan="2" align="right">Total Qty:
                                 {{ format_number($purchase->items->sum('qty'), 2) }}</td>
-                            <td colspan="3"></td>
+                            <td colspan="5"></td>
                         </tr>
                     @endif
                 </tbody>
@@ -1053,9 +1061,9 @@
                         </td>
                     </tr>
                     <tr>
-                        <td>VAT</td>
+                        <td>Total VAT</td>
                         <td class="number">
-                            {{ format_number($purchase->vat, 2) }}
+                            {{ format_number($purchase->vat_total, 2) }}
                         </td>
                     </tr>
                     <tr class="grand-total">

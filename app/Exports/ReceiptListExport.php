@@ -50,7 +50,7 @@ class ReceiptListExport implements FromQuery, ShouldAutoSize, WithHeadings, With
             $receipt->total_qty,
             $receipt->sub_total,
             $receipt->discount,
-            $receipt->vat,
+            $receipt->vat_total,
             $receipt->total_amount,
             $receipt->paid_amount,
             $receipt->due_amount,

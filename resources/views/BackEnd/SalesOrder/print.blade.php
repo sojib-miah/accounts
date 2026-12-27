@@ -964,10 +964,7 @@
 
         $subtotal = (float) ($receipt->sub_total ?? $items->sum('amount'));
         $discount = (float) ($receipt->discount ?? 0);
-        $vatAmount = (float) $items->sum('vat_amount');
-        if ($vatAmount <= 0) {
-            $vatAmount = (float) ($receipt->vat ?? 0);
-        }
+        $vatAmount = $receipt->vat_total;
         $vatPercent = (float) ($items->sum('vat_percent') > 0 ? $items->avg('vat_percent') : 0);
         $grandTotal = (float) ($receipt->total_amount ?? 0);
         $paidAmount = (float) ($receipt->paid_amount ?? $payments->sum('amount'));
@@ -1198,6 +1195,10 @@
                         <tr class="discount-row">
                             <td>{{ __('common.discount') }}</td>
                             <td class="number">- {{ $money($discount) }}</td>
+                        </tr>
+                        <tr>
+                            <td>{{ __('common.total_vat') }}</td>
+                            <td class="number">{{ $money($vatAmount) }}</td>
                         </tr>
                         <tr class="grand">
                             <td>{{ __('common.grand_total') }}</td>

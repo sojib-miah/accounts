@@ -60,12 +60,7 @@ class CustomerCompanyController extends Controller
 
         // package limit check
         if (! Auth::user()->hasRole('Super-Admin')) {
-            $totalCompany = Company::where(function ($q) {
-                $q->where('created_by', Auth::id())
-                    ->orWhere('id', Auth::user()->company_id);
-            })->count();
-
-            if ($message = PackageHelper::checkLimit('customer_limit', $totalCompany)) {
+            if ($message = PackageHelper::checkLimit('customer_limit')) {
                 return back()->with('error', $message);
             }
         }

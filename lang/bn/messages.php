@@ -301,4 +301,7 @@ return array_replace($messages, [
     'unable_to_load_payment_accounts' => 'পেমেন্ট অ্যাকাউন্ট লোড করা যায়নি।',
     'unable_to_load_account' => 'অ্যাকাউন্ট লোড করা যায়নি',
     'processing_payment' => 'পেমেন্ট প্রক্রিয়াধীন...',
+    'record_of_another_company' => 'নির্বাচিত :field আপনার কোম্পানির নয়।',
+    'purchase_with_sold_or_returned_units' => 'এই পারচেজের কিছু পণ্য ইতিমধ্যে বিক্রি বা ফেরত হয়েছে, তাই এটি এডিট করা যাবে না।',
+    'receipt_with_sold_or_returned_units' => 'কিছু পণ্য ইতিমধ্যে বিক্রি বা ফেরত হয়েছে, তাই এটি পরিবর্তন, বাতিল বা মুছে ফেলা যাবে না।',
 ]);

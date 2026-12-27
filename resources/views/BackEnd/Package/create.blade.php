@@ -26,7 +26,7 @@
                             <label class="form-label">
                                 {{ __('common.price') }}
                             </label>
-                            <input type="number" step="1" min="0" name="price" class="form-control"
+                            <input type="number" step="any" min="0" name="price" class="form-control"
                                 value="0" placeholder="{{ __('common.enter_price') }}" required>
                             @error('price', 'add')
                                 <small class="text-danger">{{ $message }}</small>

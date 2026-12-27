@@ -250,7 +250,7 @@
                                     </tr>
                                     <tr>
                                         <th>{{ __('common.vat') }}</th>
-                                        <td class="text-end">{{ format_number($receipt->vat, 2) }}</td>
+                                        <td class="text-end">{{ format_number($receipt->vat_total, 2) }}</td>
                                     </tr>
                                     <tr class="table-primary">
                                         <th>{{ __('common.grand_total') }}</th>
@@ -314,7 +314,7 @@
                                 @method('DELETE')
 
                                 <button class="btn btn-danger w-100" type="submit"
-                                    onclick="return confirm(@json(__('messages.delete_receipt_confirm')))">
+                                    onclick="return confirm(@js(__('messages.delete_receipt_confirm')))">
                                     <i class="fa fa-trash me-2"></i> {{ __('common.delete') }}
                                 </button>
                             </form>
@@ -489,7 +489,7 @@
                                     {{ __('common.tk') }}
                                 </span>
                                 <input type="number" name="amount" id="expense_paid_amount"
-                                    class="form-control fw-bold" step="1" min="1"
+                                    class="form-control fw-bold" step="any" min="1"
                                     max="{{ $receipt->due_amount }}" value="{{ $receipt->due_amount }}" required>
                             </div>
                             <small class="text-muted">

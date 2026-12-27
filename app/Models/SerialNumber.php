@@ -15,6 +15,36 @@ class SerialNumber extends Model
     ];
 
     /**
+     * Serials are only created by a purchase, so the first item is the source.
+     */
+    protected static function booted(): void
+    {
+        static::creating(function (SerialNumber $serial) {
+            $serial->purchase_item_id ??= $serial->receipt_item_id;
+        });
+    }
+
+    /**
+     * Put the serials sold on a sales order back in stock and link them to
+     * their purchase again.
+     */
+    public static function releaseFrom(Receipt $salesOrder, int $userId): void
+    {
+        $serials = self::where('receipt_id', $salesOrder->id)->get();
+        $purchases = ReceiptItem::whereIn('id', $serials->pluck('purchase_item_id')->filter())->pluck('receipt_id', 'id');
+
+        foreach ($serials as $serial) {
+            $serial->update([
+                'status' => 'Available',
+                'sale_date' => null,
+                'receipt_id' => $purchases[$serial->purchase_item_id] ?? null,
+                'receipt_item_id' => $purchases->has($serial->purchase_item_id) ? $serial->purchase_item_id : null,
+                'updated_by' => $userId,
+            ]);
+        }
+    }
+
+    /**
      * Limit the query to one owner: the company, or the creating user when
      * that user does not belong to a company.
      */

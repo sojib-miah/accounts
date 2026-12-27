@@ -1,6 +1,10 @@
 <?php
 
+use Database\Seeders\PermissionSeeder;
+use Database\Seeders\RoleSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Spatie\Permission\Models\Role;
+use Spatie\Permission\PermissionRegistrar;
 use Tests\TestCase;
 
 /*
@@ -47,4 +51,17 @@ expect()->extend('toBeOne', function () {
 function something()
 {
     // ..
+}
+
+/**
+ * The normal "User" role with the permissions of the seeders.
+ */
+function seededUserRole(): Role
+{
+    if (! Role::where('name', 'User')->exists()) {
+        test()->seed([PermissionSeeder::class, RoleSeeder::class]);
+        app(PermissionRegistrar::class)->forgetCachedPermissions();
+    }
+
+    return Role::findByName('User');
 }

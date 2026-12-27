@@ -920,8 +920,7 @@
 
         $subtotal = (float) ($receipt->sub_total ?? 0);
         $discount = (float) ($receipt->discount ?? 0);
-        $vatPercent = (float) ($receipt->vat ?? 0);
-        $vatAmount = (float) ($receipt->vat_amount ?? 0);
+        $vatAmount = $receipt->vat_total;
         $grandTotal = (float) ($receipt->total_amount ?? 0);
         $paidAmount = (float) ($receipt->paid_amount ?? 0);
         $dueAmount = (float) ($receipt->due_amount ?? max(0, $grandTotal - $paidAmount));
@@ -1062,7 +1061,7 @@
             </section>
 
             <section>
-                <h3 class="section-title">Invoice Detailes</h3>
+                <h3 class="section-title">Invoice Details</h3>
                 <table class="items">
                     <thead>
                         <tr>
@@ -1116,7 +1115,7 @@
                             <td class="number">{{ $money($discount) }}</td>
                         </tr>
                         <tr>
-                            <td>VAT ({{ format_number($vatPercent, 2) }}%)</td>
+                            <td>VAT</td>
                             <td class="number">{{ $money($vatAmount) }}</td>
                         </tr>
                         <tr class="grand">

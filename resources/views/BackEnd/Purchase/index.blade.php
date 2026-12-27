@@ -214,7 +214,7 @@
                                                                 @method('PATCH')
 
                                                                 <button class="dropdown-item text-warning" type="submit"
-                                                                    onclick="return confirm(@json(__('messages.cancel_purchase_confirm')))">
+                                                                    onclick="return confirm(@js(__('messages.cancel_purchase_confirm')))">
                                                                     <i class="fa fa-ban"></i> {{ __('common.cancel') }}
                                                                 </button>
                                                             </form>
@@ -230,7 +230,7 @@
                                                                 @method('DELETE')
 
                                                                 <button class="dropdown-item text-danger" type="submit"
-                                                                    onclick="return confirm(@json(__('messages.delete_purchase_confirm')))">
+                                                                    onclick="return confirm(@js(__('messages.delete_purchase_confirm')))">
                                                                     <i class="fa fa-trash"></i> {{ __('common.delete') }}
                                                                 </button>
                                                             </form>
@@ -240,7 +240,7 @@
                                                 @if ($purchase->status === 'Completed')
                                                     <li>
                                                         <form action="{{ route('receipt.return.store') }}" method="POST"
-                                                            onsubmit="return confirm(@json(__('messages.are_you_sure_return_purchase_items')))">
+                                                            onsubmit="return confirm(@js(__('messages.are_you_sure_return_purchase_items')))">
                                                             @csrf
 
                                                             <input type="hidden" name="original_receipt_id"

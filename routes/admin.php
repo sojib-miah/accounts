@@ -56,7 +56,7 @@ Route::get('/admin', function () {
     return redirect()->route('dashboard.index');
 });
 
-Route::middleware(['auth', 'hasrole', 'owns'])->prefix('admin')->group(function () {
+Route::middleware(['auth', 'hasrole', 'route.permission', 'owns'])->prefix('admin')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard.index');
 
     // upgrade to pro route

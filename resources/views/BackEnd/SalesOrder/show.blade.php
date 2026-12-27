@@ -404,7 +404,7 @@
                     <form action="{{ route('sales.order.convert.challan', $receipt->id) }}" method="POST">
                         @csrf
                         <button type="submit" class="btn btn-success w-100"
-                            onclick="return confirm(@json(__('messages.create_to_challan')))">
+                            onclick="return confirm(@js(__('messages.create_to_challan')))">
                             <i class="fa-solid fa-arrows-to-circle me-2"></i>
                             {{ __('common.create_challan') }}
                         </button>
@@ -425,7 +425,7 @@
                     <form action="{{ route('sales.order.convert.income', $receipt->id) }}" method="POST">
                         @csrf
                         <button type="submit" class="btn btn-secondary w-100"
-                            onclick="return confirm(@json(__('messages.create_to_invoice')))">
+                            onclick="return confirm(@js(__('messages.create_to_invoice')))">
                             <i class="fa-solid fa-arrows-to-circle me-2"></i>
                             {{ __('common.create_invoice') }}
                         </button>
@@ -479,7 +479,7 @@
                 @can('income-receipt-delete')
                     <div class="col-12 col-sm-6 col-lg-3">
                         <form action="{{ route('purchase.delete', $receipt->id) }}" method="POST"
-                            onsubmit="return confirm(@json(__('messages.delete_receipt_confirm')));">
+                            onsubmit="return confirm(@js(__('messages.delete_receipt_confirm')));">
                             @csrf
                             @method('DELETE')
 

@@ -219,22 +219,22 @@
 
             .items th:nth-child(1),
             .items td:nth-child(1) {
-                width: 5%;
+                width: 4%;
             }
 
             .items th:nth-child(2),
             .items td:nth-child(2) {
-                width: 12%;
+                width: 10%;
             }
 
             .items th:nth-child(3),
             .items td:nth-child(3) {
-                width: 24%;
+                width: 23%;
             }
 
             .items th:nth-child(4),
             .items td:nth-child(4) {
-                width: 11%;
+                width: 9%;
             }
 
             .items th:nth-child(5),
@@ -244,17 +244,27 @@
 
             .items th:nth-child(6),
             .items td:nth-child(6) {
-                width: 7%;
+                width: 6%;
             }
 
             .items th:nth-child(7),
             .items td:nth-child(7) {
-                width: 16%;
+                width: 12%;
             }
 
             .items th:nth-child(8),
             .items td:nth-child(8) {
-                width: 18%;
+                width: 7%;
+            }
+
+            .items th:nth-child(9),
+            .items td:nth-child(9) {
+                width: 10%;
+            }
+
+            .items th:nth-child(10),
+            .items td:nth-child(10) {
+                width: 12%;
             }
 
             .items .product-name {
@@ -532,7 +542,11 @@
             .design-pos .items th:nth-child(4),
             .design-pos .items td:nth-child(4),
             .design-pos .items th:nth-child(6),
-            .design-pos .items td:nth-child(6) {
+            .design-pos .items td:nth-child(6),
+            .design-pos .items th:nth-child(8),
+            .design-pos .items td:nth-child(8),
+            .design-pos .items th:nth-child(9),
+            .design-pos .items td:nth-child(9) {
                 display: none;
             }
 
@@ -753,6 +767,8 @@
                         <th width="40" class="number">Qty</th>
                         <th width="45">UOM</th>
                         <th width="85" class="number">Unit Price</th>
+                        <th width="45" class="number">VAT %</th>
+                        <th width="65" class="number">VAT Amount</th>
                         <th width="90" class="number">Amount</th>
                     </tr>
                 </thead>
@@ -760,7 +776,7 @@
                     @forelse ($purchase->items as $item)
                         @php
                             $product = $item->product;
-                            $serials = $item->serialNumbers->pluck('serial_no')->implode(', ');
+                            $serials = $item->purchasedSerials->pluck('serial_no')->implode(', ');
                             $model = data_get($product, 'model', data_get($product, 'model_no', ''));
                             $sku = data_get($product, 'sku', '');
                         @endphp
@@ -796,13 +812,15 @@
                             <td class="number">
                                 {{ format_number($item->rate, 2) }}
                             </td>
+                            <td class="number">{{ format_number($item->vat_percent, 2) }}%</td>
+                            <td class="number">{{ format_number($item->vat_amount, 2) }}</td>
                             <td class="number">
                                 {{ format_number($item->amount, 2) }}
                             </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="8" class="center">
+                            <td colspan="10" class="center">
                                 No product found
                             </td>
                         </tr>
@@ -812,7 +830,7 @@
                             <td colspan="3"></td>
                             <td colspan="2" align="right">Total Qty:
                                 {{ format_number($purchase->items->sum('qty'), 2) }}</td>
-                            <td colspan="3"></td>
+                            <td colspan="5"></td>
                         </tr>
                     @endif
                 </tbody>
@@ -847,9 +865,9 @@
                                 </td>
                             </tr>
                             <tr>
-                                <td>VAT</td>
+                                <td>Total VAT</td>
                                 <td class="number">
-                                    {{ format_number($purchase->vat, 2) }}
+                                    {{ format_number($purchase->vat_total, 2) }}
                                 </td>
                             </tr>
                             <tr class="grand-total">

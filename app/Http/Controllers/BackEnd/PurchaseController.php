@@ -4,6 +4,7 @@ namespace App\Http\Controllers\BackEnd;
 
 use App\Exports\ReceiptListExport;
 use App\Http\Controllers\Controller;
+use App\Http\Middleware\EnsureOwnsRecord;
 use App\Models\Account;
 use App\Models\AccountTransaction;
 use App\Models\Company;
@@ -18,6 +19,7 @@ use App\Models\StockTransaction;
 use App\Support\ReceiptNumberGenerator;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -115,7 +117,13 @@ class PurchaseController extends Controller
             $query->where('created_by', Auth::id());
         })->get();
 
-        return view('BackEnd.Purchase.create', compact('receiptNo', 'poNo', 'suppliers', 'products', 'customerCompanies'));
+        $formItems = $this->oldFormItems();
+        if ($formItems->isEmpty()) {
+            // Start with one empty row.
+            $formItems = collect([null]);
+        }
+
+        return view('BackEnd.Purchase.create', compact('formItems', 'receiptNo', 'poNo', 'suppliers', 'products', 'customerCompanies'));
     }
 
     /**
@@ -131,10 +139,11 @@ class PurchaseController extends Controller
             'product_id.*' => 'required|exists:products,id',
             'qty' => 'required|array',
             'qty.*' => 'required|numeric|min:1',
-            'rate' => 'required|array',
-            'rate.*' => 'required|numeric|min:0',
+            'po_value' => 'required|array',
+            'po_value.*' => 'required|numeric|min:0',
+            'vat_percent' => 'required|array',
+            'vat_percent.*' => 'required|numeric|min:0|max:100',
             'discount' => 'nullable|numeric|min:0',
-            'vat' => 'nullable|numeric|min:0',
             'paid_amount' => 'nullable|numeric|min:0',
             'serial_json' => 'nullable|array',
             'serial_json.*' => 'nullable',
@@ -155,7 +164,7 @@ class PurchaseController extends Controller
                 'receipt_date' => $request->receipt_date,
                 'remarks' => $request->remarks,
                 'discount' => $request->discount ?? 0,
-                'vat' => $request->vat ?? 0,
+                'vat' => 0,
                 'paid_amount' => $request->paid_amount ?? 0,
                 'status' => 'Draft',
                 'is_receive' => false,
@@ -163,10 +172,12 @@ class PurchaseController extends Controller
             ]);
             $totalQty = 0;
             $subTotal = 0;
+            $totalVatAmount = 0;
             foreach ($request->product_id as $key => $productId) {
                 $qty = (float) $request->qty[$key];
-                $rate = (float) $request->rate[$key];
-                $amount = $qty * $rate;
+                $poValue = (float) $request->po_value[$key];
+                $vatPercent = (float) $request->vat_percent[$key];
+                ['base_price' => $basePrice, 'vat_amount' => $vatAmount] = ReceiptItem::splitVat($poValue, $vatPercent);
                 $product = Product::findOrFail($productId);
                 $serialJson = $request->serial_json[$key] ?? '[]';
 
@@ -216,8 +227,13 @@ class PurchaseController extends Controller
                     'receipt_id' => $receipt->id,
                     'product_id' => $productId,
                     'qty' => $qty,
-                    'rate' => $rate,
-                    'amount' => $amount,
+                    'po_value' => $poValue,
+                    'vat_percent' => $vatPercent,
+                    'base_price' => round($basePrice, 2),
+                    'vat_amount' => round($vatAmount, 2),
+                    'unit_price' => $poValue,
+                    'rate' => $poValue,
+                    'amount' => round($qty * $poValue, 2),
                 ]);
                 foreach ($serials as $serial) {
                     SerialNumber::create([
@@ -232,16 +248,12 @@ class PurchaseController extends Controller
                     ]);
                 }
                 $totalQty += $qty;
-                $subTotal += $amount;
+                $subTotal += $basePrice * $qty;
+                $totalVatAmount += $vatAmount * $qty;
             }
-            $discount = (float) ($request->discount ?? 0);
-            $vatPercent = (float) ($request->vat ?? 0);
-            $afterDiscount = $subTotal - $discount;
-            if ($afterDiscount < 0) {
-                $afterDiscount = 0;
-            }
-            $vatAmount = ($afterDiscount * $vatPercent) / 100;
-            $grandTotal = $afterDiscount + $vatAmount;
+            // VAT is already included in each item's PO Value
+            $discount = min((float) ($request->discount ?? 0), $subTotal);
+            $grandTotal = $subTotal + $totalVatAmount - $discount;
             $paid = (float) ($request->paid_amount ?? 0);
             $due = $grandTotal - $paid;
             if ($due < 0) {
@@ -258,7 +270,6 @@ class PurchaseController extends Controller
                 'total_qty' => $totalQty,
                 'sub_total' => $subTotal,
                 'total_amount' => $grandTotal,
-                'vat' => $vatPercent,
                 'discount' => $discount,
                 'paid_amount' => $paid,
                 'due_amount' => $due,
@@ -284,7 +295,7 @@ class PurchaseController extends Controller
             'company',
             'branch',
             'items.product',
-            'items.serialNumbers',
+            'items.purchasedSerials',
             'customerCompany',
         ]);
 
@@ -298,7 +309,7 @@ class PurchaseController extends Controller
             'company',
             'branch',
             'items.product',
-            'items.serialNumbers',
+            'items.purchasedSerials',
             'customerCompany',
             'payments.paymentType',
             'payments.account',
@@ -319,7 +330,7 @@ class PurchaseController extends Controller
             'customerCompany',
             'creator',
             'items.product',
-            'items.serialNumbers',
+            'items.purchasedSerials',
             'payments.paymentType',
             'payments.account',
             'payments.user',
@@ -364,6 +375,22 @@ class PurchaseController extends Controller
     }
 
     /**
+     * Item rows of the last submit, to show them again after an error.
+     */
+    private function oldFormItems(): Collection
+    {
+        return collect(old('product_id', []))->map(function ($productId, $index) {
+            return [
+                'product_id' => (int) $productId,
+                'qty' => old('qty.'.$index, 1),
+                'po_value' => old('po_value.'.$index, 0),
+                'vat_percent' => old('vat_percent.'.$index, 0),
+                'serials' => json_decode((string) old('serial_json.'.$index, '[]'), true) ?: [],
+            ];
+        })->values();
+    }
+
+    /**
      * Edit Purchase
      */
     public function edit(Receipt $purchase)
@@ -371,34 +398,27 @@ class PurchaseController extends Controller
         if ($purchase->status == 'Cancelled') {
             return redirect()->route('purchase.index')->with('error', __('messages.cancelled_purchase_cannot_be_edited'));
         }
-        $purchase->load('items.product', 'items.serialNumbers', 'party');
-        if (is_array(old('product_id'))) {
-            $formItems = collect(old('product_id'))->map(function ($productId, $index) {
-                $product = Product::find($productId);
-                $serialInput = old('serial_json.'.$index, '[]');
+        if ($purchase->hasReturns() || $purchase->hasSoldUnits()) {
+            return redirect()->route('purchase.index')->with('error', __('messages.purchase_with_sold_or_returned_units'));
+        }
+        $purchase->load('items.product', 'items.purchasedSerials', 'party');
+        $formItems = $this->oldFormItems();
+        if ($formItems->isEmpty()) {
+            $formItems = $purchase->items->map(function ($item) use ($purchase) {
+                $price = $item->priceBreakdown();
+
+                // Old purchases had one VAT rate for the whole order, on top of the item rates.
+                if ((float) $purchase->vat > 0 && (float) $item->po_value === 0.0) {
+                    $price['vat_percent'] = (float) $purchase->vat;
+                    $price['po_value'] = round($price['po_value'] * (100 + $price['vat_percent']) / 100, 2);
+                }
 
                 return [
-                    'product_id' => $productId,
-                    'description' => $product?->description ?? '',
-                    'unit' => $product?->unit ?? '',
-                    'stock' => $product?->current_stock ?? 0,
-                    'qty' => old('qty.'.$index, 1),
-                    'rate' => old('rate.'.$index, 0),
-                    'amount' => (float) old('qty.'.$index, 1) * (float) old('rate.'.$index, 0),
-                    'serials' => is_array($serialInput) ? $serialInput : (json_decode((string) $serialInput, true) ?: []),
-                ];
-            })->values();
-        } else {
-            $formItems = $purchase->items->map(function ($item) {
-                return [
                     'product_id' => $item->product_id,
-                    'description' => $item->product->description,
-                    'unit' => $item->product->unit,
-                    'stock' => $item->product->current_stock,
                     'qty' => $item->qty,
-                    'rate' => $item->rate,
-                    'amount' => $item->amount,
-                    'serials' => $item->serialNumbers->pluck('serial_no')->values()->toArray(),
+                    'po_value' => $price['po_value'],
+                    'vat_percent' => $price['vat_percent'],
+                    'serials' => $item->purchasedSerials->pluck('serial_no')->values()->toArray(),
                 ];
             });
         }
@@ -431,16 +451,20 @@ class PurchaseController extends Controller
             'product_id.*' => 'required|exists:products,id',
             'qty' => 'required|array',
             'qty.*' => 'required|numeric|min:1',
-            'rate' => 'required|array',
-            'rate.*' => 'required|numeric|min:0',
+            'po_value' => 'required|array',
+            'po_value.*' => 'required|numeric|min:0',
+            'vat_percent' => 'required|array',
+            'vat_percent.*' => 'required|numeric|min:0|max:100',
             'discount' => 'nullable|numeric|min:0',
-            'vat' => 'nullable|numeric|min:0',
             'paid_amount' => 'nullable|numeric|min:0',
             'serial_json' => 'nullable|array',
             'serial_json.*' => 'nullable',
         ]);
         if ($purchase->status == 'Cancelled') {
             return back()->with('error', __('messages.cancelled_purchase_cannot_be_updated'));
+        }
+        if ($purchase->hasReturns() || $purchase->hasSoldUnits()) {
+            return back()->withInput()->with('error', __('messages.purchase_with_sold_or_returned_units'));
         }
         DB::beginTransaction();
         try {
@@ -464,28 +488,36 @@ class PurchaseController extends Controller
                 'receipt_date' => $request->receipt_date,
                 'remarks' => $request->remarks,
                 'discount' => $request->discount ?? 0,
-                'vat' => $request->vat ?? 0,
+                'vat' => 0,
                 'paid_amount' => $request->paid_amount ?? 0,
                 'updated_by' => $userId,
             ]);
             $totalQty = 0;
             $subTotal = 0;
+            $totalVatAmount = 0;
             foreach ($request->product_id as $key => $productId) {
                 $product = Product::findOrFail(
                     $productId
                 );
                 $qty = (float) $request->qty[$key];
-                $rate = (float) $request->rate[$key];
-                $amount = $qty * $rate;
+                $poValue = (float) $request->po_value[$key];
+                $vatPercent = (float) $request->vat_percent[$key];
+                ['base_price' => $basePrice, 'vat_amount' => $vatAmount] = ReceiptItem::splitVat($poValue, $vatPercent);
                 $receiptItem = ReceiptItem::create([
                     'receipt_id' => $purchase->id,
                     'product_id' => $productId,
                     'qty' => $qty,
-                    'rate' => $rate,
-                    'amount' => $amount,
+                    'po_value' => $poValue,
+                    'vat_percent' => $vatPercent,
+                    'base_price' => round($basePrice, 2),
+                    'vat_amount' => round($vatAmount, 2),
+                    'unit_price' => $poValue,
+                    'rate' => $poValue,
+                    'amount' => round($qty * $poValue, 2),
                 ]);
                 $totalQty += $qty;
-                $subTotal += $amount;
+                $subTotal += $basePrice * $qty;
+                $totalVatAmount += $vatAmount * $qty;
                 $serialJson = $request->serial_json[$key] ?? '[]';
                 $serials = json_decode($serialJson, true);
 
@@ -536,7 +568,7 @@ class PurchaseController extends Controller
                 if ($wasReceived) {
                     $product->increment('current_stock', $qty);
                     $product->update([
-                        'purchase_price' => $rate,
+                        'purchase_price' => $poValue,
                     ]);
                     $product->refresh();
                     StockTransaction::create([
@@ -554,14 +586,9 @@ class PurchaseController extends Controller
                     ]);
                 }
             }
-            $discount = (float) ($request->discount ?? 0);
-            $vatPercent = (float) ($request->vat ?? 0);
-            $afterDiscount = $subTotal - $discount;
-            if ($afterDiscount < 0) {
-                $afterDiscount = 0;
-            }
-            $vatAmount = ($afterDiscount * $vatPercent) / 100;
-            $grand = $afterDiscount + $vatAmount;
+            // VAT is already included in each item's PO Value
+            $discount = min((float) ($request->discount ?? 0), $subTotal);
+            $grand = $subTotal + $totalVatAmount - $discount;
             $paid = (float) ($request->paid_amount ?? 0);
             $due = $grand - $paid;
             if ($due < 0) {
@@ -577,7 +604,6 @@ class PurchaseController extends Controller
             $purchase->update([
                 'total_qty' => $totalQty,
                 'sub_total' => $subTotal,
-                'vat' => $vatPercent,
                 'discount' => $discount,
                 'total_amount' => $grand,
                 'paid_amount' => $paid,
@@ -602,41 +628,12 @@ class PurchaseController extends Controller
         if ($purchase->status === 'Cancelled') {
             return back()->with('error', __('messages.purchase_is_already_cancelled'));
         }
+        if ($purchase->hasReturns() || $purchase->hasSoldUnits()) {
+            return back()->with('error', __('messages.receipt_with_sold_or_returned_units'));
+        }
         try {
             DB::transaction(function () use ($purchase) {
-                $items = ReceiptItem::where('receipt_id', $purchase->id)->lockForUpdate()->get();
-                $stockTransactions = StockTransaction::where('receipt_id', $purchase->id)->lockForUpdate()->get();
-                $stockToReverse = [];
-                foreach ($stockTransactions as $transaction) {
-                    $productId = $transaction->product_id;
-                    $stockToReverse[$productId] = ($stockToReverse[$productId] ?? 0) + (float) $transaction->stock_in - (float) $transaction->stock_out;
-                }
-                foreach ($items as $item) {
-                    if (! $item->product_id) {
-                        continue;
-                    }
-                    if (! array_key_exists($item->product_id, $stockToReverse)) {
-                        $stockToReverse[$item->product_id] = (float) $item->qty;
-                    }
-                }
-                foreach ($stockToReverse as $productId => $quantity) {
-                    $product = Product::where('id', $productId)->lockForUpdate()->first();
-                    if ($product) {
-                        $product->decrement('current_stock', $quantity);
-                    }
-                }
-                $accountTransactions = AccountTransaction::where('receipt_id', $purchase->id)->lockForUpdate()->get();
-                foreach ($accountTransactions as $transaction) {
-                    if (! $transaction->account_id) {
-                        continue;
-                    }
-                    $account = Account::where('id', $transaction->account_id)->lockForUpdate()->first();
-                    if (! $account) {
-                        continue;
-                    }
-                    $reverseAmount = (float) $transaction->credit - (float) $transaction->debit;
-                    $account->decrement('current_balance', $reverseAmount);
-                }
+                $this->reverseReceipt($purchase);
                 StockTransaction::where('receipt_id', $purchase->id)->delete();
                 AccountTransaction::where('receipt_id', $purchase->id)->delete();
                 ReceiptPayment::where('receipt_id', $purchase->id)->delete();
@@ -644,6 +641,8 @@ class PurchaseController extends Controller
                     'status' => 'Cancelled',
                     'updated_by' => auth()->id(),
                     'payment_status' => 'Pending',
+                    'paid_amount' => 0,
+                    'due_amount' => 0,
                 ]);
             });
             $type = $purchase->type;
@@ -671,42 +670,12 @@ class PurchaseController extends Controller
 
     public function destroy(Receipt $purchase)
     {
+        if ($purchase->hasReturns() || $purchase->hasSoldUnits()) {
+            return back()->with('error', __('messages.receipt_with_sold_or_returned_units'));
+        }
         try {
             DB::transaction(function () use ($purchase) {
-                $items = ReceiptItem::where('receipt_id', $purchase->id)->lockForUpdate()->get();
-                $stockTransactions = StockTransaction::where('receipt_id', $purchase->id)->lockForUpdate()->get();
-                $stockToReverse = [];
-                foreach ($stockTransactions as $transaction) {
-                    $productId = $transaction->product_id;
-                    $stockToReverse[$productId] = ($stockToReverse[$productId] ?? 0) + (float) $transaction->stock_in - (float) $transaction->stock_out;
-                }
-                foreach ($items as $item) {
-                    if (! $item->product_id) {
-                        continue;
-                    }
-                    if (! array_key_exists($item->product_id, $stockToReverse)) {
-                        $stockToReverse[$item->product_id] = (float) $item->qty;
-                    }
-                }
-                foreach ($stockToReverse as $productId => $quantity) {
-                    $product = Product::where('id', $productId)->lockForUpdate()->first();
-                    if ($product) {
-                        $product->decrement('current_stock', $quantity);
-                    }
-                }
-                $accountTransactions = AccountTransaction::where('receipt_id', $purchase->id)->lockForUpdate()->get();
-                foreach ($accountTransactions as $transaction) {
-                    if (! $transaction->account_id) {
-                        continue;
-                    }
-                    $account = Account::where('id', $transaction->account_id)->lockForUpdate()->first();
-                    if (! $account) {
-                        continue;
-                    }
-                    $reverseAmount = (float) $transaction->credit - (float) $transaction->debit;
-                    $account->decrement('current_balance', $reverseAmount);
-                }
-                SerialNumber::where('receipt_id', $purchase->id)->delete();
+                $this->reverseReceipt($purchase);
                 StockTransaction::where('receipt_id', $purchase->id)->delete();
                 AccountTransaction::where('receipt_id', $purchase->id)->delete();
                 ReceiptPayment::where('receipt_id', $purchase->id)->delete();
@@ -733,6 +702,30 @@ class PurchaseController extends Controller
             ]);
 
             return back()->with('error', __('messages.deletion_failed_please_check_related_records_and_database_constraints'));
+        }
+    }
+
+    /**
+     * Undo what a receipt did to the stock, the serials and the accounts.
+     */
+    private function reverseReceipt(Receipt $receipt): void
+    {
+        $stockTransactions = StockTransaction::where('receipt_id', $receipt->id)->lockForUpdate()->get();
+
+        foreach ($stockTransactions->groupBy('product_id') as $productId => $transactions) {
+            Product::where('id', $productId)->lockForUpdate()->first()
+                ?->decrement('current_stock', (float) $transactions->sum('stock_in') - (float) $transactions->sum('stock_out'));
+        }
+
+        if ($receipt->type === 'Sales-Order') {
+            SerialNumber::releaseFrom($receipt, auth()->id());
+        } elseif ($receipt->type === 'Purchase-Order') {
+            SerialNumber::where('receipt_id', $receipt->id)->delete();
+        }
+
+        foreach (AccountTransaction::where('receipt_id', $receipt->id)->lockForUpdate()->get() as $transaction) {
+            Account::where('id', $transaction->account_id)->lockForUpdate()->first()
+                ?->decrement('current_balance', (float) $transaction->credit - (float) $transaction->debit);
         }
     }
 
@@ -813,6 +806,7 @@ class PurchaseController extends Controller
         $serial = strtoupper(trim($request->serial_no));
 
         $receipt = Receipt::find($request->receipt_id);
+        abort_unless(! $receipt || $request->user()->hasRole('Super-Admin') || EnsureOwnsRecord::allows($request->user(), $receipt), 403);
 
         $serialNumber = SerialNumber::ownedBy(
             $receipt ? $receipt->company_id : auth()->user()->company_id,

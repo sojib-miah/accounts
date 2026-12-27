@@ -130,7 +130,7 @@
                                                             @csrf
                                                             @method('DELETE')
                                                             <button class="dropdown-item text-danger" type="submit"
-                                                                onclick="return confirm(@json(__('messages.delete_account_confirm')))">
+                                                                onclick="return confirm(@js(__('messages.delete_account_confirm')))">
                                                                 <i class="fa fa-trash"></i> {{ __('common.delete') }}
                                                             </button>
                                                         </form>
@@ -272,7 +272,7 @@
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">{{ __('common.opening_balance') }} <span
                                         class="text-danger">*</span></label>
-                                <input type="number" step="1" min="0" name="opening_balance"
+                                <input type="number" step="any" min="0" name="opening_balance"
                                     value="{{ old('opening_balance') }}"
                                     class="form-control @error('opening_balance', 'add') is-invalid @enderror"
                                     placeholder="{{ __('common.enter_opening_balance') }}" required>
@@ -449,7 +449,7 @@
                                 <div class="col-md-6 mb-3">
                                     <label class="form-label">{{ __('common.opening_balance') }} <span
                                             class="text-danger">*</span></label>
-                                    <input type="number" step="1" min="0" name="opening_balance"
+                                    <input type="number" step="any" min="0" name="opening_balance"
                                         value="{{ session('edit_account_id') == $account->id && $errors->getBag('edit')->any() ? old('opening_balance', $account->opening_balance) : $account->opening_balance }}"
                                         class="form-control @error('opening_balance', 'edit') is-invalid @enderror"
                                         placeholder="{{ __('common.enter_opening_balance') }}" required>

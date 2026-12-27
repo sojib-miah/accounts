@@ -9,6 +9,7 @@ use App\Models\Company;
 use App\Models\Product;
 use App\Models\Receipt;
 use App\Models\ReceiptItem;
+use App\Models\SerialNumber;
 use App\Models\StockTransaction;
 use App\Support\ReceiptNumberGenerator;
 use Illuminate\Http\Request;
@@ -221,6 +222,13 @@ class ReturnController extends Controller
 
                     $returnableQty = max(0, (float) $item->qty - (float) $alreadyReturned);
 
+                    // Only units that are still in stock can go back to the supplier.
+                    $serials = $isSalesReturn ? null : SerialNumber::where('purchase_item_id', $item->id);
+
+                    if ($serials?->clone()->exists()) {
+                        $returnableQty = min($returnableQty, $serials->where('status', 'Available')->count());
+                    }
+
                     if ($returnableQty <= 0) {
                         continue;
                     }
@@ -311,6 +319,11 @@ class ReturnController extends Controller
                         'account_head_id' => $item->account_head_id,
                         'product_id' => $item->product_id,
                         'qty' => $qty,
+                        'po_value' => $item->po_value,
+                        'vat_percent' => $item->vat_percent,
+                        'base_price' => $item->base_price,
+                        'vat_amount' => $item->vat_amount,
+                        'unit_price' => $item->unit_price,
                         'rate' => $row['rate'],
                         'cost_price' => $row['cost_price'],
                         'amount' => $row['amount'],
@@ -332,6 +345,14 @@ class ReturnController extends Controller
                     }
 
                     $product->save();
+
+                    SerialNumber::where($isSalesReturn ? 'receipt_item_id' : 'purchase_item_id', $item->id)
+                        ->where('status', $isSalesReturn ? 'Sold' : 'Available')
+                        ->update([
+                            'status' => $isSalesReturn ? 'Available' : 'Returned',
+                            'sale_date' => null,
+                            'updated_by' => $user->id,
+                        ]);
 
                     $balance = (float) StockTransaction::where('company_id', $originalReceipt->company_id)
                         ->where('branch_id', $originalReceipt->branch_id)

@@ -154,12 +154,7 @@ class SalesOrderController extends Controller
 
         // package limit check
         if (! Auth::user()->hasRole('Super-Admin')) {
-            $totalCompany = Company::where(function ($q) {
-                $q->where('created_by', Auth::id())
-                    ->orWhere('id', Auth::user()->company_id);
-            })->count();
-
-            if ($message = PackageHelper::checkLimit('sales_order_limit', $totalCompany)) {
+            if ($message = PackageHelper::checkLimit('sales_order_limit')) {
                 return back()->withInput()->with('error', $message);
             }
         }
@@ -534,6 +529,9 @@ class SalesOrderController extends Controller
         if ($receipt->status === 'Cancelled') {
             return back()->withInput()->with('error', __('messages.cancelled_sales_order_cannot_be_updated'));
         }
+        if ($receipt->hasReturns()) {
+            return back()->withInput()->with('error', __('messages.receipt_with_sold_or_returned_units'));
+        }
         DB::beginTransaction();
         try {
             $user = auth()->user();
@@ -565,14 +563,7 @@ class SalesOrderController extends Controller
                 Product::where('id', $oldItem->product_id)->increment('current_stock', $oldItem->qty);
             }
 
-            SerialNumber::where('receipt_id', $receipt->id)
-                ->update([
-                    'status' => 'Available',
-                    'sale_date' => null,
-                    'receipt_id' => null,
-                    'receipt_item_id' => null,
-                    'updated_by' => $userId,
-                ]);
+            SerialNumber::releaseFrom($receipt, $userId);
             StockTransaction::where('receipt_id', $receipt->id)->delete();
             $receipt->items()->delete();
             $totalQty = 0;

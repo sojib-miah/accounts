@@ -82,12 +82,10 @@
                         <tbody>
                             @php
                                 $totalQty = 0;
-                                $totalAmount = 0;
                             @endphp
                             @forelse($receipt->items as $item)
                                 @php
                                     $totalQty += $item->qty;
-                                    $totalAmount += $item->amount;
                                     $serials = $item->serialNumbers->pluck('serial_no')->values();
                                 @endphp
                                 <tr>
@@ -146,10 +144,10 @@
                             </tbody>
                             <tfoot>
                                 <tr>
-                                    <th colspan="7" class="text-end">{{ __('common.total') }}</th>
+                                    <th colspan="7" class="text-end">{{ __('common.sub_total') }}</th>
                                     <th class="text-end">{{ format_number($totalQty) }}</th>
                                     <th></th>
-                                    <th class="text-end">{{ format_number($totalAmount, 2) }}</th>
+                                    <th class="text-end">{{ format_number($receipt->sub_total ?? 0, 2) }}</th>
                                     <th></th>
                                 </tr>
                                 <tr>
@@ -159,11 +157,10 @@
                                 </tr>
                                 <tr>
                                     <th colspan="9" class="text-end">
-                                        VAT
-                                        ({{ $receipt->vat ?? 0 }}%)
+                                        {{ __('common.total_vat') }}
                                     </th>
                                     <th class="text-end">
-                                        {{ format_number(((($receipt->sub_total ?? 0) - ($receipt->discount ?? 0)) * ($receipt->vat ?? 0)) / 100, 2) }}
+                                        {{ format_number($receipt->vat_total, 2) }}
                                     </th>
                                     <th></th>
                                 </tr>
@@ -186,7 +183,7 @@
                             <form action="{{ route('warehouse.receive', $receipt) }}" method="POST" class="d-inline">
                                 @csrf
                                 <button type="submit" class="btn btn-success"
-                                    onclick="return confirm(@json(__('messages.receive_this_purchase'))
+                                    onclick="return confirm(@js(__('messages.receive_this_purchase'))
                             )">
                                     <i class="fa fa-check me-2"></i>
                                     {{ __('common.receive_goods') }}

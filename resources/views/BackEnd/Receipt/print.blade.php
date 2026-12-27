@@ -832,8 +832,7 @@
 
             $subtotal = (float) ($receipt->sub_total ?? $items->sum('amount'));
             $discount = (float) ($receipt->discount ?? 0);
-            $vatPercent = (float) ($receipt->vat ?? 0);
-            $vatAmount = (float) ($receipt->vat_amount ?? (($subtotal - $discount) * $vatPercent) / 100);
+            $vatAmount = $receipt->vat_total;
             $grandTotal = (float) ($receipt->total_amount ?? $items->sum('amount'));
             $paidAmount = (float) ($receipt->paid_amount ?? $payments->sum('amount'));
             $dueAmount = (float) ($receipt->due_amount ?? max(0, $grandTotal - $paidAmount));
@@ -1034,9 +1033,9 @@
                                 <td class="number">- {{ $money($discount) }}</td>
                             </tr>
                         @endif
-                        @if ($vatPercent > 0 || $vatAmount > 0)
+                        @if ($vatAmount > 0)
                             <tr>
-                                <td>VAT ({{ format_number($vatPercent, 2) }}%)</td>
+                                <td>VAT</td>
                                 <td class="number">{{ $money($vatAmount) }}</td>
                             </tr>
                         @endif

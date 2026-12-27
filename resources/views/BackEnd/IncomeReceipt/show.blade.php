@@ -284,7 +284,7 @@
                                                     title="{{ __('common.vat_count_percentage') }}"></i>
                                             </th>
                                             <td class="text-end">
-                                                {{ format_number($receipt->vat, 2) }}
+                                                {{ format_number($receipt->vat_total, 2) }}
                                             </td>
                                         </tr>
                                         <tr class="table-primary">

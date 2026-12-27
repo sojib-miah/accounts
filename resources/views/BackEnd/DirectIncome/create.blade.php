@@ -330,7 +330,7 @@
                     name="rate[]"
                     class="form-control rate text-end"
                     min="0"
-                    step="1"
+                    step="any"
                     value="0"
                     required>
             </td>

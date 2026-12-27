@@ -167,7 +167,9 @@ class ChallanController extends Controller
             'payments.user',
         ]);
         $totalQty = (float) ($receipt->total_qty ?? $receipt->items->sum('qty'));
-        $paymentTypes = PaymentType::where('status', 'Active')->get();
+        $paymentTypes = PaymentType::where('status', 'Active')->when(! Auth::user()->hasRole('Super-Admin'), function ($query) {
+            $query->where('created_by', Auth::id());
+        })->get();
 
         return view('BackEnd.Challan.show', compact('receipt', 'paymentTypes', 'totalQty'));
     }

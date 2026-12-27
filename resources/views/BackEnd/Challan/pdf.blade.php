@@ -66,7 +66,7 @@
 
             .sheet {
                 width: 210mm;
-                min-height: 297mm;
+                min-height: 0;
                 margin: auto;
                 padding: 20px 10mm;
                 background: #fff;
