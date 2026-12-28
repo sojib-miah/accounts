@@ -670,7 +670,10 @@
                 margin: 3mm;
             }
 
-            @include('BackEnd.partials.pdf-tight-styles', ['narrow' => ($design ?? '') === 'pos', 'cardHeight' => 118])
+            @include('BackEnd.partials.pdf-tight-styles', [
+                'narrow' => ($design ?? '') === 'pos',
+                'cardHeight' => 118,
+            ])
         </style>
     </head>
 
@@ -692,7 +695,11 @@
 
         $companyName = $company->name ?? ($company->company_name ?? config('app.name'));
         $partyName = $party->name ?? ($party->company_name ?? 'Customer');
-        $challanNo = document_number($receipt->dm_no, 'DM-', document_number($receipt->receipt_no, 'RC-', 'CH-' . $receipt->id));
+        $challanNo = document_number(
+            $receipt->dm_no,
+            'DM-',
+            document_number($receipt->receipt_no, 'RC-', 'CH-' . $receipt->id),
+        );
         $challanDate = $receipt->receipt_date
             ? \Illuminate\Support\Carbon::parse($receipt->receipt_date)->format('d-M-Y')
             : '—';
@@ -836,17 +843,21 @@
                         @endforelse
                         @if ($items->isNotEmpty())
                             @if ($design === 'pos')
-                            <tr>
-                                <td></td>
-                                <td></td>
-                                <td class="number"><strong>Total Qty</strong></td>
-                                <td></td>
-                                <td class="number"><strong>{{ $formatQty($totalQty) }}</strong></td>
-                                <td></td>
-                                <td></td>
-                            </tr>
+                                <tr>
+                                    <td></td>
+                                    <td></td>
+                                    <td class="number"><strong>Total Qty</strong></td>
+                                    <td></td>
+                                    <td class="number"><strong>{{ $formatQty($totalQty) }}</strong></td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
                             @else
-                            @include('BackEnd.partials.items-total-row', ['qtySpan' => 6, 'amountSpan' => 1, 'qty' => $formatQty($totalQty)])
+                                @include('BackEnd.partials.items-total-row', [
+                                    'qtySpan' => 5,
+                                    'amountSpan' => 2,
+                                    'qty' => $formatQty($totalQty),
+                                ])
                             @endif
                         @endif
                     </tbody>
