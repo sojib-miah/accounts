@@ -96,7 +96,7 @@
 
             .company-logo-cell {
                 display: table-cell;
-                width: 165px;
+                width: 72px;
                 vertical-align: middle;
             }
 
@@ -1022,8 +1022,8 @@
                             <th style="width: 7%;" class="center">SL</th>
                             <th style="width: 43%;">{{ __('common.details') }}</th>
                             <th style="width: 14%;" class="number">{{ __('common.qty') }}</th>
-                            <th style="width: 17%;" class="number">{{ __('common.rate') }}</th>
-                            <th style="width: 19%;" class="number">{{ __('common.amount') }}</th>
+                            <th style="width: 17%;" class="number">Unit Price</th>
+                            <th style="width: 19%;" class="number">Total Price</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -1060,7 +1060,10 @@
                 </div>
                 <div class="summary-right">
                     <table class="totals">
-                        @include('BackEnd.partials.discount-vat-rows', ['order' => $receipt, 'formatAmount' => $money])
+                        @include('BackEnd.partials.discount-vat-rows', [
+                            'order' => $receipt,
+                            'formatAmount' => $money,
+                        ])
                         <tr class="grand">
                             <td>{{ __('common.grand_total') }}</td>
                             <td class="number">{{ $money($grandTotal) }}</td>
@@ -1086,9 +1089,9 @@
                                 <th style="width: 7%;">SL</th>
                                 <th style="width: 16%;">{{ __('common.date') }}</th>
                                 <th style="width: 18%;">{{ __('common.payment_type') }}</th>
-                                <th style="width: 24%;">{{ __('common.account') }}</th>
-                                <th style="width: 15%;" class="number">{{ __('common.amount') }}</th>
-                                <th style="width: 20%;">{{ __('common.note') }}</th>
+                                {{-- <th style="width: 24%;">{{ __('common.account') }}</th> --}}
+                                <th style="width: 15%;" class="number">Total Amount</th>
+                                {{-- <th style="width: 20%;">{{ __('common.note') }}</th> --}}
                             </tr>
                         </thead>
                         <tbody>
@@ -1098,15 +1101,15 @@
                                     <td>{{ $payment->payment_date ? \Illuminate\Support\Carbon::parse($payment->payment_date)->format('d-M-Y') : '—' }}
                                     </td>
                                     <td>{{ $payment->paymentType->name ?? '—' }}</td>
-                                    <td>
+                                    {{-- <td>
                                         {{ $payment->account->account_name ?? ($payment->account->name ?? '—') }}
                                         @if ($payment->account?->account_number)
                                             <br><small>{{ __('common.account_colon') }}
                                                 {{ $payment->account->account_number }}</small>
                                         @endif
-                                    </td>
+                                    </td> --}}
                                     <td class="number">{{ $money($payment->amount) }}</td>
-                                    <td>{{ $payment->note ?? '—' }}</td>
+                                    {{-- <td>{{ $payment->note ?? '—' }}</td> --}}
                                 </tr>
                             @endforeach
                         </tbody>

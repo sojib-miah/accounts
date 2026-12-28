@@ -4,7 +4,9 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>{{ __('common.sales_invoice_title', ['number' => document_number($receipt->inv_no, 'INV-', document_number($receipt->so_no, 'SO-'))]) }}</title>
+        <title>
+            {{ __('common.sales_invoice_title', ['number' => document_number($receipt->inv_no, 'INV-', document_number($receipt->so_no, 'SO-'))]) }}
+        </title>
         <!-- Favicon -->
         <link rel="icon" type="image/x-icon"
             href="{{ optional(setting())->favaicon ? asset('uploads/settings/' . setting()->favaicon) : asset('default-favicon.png') }}" />
@@ -958,7 +960,11 @@
         $companyName = $company->name ?? ($company->company_name ?? config('app.name'));
         $branchName = $branch->name ?? '—';
         $customerName = $party->name ?? ($party->company_name ?? 'Customer');
-        $orderNumber = document_number($receipt->inv_no, 'INV-', document_number($receipt->so_no, 'SO-', 'SO-' . $receipt->id));
+        $orderNumber = document_number(
+            $receipt->inv_no,
+            'INV-',
+            document_number($receipt->so_no, 'SO-', 'SO-' . $receipt->id),
+        );
         $invoiceDate = $receipt->receipt_date
             ? \Illuminate\Support\Carbon::parse($receipt->receipt_date)->format('d-M-Y')
             : '—';
@@ -1039,7 +1045,8 @@
                     <h1>{{ $companyName }}</h1>
                     <p>{{ $companyAddress }}</p>
                     <p>
-                        Phone: {{ $companyPhone }} · Email: {{ $companyEmail }}{{ $companyWebsite ? ' · Web: ' . $companyWebsite : '' }}
+                        Phone: {{ $companyPhone }} · Email:
+                        {{ $companyEmail }}{{ $companyWebsite ? ' · Web: ' . $companyWebsite : '' }}
                     </p>
                     <p>
                         BIN: {{ data_get($company, 'bin', '—') }}
@@ -1081,7 +1088,8 @@
                         <div class="information-row"><span>Invoice
                                 No</span><span>:</span><strong>{{ $orderNumber }}</strong></div>
                         <div class="information-row"><span>Sales
-                                Order</span><span>:</span><strong>{{ document_number($receipt->so_no, 'SO-') ?? $orderNumber }}</strong></div>
+                                Order</span><span>:</span><strong>{{ document_number($receipt->so_no, 'SO-') ?? $orderNumber }}</strong>
+                        </div>
                         <div class="information-row">
                             <span>Date</span><span>:</span><strong>{{ $invoiceDate }}</strong>
                         </div>
@@ -1107,8 +1115,8 @@
                             <th style="width: 6%;">UOM</th>
                             <th style="width: 12%;" class="number">Unit Price</th>
                             <th style="width: 8%;" class="number">VAT %</th>
-                            <th style="width: 10%;" class="number">VAT Amount</th>
-                            <th style="width: 12%;" class="number">Amount</th>
+                            <th style="width: 10%;" class="number">VAT Price</th>
+                            <th style="width: 12%;" class="number">Total Price</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -1167,20 +1175,25 @@
                             </tr>
                         @endforelse
                         @if ($design === 'thermal')
-                        <tr>
-                            <td></td>
-                            <td></td>
-                            <td class="number"><strong>Total Qty</strong></td>
-                            <td></td>
-                            <td class="number"><strong>{{ format_number($items->sum('qty'), 2) }}</strong></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td class="number"><strong>{{ $money($subtotal) }}</strong></td>
-                        </tr>
+                            <tr>
+                                <td></td>
+                                <td></td>
+                                <td class="number"><strong>Total Qty</strong></td>
+                                <td></td>
+                                <td class="number"><strong>{{ format_number($items->sum('qty'), 2) }}</strong></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td class="number"><strong>{{ $money($subtotal) }}</strong></td>
+                            </tr>
                         @else
-                        @include('BackEnd.partials.items-total-row', ['qtySpan' => 6, 'amountSpan' => 4, 'qty' => format_number($items->sum('qty'), 2), 'amount' => $money($subtotal)])
+                            @include('BackEnd.partials.items-total-row', [
+                                'qtySpan' => 6,
+                                'amountSpan' => 4,
+                                'qty' => format_number($items->sum('qty'), 2),
+                                'amount' => $money($subtotal),
+                            ])
                         @endif
                     </tbody>
                 </table>
@@ -1197,7 +1210,10 @@
 
                 <div class="summary-right">
                     <table class="totals">
-                        @include('BackEnd.partials.discount-vat-rows', ['order' => $receipt, 'formatAmount' => $money])
+                        @include('BackEnd.partials.discount-vat-rows', [
+                            'order' => $receipt,
+                            'formatAmount' => $money,
+                        ])
                         <tr class="grand">
                             <td>{{ __('common.grand_total') }}</td>
                             <td class="number">{{ $money($grandTotal) }}</td>
@@ -1221,12 +1237,12 @@
                     <table class="payment-table">
                         <thead>
                             <tr>
-                                <th style="width: 7%;">SL</th>
+                                <th style="width: 7%;" class="center">SN</th>
                                 <th style="width: 16%;">{{ __('common.date') }}</th>
                                 <th style="width: 18%;">{{ __('common.payment_type') }}</th>
-                                <th style="width: 24%;">{{ __('common.account') }}</th>
+                                {{-- <th style="width: 24%;">{{ __('common.account') }}</th> --}}
                                 <th style="width: 15%;" class="number">{{ __('common.amount') }}</th>
-                                <th style="width: 20%;">{{ __('common.note') }}</th>
+                                {{-- <th style="width: 20%;">{{ __('common.note') }}</th> --}}
                             </tr>
                         </thead>
                         <tbody>
@@ -1236,15 +1252,15 @@
                                     <td>{{ $payment->payment_date ? \Illuminate\Support\Carbon::parse($payment->payment_date)->format('d-M-Y') : '—' }}
                                     </td>
                                     <td>{{ $payment->paymentType->name ?? '—' }}</td>
-                                    <td>
+                                    {{-- <td>
                                         {{ $payment->account->account_name ?? ($payment->account->name ?? '—') }}
                                         @if ($payment->account?->account_number)
                                             <br><small>{{ __('common.account_colon') }}
                                                 {{ $payment->account->account_number }}</small>
                                         @endif
-                                    </td>
+                                    </td> --}}
                                     <td class="number">{{ $money($payment->amount) }}</td>
-                                    <td>{{ $payment->note ?? '—' }}</td>
+                                    {{-- <td>{{ $payment->note ?? '—' }}</td> --}}
                                 </tr>
                             @endforeach
                         </tbody>

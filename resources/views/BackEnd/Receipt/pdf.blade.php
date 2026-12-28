@@ -4,7 +4,8 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>{{ __('common.expense_receipt_title', ['number' => document_number($receipt->receipt_no, 'RC-')]) }}</title>
+        <title>{{ __('common.expense_receipt_title', ['number' => document_number($receipt->receipt_no, 'RC-')]) }}
+        </title>
         <link rel="icon" type="image/x-icon"
             href="{{ optional(setting())->favaicon ? asset('uploads/settings/' . setting()->favaicon) : asset('default-favicon.png') }}" />
         <style>
@@ -675,7 +676,10 @@
                 padding-bottom: 70px;
             }
 
-            @include('BackEnd.partials.pdf-tight-styles', ['narrow' => ($design ?? '') === 'thermal', 'cardHeight' => 100])
+            @include('BackEnd.partials.pdf-tight-styles', [
+                'narrow' => ($design ?? '') === 'thermal',
+                'cardHeight' => 100,
+            ])
         </style>
     </head>
 
@@ -817,8 +821,8 @@
                             <th style="width:32%;">{{ __('common.expense_description') }}</th>
                             <th style="width:20%;">{{ __('common.category_head') }}</th>
                             <th style="width:10%;" class="number">{{ __('common.qty') }}</th>
-                            <th style="width:16%;" class="number">{{ __('common.rate') }}</th>
-                            <th style="width:16%;" class="number">{{ __('common.amount') }}</th>
+                            <th style="width:16%;" class="number">Unit Price</th>
+                            <th style="width:16%;" class="number">Total Price</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -828,7 +832,7 @@
                                 <td>
                                     <strong>{{ $item->details ?: $item->accountHead->name ?? ($item->category->name ?? 'Expense') }}</strong>
                                 </td>
-                                <td>{{ collect([$item->category?->name, $item->accountHead?->name])->filter()->unique()->implode(' / ') ?: __('common.general_expense') }}
+                                <td>{{ collect([$item->category?->name, $item->accountHead?->name])->filter()->unique()->implode(' / ') ?:__('common.general_expense') }}
                                 </td>
                                 <td class="number">{{ $formatQty($item->qty) }}</td>
                                 <td class="number">{{ $money($item->rate) }}</td>
@@ -839,7 +843,12 @@
                                 <td colspan="6" class="center">{{ __('common.no_expense_items_found') }}</td>
                             </tr>
                         @endforelse
-                        @include('BackEnd.partials.items-total-row', ['qtySpan' => 4, 'amountSpan' => 2, 'qty' => $formatQty($totalQty), 'amount' => $money($subtotal)])
+                        @include('BackEnd.partials.items-total-row', [
+                            'qtySpan' => 4,
+                            'amountSpan' => 2,
+                            'qty' => $formatQty($totalQty),
+                            'amount' => $money($subtotal),
+                        ])
                     </tbody>
                 </table>
             </section>
@@ -859,7 +868,10 @@
                 </div>
                 <div class="summary-right">
                     <table class="totals">
-                            @include('BackEnd.partials.discount-vat-rows', ['order' => $receipt, 'formatAmount' => $money])
+                        @include('BackEnd.partials.discount-vat-rows', [
+                            'order' => $receipt,
+                            'formatAmount' => $money,
+                        ])
                         <tr class="grand">
                             <td>{{ __('common.total_expense') }}</td>
                             <td class="number">{{ $money($grandTotal) }}</td>
@@ -884,9 +896,8 @@
                             <tr>
                                 <th style="width:18%;">{{ __('common.date') }}</th>
                                 <th style="width:20%;">{{ __('common.payment_method') }}</th>
-                                <th style="width:25%;">{{ __('common.account') }}</th>
                                 <th style="width:20%;">{{ __('common.received_processed_by') }}</th>
-                                <th style="width:17%;" class="number">{{ __('common.amount') }}</th>
+                                <th style="width:17%;" class="number">Total Amount</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -895,7 +906,6 @@
                                     <td>{{ $payment->payment_date ? \Illuminate\Support\Carbon::parse($payment->payment_date)->format('d M Y') : '—' }}
                                     </td>
                                     <td>{{ $payment->paymentType->name ?? ($payment->payment_type ?? '—') }}</td>
-                                    <td>{{ $payment->account->account_name ?? '—' }}</td>
                                     <td>{{ $payment->user->name ?? '—' }}</td>
                                     <td class="number">{{ $money($payment->amount ?? 0) }}</td>
                                 </tr>
@@ -924,7 +934,8 @@
                         </div>
                         <div class="signature">
                             <div class="signature-line">
-                                {{ __('common.received_by') }}<br><small>{{ __('common.name_signature_date') }}</small></div>
+                                {{ __('common.received_by') }}<br><small>{{ __('common.name_signature_date') }}</small>
+                            </div>
                         </div>
                     </section>
                 </div>

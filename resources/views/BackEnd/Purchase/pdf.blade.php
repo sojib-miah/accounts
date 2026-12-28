@@ -5,7 +5,8 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>
-            {{ __('common.purchase_details') }} - {{ document_number($purchase->po_no ?? $purchase->receipt_no, 'PO-') }}
+            {{ __('common.purchase_details') }} -
+            {{ document_number($purchase->po_no ?? $purchase->receipt_no, 'PO-') }}
         </title>
         <!-- Favicon -->
         <link rel="icon" type="image/x-icon"
@@ -628,7 +629,10 @@
                 page-break-inside: avoid;
             }
 
-            @include('BackEnd.partials.pdf-tight-styles', ['narrow' => ($design ?? '') === 'pos', 'cardHeight' => 118])
+            @include('BackEnd.partials.pdf-tight-styles', [
+                'narrow' => ($design ?? '') === 'pos',
+                'cardHeight' => 118,
+            ])
         </style>
     </head>
 
@@ -801,8 +805,8 @@
                         <th width="45">UOM</th>
                         <th width="85" class="number">Unit Price</th>
                         <th width="45" class="number">VAT %</th>
-                        <th width="65" class="number">VAT Amount</th>
-                        <th width="90" class="number">Amount</th>
+                        <th width="65" class="number">VAT Price</th>
+                        <th width="90" class="number">Total Price</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -860,20 +864,27 @@
                     @endforelse
                     @if ($purchase->items->isNotEmpty())
                         @if ($design === 'pos')
-                        <tr>
-                            <td></td>
-                            <td></td>
-                            <td class="number"><strong>Total Qty</strong></td>
-                            <td></td>
-                            <td class="number"><strong>{{ format_number($purchase->items->sum('qty'), 2) }}</strong></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td class="number"><strong>{{ format_number($purchase->sub_total, 2) }}</strong></td>
-                        </tr>
+                            <tr>
+                                <td></td>
+                                <td></td>
+                                <td class="number"><strong>Total Qty</strong></td>
+                                <td></td>
+                                <td class="number">
+                                    <strong>{{ format_number($purchase->items->sum('qty'), 2) }}</strong>
+                                </td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td class="number"><strong>{{ format_number($purchase->sub_total, 2) }}</strong></td>
+                            </tr>
                         @else
-                        @include('BackEnd.partials.items-total-row', ['qtySpan' => 6, 'amountSpan' => 4, 'qty' => format_number($purchase->items->sum('qty'), 2), 'amount' => format_number($purchase->sub_total, 2)])
+                            @include('BackEnd.partials.items-total-row', [
+                                'qtySpan' => 6,
+                                'amountSpan' => 4,
+                                'qty' => format_number($purchase->items->sum('qty'), 2),
+                                'amount' => format_number($purchase->sub_total, 2),
+                            ])
                         @endif
                     @endif
                 </tbody>
@@ -925,12 +936,10 @@
                     <table class="payment-table">
                         <thead>
                             <tr>
-                                <th style="width: 7%;">SL</th>
+                                <th style="width: 7%;" class="center">SL</th>
                                 <th style="width: 16%;">{{ __('common.date') }}</th>
                                 <th style="width: 18%;">{{ __('common.payment_type') }}</th>
-                                <th style="width: 24%;">{{ __('common.account') }}</th>
                                 <th style="width: 15%;" class="number">{{ __('common.amount') }}</th>
-                                <th style="width: 20%;">{{ __('common.note') }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -940,15 +949,9 @@
                                     <td>{{ $payment->payment_date ? \Illuminate\Support\Carbon::parse($payment->payment_date)->format('d-M-Y') : '—' }}
                                     </td>
                                     <td>{{ $payment->paymentType->name ?? '—' }}</td>
-                                    <td>
-                                        {{ $payment->account->account_name ?? ($payment->account->name ?? '—') }}
-                                        @if ($payment->account?->account_number)
-                                            <br><small>{{ __('common.account_colon') }}
-                                                {{ $payment->account->account_number }}</small>
-                                        @endif
+                                    <td class="number">
+                                        {{ $design === 'pos' ? format_number($payment->amount, 2) : $money($payment->amount) }}
                                     </td>
-                                    <td class="number">{{ $design === 'pos' ? format_number($payment->amount, 2) : $money($payment->amount) }}</td>
-                                    <td>{{ $payment->note ?? '—' }}</td>
                                 </tr>
                             @endforeach
                         </tbody>

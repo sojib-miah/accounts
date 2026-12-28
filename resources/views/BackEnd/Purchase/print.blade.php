@@ -1104,8 +1104,8 @@
                                 <th style="width: 7%;">SN</th>
                                 <th style="width: 16%;">{{ __('common.date') }}</th>
                                 <th style="width: 18%;">{{ __('common.payment_type') }}</th>
-                                <th style="width: 15%;" class="number">{{ __('common.price') }}</th>
-                                <th style="width: 20%;">{{ __('common.note') }}</th>
+                                <th style="width: 15%;" class="number">Total Amount</th>
+                                {{-- <th style="width: 20%;">{{ __('common.note') }}</th> --}}
                             </tr>
                         </thead>
                         <tbody>
@@ -1116,7 +1116,14 @@
                                     </td>
                                     <td>{{ $payment->paymentType->name ?? '—' }}</td>
                                     <td class="number">{{ format_number($payment->amount, 2) }}</td>
-                                    <td>{{ $payment->note ?? '—' }}</td>
+                                    {{-- <td>{{ $payment->note ?? '—' }}</td> --}}
+                                    {{-- <td>
+                                        {{ $payment->account->account_name ?? ($payment->account->name ?? '—') }}
+                                        @if ($payment->account?->account_number)
+                                            <br><small>{{ __('common.account_colon') }}
+                                                {{ $payment->account->account_number }}</small>
+                                        @endif
+                                    </td> --}}
                                 </tr>
                             @endforeach
                         </tbody>
